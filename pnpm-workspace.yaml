@@ -70,9 +70,6 @@ catalogs:
     undici: 7.30.2
 
 overrides:
-  # 11 and 12 only break executor helpers and subgraph schema printing, neither used by
-  # `@graphql-eslint/eslint-plugin`
-  '@graphql-tools/utils@<12.0.1': 12.1.0
   # 6.0.0's only breaking change (separate transfer hosts are opt-in) doesn't affect `get-uri`
   basic-ftp@<6.2.1: 6.2.1
   eslint-plugin-arrow-return-style-x>@typescript-eslint/utils: ^8.56.0
