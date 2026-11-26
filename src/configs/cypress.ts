@@ -65,6 +65,7 @@ export default defineUnConfig<CypressEslintConfigOptions>('cypress', {
     .addRule('no-debug', ERROR) /** @since 3.5.0 */
     .addRule('no-force', WARNING) /** @since 2.10.0 */
     .addRule('no-pause', ERROR) /** @since 2.12.0 */
+    .addRule('no-unnecessary-assertions', ERROR) /** @since 7.2.0 */
     .addRule('no-unnecessary-waiting', ERROR) /** @since 2.1.0 */ // 🟢
     .addRule('require-data-selectors', OFF) /** @since 2.7.0 */
     .addRule('unsafe-to-chain-command', ERROR) /** @since 2.13.0 */ // 🟢
