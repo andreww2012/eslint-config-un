@@ -50,7 +50,7 @@ export default defineConfig([
       },
     },
     checks: {
-      pluginTimings: false,
+      bundlerTimings: false,
     },
   },
   // Spawned by file path, so it's never part of the main module graph
@@ -63,7 +63,7 @@ export default defineConfig([
       neverBundle: ['prettier', 'oxfmt', '@dprint/formatter'],
     },
     checks: {
-      pluginTimings: false,
+      bundlerTimings: false,
     },
   },
   // Built one by one, so each worker is a single file with its dependencies inlined
@@ -81,7 +81,7 @@ export default defineConfig([
       neverBundle: ['prettier'],
     },
     checks: {
-      pluginTimings: false,
+      bundlerTimings: false,
     },
   })),
 ]);
