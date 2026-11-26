@@ -22,6 +22,8 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-ember@13.11.3
   - '@andreww2012/cspell-config@0.0.1'
   - svelte@5.59.1
+  - '@unhead/eslint-plugin@3.5.3'
+  - unhead@3.5.3
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
