@@ -288,6 +288,7 @@ export default defineUnConfig<SonarEslintConfigOptions>('sonar', {
     .addRule('label-position', OFF) /** @since 1.0.4-alpha.0 */ // [S1439] 🟢
     // Note: only checks `window.open` calls, as browsers already imply `noopener` for links
     .addRule('link-with-target-blank', ERROR) /** @since 1.0.4-alpha.0 */ // [S5148] 🟢
+    .addRule('links-identical-texts-different-targets', WARNING) /** @since 4.2.3 */ // [S1101] 🟢🔵
     .addRule('max-lines', OFF) /** @since 3.0.0 */ // [S104]
     .addRule('max-lines-per-function', OFF) /** @since 3.0.0 */ // [S138]
     // ⚠️ Not for every project

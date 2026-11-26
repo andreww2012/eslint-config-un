@@ -154,6 +154,12 @@ export default eslintConfig({
         ignores: ['src/loaders/{index,shared}.ts'],
       },
     },
+    sonar: {
+      overrides: {
+        // Reports derived types like `Options['key']` that include `undefined`, which is harmless
+        'sonar/no-redundant-optional': 0,
+      },
+    },
     svelte: false, // Only installed for the tests
     ts: {
       configSortTsconfigKeys: {

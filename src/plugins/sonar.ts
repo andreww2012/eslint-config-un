@@ -130,14 +130,7 @@ export default definePluginMetadata('sonar', {
       disableInCodeBlocks: 'tooStrict',
       disableInCivetCompiledCode: [true, 'implicit returns'],
     },
-    'no-redundant-optional': {
-      requiresTypeInfo: 'optional',
-      stylistic: true,
-      disableInCodeBlocks: [
-        'typeAware',
-        'only type information tells whether `exactOptionalPropertyTypes` makes `| undefined` meaningful',
-      ],
-    },
+    'no-redundant-optional': {requiresTypeInfo: SILENT_WITHOUT_TYPE_INFO, stylistic: true},
     'no-reference-error': {disableInCodeBlocks: 'tooStrict'},
     'no-regex-spaces': {requiresTypeInfo: 'optional'},
     'no-require-or-define': {requiresTypeInfo: 'optional', disableInCodeBlocks: 'imports'},
