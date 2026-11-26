@@ -454,10 +454,11 @@ export const pluginsLoaders = {
   rxjs: generateModuleLoader('rxjs', '@smarttools/eslint-plugin-rxjs', () =>
     interopDefault(import('@smarttools/eslint-plugin-rxjs')).then(castTsEslintTypedPlugin),
   ),
-  safeql: generateModuleLoader('safeql', '@ts-safeql/eslint-plugin', () =>
-    import('@ts-safeql/eslint-plugin/config').then((module) =>
-      castTsEslintTypedPlugin(module.default.configs.useConfigFile.plugins['@ts-safeql']),
-    ),
+  safeql: generateInferredModuleLoader('safeql', '@ts-safeql/eslint-plugin', () =>
+    import('@ts-safeql/eslint-plugin/config').then((module) => {
+      const plugin = module.default.configs.useConfigFile.plugins?.['@ts-safeql'];
+      return plugin ? castTsEslintTypedPlugin(plugin) : null;
+    }),
   ),
   security: generateModuleLoader('security', 'eslint-plugin-security', () =>
     interopDefault(import('eslint-plugin-security')),
