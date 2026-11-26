@@ -169,12 +169,15 @@ export default defineUnConfig<FormatjsEslintConfigOptions>('formatJs', {
     .addRule('no-camel-case', OFF) /** @since 1.1.0 */
     // Default options in `recommended`: {limit: 20}
     .addRule('no-complex-selectors', OFF) /** @since 2.14.10 */ // 🟢
+    .addRule('no-count-without-plural', ERROR) /** @since 8.2.0 */ // 🟣
     .addRule('no-emoji', ERROR) /** @since 1.1.0 */ // 🟢
     .addRule('no-id', enforceId === 'never' ? OFF : ERROR) /** @since 2.3.3 */
     .addRule('no-invalid-icu', ERROR) /** @since 4.1.0 */
+    .addRule('no-literal-number-symbol', ERROR) /** @since 8.2.0 */ // 🟣
     // Default options in `recommended`: {props: {include: [['*', '{label,placeholder,title}']]}}
     .addRule('no-literal-string-in-jsx', OFF) /** @since 4.0.1 */ // 🟢
     .addRule('no-literal-string-in-object', OFF) /** @since 5.3.0 */
+    .addRule('no-literal-template-placeholder', ERROR) /** @since 8.3.0 */ // 🟣
     .addRule('no-missing-icu-plural-one-placeholders', ERROR) /** @since 5.1.0 */ // 🟢
     .addRule('no-multiple-plurals', ERROR) /** @since 1.1.0 */ // 🟢
     .addRule('no-multiple-whitespaces', ERROR) /** @since 2.1.0 */ // 🟢
