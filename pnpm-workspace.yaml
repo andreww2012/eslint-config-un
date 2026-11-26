@@ -17,7 +17,6 @@ minimumReleaseAgeExclude: # []
   - '@andreww2012/commitlint-config@0.2.0'
   - eslint-plugin-jsdoc@65.5.6
   - '@andreww2012/cspell-config@0.0.1'
-  - svelte@5.59.1
   - '@unhead/eslint-plugin@3.5.3'
   - unhead@3.5.3
   - eslint-plugin-formatjs@8.3.0
