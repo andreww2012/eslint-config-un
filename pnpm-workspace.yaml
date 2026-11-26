@@ -16,9 +16,6 @@ minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list 
 minimumReleaseAgeExclude: # []
   - '@andreww2012/commitlint-config@0.2.0'
   - eslint-plugin-jsdoc@65.5.1
-  - '@tsrx/core@0.8.1'
-  - '@tsrx/eslint-parser@0.7.13'
-  - '@tsrx/eslint-plugin@0.7.13'
   - '@andreww2012/cspell-config@0.0.1'
   - svelte@5.59.1
   - '@unhead/eslint-plugin@3.5.3'
