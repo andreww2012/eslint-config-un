@@ -625,8 +625,8 @@ importers:
         specifier: 5.1.1
         version: 5.1.1(vitest@5.1.1)
       actions-up:
-        specifier: 2.0.0
-        version: 2.0.0
+        specifier: 2.1.0
+        version: 2.1.0
       all-contributors-cli:
         specifier: 7.0.3
         version: 7.0.3(@types/node@22.20.7)
@@ -6414,8 +6414,8 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  actions-up@2.0.0:
-    resolution: {integrity: sha512-zv5/KePnrY9T0fah3yQyjcSTWSpCd7Yl5QLx44eFp+fXeMbn2HrliDj4PHT1f9V98MbPt0olQZwZoO1076Clgw==}
+  actions-up@2.1.0:
+    resolution: {integrity: sha512-RsDnOnbnwrHbE5+AUJDVywUoIeJ4eVsH8fnaSr974xN2Fn93qJmwY+HC1uxG7tUlkNS7pXGlfKv5YDxyOJywhw==}
     engines: {node: '>=22.12.0'}
     hasBin: true
 
@@ -19207,7 +19207,7 @@ snapshots:
 
   acorn@8.19.0: {}
 
-  actions-up@2.0.0:
+  actions-up@2.1.0:
     dependencies:
       semver: 7.8.6
       yaml: 2.9.1
