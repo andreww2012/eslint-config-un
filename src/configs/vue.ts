@@ -140,7 +140,7 @@ export interface VueI18nPluginSettings {
 
   /**
    * The directory the relative `localeDir` globs are resolved against
-   * @default ESLint's working directory
+   * @default // ESLint's working directory
    */
   cwd?: string;
 }
@@ -194,8 +194,7 @@ interface NuxtSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends Un
    * The [directory structure](https://nuxt.com/docs/4.x/getting-started/upgrade#new-directory-structure)
    * Nuxt 4 introduced, and backported to Nuxt 3, is the usual reason for it, but pointing `srcDir`
    * elsewhere in a Nuxt 3 project counts just the same
-   * @default // whether your Nuxt config resolves `srcDir` away from the project root, falling back
-   * to `true` <=> Nuxt version is 4
+   * @default // read from your Nuxt config, falling back to `true` if Nuxt version is 4
    */
   v4DirectoryStructure?: boolean;
 }
@@ -278,7 +277,7 @@ export interface VueEslintConfigOptions<
    *
    * Affected rule:
    * - [`vue/block-lang`](https://eslint.vuejs.org/rules/block-lang.html)
-   * @default true <=> `ts` config is enabled
+   * @default true // if `ts` config is enabled
    */
   configEnforceTypescriptInScriptSection?:
     | boolean
@@ -291,7 +290,7 @@ export interface VueEslintConfigOptions<
    *
    * 🧩 Main plugin: [`@intlify/eslint-plugin-vue-i18n`](https://npmx.dev/@intlify/eslint-plugin-vue-i18n)
    * ([docs](https://eslint-plugin-vue-i18n.intlify.dev))
-   * @default true <=> `vue-i18n` package is installed
+   * @default true // if `vue-i18n` package is installed
    */
   configI18n?: boolean | I18nSubConfigOptions<ExtraPlugins>;
 
@@ -353,7 +352,7 @@ export interface VueEslintConfigOptions<
    *
    * 🧩 Main plugin: [`@nuxt/eslint-plugin`](https://npmx.dev/@nuxt/eslint-plugin)
    * ([docs](https://nuxt.com/modules/eslint/plugin))
-   * @default true <=> `nuxt` package is installed
+   * @default true // if `nuxt` package is installed
    */
   configNuxt?: boolean | NuxtSubConfigOptions<ExtraPlugins>;
 
@@ -364,7 +363,7 @@ export interface VueEslintConfigOptions<
    * 📁 Default `files`: all files
    *
    * 🧩 Main plugin: [`eslint-plugin-pinia`](https://npmx.dev/eslint-plugin-pinia)
-   * @default true <=> `pinia` package is installed
+   * @default true // if `pinia` package is installed
    */
   configPinia?: boolean | PiniaSubConfigOptions<ExtraPlugins>;
 
@@ -381,7 +380,7 @@ export interface VueEslintConfigOptions<
 
   /**
    * By default auto-detected from the installed `vue` package version
-   * @default auto-detected
+   * @default // auto-detected
    */
   majorVersion?: SupportedVueMajorVersion;
 
@@ -435,8 +434,7 @@ export interface VueEslintConfigOptions<
    *
    * Affected rule:
    * - [`vue/comment-directive`](https://eslint.vuejs.org/rules/comment-directive.html)
-   * @default the severity the `linterOptionsReportUnusedDisableDirectives` root option sets for
-   * every file
+   * @default // what the `linterOptionsReportUnusedDisableDirectives` root option sets for all files
    */
   reportUnusedDisableDirectives?: EslintSeverity;
 
@@ -561,7 +559,7 @@ export interface VueEslintConfigOptions<
    *
    * Affected rule:
    * - [`vue/prefer-use-template-ref`](https://eslint.vuejs.org/rules/prefer-use-template-ref.html)
-   * @default true <=> vue>=3.5 is installed
+   * @default true // if vue>=3.5 is installed
    */
   preferUseTemplateRef?: boolean;
 

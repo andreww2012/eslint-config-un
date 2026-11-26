@@ -33,7 +33,7 @@ interface MiniSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends Un
    *
    * Affected rule:
    * - [`zod-mini/consistent-object-schema-type`](https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod-mini/docs/rules/consistent-object-schema-type.md)
-   * @default inherited from the respective option of the parent config
+   * @default // inherited from the respective option of the parent config
    */
   allowedObjectSchemaTypes?: ArrayOrBooleanRecord<ZodObjectSchemaType>;
 
@@ -43,7 +43,7 @@ interface MiniSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends Un
    *
    * Affected rule:
    * - [`zod-mini/consistent-import`](https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod-mini/docs/rules/consistent-import.md)
-   * @default inherited from the respective option of the parent config
+   * @default // inherited from the respective option of the parent config
    */
   enforceConsistentImport?: boolean | GetRuleOptions<'zod-mini', 'consistent-import'>['syntax'];
 
@@ -63,7 +63,7 @@ interface MiniSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends Un
    *
    * Affected rule:
    * - [`zod-mini/consistent-schema-var-name`](https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod-mini/docs/rules/consistent-schema-var-name.md)
-   * @default inherited from the respective option of the parent config
+   * @default // inherited from the respective option of the parent config
    */
   schemaVariableName?: boolean | string | GetRuleOptions<'zod-mini', 'consistent-schema-var-name'>;
 }
@@ -79,7 +79,7 @@ interface CoreSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends Un
    *
    * Affected rule:
    * - [`zod-core/consistent-import`](https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod-core/docs/rules/consistent-import.md)
-   * @default inherited from the respective option of the parent config
+   * @default // inherited from the respective option of the parent config
    */
   enforceConsistentImport?: boolean | GetRuleOptions<'zod-core', 'consistent-import'>['syntax'];
 }
@@ -183,7 +183,8 @@ export interface ZodEslintConfigOptions<
    * Affected rules:
    * - [`zod/no-dynamic-schema-value`](https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/no-dynamic-schema-value.md)
    * - [`zod/no-function-scoped-schema`](https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/no-function-scoped-schema.md)
-   * @default // 'zodCompilerPackage' if `zod-compiler` package is installed, `false` otherwise
+   * @default false
+   * @default 'zodCompilerPackage' // if `zod-compiler` package is installed
    */
   schemaCompiler?: ZodSchemaCompiler | boolean;
 

@@ -46,7 +46,7 @@ export interface RxjsEslintConfigOptions<
    * Affected rules:
    * - [`rxjs/finnish`](https://github.com/DaveMBush/eslint-plugin-rxjs/blob/HEAD/packages/eslint-plugin-rxjs/docs/rules/finnish.md)
    * - [`rxjs/no-finnish`](https://github.com/DaveMBush/eslint-plugin-rxjs/blob/HEAD/packages/eslint-plugin-rxjs/docs/rules/no-finnish.md)
-   * @default true <=> `@angular/core` package is installed
+   * @default true // if `@angular/core` package is installed
    */
   enforceFinnishNotation?: boolean | 'forbid';
 

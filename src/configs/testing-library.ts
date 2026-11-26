@@ -142,7 +142,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
    * [Angular Testing Library](https://testing-library.com/docs/angular-testing-library/intro).
    *
    * 📁 Default `files`: same as the parent config's default `files`
-   * @default true <=> `angular` config is enabled
+   * @default true // if `angular` config is enabled
    */
   configAngular?:
     | boolean
@@ -155,7 +155,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
    * [Marko Testing Library](https://testing-library.com/docs/marko-testing-library/intro).
    *
    * 📁 Default `files`: same as the parent config's default `files`
-   * @default true <=> `marko` package is installed
+   * @default true // if `marko` package is installed
    */
   configMarko?:
     | boolean
@@ -168,7 +168,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
    * [React Testing Library](https://testing-library.com/docs/react-testing-library/intro).
    *
    * 📁 Default `files`: same as the parent config's default `files`
-   * @default true <=> `react` config is enabled
+   * @default true // if `react` config is enabled
    */
   configReact?: boolean | ReactSubConfigOptions<ExtraPlugins>;
 
@@ -177,7 +177,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
    * [Svelte Testing Library](https://testing-library.com/docs/svelte-testing-library/intro).
    *
    * 📁 Default `files`: same as the parent config's default `files`
-   * @default true <=> `svelte` config is enabled
+   * @default true // if `svelte` config is enabled
    */
   configSvelte?:
     | boolean
@@ -189,7 +189,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
    * Rules for [Vue Testing Library](https://testing-library.com/docs/vue-testing-library/intro).
    *
    * 📁 Default `files`: same as the parent config's default `files`
-   * @default true <=> `vue` config is enabled
+   * @default true // if `vue` config is enabled
    */
   configVue?:
     | boolean

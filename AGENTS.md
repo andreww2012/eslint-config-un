@@ -24,6 +24,11 @@ JSDoc should include what the symbol does or is, the way someone hovering over i
 Keep reasons and implementation details out of it.
 They should go, if needed, into regular comments next to the code.
 
+Editors show the text of `@default` as code or Markdown, so write anything in it that is not code as a `//` comment.
+Write a conditional default as `@default <value> // if <condition>`, and a default without a literal value as `@default // <description>`.
+For a non-boolean, put the fallback value in its own `@default` tag right before the conditional one.
+Never wrap these comments, since hovers join the lines.
+
 Never statically import at runtime any Config file matching `src/configs/**/*.ts` or the plugin metadata files (`src/plugins/*.ts` except `shared.ts`).
 
 Keep each call chain on a Config builder (`.addRule(...)`, `.markCategory(...)` and so on) under 250 calls: a longer one overflows the parser's call stack when the file is linted on its own (for example, that crashes ESLint).

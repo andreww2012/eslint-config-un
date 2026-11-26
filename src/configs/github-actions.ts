@@ -53,8 +53,8 @@ export interface GithubActionsEslintConfigOptions<
    *
    * Affected rule:
    * - [`github-actions/prefer-step-uses-style`](https://eslint-plugin-github-action.ntnyq.com/rules/prefer-step-uses-style.html)
-   * @default {release: true, allowRepository: true} <=> `.github/workflows/actions.lock` exists,
-   * otherwise `commit: true` instead of `release: true`
+   * @default {commit: true, allowRepository: true}
+   * @default {release: true, allowRepository: true} // if `.github/workflows/actions.lock` exists
    */
   usesStyle?: boolean | GetRuleOptions<'github-actions', 'prefer-step-uses-style'>;
 }

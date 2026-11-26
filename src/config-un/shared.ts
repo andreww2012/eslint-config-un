@@ -365,7 +365,8 @@ export interface EslintConfigUnOptions<
    *
    * The `markdown/codeBlocks` Sub-config sets it to `off` for the Markdown files whose code blocks it
    * lints, regardless of this option, so in these files it only applies to the code blocks
-   * @default 'warn'; 'error' when `noWarnings` is `true`
+   * @default 'warn'
+   * @default 'error' // if `noWarnings` is `true`
    */
   linterOptionsReportUnusedDisableDirectives?: ValueOrEslintConfigWithValue<
     EslintSeverityWithTypeAffectingOptions<TypeAffectingOptions>
@@ -756,8 +757,8 @@ export interface EslintConfigUnOptions<
    * Consequently, in `asIs`/`disabled` modes they have an effect only if the `ts` config is enabled
    * (and in `disabled` mode that combination is contradictory, since it both turns off throwing
    * rules and configures type information)
-   * @default 'standalone' if the `ts` config is disabled and `typescript` is installed, otherwise
-   * 'splitOnly'
+   * @default 'splitOnly'
+   * @default 'standalone' // if the `ts` config is disabled and `typescript` is installed
    */
   typeInfoRules?:
     | TypeInfoMode
@@ -846,7 +847,7 @@ export interface EslintConfigUnOptions<
    * machines: set `sources.globalIgnoreFile` to `true` to read it.
    *
    * Passed options are handed to [`gitignore-reader-x`](https://npmx.dev/gitignore-reader-x)
-   * @default true <=> at least one ignore pattern could be derived
+   * @default true // if at least one ignore pattern could be derived
    */
   gitignore?: boolean | ReadGitignoreOptions;
 
@@ -873,7 +874,7 @@ export interface EslintConfigUnOptions<
 
   /**
    * Globally disables all the rules that may perform network requests for validation
-   * @default true <=> `ESLINT_CONFIG_UN_OFFLINE_MODE` environment variable is non-empty
+   * @default true // if `ESLINT_CONFIG_UN_OFFLINE_MODE` environment variable is non-empty
    */
   offlineMode?: boolean;
 
@@ -890,7 +891,7 @@ export interface EslintConfigUnOptions<
    * - ESLint config file contents
    * - Node.js version
    * - Resolved {@link environment}
-   * @default true <=> the resolved {@link environment} is `editor`
+   * @default true // if the resolved {@link environment} is `editor`
    */
   cacheConfigs?: boolean;
 

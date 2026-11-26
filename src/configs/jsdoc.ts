@@ -268,7 +268,7 @@ export interface JsdocEslintConfigOptions<
    * config, if specified.
    *
    * 📁 Default `files`: <code>**&#47;*.?([cm])ts?(x)</code>
-   * @default true <=> `ts` config is enabled
+   * @default true // if `ts` config is enabled
    */
   configTypescript?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'jsdoc'>;
 

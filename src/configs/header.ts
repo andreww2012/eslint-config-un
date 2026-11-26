@@ -64,7 +64,7 @@ export interface HeaderEslintConfigOptions<
 
         /**
          * The line endings the header is expected to use
-         * @default detected from the current OS
+         * @default // detected from the current OS
          */
         lineEndings?: 'windows' | 'unix';
       }

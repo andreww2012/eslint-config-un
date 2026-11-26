@@ -67,7 +67,7 @@ const renderIndirectInstallations = (packageNamesAndMaybeRanges: readonly string
 };
 
 /**
- * The part of the `@default` line that follows `<=>`.
+ * The part of the `@default` line that follows `// if`.
  * `null` means the Config is unconditionally enabled or disabled
  */
 const deriveEnabledByCondition = (enabledBy: ConfigEnabledBy): string | null => {
@@ -103,7 +103,7 @@ const renderDefaultTag = (enabledBy: ConfigEnabledBy = true) => {
     overrides?.text || deriveEnabledByCondition(enabledBy),
     overrides?.textAddendum,
   ]).join(' ');
-  return `@default ${isEnabledByDefault}${condition ? ` <=> ${condition}` : ''}`;
+  return `@default ${isEnabledByDefault}${condition ? ` // if ${condition}` : ''}`;
 };
 
 const PLUGINS_BY_CONFIG_KEY: ReadonlyMap<

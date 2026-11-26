@@ -28,7 +28,7 @@ export interface I18nextEslintConfigOptions<
    * Like in JSX, only plain text in templates is reported, not attribute values.
    *
    * 📁 Default `files`: <code>**&#47;*.vue</code>
-   * @default true <=> `vue` config is enabled
+   * @default true // if `vue` config is enabled
    */
   configVue?:
     | boolean

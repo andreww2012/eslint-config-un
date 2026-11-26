@@ -91,7 +91,7 @@ export interface SvelteEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    *
    * Affected rule:
    * - [`svelte/block-lang`](https://sveltejs.github.io/eslint-plugin-svelte/rules/block-lang)
-   * @default true <=> `ts` config is enabled
+   * @default true // if `ts` config is enabled
    */
   configEnforceTypescriptInScriptSection?:
     | boolean
@@ -121,7 +121,7 @@ export interface SvelteEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * Affected rule:
    * - [`html/require-title`](https://html-eslint.org/docs/rules/require-title): the title comes
    *   from `%sveltekit.head%`
-   * @default true <=> `@sveltejs/kit` is installed and `html` config is enabled
+   * @default true // if `@sveltejs/kit` is installed and `html` config is enabled
    */
   configKitAppTemplate?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'html'>;
 
@@ -144,7 +144,7 @@ export interface SvelteEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * `svelte` package version, possibly including a minor version.
    * Pass a string like `'5.10'` for a minor version that a number can't express.
    * Normally should not be set manually as it will be detected automatically
-   * @default auto-detected or `5` if cannot be detected
+   * @default // auto-detected or `5` if cannot be detected
    */
   svelteVersion?: number | string;
 
@@ -156,7 +156,7 @@ export interface SvelteEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * If `oxfmt` is installed, set this explicitly: `true` if it formats Svelte files (its `svelte`
    * option), `false` otherwise.
    * Its config cannot be read to detect that, so a warning is printed until this is set
-   * @default detected automatically
+   * @default // detected automatically
    */
   isPrettierPluginSvelteUsed?: boolean;
 
@@ -168,8 +168,7 @@ export interface SvelteEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    *
    * Affected rule:
    * - [`svelte/comment-directive`](https://sveltejs.github.io/eslint-plugin-svelte/rules/comment-directive)
-   * @default the severity the `linterOptionsReportUnusedDisableDirectives` root option sets for
-   * every file
+   * @default // what the `linterOptionsReportUnusedDisableDirectives` root option sets for all files
    */
   reportUnusedDisableDirectives?: EslintSeverity;
 }

@@ -118,7 +118,7 @@ export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * [`vitest/unbound-method`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/unbound-method.md).
    *
    * 📁 Default `files`: the parent config's default `files`, restricted to TypeScript extensions
-   * @default true <=> `ts` config is enabled
+   * @default true // if `ts` config is enabled
    */
   configTypescript?:
     | boolean
@@ -178,7 +178,7 @@ export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    *
    * Affected rule:
    * - [`vitest/max-expects`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/max-expects.md)
-   * @default not enforced
+   * @default // not enforced
    */
   maxAssertionCalls?: number;
 
@@ -187,7 +187,7 @@ export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    *
    * Affected rule:
    * - [`vitest/max-nested-describe`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/max-nested-describe.md)
-   * @default not enforced
+   * @default // not enforced
    */
   maxNestedDescribes?: number;
 

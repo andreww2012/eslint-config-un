@@ -73,7 +73,8 @@ export interface FormatEslintConfigOptions<
    * ⚠️ `dprint` formatter requires specifying `language` which is a file path or URL to the WASM
    * binary supporting this language.
    * [Read more on this in dprint docs](https://dprint.dev/plugins)
-   * @default 'oxfmt' <=> `oxfmt` package is installed and `prettier` is not, otherwise 'prettier'
+   * @default 'prettier'
+   * @default 'oxfmt' // if `oxfmt` package is installed and `prettier` is not
    */
   formatter?:
     | keyof OmitStrict<SupportedFormatters, 'dprint'>

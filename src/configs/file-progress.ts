@@ -16,8 +16,7 @@ import {
 export interface FileProgressPluginSettings {
   /**
    * Hides the progress bar
-   * @default true <=> the resolved `environment` root option is not `default`, or the progress
-   * can't be drawn in place in a terminal
+   * @default true // if the resolved `environment` root option is not `default`, or the progress can't be drawn in place
    */
   hide?: boolean;
 

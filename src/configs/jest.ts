@@ -102,7 +102,7 @@ export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
    * 📁 Default `files`: same as the parent config's default `files`
    *
    * 🧩 Main plugin: [`eslint-plugin-jest-extended`](https://npmx.dev/eslint-plugin-jest-extended)
-   * @default true <=> `jest-extended` package is installed
+   * @default true // if `jest-extended` package is installed
    */
   configJestExtended?: boolean | JestExtendedSubConfigOptions<ExtraPlugins>;
 
@@ -114,7 +114,7 @@ export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
    * [`jest/unbound-method`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/unbound-method.md).
    *
    * 📁 Default `files`: the parent config's default `files`, restricted to TypeScript extensions
-   * @default true <=> `ts` config is enabled
+   * @default true // if `ts` config is enabled
    */
   configTypescript?:
     | boolean
@@ -147,7 +147,7 @@ export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
    *
    * Affected rule:
    * - [`jest/max-expects`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/max-expects.md)
-   * @default not enforced
+   * @default // not enforced
    */
   maxAssertionCalls?: number;
 
@@ -156,7 +156,7 @@ export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
    *
    * Affected rule:
    * - [`jest/max-nested-describe`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/max-nested-describe.md)
-   * @default not enforced
+   * @default // not enforced
    */
   maxNestedDescribes?: number;
 

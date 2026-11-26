@@ -37,7 +37,7 @@ export interface AstroEslintConfigOptions<
    * it yourself.
    *
    * 📁 Default `files` and `ignores`: inherited from the parent config
-   * @default true // <=> `eslint-plugin-jsx-a11y` or `eslint-plugin-jsx-a11y-x` can be loaded
+   * @default true // if `eslint-plugin-jsx-a11y` or `eslint-plugin-jsx-a11y-x` can be loaded
    */
   configJsxA11y?:
     | boolean

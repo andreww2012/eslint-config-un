@@ -87,7 +87,7 @@ export interface MarkdownEslintConfigOptions<
    *   the front matter of a changeset only lists the bumped packages.
    *
    * 📁 Default `files`: <code>.changeset/**&#47;*.md</code>
-   * @default true <=> `@changesets/cli` package is installed
+   * @default true // if `@changesets/cli` package is installed
    */
   configChangesets?: boolean | UnFlatConfigEntryBase<ExtraPlugins>;
 
@@ -217,7 +217,7 @@ export interface MarkdownEslintConfigOptions<
    *
    * Affected rule:
    * - [`markdown/fenced-code-language`](https://github.com/eslint/markdown/blob/HEAD/docs/rules/fenced-code-language.md)
-   * @default all languages are allowed, including no language
+   * @default // all languages are allowed, including no language
    * @example ['js', 'ts', 'vue']
    */
   codeBlocksAllowedLanguages?:

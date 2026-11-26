@@ -41,7 +41,7 @@ export interface HtmlProcessorOptions {
    * Which tags contain scripts, and which of them are modules.
    * The first matching item wins.
    * Replaces the default list, so restate the items of it you want to keep
-   * @default <script> without `src`, with no `type`, an empty one, or a JavaScript or `module` one
+   * @default // `<script>` without `src`, whose `type` is missing, empty, JavaScript or `module`
    */
   scriptTags?: readonly HtmlProcessorScriptTag[];
 

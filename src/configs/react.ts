@@ -259,7 +259,7 @@ interface ReactXSubConfigOptions<
    * Applies the rules requiring type information.
    *
    * 📁 Default `files`: same files as the `ts` config's `typeAware` sub-config
-   * @default true <=> `ts` config is enabled
+   * @default true // if `ts` config is enabled
    */
   configTypeAwareRules?:
     | boolean
@@ -398,7 +398,7 @@ export interface ReactEslintConfigOptions<
    * respectively.
    *
    * 📁 Default `files` and `ignores`: inherited from the parent config
-   * @default true <=> `react-dom` package is installed
+   * @default true // if `react-dom` package is installed
    */
   configDom?:
     | boolean
@@ -524,7 +524,7 @@ export interface ReactEslintConfigOptions<
    * Affected rules:
    * - [`react/jsx-uses-react`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-uses-react.md)
    * - [`react/react-in-jsx-scope`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/react-in-jsx-scope.md)
-   * @default true <=> React version is 17 or higher
+   * @default true // if React version is 17 or higher
    */
   newJsxTransform?: boolean;
 

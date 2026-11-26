@@ -32,7 +32,7 @@ interface ConfigTemplateSubConfigOptions<
    * 📁 Default `files` and `ignores`: inherited from the parent config
    *
    * 🧩 Main plugin: [`@html-eslint/eslint-plugin-angular-template`](https://npmx.dev/@html-eslint/eslint-plugin-angular-template)
-   * @default true <=> Angular version >=18
+   * @default true // if Angular version >=18
    */
   configHtml?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'html-angular'>;
 
@@ -70,7 +70,7 @@ interface ConfigTemplateSubConfigOptions<
   /**
    * Affected rule:
    * - [`angular-template/prefer-control-flow`](https://github.com/angular-eslint/angular-eslint/blob/HEAD/packages/eslint-plugin-template/docs/rules/prefer-control-flow.md)
-   * @default true <=> Angular version >=19
+   * @default true // if Angular version >=19
    * @see https://angular.dev/guide/templates/control-flow
    */
   preferControlFlow?: boolean;
@@ -253,7 +253,7 @@ export interface AngularEslintConfigOptions<
    *   [`angular/prefer-standalone`](https://github.com/angular-eslint/angular-eslint/blob/HEAD/packages/eslint-plugin/docs/rules/prefer-standalone.md)
    * - For Angular 16:
    *   [`angular/prefer-standalone-component`](https://github.com/angular-eslint/angular-eslint/blob/v16.3.1/packages/eslint-plugin/docs/rules/prefer-standalone-component.md)
-   * @default true <=> Angular version >=19
+   * @default true // if Angular version >=19
    */
   preferStandaloneComponents?: boolean;
 }

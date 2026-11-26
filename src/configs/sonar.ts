@@ -74,7 +74,7 @@ export interface SonarEslintConfigOptions<
    * - `sonar/aws-sagemaker-unencrypted-notebook`
    * - `sonar/aws-sns-unencrypted-topics`
    * - `sonar/aws-sqs-unencrypted-queue`
-   * @default true <=> `aws-cdk-lib` package is installed
+   * @default true // if `aws-cdk-lib` package is installed
    */
   enableAwsRules?: boolean;
 
@@ -86,7 +86,7 @@ export interface SonarEslintConfigOptions<
    * - `sonar/no-mime-sniff`
    * - `sonar/no-referrer-policy`
    * - `sonar/strict-transport-security`
-   * @default true <=> `helmet` package is installed
+   * @default true // if `helmet` package is installed
    */
   enableHelmetRules?: boolean;
 

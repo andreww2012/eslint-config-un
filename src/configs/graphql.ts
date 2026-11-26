@@ -63,8 +63,7 @@ export interface GraphqlEslintConfigOptions<
    * - [`graphql/selection-set-depth`](https://the-guild.dev/graphql/eslint/rules/selection-set-depth)
    * - [`graphql/unique-fragment-name`](https://the-guild.dev/graphql/eslint/rules/unique-fragment-name)
    * - [`graphql/unique-operation-name`](https://the-guild.dev/graphql/eslint/rules/unique-operation-name)
-   * @default true if no GraphQL config file is found and `graphqlConfig` option is not set,
-   * otherwise `false`
+   * @default true // if no GraphQL config file is found and `graphqlConfig` option is not set
    */
   disableRulesRequiringOperations?: boolean;
 
@@ -83,8 +82,7 @@ export interface GraphqlEslintConfigOptions<
    * - [`graphql/require-nullable-result-in-root`](https://the-guild.dev/graphql/eslint/rules/require-nullable-result-in-root)
    * - [`graphql/require-selections`](https://the-guild.dev/graphql/eslint/rules/require-selections)
    * - [`graphql/strict-id-in-types`](https://the-guild.dev/graphql/eslint/rules/strict-id-in-types)
-   * @default true if no GraphQL config file is found and `graphqlConfig` option is not set,
-   * otherwise `false`
+   * @default true // if no GraphQL config file is found and `graphqlConfig` option is not set
    */
   disableRulesRequiringSchema?: boolean;
 
