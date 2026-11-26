@@ -736,8 +736,8 @@ importers:
         specifier: 7.6.2
         version: 7.6.2(eslint@10.15.0)
       eslint-plugin-expect-type:
-        specifier: 0.7.2
-        version: 0.7.2(@typescript-eslint/parser@8.73.0)(@typescript/typescript6@6.0.2)(eslint@10.15.0)(supports-color@7.2.0)
+        specifier: 0.7.3
+        version: 0.7.3(@typescript-eslint/parser@8.73.0)(@typescript/typescript6@6.0.2)(eslint@10.15.0)(supports-color@7.2.0)
       eslint-plugin-expo:
         specifier: 1.2.1
         version: 1.2.1(@typescript/typescript6@6.0.2)(eslint@10.15.0)(supports-color@7.2.0)
@@ -8122,8 +8122,8 @@ packages:
     peerDependencies:
       eslint: '>=9.0.0'
 
-  eslint-plugin-expect-type@0.7.2:
-    resolution: {integrity: sha512-CHZeqScJD4mOo90DY+ByhAJNn70HtKvy1sMZ9hCj+LNF58cJKpYdDG06BtP0RRDOY/dmlLVSoWEg8gsKP8MADw==}
+  eslint-plugin-expect-type@0.7.3:
+    resolution: {integrity: sha512-nCl46pCocHn/ox7YQSU83aSFUJiE1yi3X2mVvSJh9JSplxcQ4FG26/JYkt0RCXEFkQZJOTR4Q4GWWW3le+Bo7A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@typescript-eslint/parser': '>=6'
@@ -21037,7 +21037,7 @@ snapshots:
       eslint: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
       estraverse: 5.3.0
 
-  eslint-plugin-expect-type@0.7.2(@typescript-eslint/parser@8.73.0)(@typescript/typescript6@6.0.2)(eslint@10.15.0)(supports-color@7.2.0):
+  eslint-plugin-expect-type@0.7.3(@typescript-eslint/parser@8.73.0)(@typescript/typescript6@6.0.2)(eslint@10.15.0)(supports-color@7.2.0):
     dependencies:
       '@typescript-eslint/parser': 8.73.0(@typescript/typescript6@6.0.2)(eslint@10.15.0)(supports-color@7.2.0)
       '@typescript-eslint/utils': 8.73.0(@typescript/typescript6@6.0.2)(eslint@10.15.0)(supports-color@7.2.0)
