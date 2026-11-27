@@ -59,6 +59,7 @@ minimumReleaseAgeExclude: # []
   - '@nx/workspace@24.1.0'
   - nx@24.1.0
   - '@es-joy/jsdoccomment@1.2.2'
+  - eslint-plugin-yml@3.10.1
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
