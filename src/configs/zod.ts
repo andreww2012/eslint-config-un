@@ -326,6 +326,7 @@ export default defineUnConfig<ZodEslintConfigOptions>('zod', {
     .addRule('no-coerce-boolean', ERROR) /** @since 4.7.0 */ // 🟢
     .addRule('no-conflicting-checks', ERROR) /** @since 4.8.0 */ // 🟢
     .addRule('no-duplicate-schema-methods', ERROR) /** @since 4.6.0 */ // 🟢
+    .addRule('no-duplicate-union-members', ERROR) /** @since 5.4.0 */ // 🟢
     .addRule(
       'no-dynamic-schema-value',
       schemaCompiler === 'zodCompilerPackage' ? ERROR : OFF,
@@ -419,6 +420,7 @@ export default defineUnConfig<ZodEslintConfigOptions>('zod', {
     .addRule('no-coerce-boolean', ERROR) /** @since 1.4.0 */ // 🟢
     .addRule('no-conflicting-checks', ERROR) /** @since 1.5.0 */ // 🟢
     .addRule('no-duplicate-schema-methods', ERROR) /** @since 1.3.0 */ // 🟢
+    .addRule('no-duplicate-union-members', ERROR) /** @since 2.3.0 */ // 🟢
     .addRule(
       'no-dynamic-schema-value',
       miniSchemaCompiler === 'zodCompilerPackage' ? ERROR : OFF,
@@ -473,6 +475,7 @@ export default defineUnConfig<ZodEslintConfigOptions>('zod', {
       ...resolveConsistentImportOptions(optionsCoreResolved),
     ) /** @since 1.0.0 */ // 🟢
     .addRule('consistent-schema-output-type-style', ERROR) /** @since 1.0.0 */
+    .addRule('no-duplicate-union-members', ERROR) /** @since 2.2.0 */ // 🟢
     .addRule('prefer-validate', severityForPreferValidate) /** @since 1.1.0 */
     .enableConfigTesterForPlugin('zod-core')
     .addOverrides();
