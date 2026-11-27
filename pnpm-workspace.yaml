@@ -60,6 +60,7 @@ minimumReleaseAgeExclude: # []
   - nx@24.1.0
   - '@es-joy/jsdoccomment@1.2.2'
   - eslint-plugin-yml@3.10.1
+  - jsonc-eslint-parser@3.3.1
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
@@ -100,7 +101,7 @@ catalogs:
     htmlparser2: 12.0.0
   node-dependencies:
     eslint-json-compat-utils: 0.2.3
-    jsonc-eslint-parser: 3.3.0
+    jsonc-eslint-parser: 3.3.1
     npm-package-arg: 14.0.0
     package-json: 10.0.1
     undici: 7.30.2

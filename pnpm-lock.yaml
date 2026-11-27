@@ -211,8 +211,8 @@ catalogs:
       specifier: 0.2.3
       version: 0.2.3
     jsonc-eslint-parser:
-      specifier: 3.3.0
-      version: 3.3.0
+      specifier: 3.3.1
+      version: 3.3.1
     npm-package-arg:
       specifier: 14.0.0
       version: 14.0.0
@@ -309,7 +309,7 @@ importers:
         version: 4.4.5(eslint-plugin-import-x@4.18.1)(eslint@10.15.0)(supports-color@7.2.0)
       eslint-json-compat-utils:
         specifier: catalog:node-dependencies
-        version: 0.2.3(@eslint/json@2.1.1)(eslint@10.15.0)(jsonc-eslint-parser@3.3.0)
+        version: 0.2.3(@eslint/json@2.1.1)(eslint@10.15.0)(jsonc-eslint-parser@3.3.1)
       eslint-mdx:
         specifier: 3.10.1
         version: 3.10.1(@types/estree@1.0.11)(eslint@10.15.0)(supports-color@7.2.0)
@@ -420,7 +420,7 @@ importers:
         version: 3.1.1
       jsonc-eslint-parser:
         specifier: catalog:node-dependencies
-        version: 3.3.0
+        version: 3.3.1
       npm-package-arg:
         specifier: catalog:node-dependencies
         version: 14.0.0
@@ -556,7 +556,7 @@ importers:
         version: 0.1.1(@eslint/css-tree@4.1.4)(@eslint/css@2.0.1)
       '@intlify/eslint-plugin-vue-i18n':
         specifier: 4.5.1
-        version: 4.5.1(eslint@10.15.0)(jsonc-eslint-parser@3.3.0)(supports-color@7.2.0)(vue-eslint-parser@10.4.2)(yaml-eslint-parser@2.1.0)
+        version: 4.5.1(eslint@10.15.0)(jsonc-eslint-parser@3.3.1)(supports-color@7.2.0)(vue-eslint-parser@10.4.2)(yaml-eslint-parser@2.1.0)
       '@jest/environment':
         specifier: 30.5.2
         version: 30.5.2
@@ -10072,6 +10072,10 @@ packages:
     resolution: {integrity: sha512-hYTGkHGNRZnXOFZ1urhINADoqDrGfpy53cjw+dxk84QE0pUDujQzeUeamNs6Mz44/TKD49z2x6/GVSu4ZrtA+Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
+  jsonc-eslint-parser@3.3.1:
+    resolution: {integrity: sha512-ou+y76iMQWyvAloVlBJymqNLWGdUeBwVKtxV8OMMcK14FHGF6MDh7hjQGAG5KB9bbE0yo5QOEBqF7ixYDWwU3g==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+
   jsonc-parser@3.3.1:
     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
 
@@ -16178,7 +16182,7 @@ snapshots:
       '@intlify/core-base': 11.4.21
       '@intlify/shared': 11.4.21
 
-  '@intlify/eslint-plugin-vue-i18n@4.5.1(eslint@10.15.0)(jsonc-eslint-parser@3.3.0)(supports-color@7.2.0)(vue-eslint-parser@10.4.2)(yaml-eslint-parser@2.1.0)':
+  '@intlify/eslint-plugin-vue-i18n@4.5.1(eslint@10.15.0)(jsonc-eslint-parser@3.3.1)(supports-color@7.2.0)(vue-eslint-parser@10.4.2)(yaml-eslint-parser@2.1.0)':
     dependencies:
       '@eslint/eslintrc': 3.3.7(supports-color@7.2.0)
       '@intlify/core-base': 11.4.21
@@ -16193,7 +16197,7 @@ snapshots:
       is-language-code: 3.1.0
       js-yaml: 4.3.2
       json5: 2.2.3
-      jsonc-eslint-parser: 3.3.0
+      jsonc-eslint-parser: 3.3.1
       parse5: 7.3.0
       semver: 7.8.6
       synckit: 0.11.13
@@ -20935,6 +20939,14 @@ snapshots:
     optionalDependencies:
       '@eslint/json': 2.1.1
 
+  eslint-json-compat-utils@0.2.3(@eslint/json@2.1.1)(eslint@10.15.0)(jsonc-eslint-parser@3.3.1):
+    dependencies:
+      eslint: 10.15.0(jiti@2.7.0)(supports-color@7.2.0)
+      esquery: 1.7.0
+      jsonc-eslint-parser: 3.3.1
+    optionalDependencies:
+      '@eslint/json': 2.1.1
+
   eslint-mdx@3.10.1(@types/estree@1.0.11)(eslint@10.15.0)(supports-color@7.2.0):
     dependencies:
       acorn: 8.19.0
@@ -23479,6 +23491,12 @@ snapshots:
       acorn: 8.19.0
       eslint-visitor-keys: 5.0.1
       verkit: 0.3.2
+
+  jsonc-eslint-parser@3.3.1:
+    dependencies:
+      acorn: 8.19.0
+      eslint-visitor-keys: 5.0.1
+      verkit: 0.5.0
 
   jsonc-parser@3.3.1: {}
 
