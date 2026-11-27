@@ -44,6 +44,7 @@ export default defineUnConfig<NxEslintConfigOptions>('nx', {enabledBy: {package:
         filesDefault: [GLOB_TS_X],
       },
     ])
+    .addRule('directive-checks', ERROR)
     .addRule(
       'enforce-module-boundaries',
       enforceModuleBoundaries ? ERROR : OFF,
@@ -62,6 +63,7 @@ export default defineUnConfig<NxEslintConfigOptions>('nx', {enabledBy: {package:
       },
     ])
     .addRule('dependency-checks', ERROR) /** @since 16.4.0 */
+    .addRule('directive-checks', OFF) /** @since 24.1.0 */
     .addRule('enforce-module-boundaries', OFF) /** @since 16.0.0 */
     .addRule('nx-plugin-checks', ERROR) /** @since 16.0.0 */
     .enableConfigTesterForPlugin('nx')
