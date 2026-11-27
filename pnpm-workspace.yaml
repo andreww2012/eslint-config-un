@@ -38,6 +38,7 @@ minimumReleaseAgeExclude: # []
   - '@effect/platform-node@4.1.6'
   - effect@4.1.6
   - web-features@3.48.0
+  - eslint-plugin-jest@29.17.2
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
