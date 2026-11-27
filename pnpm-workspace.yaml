@@ -64,6 +64,7 @@ minimumReleaseAgeExclude: # []
   - '@tsrx/core@0.11.0'
   - '@tsrx/eslint-parser@0.7.16'
   - '@tsrx/eslint-plugin@0.7.16'
+  - eslint-plugin-node-dependencies@2.4.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
@@ -102,12 +103,6 @@ catalogs:
     eslint-visitor-keys: 5.0.1
     espree: 11.2.0
     htmlparser2: 12.0.0
-  node-dependencies:
-    eslint-json-compat-utils: 0.2.3
-    jsonc-eslint-parser: 3.3.1
-    npm-package-arg: 14.0.0
-    package-json: 10.0.1
-    undici: 7.30.2
 
 overrides:
   eslint-plugin-arrow-return-style-x>@typescript-eslint/utils: ^8.56.0
@@ -115,7 +110,6 @@ overrides:
 patchedDependencies:
   '@eslint/compat': patches/@eslint__compat.patch
   eslint-plugin-file-progress@4.0.0: patches/eslint-plugin-file-progress@4.0.0.patch
-  eslint-plugin-node-dependencies@2.3.0: patches/eslint-plugin-node-dependencies@2.3.0.patch
   eslint-typegen: patches/eslint-typegen.patch
   import-meta-resolve: patches/import-meta-resolve.patch
   npm-check-updates: patches/npm-check-updates.patch
