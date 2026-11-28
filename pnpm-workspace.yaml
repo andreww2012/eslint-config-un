@@ -14,7 +14,7 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeExclude: # []
-  - eslint-plugin-jsdoc@65.5.7
+  - eslint-plugin-jsdoc@65.6.0
   - '@effect/platform-node-shared@4.1.7'
   - '@effect/platform-node@4.1.7'
   - effect@4.1.7
