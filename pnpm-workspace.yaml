@@ -35,7 +35,7 @@ minimumReleaseAgeExclude: # []
   - '@nx/workspace@24.1.0'
   - nx@24.1.0
   - eslint-plugin-yml@3.10.1
-  - jsonc-eslint-parser@3.3.1
+  - jsonc-eslint-parser@3.3.2
   - eslint-plugin-node-dependencies@2.4.0
   - '@cspell/cspell-bundled-dicts@10.6.0'
   - '@cspell/cspell-performance-monitor@10.6.0'
