@@ -63,7 +63,7 @@ const computeCachedConfig = (
   unOptions?: (Parameters<typeof computeEslintConfig>[1] & {})['un'],
 ) => computeEslintConfig(configs, {un: {...unOptions, cacheConfigs: true}});
 
-/** Nothing but a config restored from the file system can contain it */
+// Nothing but a config restored from the file system can contain it
 const MARKER_CONFIG_POSTFIX = 'only-in-the-cache';
 
 /**

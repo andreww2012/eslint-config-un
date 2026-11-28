@@ -1,12 +1,9 @@
 import type {Prettify} from '../types';
 import {castToSafe, isObject} from '../utils';
 
-// `any` (not `unknown`) is intentional here: only `Record<PropertyKey, any>` is
-// assignment-compatible with regular object/interface types that lack an
-// explicit index signature (`Foo extends Record<string, unknown>` is `false`,
-// but `Foo extends Record<string, any>` is `true`). Without `any` the
-// `Extract<Source, Input>` filter below collapses to `never` for user-defined
-// option interfaces and the merged result loses all of `Source`'s keys
+// `any` (not `unknown`) is intentional: only `Record<PropertyKey, any>` accepts interface types,
+// which lack an explicit index signature. With `unknown`, the `Extract<Source, Input>` filter below
+// collapses to `never` for them and the merged result loses all of `Source`'s keys
 type AssignDefaultsInput = Record<
   PropertyKey,
   // eslint-disable-next-line ts/no-explicit-any -- Need to use for assignability
@@ -28,8 +25,8 @@ type ValidateDefaults<Source, Defaults> = [SourceObjectShape<Source>] extends [n
  * `null`/`undefined` values in `source` fall back to the default, and arrays from `source` are
  * shallow-cloned to avoid aliasing user input.
  *
- * `defaults` is constrained to be a partial of `source`'s object shape, so call sites no longer
- * need a `satisfies SomeOptions` annotation to type-check the defaults object
+ * `defaults` is constrained to be a partial of `source`'s object shape, so it needs no type
+ * annotation of its own
  */
 export const assignDefaults = <Source, const Defaults extends AssignDefaultsInput>(
   source: Source,

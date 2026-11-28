@@ -65,10 +65,8 @@ export const computeEslintConfig = async (
     internalOptions?: OmitStrict<EslintConfigUnInternalOptions, 'testMode'>;
   },
 ) => {
-  // Dynamic import is required so that vi.mock() calls in spec files can intercept
-  // the modules loaded transitively by `src/index.ts` (e.g. `package-manager-detector/detect`).
-  // A static top-level import would be resolved via setupFiles before vi.mock() registers,
-  // binding the real implementations regardless of any mocks defined in the spec file
+  // Imported dynamically so that `vi.mock()` calls in spec files can intercept the modules it
+  // loads. A static import would be resolved by the setup files before the mocks are registered
   const {eslintConfigInternal: eslintConfig} = await import('../../src/config-un/config');
 
   const unOptions = options?.un;
@@ -76,9 +74,8 @@ export const computeEslintConfig = async (
   const config = await eslintConfig(
     asEslintConfigUnOptions({
       ...(!options?.reset && {defaultConfigsStatus: 'all-disabled'}),
-      // Decouple tests from `ESLINT_CONFIG_UN_OFFLINE_MODE` env var, which would
-      // otherwise disable network-accessing rules, making rule-firing assertions fail
-      // Specs can still opt in via `un.offlineMode`
+      // Decouples tests from the offline mode env var, which would disable the rules accessing
+      // the network and fail the assertions on them. Specs can still opt in via `un.offlineMode`
       offlineMode: false,
       // Caching is enabled by default when running in an editor, which could make specs reuse
       // each other's configs. Specs can still opt in via `un.cacheConfigs`

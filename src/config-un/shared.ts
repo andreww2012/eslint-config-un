@@ -73,9 +73,7 @@ export type ExtraPluginsType = Record<
 
 /**
  * A bag of options whose values influence the *types* of other options: `noWarnings` and the
- * entry types of the rules `plugins.<pluginName>.replacements` replaced.
- * Passed as the second type parameter of `EslintConfigUnOptions` so the rule-typed surfaces can
- * react to them
+ * entry types of the rules `plugins.<pluginName>.replacements` replaced
  */
 interface TypeAffectingOptionsType {
   noWarnings?: boolean;
@@ -228,10 +226,10 @@ export const ENVIRONMENTS = allUnionMembers<Environment, {readonly: true}>()([
 
 /**
  * Why a package might need to be loaded: a Config asked for it, a root option did, or another
- * package tried to load it as a dependency of its own.
- * Serialized so that the requesters can be deduplicated and stored in the cache as is
+ * package tried to load it as a dependency of its own
  */
 export type PackageRequester =
+  // Strings, so that the requesters can be deduplicated and stored in the cache as is
   | `config:${ConfigKey}`
   | `option:${Extract<keyof EslintConfigUnOptions, string>}`
   | `package:${string}`;
@@ -942,10 +940,8 @@ export interface EslintConfigUnInternalOptions {
   skipTypeInfoSplit?: boolean;
 
   /**
-   * Keeps `meta.languages` on the registered plugins' rules, which is otherwise removed (see
-   * `removeRuleLanguagesFromPlugin`).
-   * Only meant for tooling that needs to read the property, such as the rule categories generation
-   * in the prep script
+   * Keeps `meta.languages` on the registered plugins' rules, which is otherwise removed.
+   * Only meant for tooling that needs to read the property
    */
   keepRuleMetaLanguages?: boolean;
 }
@@ -1008,11 +1004,7 @@ export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPl
   /**
    * Maps canonical plugin prefix → unprefixed rule name → whether the rule supports autofix.
    * Used to decide whether a disabled rule has a `disable-autofix/...` counterpart to disable too
-   * (the counterpart only exists for fixable rules).
-   *
-   * Loaded from the generated `eslint-types-fixable-only.gen` file via a dynamic import to avoid a
-   * static import cycle: that file is produced by the prep script, which itself loads the core
-   * config functionality that consumes this data
+   * (the counterpart only exists for fixable rules)
    */
   fixableRulesPerPlugin: Partial<Record<string, Partial<Record<string, boolean>>>>;
 
@@ -1047,8 +1039,8 @@ export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPl
 
   /**
    * The same, for a module that is not a plugin.
-   * Only needed where the module is marked as used by hand, since the doors leading to that, such
-   * as `requestParsing` or `addConfig`, record the requester on their own
+   * Only needed where the module is marked as used by hand, since requesting parsing or adding a
+   * config records the requester on its own
    */
   recordPackageRequester: typeof recordPackageRequester;
 
@@ -1067,7 +1059,7 @@ export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPl
   parsingRequests: Map<ParsingLanguages, ParsingRequest[]>;
 
   /**
-   * The only door into `parsingRequests`, used by `addConfig` and by the Configs directly.
+   * The only way to add a parsing request.
    *
    * A Config reaches for it when it lints more than the parser can read, where `targetLanguage`
    * would widen the language to every file it lints.

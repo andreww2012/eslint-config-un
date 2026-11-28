@@ -105,7 +105,7 @@ describe('rules', async () => {
 
   it('`qwik/no-react-props` rule fires on JSX with `className` prop', async () => {
     const results = await testEslintConfig(
-      // valid-lexical-scope requires TypeScript type information which is not available in lintText
+      // The rule requires type information, which is not available here
       {qwik: {overrides: {'qwik/valid-lexical-scope': 0}}},
       FIXTURES.jsxWithClassnameProp,
       import.meta.dirname,

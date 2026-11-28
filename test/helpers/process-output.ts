@@ -1,6 +1,6 @@
 /**
- * Captures everything the config generator prints and neutralizes non-zero exit codes
- * produces `logger.fatal`, which take the whole test worker down
+ * Captures everything the config generator prints and keeps its fatal errors from exiting the test
+ * worker
  */
 export const spyOnProcessOutput = () => {
   const exit = vi.spyOn(process, 'exit').mockImplementation(

@@ -95,9 +95,7 @@ const INSTALLATION_COMMAND_PARTS_BY_PACKAGE_MANAGER: Readonly<
   yarn: {subcommand: 'add', dev: '--dev', exact: '--exact'},
 };
 
-/**
- * Without the flag, pnpm and Yarn Classic refuse to add a dependency to the root of a workspace
- */
+// Without the flag, pnpm and Yarn Classic refuse to add a dependency to the root of a workspace
 const resolveWorkspaceRootFlag = async (
   packageManager: UnConfigContext['meta']['usedPackageManager'],
 ) => {

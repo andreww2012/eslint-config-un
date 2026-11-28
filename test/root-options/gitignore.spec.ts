@@ -36,7 +36,7 @@ const createRepositoryWithGlobalIgnoreFile = async () => {
   };
 };
 
-/** The option resolves against the real working directory unless it is given one of its own */
+// The option resolves against the real working directory unless it is given one of its own
 const stubWorkingDirectory = (directory: string) => {
   const cwd = vi.spyOn(process, 'cwd').mockReturnValue(directory);
   onTestFinished(() => cwd.mockRestore());

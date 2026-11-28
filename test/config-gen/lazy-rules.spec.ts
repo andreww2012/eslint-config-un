@@ -7,8 +7,7 @@ const RULE_WITH_AUTOFIX_KEPT = 'other-rule';
 
 /**
  * Defines the rules as getters which record their loading, like `typescript-eslint` does to only
- * load
- * the rules on first access
+ * load the rules on first access
  */
 const createLazilyLoadedPlugin = () => {
   const loadedRuleNames: string[] = [];

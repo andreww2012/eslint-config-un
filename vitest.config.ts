@@ -44,12 +44,10 @@ export default defineConfig({
     globals: true,
     testTimeout: 60_000, // Generating ESLint config might not be very fast
     setupFiles: ['./test/setup.ts'],
-    // Vitest passes `--conditions development` to workers, causing `@glimmer/syntax`,
-    // which is a dependency of `ember-eslint-parser`, to resolve to its dev build,
-    // which in turn tries to load `@glimmer/env` not listed in its dependencies.
-    // So we need to mock it.
-    // Node 22's require(esm) then triggers the full ESM import chain before Vite's pipeline
-    // can intercept it, so a Node loader hook is the only way to provide the mock
+    // Vitest passes `--conditions development` to workers, so `@glimmer/syntax`, a dependency of
+    // `ember-eslint-parser`, resolves to its dev build, which loads `@glimmer/env` that is not in
+    // its dependencies and so has to be mocked. Node 22's `require(esm)` runs the full ESM import
+    // chain before Vite's pipeline can intercept it, so only a Node loader hook can do that
     execArgv: [
       '--import',
       import.meta.resolve('./test/__mocks__/loader/index.js', import.meta.url),

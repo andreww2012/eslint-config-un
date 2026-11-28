@@ -32,10 +32,10 @@ export const isCascadeAnchor = (entry: string) => arrayIncludes(CASCADE_ANCHORS,
 
 /**
  * The bands the cascade is emitted in, in order, with the anchors standing for the entries that are
- * not Configs.
- * Listing them together is what lets an anchor be placed without naming any Config: every anchor
- * sits on a phase boundary
+ * not Configs
  */
+// Every anchor sits on a phase boundary, so listing them together places an anchor without naming
+// any Config
 export const CASCADE_LAYOUT = allUnionMembers<
   CascadeAnchor | ConfigPhase | 'default',
   {readonly: true}
@@ -135,7 +135,8 @@ const unwrapExpression = (expression: ts.Expression): ts.Expression => {
 };
 
 /**
- * The metadata of a `defineUnConfig(key, manifest)(setup)` default export lives in the inner call
+ * Returns the inner call of a `defineUnConfig(key, manifest)(setup)` expression, which holds the
+ * Config metadata
  */
 const findDefineUnConfigCall = (expression: ts.Expression) => {
   const unwrapped = unwrapExpression(expression);

@@ -144,8 +144,7 @@ export const isUnFlatConfigEntry = (flatConfigEntry: EslintFlatConfigEntry) =>
 /**
  * Copies the rules, replacing the given ones with what `mapRule` returns for them.
  * Rules defined as getters, like the ones of `typescript-eslint`, are mapped on first access to keep
- * them
- * lazily loaded
+ * them lazily loaded
  */
 export const mapPluginRules = (
   rules: EslintPluginRules,

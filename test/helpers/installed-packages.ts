@@ -8,11 +8,10 @@ type PackageDetectionModule = typeof import('../../src/utils/package-detection')
  * By default, only `eslint` itself is considered installed.
  * Each spec file can call `addInstalledPackages` in a `beforeEach` to declare its own defaults.
  * Individual tests or describe blocks can use `setInstalledPackages` / `addInstalledPackages`
- * to fully replace or augment the installed package set.
- *
- * It lives here rather than in the setup file because the setup file runs again before each test
- * file, while a worker running several test files in a row keeps this module and the mock loaded
+ * to fully replace or augment the installed package set
  */
+// Lives here rather than in the setup file, because the setup file runs again before each test
+// file, while a worker running several test files in a row keeps this module and the mock loaded
 const installedPackages = new Map<string, string>();
 
 const MAJOR_AND_MINOR_VERSION_REGEXP = /^\d+(?:\.\d+)?/;

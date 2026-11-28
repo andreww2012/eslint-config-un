@@ -159,7 +159,7 @@ Do NOT add a config logo if it doesn't exist.
 Run `nr prep` first: it validates the manifest and will name the exact problem if there is one.
 
 Then ensure there are no TypeScript/ESLint/oxfmt/knip/... errors.
-Run `nr check`, or run the individual commands separately if one of them prevents the chain from completing: `nr ts6`, `nr eslint <changed files>`, `nr format`, `nr knip`, `nr check:spelling`.
+Run `nr check`, or run the individual commands separately if one of them prevents the chain from completing: `nr ts`, `nr eslint <changed files>`, `nr format`, `nr knip`, `nr check:spelling`.
 IMPORTANT: ignore errors in files you haven't modified!
 
 Write tests for the new Config following [`eslint-config-un-config-tests`](../eslint-config-un-config-tests/SKILL.md) instructions.

@@ -65,9 +65,8 @@ const MOCK_PROJECT_ROOT_MAPPINGS: ReadonlyMap<string, string> = new Map([
 let originalProcessArgv1: string;
 
 beforeAll(() => {
-  // Make isTerminalRun() return true so nx rules use the already-set
-  // globalThis.projectGraph directly instead of attempting (and failing) to
-  // refresh from the Nx cache, which produces "No cached ProjectGraph" warnings
+  // Looks like a terminal run to the Nx rules, so that they use the project graph set below instead
+  // of trying (and failing) to refresh it from the Nx cache with "No cached ProjectGraph" warnings
   originalProcessArgv1 = process.argv[1] || '';
   process.argv[1] = 'node_modules/eslint/bin/eslint.js';
 
@@ -166,14 +165,13 @@ describe('basic tests', () => {
 describe('rules', async () => {
   const configResult = await computeEslintConfig('nx');
 
-  // `@nx/eslint-plugin` rules read the Nx project graph from `globalThis` (set by
-  // `ensureGlobalProjectGraph`). Without it, some rules silently bail out while
-  // others (e.g. `nx-plugin-checks`) crash. We mock the minimal required globals:
-  // - `projectGraph`: must include a project with a `build` target so that
-  //   `dependency-checks` doesn't skip the file.
-  // - `projectRootMappings`: maps the workspace root to the project name so that
-  //   `findProjectForPath` can resolve linted files to a project.
-  // - `projectFileMap`: used by `findNpmDependencies` (crashes without it)
+  // `@nx/eslint-plugin` rules read the Nx project graph from `globalThis`. Without it, some rules
+  // silently bail out while others (e.g. `nx-plugin-checks`) crash. The minimal required globals:
+  // - `projectGraph`: must include a project with a `build` target, or `dependency-checks` skips
+  //   the file;
+  // - `projectRootMappings`: maps the workspace root to the project name, which resolves linted
+  //   files to a project;
+  // - `projectFileMap`: the dependency lookup crashes without it
 
   // Suppress `console.warn` from `@nx/eslint-plugin` (e.g. "Error reading
   // tsconfig.base.json") which is non-fatal and does not affect test results

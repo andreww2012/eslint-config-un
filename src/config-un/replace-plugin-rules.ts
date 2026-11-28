@@ -1,5 +1,5 @@
-// This file must not import the generated files, even through another file: `scripts/prep.ts`
-// uses it to create them
+// This file must not import the generated files, even through another file, because the script
+// creating them uses it
 
 import ourPackageJson from '../../package.json' with {type: 'json'};
 import type {EslintPlugin} from '../eslint/eslint-types';

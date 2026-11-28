@@ -304,8 +304,8 @@ describe('processor indent option', () => {
       ],
     });
 
-    expect(messages).toHaveLength(6); // The first script is correct since it can't be dedented, but follows the indent
-    // rule anyway
+    // The first script is correct since it can't be dedented, but follows the indent rule anyway
+    expect(messages).toHaveLength(6);
     expect(messages[0]?.message).toMatch(/Expected indentation of 0 .* but found 2\./);
     expect(messages[0]?.line).toBe(16);
     expect(messages[1]?.message).toMatch(/Expected indentation of 2 .* but found 4\./);

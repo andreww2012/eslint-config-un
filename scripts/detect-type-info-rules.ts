@@ -52,7 +52,7 @@ const CAVEAT =
 type Requirement = true | 'optional';
 
 interface Detection {
-  /** Only the probe can tell the two apart, and only for the rules the fixture actually reaches */
+  /** `null` if it is not known whether type information is required or optional */
   requirement: Requirement | null;
   reasons: string[];
 }
@@ -217,8 +217,8 @@ const main = async () => {
     typed.accessed.forEach((keys, fullRuleName) => {
       const doesThrowWithoutTypeInfo =
         untyped.threw.has(fullRuleName) && !typed.threw.has(fullRuleName);
-      // Not throwing proves nothing on its own: the fixture may simply never take the rule down the
-      // path that asks for a type. Reaching the services in both passes is weak evidence it does
+      // Not throwing proves nothing on its own, because the fixture may never take the rule down
+      // the path that asks for a type. Reaching the services in both passes is weak evidence of it
       const doesDegradeGracefully =
         untyped.accessed.has(fullRuleName) && !untyped.threw.has(fullRuleName);
       // Bailing out with nothing more than a warning is no better than throwing

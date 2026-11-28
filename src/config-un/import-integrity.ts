@@ -6,9 +6,10 @@ import {type RuleReplacementRequests, toReplacementRequests} from './rule-replac
 import type {EslintConfigUnOptions} from './shared';
 
 /**
- * The plugin rejects `packageRootDir` in the monorepo form, so it can only be defaulted when the
- * user has not opted into that form
+ * Returns the settings with `packageRootDir` defaulted to the working directory, unless they are in
+ * the monorepo form
  */
+// The plugin rejects `packageRootDir` in the monorepo form
 export const withDefaultPackageRootDirectory = (
   settings: ImportIntegrityPluginSettings | undefined,
 ): ImportIntegrityPluginSettings =>

@@ -24,8 +24,8 @@ const MISSING_FILE_PATH = fixturePath('this-file-does-not-exist.json');
 
 const compareStrings = (a: string, b: string) => a.localeCompare(b);
 
-// Please note: the pairs are harvested from whatever comparisons `Array#sort` happens to make,
-// and those may differ between V8 versions, so only engine-independent invariants are asserted
+// The pairs are harvested from whatever comparisons `Array#sort` happens to make, and those may
+// differ between V8 versions, so only engine-independent invariants are asserted
 describe('findArrayInversions', () => {
   it('returns no pairs for an empty array', () => {
     expect(findArrayInversions([], compareStrings)).toStrictEqual([]);
@@ -185,7 +185,7 @@ describe('readAndParseJson', () => {
     await expect(readAndParseJson(MISSING_FILE_PATH)).resolves.toBeNull();
   });
 
-  // `jsonParseSafe` falls back to the input it was given, so the raw contents come back
+  // Parsing falls back to the input it was given, so the raw contents come back
   it('returns the raw contents when they are not valid JSON', async () => {
     await expect(
       readAndParseJson(path.join(import.meta.dirname, 'setup.ts')),

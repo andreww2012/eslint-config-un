@@ -36,8 +36,8 @@ import type {ExtraPluginsType, GetRuleOptions, UnFlatConfigEntryBase} from '.';
 /**
  * Resolves the `files` option to the patterns themselves, falling back to `filesDefault` if the
  * option is not passed or its function form returns `undefined`.
- * Only meant for the places consuming the patterns outside of `ConfigEntryBuilder#addConfig`,
- * which resolves the option on its own
+ * Only meant for the places that need the patterns without adding a config, as adding one
+ * resolves the option on its own
  * @param files The option value as provided by the user
  * @param filesDefault The patterns `files` would be resolved to if the option was not passed
  */
@@ -48,15 +48,16 @@ export const resolveFilesOption = (
 
 /**
  * Same as {@link resolveFilesOption}, but for `ignores`.
- * The implicitly ignored patterns are only known when the config is created, hence an empty
- * `ignoresImplicit` is passed to the function
+ * The function form of the option receives an empty `ignoresImplicit`
  * @param ignores The option value as provided by the user
  * @param ignoresDefault The patterns `ignores` would be resolved to if the option was not passed
  */
 export const resolveIgnoresOption = (
   ignores: UnFlatConfigEntryFilesAndIgnores['ignores'],
   ignoresDefault: string[],
-) => maybeCall(ignores, {ignoresDefault, ignoresImplicit: []}) || ignoresDefault;
+) =>
+  // The implicitly ignored patterns are only known when the config is created
+  maybeCall(ignores, {ignoresDefault, ignoresImplicit: []}) || ignoresDefault;
 
 export const generateDefaultTestFiles = (
   extensions: string,
@@ -230,10 +231,10 @@ export const isBaselineFeatureAvailable = (
 };
 
 /**
- * How the rules replicating ESLint's unused `eslint-disable` directives reporting for the code it
- * does not see the directives in, such as the contents of a Vue `<template>`, should be set up.
- * Unless the Config says otherwise, they take the severity from the root option setting the same
- * for the directives ESLint itself handles, which in turn defaults to what ESLint defaults to.
+ * Resolves how to report the unused `eslint-disable` directives in the code where ESLint does not
+ * see them itself, such as the contents of a Vue `<template>`.
+ * The severity comes from the Config or else from the root option setting the same for the
+ * directives ESLint handles, falling back to ESLint's default.
  * Only the entries of that option applying to every file are taken into account
  */
 export const resolveUnusedDisableDirectivesReporting = (
@@ -251,10 +252,8 @@ export const resolveUnusedDisableDirectivesReporting = (
   const severity = eslintToUnRuleSeverity(severityFromConfig ?? severityFromRootOption, WARNING);
   const shouldReport = severity !== OFF;
 
-  // The rules are also what makes the directives work in the first place, so turning them off
-  // would silently stop every `eslint-disable` in that code from being honored. Instead, they stay
-  // on and their own option to report unused directives silences them, so this severity is a
-  // filler nothing is ever reported at
+  // The rules also make the directives work, so they must stay on. When nothing should be reported,
+  // their own option silences them, and this severity is only a filler
   return {
     shouldReport,
     severity: shouldReport ? severity : ERROR,

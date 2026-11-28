@@ -349,10 +349,7 @@ export interface EsEslintConfigOptions<
   }>;
 }
 
-/**
- * The `cloudfrontFunctions` Config reuses these rules under its own prefix, so the builder is
- * exposed separately from the Config's own `setup`
- */
+// Separate from the Config setup because another Config reuses these rules under its own prefix
 export const buildEsConfigs = (
   context: Readonly<UnConfigContext>,
   optionsRawFromParameters:

@@ -112,11 +112,11 @@ export type UnConfigSetup<
 
 /**
  * The shape every Config module default export is narrowed to when the loader table is indexed
- * dynamically.
- * `setup` intentionally uses the method syntax: its parameters must be related bivariantly for the
- * per-Config manifests, each with its own options and results types, to be assignable here
+ * dynamically
  */
 export interface AnyConfigManifest extends ConfigManifest<readonly ConfigKey[]> {
+  // The method syntax relates the parameters bivariantly, which the per-Config manifests, each
+  // with its own options and results types, need to be assignable here
   // eslint-disable-next-line ts/method-signature-style -- See the note above
   setup(
     context: Readonly<UnConfigContext>,

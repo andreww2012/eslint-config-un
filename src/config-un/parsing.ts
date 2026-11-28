@@ -85,9 +85,9 @@ interface ParsingDialectDefinition {
 
   /**
    * How the dialect is parsed unless a Config or the `parsing` option says otherwise.
-   * Cannot defer loading a package if the mechanism already does: only one deferred property fits
-   * in an object, so one of the two would be silently dropped
+   * Cannot defer loading a package if the mechanism already does
    */
+  // Only one deferred property fits in an object, so one of the two would be silently dropped
   languageOptionsDefault?: (context: UnConfigContext) => Record<string, unknown> | null;
 }
 
@@ -490,9 +490,9 @@ export interface ParsingRequest {
   languageOptions?: Record<string, unknown>;
 
   /**
-   * Spread into the emitted entry, which is how a processor gets there.
-   * Loosely typed because the lazy loading marker is spread in rather than assigned
+   * Spread into the emitted entry, which is how a processor gets there
    */
+  // Loosely typed because the lazy loading marker is spread in rather than assigned
   entryProperties?: Record<string, unknown>;
 
   /**
@@ -523,7 +523,7 @@ interface ResolvedParsingEntry {
   ignores?: string[];
   languageOptions?: LanguageOptions;
 
-  /** Kept apart because the layers are emitted over the entry and must not override it */
+  // Kept apart because the layers are emitted over the entry and must not override it
   languageOptionsFromUser?: LanguageOptions;
 
   entryProperties?: Record<string, unknown>;
@@ -537,7 +537,7 @@ interface ResolvedParsingEntry {
   isDisabled?: boolean;
 }
 
-/** Several sources write into these at once, so they are merged rather than replaced */
+// Several sources write into these at once, so they are merged rather than replaced
 const LANGUAGE_OPTIONS_MERGED_KEYS = ['parserOptions', 'globals'] as const;
 
 interface LanguageOptions {
@@ -713,7 +713,7 @@ const configNameCollator = new Intl.Collator('en');
 
 const EXTENSION_GLOB_REGEX = /^\*\*\/\*\.([^./{}]+|\{[^./{}]+\})$/u;
 
-/** This must be the only place a language, a parser or a processor is ever assigned */
+// This must be the only place a language, a parser or a processor is ever assigned
 export const resolveParsingConfigs = (context: UnConfigContext) => {
   const parsingOptions = context.rootOptions.parsing || {};
   const resultConfigs: EslintFlatConfigEntry[] = [];

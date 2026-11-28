@@ -237,10 +237,8 @@ export interface CssConfigResult {
 
 const DEFAULT_FILES = [GLOB_CSS] as const;
 
-/**
- * SCSS ships `@function`, and CSS is shipping an unrelated at-rule of the same name that is not
- * baseline yet
- */
+// SCSS ships `@function`, and CSS is shipping an unrelated at-rule of the same name that is not
+// baseline yet
 const SCSS_ALLOWED_BASELINE_AT_RULES = ['function'] as const;
 
 // Leaves out the old IE `filter` hacks listed by Recess

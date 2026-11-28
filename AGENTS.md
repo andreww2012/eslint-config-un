@@ -14,15 +14,11 @@ Only ever run the full test suite if you've made the core logic changes and it h
 Running it fully takes a lot of resources (time especially and memory too) to complete.
 When you add or remove Configs or rules within them, it's a good idea to update the cascade order test snapshot.
 
-Don't typecheck with TypeScript 6: it only exists for ESLint to work.
+Don't typecheck with TypeScript 6, which only exists for ESLint to work.
 Use TypeScript 7 only.
 After changing types, typecheck from a clean build (an incremental one can miss errors in tests) and run the type tests through Vitest too.
 
 Avoid mentioning this package's name in internal comments.
-
-JSDoc should include what the symbol does or is, the way someone hovering over it needs to read it.
-Keep reasons and implementation details out of it.
-They should go, if needed, into regular comments next to the code.
 
 Editors show the text of `@default` as code or Markdown, so write anything in it that is not code as a `//` comment.
 Write a conditional default as `@default <value> // if <condition>`, and a default without a literal value as `@default // <description>`.
@@ -31,7 +27,7 @@ Never wrap these comments, since hovers join the lines.
 
 Never statically import at runtime any Config file matching `src/configs/**/*.ts` or the plugin metadata files (`src/plugins/*.ts` except `shared.ts`).
 
-Keep each call chain on a Config builder (`.addRule(...)`, `.markCategory(...)` and so on) under 250 calls: a longer one overflows the parser's call stack when the file is linted on its own (for example, that crashes ESLint).
+Keep each call chain on a Config builder (`.addRule(...)`, `.markCategory(...)` and so on) under 250 calls, because a longer one overflows the parser's call stack when the file is linted on its own (for example, that crashes ESLint).
 
 Keep typechecking fast.
 

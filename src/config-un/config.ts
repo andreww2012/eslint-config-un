@@ -496,9 +496,9 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
 
   /**
    * Runs a Config's `setup` on a context that records every config builder created through it, in
-   * creation order, which is the order they are emitted in.
-   * The recorder lives on its own context so that the Configs can be resolved concurrently
+   * creation order, which is the order they are emitted in
    */
+  // The recorder lives on its own context so that the Configs can be resolved concurrently
   const runConfigSetup = async (
     configKey: ManifestConfigKey,
     manifest: AnyConfigManifest,

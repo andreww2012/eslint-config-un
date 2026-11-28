@@ -350,9 +350,8 @@ const run = async ({
     ),
   };
 
-  // `pnpm-workspace.yaml` is written even when no overrides are needed so that it anchors the
-  // workspace root for the temp project. Without it, pnpm would walk up and pick up the parent
-  // eslint-config-un workspace settings
+  // Written even when no overrides are needed, so that it anchors the workspace root for the temp
+  // project. Without it, pnpm would walk up and pick up the workspace settings of this repository
   const pnpmWorkspaceYamlContent = yamlStringify(
     isEmptyValue(pnpmOverrides) ? {} : {overrides: pnpmOverrides},
   );

@@ -121,8 +121,8 @@ const PLUGINS_BY_CONFIG_KEY: ReadonlyMap<
  */
 const resolveMainPlugin = (configKey: string) => {
   const plugins = PLUGINS_BY_CONFIG_KEY.get(configKey) || [];
-  // A Config served by several plugins says which of them is the main one in `packages-meta.ts`,
-  // since a manifest knows nothing about plugins
+  // A Config served by several plugins says which of them is the main one in the packages
+  // metadata, since a manifest knows nothing about plugins
   const mainPlugins = plugins.filter(({meta}) => meta.isMainPlugin);
 
   if (plugins.length < 2) {

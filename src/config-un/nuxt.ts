@@ -25,11 +25,9 @@ const NUXT_GLOBAL_DECLARATION_REGEX = /^[\t ]*const[\t ]+([$A-Z_a-z][\w$]*)[\t ]
 /** Every auto-imported component is emitted as a top level `export const <Name>: ...` */
 const NUXT_COMPONENT_DECLARATION_REGEX = /^export const ([$A-Z_a-z][\w$]*)[\t ]*:/gm;
 
-/**
- * Directives are ordinary auto-imports that Nuxt tells apart by name alone, so an unrelated
- * composable named this way is read as one too - harmless, as the worst it does is stop a directive
- * name from being reported
- */
+// Directives are ordinary auto-imports that Nuxt tells apart by name alone, so an unrelated
+// composable named this way is read as one too - harmless, as the worst it does is stop a directive
+// name from being reported
 const NUXT_DIRECTIVE_NAME_REGEX = /^v[A-Z]/;
 
 const extractDeclaredNames = (regex: RegExp, source: string | null) =>
@@ -210,9 +208,9 @@ export interface NuxtAutoImports {
   directiveNames: readonly string[];
 
   /**
-   * Hash of everything that was read, for the resolved config cache to be keyed on: adding or
-   * removing a composable changes nothing else the key already covers
+   * Hash of everything that was read, for the resolved config cache to be keyed on
    */
+  // Adding or removing a composable changes nothing else the key already covers
   cacheKey: string;
 }
 

@@ -556,7 +556,7 @@ const DEFAULT_IGNORES_TYPE_AWARE = [
 ] as const;
 
 type NodeTestModule = typeof import('node:test');
-/** The test runner awaits the promises these functions return on its own  */
+/** The test runner awaits the promises these functions return on its own */
 const NODE_TEST_PROMISE_FUNCTION_NAMES = allUnionMembers<
   {
     [Key in keyof NodeTestModule]: NodeTestModule[Key] extends (

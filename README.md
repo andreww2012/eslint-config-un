@@ -750,9 +750,9 @@ Set it to `disabled` to opt out of typed linting, or use its `ignores`/`allowDef
 
 Things that are easy to miss:
 
-- turning these rules off does not make linting faster on its own: as long as the `ts` config is enabled, the project service is still set up, and that is what takes the time (`ts: {parserOptions: {projectService: false}}` turns it off);
+- turning these rules off does not make linting faster on its own, because as long as the `ts` config is enabled, the project service is still set up, and that is what takes the time (`ts: {parserOptions: {projectService: false}}` turns it off);
 - the `ts` config's `typeAware` sub-config only covers *its own* type-aware rules; the rules from the other plugins follow `typeInfoRules`;
-- the ESLint config file itself (`eslint.config.ts`) and the configs of other tools are often not part of any `tsconfig.json`: add them to one, or list them in `typeInfoRules.allowDefaultProject`;
+- the ESLint config file itself (`eslint.config.ts`) and the configs of other tools are often not part of any `tsconfig.json`, so add them to one, or list them in `typeInfoRules.allowDefaultProject`;
 - the project service only reads files named `tsconfig.json` and the projects they reference, so a `tsconfig.test.json` covering the `test` directory has to be referenced from a `tsconfig.json`, or be renamed to `test/tsconfig.json`.
 
 ### Node.js
@@ -846,7 +846,8 @@ If some of your `.vue` files are written in TypeScript and others in JavaScript,
 It is not currently possible to pick rules based on the `lang` attribute of the `<script>` block itself.
 
 Our `un/vue-no-trailing-element-whitespace` and `un/vue-no-leading-text-whitespace` rules check the whitespace at the edges of template elements.
-They are off by default, as Prettier and oxfmt add such whitespace unless `htmlWhitespaceSensitivity` is `strict`: turn them on in `overrides`.
+They are off by default, as Prettier and oxfmt add such whitespace unless `htmlWhitespaceSensitivity` is `strict`.
+Turn them on in `overrides`.
 
 #### Angular
 
@@ -867,7 +868,7 @@ The `htmlScripts` config lints each `<script>` tag of `.htm(l)` files as a *virt
 `GLOB_HTML_SCRIPTS` from the [`globs` entrypoint](#globs-entrypoint) matches all of them, which is handy in [`extraConfigs`][extraConfigs option].
 
 Every config that lints `.js` files lints them too, except `node` (they run in browsers), `format` (it formats them only as a part of the HTML file) and `checkFile`.
-To parse them with another parser, set it in `parserOptions.parser`: replacing `parser` itself breaks the sharing of global variables between classic scripts, which the `html-scripts/scope-sharing` rule reports.
+To parse them with another parser, set it in `parserOptions.parser`, because replacing `parser` itself breaks the sharing of global variables between classic scripts, which the `html-scripts/scope-sharing` rule reports.
 
 To skip scripts, for example ones with template syntax, put `<!-- eslint-disable-next-script -->` before one, or `<!-- eslint-disable -->` and `<!-- eslint-enable -->` around several.
 
@@ -887,7 +888,8 @@ Set it to `false` to stop linting code blocks entirely, narrow its `files`/`igno
 
 #### Disabling a rule in a code block
 
-A code block is not linted as a part of the Markdown file: the processor cuts it out and gives it to ESLint as a separate *virtual* file, named `<Markdown file>/<number>_<name>`, where the name defaults to `<number>.<extension>` (`README.md/0_0.js`, `docs.mdx/1_0.js`).
+A code block is not linted as a part of the Markdown file.
+The processor cuts it out and gives it to ESLint as a separate *virtual* file, named `<Markdown file>/<number>_<name>`, where the name defaults to `<number>.<extension>` (`README.md/0_0.js`, `docs.mdx/1_0.js`).
 The extension comes from the language of the block (`javascript` becomes `js`, and so on), and blocks without a language, as well as skipped ones, are not counted.
 This is why an `eslint-disable` comment placed in the Markdown text does not reach the code inside a block.
 
@@ -930,8 +932,10 @@ Reports you may see:
 - *Unused eslint-disable directive* on the comment before a block.
   In Markdown files, the directive is unused in the block, for example because the rule is already disabled in code blocks by default.
   The `codeBlocks` sub-config turns off these reports for the Markdown text itself.
-  In MDX files, the comment is also reported for the MDX text, where it is almost always unused, and the autofix removes it even if the block needs it: turn this off with `linterOptionsReportUnusedDisableDirectives: {ignores: ['**/*.mdx']}`.
-- [`eslint-comments/disable-enable-pair`](https://eslint-community.github.io/eslint-plugin-eslint-comments/rules/disable-enable-pair.html) in MDX files, because they are parsed as code: add `{/* eslint-enable eqeqeq */}` after the block.
+  In MDX files, the comment is also reported for the MDX text, where it is almost always unused, and the autofix removes it even if the block needs it.
+  Turn this off with `linterOptionsReportUnusedDisableDirectives: {ignores: ['**/*.mdx']}`.
+- [`eslint-comments/disable-enable-pair`](https://eslint-community.github.io/eslint-plugin-eslint-comments/rules/disable-enable-pair.html) in MDX files, because they are parsed as code.
+  Add `{/* eslint-enable eqeqeq */}` after the block.
 
 ### Tailwind CSS
 
@@ -962,7 +966,8 @@ perfectionist: {
 
 The `noPrettierIncompatibleRules` config (enabled by default when `prettier` or `oxfmt` is installed) disables rules that are unnecessary or might conflict with [Prettier](https://prettier.io).
 Since [oxfmt](https://oxc.rs/docs/guide/usage/formatter) follows Prettier's output, the same rules conflict with it too.
-It replaces [`eslint-config-prettier`](https://npmx.dev/eslint-config-prettier), which we used before: the rule list is kept in this package, checked against what Prettier does today, and it respects [plugin prefix renames].
+It replaces [`eslint-config-prettier`](https://npmx.dev/eslint-config-prettier), which we used before.
+The rule list is kept in this package, checked against what Prettier does today, and respects [plugin prefix renames].
 
 Rules are grouped by the language Prettier formats.
 Groups for the languages Prettier can only format through an extra plugin are applied **only if one of these packages is installed**:
@@ -975,7 +980,8 @@ Groups for the languages Prettier can only format through an extra plugin are ap
 
 All other groups (`js`, `vue`, `json`, `yaml`, `markdown`, `html`) are always applied.
 The `languages` option forces any group on or off.
-oxfmt formats Svelte files only when its `svelte` option is on, and its config cannot be read to detect that: if you use it, set `languages.svelte` to `true`, as well as the `svelte.isPrettierPluginSvelteUsed` option (the `svelte` config warns about it).
+oxfmt formats Svelte files only when its `svelte` option is on, and its config cannot be read to detect that.
+If you use it, set `languages.svelte` to `true`, as well as the `svelte.isPrettierPluginSvelteUsed` option (the `svelte` config warns about it).
 
 <!-- eslint-skip -->
 
@@ -1203,7 +1209,7 @@ The mode (the string value, or the `mode` property) chooses the strategy:
 - `standalone`: the split happens, and the parser, including [`projectService`](https://typescript-eslint.io/packages/parser/#projectservice), is configured in the generated config.
   That config only covers TypeScript files, and also gets copies of the rules that only work partially, so that they get type information there.
   This is the default when the `ts` config is **disabled** but `typescript` is installed.
-- `splitOnly`: the split happens, but no parser is configured: the project service is expected to come from the `parsing` root option, which the `ts` config sets up.
+- `splitOnly`: the split happens, but no parser is configured, because the project service is expected to come from the `parsing` root option, which the `ts` config sets up.
   This is the default when that config is **enabled**, which is the most common case, or when `typescript` is not installed, since the parser cannot load without it.
 - `asIs`: no split happens, and the rules stay in their original configs.
   Making type information available to them is up to you.
@@ -1242,7 +1248,7 @@ It is passed as the `available` option to [`css/use-baseline`](https://github.co
 **Type**: `Partial<Record<(typeof PACKAGES_TO_GET_INFO_FOR)[number], string>>`
 
 eslint-config-un checks whether certain packages are installed, and which version they are, to decide which configs, sub-configs and rules are enabled by default.
-The full list of those packages is the `PACKAGES_TO_GET_INFO_FOR` constant in `src/constants.ts`, and it includes `vue`, `typescript` and `prettier`, among others.
+The full list of those packages is the `PACKAGES_TO_GET_INFO_FOR` constant in the source code, and it includes `vue`, `typescript` and `prettier`, among others.
 
 A package declared under a different name, for example with an [npm alias](https://docs.npmjs.com/cli/v11/using-npm/package-spec#aliases) like `"vue3": "npm:vue@^3.5.0"`, is found automatically, unless the project also declares it under its canonical name.
 Use this option to say which name to look for instead, for example `vue3` when the project has both `vue` and `vue3`.
@@ -1407,9 +1413,9 @@ Various globs you may find useful when writing the `files` or `ignores` options.
 
 ### How do I add my own flat configs?
 
-Use the `extraConfigs` option.
-Your configs are placed after all of eslint-config-un's configs, except the last two: the one that disables the rules incompatible with Prettier, and the one that disables the stylistic rules.
-Their `rules` option is richer than ESLint's: it accepts everything `overrides` does.
+Pass them in the `extraConfigs` option.
+See [Providing user-defined flat configs][extraConfigs option] for where they are placed.
+Their `rules` option is richer than ESLint's, as it accepts everything `overrides` does.
 
 You can also `await` the `eslintConfig()` call and then put your own flat configs wherever you like.
 The [flat config composer from the `eslint-flat-config-utils` package](https://npmx.dev/eslint-flat-config-utils) is a good tool for that.
@@ -1493,7 +1499,7 @@ Before each commit, run your tests, your formatter and any other linters and too
       Review the applied fixes carefully, and don't forget the reports that need a manual fix.
       It may help to do this in two passes: the automatic fixes first, the manual ones after.
    2. Set `configs.noStylisticRules` to `true` to turn the purely stylistic rules off, and run ESLint with the new config.
-      Don't use `--fix` here: it makes it harder to see what changed, and some autofixes are not safe to apply blindly.
+      Don't use `--fix` here, because it makes it harder to see what changed, and some autofixes are not safe to apply blindly.
       Go through the whole report and:
       - decide which rules to disable, enable or reconfigure;
       - decide which `eslint-disable` comments are no longer needed and can go;

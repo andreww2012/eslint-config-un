@@ -17,8 +17,8 @@ const INTERNAL_OPTIONS: Readonly<OmitStrict<EslintConfigUnInternalOptions, 'test
 export const getLoadedPluginsWithExtraPlugins = async <const ExtraPlugins extends ExtraPluginsType>(
   options: EslintConfigUnOptions<ExtraPlugins>,
 ) => {
-  // The shared `computeEslintConfig` helper doesn't know the prefixes the extra plugins add: taking
-  // them as a type parameter would make type checking too slow
+  // The shared helper computing configs doesn't know the prefixes the extra plugins add, because
+  // taking them as a type parameter would make type checking too slow
   const config = await eslintConfigInternal(
     {defaultConfigsStatus: 'all-disabled', offlineMode: false, cacheConfigs: false, ...options},
     INTERNAL_OPTIONS,

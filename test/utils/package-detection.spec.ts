@@ -11,7 +11,7 @@ type PackageDetectionModule = typeof import('../../src/utils/package-detection')
 
 const MODULE_PATH = '../../src/utils/package-detection';
 
-// The functions looking packages up are replaced by mocks in `test/setup.ts`, so the real
+// The functions looking packages up are replaced by mocks in the setup file, so the real
 // implementations have to be imported explicitly
 const {fetchPackageInfo, fetchProjectPackagesInfo} =
   await vi.importActual<PackageDetectionModule>(MODULE_PATH);

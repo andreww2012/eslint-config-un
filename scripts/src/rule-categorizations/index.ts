@@ -6,7 +6,7 @@ import {typeAwareRuleCategorization} from './type-aware';
 import {unicornRuleCategorization} from './unicorn';
 
 /**
- * Rule categorizations per plugin prefix, used to generate `src/eslint-rule-categories.gen.ts`.
+ * Rule categorizations per plugin prefix, which the rule categories are generated from.
  *
  * A plugin needs one if its Configs split its rules into several Sub-configs, or if a category
  * describes something about the rules themselves, like requiring type information
