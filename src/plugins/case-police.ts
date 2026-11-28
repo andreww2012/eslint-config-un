@@ -2,7 +2,7 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('case-police', {
   configs: ['casePolice'],
-  docsUrl: 'https://github.com/antfu/case-police/blob/HEAD/README.md',
+  docsUrl: 'https://github.com/made-in-common/case-police/blob/HEAD/README.md',
   rules: {
     'string-check': {
       stylistic: true,

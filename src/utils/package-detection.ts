@@ -56,7 +56,7 @@ const resolvePackageJsonUrl = (packageName: string, parentUrl: string) =>
   // An unresolved module throws
   attempt(() => {
     // `getPackageInfo` from `local-pkg` isn't always able to find the correct `package.json`:
-    // https://github.com/antfu-collective/local-pkg/issues/16
+    // https://github.com/made-in-common/local-pkg/issues/16
     // This trick uses the patched version of `import-meta-resolve` that after calling
     // `resolvePackage` updates the last resolved package's `package.json` path
     resolvePackage(packageName, parentUrl);

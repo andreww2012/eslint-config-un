@@ -560,7 +560,7 @@ export interface EslintConfigUnOptions<
    * autofixable, except for the ones set to `false` in `rules`.
    *
    * `rules` object will be merged with the default value, which disables autofix for these rules:
-   * - [`case-police/string-check`](https://github.com/antfu/case-police/blob/HEAD/README.md)
+   * - [`case-police/string-check`](https://github.com/made-in-common/case-police/blob/HEAD/README.md)
    * - [`e18e/prefer-array-at`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
    * - [`e18e/prefer-array-from-map`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
    * - [`e18e/prefer-array-some`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
