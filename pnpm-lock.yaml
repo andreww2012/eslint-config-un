@@ -521,7 +521,7 @@ importers:
         version: 0.69.0(@angular-eslint/template-parser@22.8.0)(eslint@10.16.0)
       '@html-eslint/eslint-plugin-svelte':
         specifier: 0.69.0
-        version: 0.69.0(eslint@10.16.0)(svelte-eslint-parser@1.12.0)
+        version: 0.69.0(eslint@10.16.0)(svelte-eslint-parser@1.13.0)
       '@humanwhocodes/scsstree':
         specifier: 0.1.1
         version: 0.1.1(@eslint/css-tree@4.1.4)(@eslint/css@2.0.1)
@@ -955,8 +955,8 @@ importers:
         specifier: 5.59.2
         version: 5.59.2(@typescript-eslint/types@8.74.0)
       svelte-eslint-parser:
-        specifier: 1.12.0
-        version: 1.12.0(svelte@5.59.2)
+        specifier: 1.13.0
+        version: 1.13.0(svelte@5.59.2)
       tailwind-csstree:
         specifier: 0.4.2
         version: 0.4.2(@eslint/css@2.0.1)
@@ -12182,9 +12182,9 @@ packages:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
-  svelte-eslint-parser@1.12.0:
-    resolution: {integrity: sha512-E6CCEapmde0ixoWuPqIWhLkzsZirh3oc3AOsi22HPJI9QwkaOEDcFI+ZjiM25Gl/7cHX7MObZq/4hkgQGI7WIA==}
-    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0, pnpm: 12.21.0}
+  svelte-eslint-parser@1.13.0:
+    resolution: {integrity: sha512-ddSCCAsa+47Z4zp72x8gN2t/efBS5YJo4rbXvg6hqjIwGMyXCtShqILKF6WWXHtuPk2sHj8wWIJYie1eRb/5og==}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0, pnpm: 12.23.0}
     peerDependencies:
       svelte: ^3.37.0 || ^4.0.0 || ^5.0.0
     peerDependenciesMeta:
@@ -15807,11 +15807,11 @@ snapshots:
       '@html-eslint/core': 0.69.0
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  '@html-eslint/eslint-plugin-svelte@0.69.0(eslint@10.16.0)(svelte-eslint-parser@1.12.0)':
+  '@html-eslint/eslint-plugin-svelte@0.69.0(eslint@10.16.0)(svelte-eslint-parser@1.13.0)':
     dependencies:
       '@html-eslint/core': 0.69.0
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
-      svelte-eslint-parser: 1.12.0(svelte@5.59.2)
+      svelte-eslint-parser: 1.13.0(svelte@5.59.2)
 
   '@html-eslint/eslint-plugin@0.69.0(eslint@10.16.0)':
     dependencies:
@@ -21620,7 +21620,7 @@ snapshots:
       postcss-load-config: 3.1.4(postcss@8.5.33)
       postcss-safe-parser: 7.1.0(postcss@8.5.33)
       semver: 7.8.6
-      svelte-eslint-parser: 1.12.0(svelte@5.59.2)
+      svelte-eslint-parser: 1.13.0(svelte@5.59.2)
     optionalDependencies:
       svelte: 5.59.2(@typescript-eslint/types@8.74.0)
     transitivePeerDependencies:
@@ -26198,7 +26198,7 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  svelte-eslint-parser@1.12.0(svelte@5.59.2):
+  svelte-eslint-parser@1.13.0(svelte@5.59.2):
     dependencies:
       eslint-scope: 8.4.0
       eslint-visitor-keys: 4.2.1

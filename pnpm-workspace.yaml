@@ -75,6 +75,7 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-react-rsc@5.30.7
   - eslint-plugin-react-web-api@5.30.7
   - eslint-plugin-react-x@5.30.7
+  - svelte-eslint-parser@1.13.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
