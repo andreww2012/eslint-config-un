@@ -61,6 +61,20 @@ minimumReleaseAgeExclude: # []
   - cspell@10.6.0
   - '@unhead/eslint-plugin@3.5.4'
   - unhead@3.5.4
+  - '@eslint-react/ast@5.30.7'
+  - '@eslint-react/core@5.30.7'
+  - '@eslint-react/eslint-plugin@5.30.7'
+  - '@eslint-react/eslint@5.30.7'
+  - '@eslint-react/jsx@5.30.7'
+  - '@eslint-react/shared@5.30.7'
+  - '@eslint-react/var@5.30.7'
+  - eslint-plugin-react-debug@5.30.7
+  - eslint-plugin-react-dom@5.30.7
+  - eslint-plugin-react-jsx@5.30.7
+  - eslint-plugin-react-naming-convention@5.30.7
+  - eslint-plugin-react-rsc@5.30.7
+  - eslint-plugin-react-web-api@5.30.7
+  - eslint-plugin-react-x@5.30.7
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
