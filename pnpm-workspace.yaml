@@ -59,6 +59,8 @@ minimumReleaseAgeExclude: # []
   - '@cspell/cspell-worker@10.6.0'
   - cspell-gitignore@10.6.0
   - cspell@10.6.0
+  - '@unhead/eslint-plugin@3.5.4'
+  - unhead@3.5.4
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
