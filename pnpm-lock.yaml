@@ -949,8 +949,8 @@ importers:
         specifier: 10.0.0
         version: 10.0.0(patch_hash=f02eb35524669be2786600f49b2c869160796c28e42ce789a76701d252be3497)
       stylelint-config-recess-order:
-        specifier: 7.10.1
-        version: 7.10.1
+        specifier: 7.10.2
+        version: 7.10.2
       svelte:
         specifier: 5.59.2
         version: 5.59.2(@typescript-eslint/types@8.74.0)
@@ -12147,11 +12147,11 @@ packages:
       stylelint-order:
         optional: true
 
-  stylelint-config-recess-order@7.10.1:
-    resolution: {integrity: sha512-8/+9lu69ju2mVjFnpK/JBYlTaBG59A6TeE/+C/PMMSF16Ai9LojUBV6aOz3o62Z4y6Ia44u8n4gzJZxy2Cq/EQ==}
+  stylelint-config-recess-order@7.10.2:
+    resolution: {integrity: sha512-KZZTagoOcnqljXAeNeyFR7p+gs5axByiCbMdjx3KY2erCgSg79yZf/zL2DwVTfZwi6qS8t/mhlpxF+zo4Ru19A==}
     peerDependencies:
       stylelint: ^16.18.0 || ^17.0.0 || ^18.0.0
-      stylelint-order: ^7.0.0 || ^8.0.0
+      stylelint-order: ^7.0.0 || ^8.0.0 || ^9.0.0
     peerDependenciesMeta:
       stylelint:
         optional: true
@@ -26177,7 +26177,7 @@ snapshots:
 
   stylelint-config-clean-order@10.0.0(patch_hash=f02eb35524669be2786600f49b2c869160796c28e42ce789a76701d252be3497): {}
 
-  stylelint-config-recess-order@7.10.1: {}
+  stylelint-config-recess-order@7.10.2: {}
 
   supports-color@10.2.2: {}
 
