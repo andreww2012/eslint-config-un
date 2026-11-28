@@ -366,8 +366,8 @@ importers:
         specifier: 4.2.1
         version: 4.2.1
       eslint-plugin-toml:
-        specifier: 1.5.0
-        version: 1.5.0(eslint@10.16.0)(supports-color@7.2.0)
+        specifier: 1.5.1
+        version: 1.5.1(eslint@10.16.0)(supports-color@7.2.0)
       eslint-plugin-unicorn:
         specifier: 80.0.0
         version: 80.0.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)
@@ -8586,8 +8586,8 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
 
-  eslint-plugin-toml@1.5.0:
-    resolution: {integrity: sha512-qBjRywEkKxO2uYOjus//6GVF1r+Hg5QDkRO8RTY6XcaXgWfBU0DhwpFmJa2Ljf0Sz49r7DdZlpKwwHmJ4nmH1Q==}
+  eslint-plugin-toml@1.5.1:
+    resolution: {integrity: sha512-DxlqVkmDJu8j5Qxba3snQcDd0qoleFRKV9CNObqS76M5seXhpq4Kpj3TzDS0MSf/gV3pvMOF5NCouCi0h5/tlw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       eslint: '>=9.38.0'
@@ -21651,7 +21651,7 @@ snapshots:
       - supports-color
       - typescript
 
-  eslint-plugin-toml@1.5.0(eslint@10.16.0)(supports-color@7.2.0):
+  eslint-plugin-toml@1.5.1(eslint@10.16.0)(supports-color@7.2.0):
     dependencies:
       '@eslint/core': 1.2.1
       '@eslint/plugin-kit': 0.7.3
