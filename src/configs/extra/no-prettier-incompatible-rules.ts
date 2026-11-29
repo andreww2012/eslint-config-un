@@ -1,6 +1,6 @@
 import type {UnRulesConfig} from '../../eslint/eslint-types';
 import {prefixRuleName} from '../../eslint/eslint-utils';
-import {PLUGINS_BY_PRETTIER_LANGUAGE, type PrettierIncompatibleRuleName} from '../../plugins.gen';
+import {PLUGINS_PER_PRETTIER_LANGUAGE, type PrettierIncompatibleRules} from '../../plugins.gen';
 import {isKeyIn, objectEntriesUnsafe} from '../../utils';
 import {
   type ExtraPluginsType,
@@ -16,10 +16,10 @@ const PACKAGES_ENABLING_LANGUAGE = {
   toml: ['prettier-plugin-toml', 'oxfmt'],
 } as const;
 
-type PrettierLanguage = keyof typeof PLUGINS_BY_PRETTIER_LANGUAGE;
+type PrettierLanguage = keyof typeof PLUGINS_PER_PRETTIER_LANGUAGE;
 
 const PLUGINS_OF_PRETTIER_LANGUAGES: ReadonlySet<string> = new Set(
-  Object.values(PLUGINS_BY_PRETTIER_LANGUAGE).flat(),
+  Object.values(PLUGINS_PER_PRETTIER_LANGUAGE).flat(),
 );
 
 /**
@@ -31,7 +31,7 @@ const PLUGINS_OF_PRETTIER_LANGUAGES: ReadonlySet<string> = new Set(
  */
 export interface NoPrettierIncompatibleRulesEslintConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
-> extends UnFlatConfigEntryBase<ExtraPlugins, Pick<UnRulesConfig, PrettierIncompatibleRuleName>> {
+> extends UnFlatConfigEntryBase<ExtraPlugins, Pick<UnRulesConfig, PrettierIncompatibleRules>> {
   /**
    * Enable or disable entire rule groups, one per language Prettier is able to format.
    *
@@ -74,7 +74,7 @@ export default defineUnConfig<NoPrettierIncompatibleRulesEslintConfigOptions>(
 
   const {prettierIncompatible: rulesPerPlugin} = context.ruleTraits;
   const pluginPrefixes = [
-    ...objectEntriesUnsafe(PLUGINS_BY_PRETTIER_LANGUAGE)
+    ...objectEntriesUnsafe(PLUGINS_PER_PRETTIER_LANGUAGE)
       .filter(([language]) => isLanguageEnabled(language))
       .flatMap(([, plugins]) => plugins),
     // Only a rule replacement can give the trait to a rule of such a plugin

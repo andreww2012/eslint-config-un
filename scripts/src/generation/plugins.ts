@@ -434,21 +434,41 @@ const renderArtifacts = (plugins: readonly DiscoveredPlugin[]) => {
   // table also describes it after the rule replacements of the user changed it
   return `import type {BuiltinRuleReplacement, RulesPerPlugin, TypeInfoRequirement} from './plugins/shared';
 
-export const RULES_TO_DISABLE_IN_EMBEDDED_CODE_BLOCKS: readonly string[] = [
-${renderFlatList(fullRuleNames(tables.disableInCodeBlocks))}
-];
+export const RULES_REQUIRING_TYPE_INFORMATION: Readonly<Partial<Record<string, TypeInfoRequirement>>> = {
+${renderTypeInfo(plugins, tables.requiresTypeInfo)}
+};
 
-export type RulesDisabledInEmbeddedCodeBlocksByDefault =${renderUnion(fullRuleNames(tables.disableInCodeBlocks))};
-
-export const RULES_TO_DISABLE_IN_OFFLINE_MODE: readonly string[] = [
+export const RULES_REQUIRING_NETWORK: readonly string[] = [
 ${renderFlatList(fullRuleNames(tables.requiresNetwork))}
 ];
 
-export const RULES_TO_DISABLE_AUTOFIX_GLOBALLY_BY_DEFAULT: Readonly<Partial<Record<string, boolean>>> = {
+export const RULES_STYLISTIC: RulesPerPlugin<true> = {
+${renderPerPlugin(tables.stylistic, () => 'true')}
+};
+
+export type StylisticRules =${renderUnion(fullRuleNames(tables.stylistic))};
+
+export const RULES_INCOMPATIBLE_WITH_PRETTIER: RulesPerPlugin<true> = {
+${renderPerPlugin(tables.prettierIncompatible, () => 'true')}
+};
+
+export type PrettierIncompatibleRules =${renderUnion(fullRuleNames(prettierMentioned))};
+
+export const PLUGINS_PER_PRETTIER_LANGUAGE = {
+${renderPrettierLanguages(plugins)}
+} as const;
+
+export const RULES_WITH_AUTOFIX_DISABLED: Readonly<Partial<Record<string, boolean>>> = {
 ${fullRuleNames(tables.autofixDisabled)
   .map((ruleName) => `  '${ruleName}': true,`)
   .join('\n')}
 };
+
+export const RULES_TO_DISABLE_IN_CODE_BLOCKS: readonly string[] = [
+${renderFlatList(fullRuleNames(tables.disableInCodeBlocks))}
+];
+
+export type CodeBlocksDisabledRules =${renderUnion(fullRuleNames(tables.disableInCodeBlocks))};
 
 export const RULES_TO_DISABLE_IN_CIVET_COMPILED_CODE: readonly string[] = [
 ${renderFlatList(fullRuleNames(tables.disableInCivetCompiledCode))}
@@ -458,42 +478,22 @@ export const RULES_TO_DISABLE_IN_TEST_FILES: readonly string[] = [
 ${renderFlatList(fullRuleNames(tables.disableInTestFiles))}
 ];
 
-export const ALL_STYLISTIC_RULES: RulesPerPlugin<true> = {
-${renderPerPlugin(tables.stylistic, () => 'true')}
-};
-
-export type AllStylisticRules =${renderUnion(fullRuleNames(tables.stylistic))};
-
-export const RULES_INCOMPATIBLE_WITH_PRETTIER: RulesPerPlugin<true> = {
-${renderPerPlugin(tables.prettierIncompatible, () => 'true')}
-};
-
-export type PrettierIncompatibleRuleName =${renderUnion(fullRuleNames(prettierMentioned))};
-
-export const PLUGINS_BY_PRETTIER_LANGUAGE = {
-${renderPrettierLanguages(plugins)}
-} as const;
-
 export const RULES_ADJUSTED_FOR_CLI_FILES: RulesPerPlugin<'off' | 'error'> = {
 ${renderPerPlugin(tables.cliFiles, (value) => `'${String(value)}'`)}
 };
 
-export type CliAdjustedRuleName =${renderUnion(fullRuleNames(tables.cliFiles))};
-
-export const RULES_REQUIRING_TYPE_INFORMATION: Readonly<Partial<Record<string, TypeInfoRequirement>>> = {
-${renderTypeInfo(plugins, tables.requiresTypeInfo)}
-};
+export type CliAdjustedRules =${renderUnion(fullRuleNames(tables.cliFiles))};
 
 /**
  * The rules that have a built-in replacement, keyed by the canonical plugin prefix and the rule
  * name.
  * The tables above list a rule replaced by default with the traits of the rule replacing it
  */
-export const BUILTIN_RULE_REPLACEMENTS: Readonly<Partial<Record<string, Partial<Record<string, BuiltinRuleReplacement>>>>> = {
+export const RULES_WITH_BUILTIN_REPLACEMENT: Readonly<Partial<Record<string, Partial<Record<string, BuiltinRuleReplacement>>>>> = {
 ${renderReplacements(replacements, tablesWithoutReplacements)}
 };
 
-export type BuiltinReplacedRuleName =${renderUnion(replacements.map(({target}) => target))};
+export type BuiltinReplacedRules =${renderUnion(replacements.map(({target}) => target))};
 `;
 };
 

@@ -1,6 +1,6 @@
 import type {ImportIntegrityPluginSettings} from '../configs/import-integrity';
 import type {EslintFullRuleName} from '../eslint/eslint-types';
-import {BUILTIN_RULE_REPLACEMENTS, type BuiltinReplacedRuleName} from '../plugins.gen';
+import {type BuiltinReplacedRules, RULES_WITH_BUILTIN_REPLACEMENT} from '../plugins.gen';
 import {mapValues} from '../utils';
 import {type RuleReplacementRequests, toReplacementRequests} from './rule-replacements';
 import type {EslintConfigUnOptions} from './shared';
@@ -23,7 +23,7 @@ type RuleNameInPlugin<Name extends EslintFullRuleName, Prefix extends string> =
 /**
  * The `import` rules `useImportIntegrity` can replace
  */
-export type ImportPluginReplaceableRules = RuleNameInPlugin<BuiltinReplacedRuleName, 'import'>;
+export type ImportPluginReplaceableRules = RuleNameInPlugin<BuiltinReplacedRules, 'import'>;
 
 /**
  * Returns the rule replacements `useImportIntegrity` asks for, keyed by the plugin prefix: every
@@ -41,7 +41,7 @@ export const getImportIntegrityRuleReplacements = (
   return {
     import: toReplacementRequests(
       mapValues(
-        BUILTIN_RULE_REPLACEMENTS['import'] || {},
+        RULES_WITH_BUILTIN_REPLACEMENT['import'] || {},
         (_replacement, ruleName) => replaceRules[ruleName] !== false,
       ),
       'option:useImportIntegrity',

@@ -1,7 +1,7 @@
 import type {UnExtraPluginsRules} from '../../eslint/eslint-types';
 import {prefixRuleName} from '../../eslint/eslint-utils';
 import {ALL_RULES_PER_PLUGIN} from '../../eslint-rules.gen';
-import type {AllStylisticRules} from '../../plugins.gen';
+import type {StylisticRules} from '../../plugins.gen';
 import {isKeyIn, objectEntriesUnsafe} from '../../utils';
 import {
   type ExtraPluginsType,
@@ -35,7 +35,7 @@ export interface NoStylisticRulesEslintConfigOptions<
      * This allows you to enable stylistic rules exclusively
      * @default false
      */
-    rules: boolean | Partial<Record<AllStylisticRules, boolean>>;
+    rules: boolean | Partial<Record<StylisticRules, boolean>>;
 
     /**
      * Disable all other rules from all plugins except the ones specified in `enableRules.rules`
@@ -48,7 +48,7 @@ export interface NoStylisticRulesEslintConfigOptions<
    * Specify arbitrary rules which should be considered stylistic
    */
   additionalRules?: Partial<
-    Record<Exclude<UnExtraPluginsRules<ExtraPlugins> | UnAllRuleNames, AllStylisticRules>, boolean>
+    Record<Exclude<UnExtraPluginsRules<ExtraPlugins> | UnAllRuleNames, StylisticRules>, boolean>
   >;
 }
 

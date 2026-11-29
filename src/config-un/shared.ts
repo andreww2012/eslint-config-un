@@ -35,7 +35,7 @@ import type {
   PluginPrefix,
   pluginsLoaders,
 } from '../loaders';
-import type {RulesDisabledInEmbeddedCodeBlocksByDefault} from '../plugins.gen';
+import type {CodeBlocksDisabledRules} from '../plugins.gen';
 import type {
   MaybePromise,
   Nullable,
@@ -640,10 +640,7 @@ export interface EslintConfigUnOptions<
      */
     additionalDisabledRules?: Partial<
       Record<
-        Exclude<
-          UnExtraPluginsRules<ExtraPlugins> | UnAllRuleNames,
-          RulesDisabledInEmbeddedCodeBlocksByDefault
-        >,
+        Exclude<UnExtraPluginsRules<ExtraPlugins> | UnAllRuleNames, CodeBlocksDisabledRules>,
         boolean
       >
     >;
@@ -655,7 +652,7 @@ export interface EslintConfigUnOptions<
      *
      * ⚠️ Some rules are disabled in certain configs
      */
-    doNotDisable?: Partial<Record<RulesDisabledInEmbeddedCodeBlocksByDefault, boolean>>;
+    doNotDisable?: Partial<Record<CodeBlocksDisabledRules, boolean>>;
   };
 
   /**

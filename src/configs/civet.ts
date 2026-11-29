@@ -1,6 +1,6 @@
 import {GLOB_CIVET, GLOB_CIVET_COMPILED} from '../constants';
 import {prefixRuleName} from '../eslint/eslint-utils';
-import {PLUGINS_BY_PRETTIER_LANGUAGE} from '../plugins.gen';
+import {PLUGINS_PER_PRETTIER_LANGUAGE} from '../plugins.gen';
 import {
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
@@ -51,7 +51,7 @@ export default defineUnConfig<CivetEslintConfigOptions>('civet', {
     .disableBulkRules([
       ...disableInCivetCompiledCode,
       // The compiler decides the layout of the code it generates
-      ...PLUGINS_BY_PRETTIER_LANGUAGE.js.flatMap((pluginPrefix) =>
+      ...PLUGINS_PER_PRETTIER_LANGUAGE.js.flatMap((pluginPrefix) =>
         Object.keys({...prettierIncompatible[pluginPrefix]}).map((ruleName) =>
           prefixRuleName(pluginPrefix, ruleName),
         ),

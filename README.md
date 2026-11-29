@@ -1173,13 +1173,13 @@ This option lets you change which rules those are.
 
 #### `markdownCodeBlocksRules.additionalDisabledRules`
 
-**Type**: `Partial<Record<Exclude<UnExtraPluginsRules<ExtraPlugins> | UnAllRuleNames, RulesDisabledInEmbeddedCodeBlocksByDefault>, boolean>>`
+**Type**: `Partial<Record<Exclude<UnExtraPluginsRules<ExtraPlugins> | UnAllRuleNames, CodeBlocksDisabledRules>, boolean>>`
 
 More rules to disable in embedded code blocks.
 
 #### `markdownCodeBlocksRules.doNotDisable`
 
-**Type**: `Partial<Record<RulesDisabledInEmbeddedCodeBlocksByDefault, boolean>>`
+**Type**: `Partial<Record<CodeBlocksDisabledRules, boolean>>`
 
 Rules that should stay enabled in embedded code blocks even though we disable them by default.
 

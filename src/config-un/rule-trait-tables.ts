@@ -7,27 +7,27 @@ import {
   type TypeInfoRequirement,
 } from '../plugins/shared';
 import {
-  ALL_STYLISTIC_RULES,
-  BUILTIN_RULE_REPLACEMENTS,
   RULES_ADJUSTED_FOR_CLI_FILES,
   RULES_INCOMPATIBLE_WITH_PRETTIER,
+  RULES_REQUIRING_NETWORK,
   RULES_REQUIRING_TYPE_INFORMATION,
-  RULES_TO_DISABLE_AUTOFIX_GLOBALLY_BY_DEFAULT,
+  RULES_STYLISTIC,
   RULES_TO_DISABLE_IN_CIVET_COMPILED_CODE,
-  RULES_TO_DISABLE_IN_EMBEDDED_CODE_BLOCKS,
-  RULES_TO_DISABLE_IN_OFFLINE_MODE,
+  RULES_TO_DISABLE_IN_CODE_BLOCKS,
   RULES_TO_DISABLE_IN_TEST_FILES,
+  RULES_WITH_AUTOFIX_DISABLED,
+  RULES_WITH_BUILTIN_REPLACEMENT,
 } from '../plugins.gen';
 import {omit} from '../utils';
 import type {RuleReplacementTraits} from './rule-replacement-types';
 
 const generatedRuleTraits = {
   requiresTypeInfo: RULES_REQUIRING_TYPE_INFORMATION,
-  requiresNetwork: RULES_TO_DISABLE_IN_OFFLINE_MODE,
-  stylistic: ALL_STYLISTIC_RULES,
+  requiresNetwork: RULES_REQUIRING_NETWORK,
+  stylistic: RULES_STYLISTIC,
   prettierIncompatible: RULES_INCOMPATIBLE_WITH_PRETTIER,
-  autofixDisabled: RULES_TO_DISABLE_AUTOFIX_GLOBALLY_BY_DEFAULT,
-  disableInCodeBlocks: RULES_TO_DISABLE_IN_EMBEDDED_CODE_BLOCKS,
+  autofixDisabled: RULES_WITH_AUTOFIX_DISABLED,
+  disableInCodeBlocks: RULES_TO_DISABLE_IN_CODE_BLOCKS,
   disableInCivetCompiledCode: RULES_TO_DISABLE_IN_CIVET_COMPILED_CODE,
   disableInTestFiles: RULES_TO_DISABLE_IN_TEST_FILES,
   cliFiles: RULES_ADJUSTED_FOR_CLI_FILES,
@@ -223,7 +223,7 @@ export const getRuleTraitsChange = (
   overrides: RuleReplacementTraits | undefined,
 ): RuleTraitsChange | null => {
   const {pluginPrefix: ownerPluginPrefix, ruleName: ownerRuleName} = traitsOwner;
-  const builtinReplacement = BUILTIN_RULE_REPLACEMENTS[ownerPluginPrefix]?.[ownerRuleName];
+  const builtinReplacement = RULES_WITH_BUILTIN_REPLACEMENT[ownerPluginPrefix]?.[ownerRuleName];
   const ownerTraits =
     (builtinReplacement?.isOnByDefault && builtinReplacement.originalTraits) ||
     readDefaultRuleTraits(ownerPluginPrefix, ownerRuleName);

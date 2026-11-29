@@ -1,7 +1,7 @@
 import {ERROR, GLOB_JS_TS_EXTENSION} from '../../constants';
 import type {UnRulesConfig} from '../../eslint/eslint-types';
 import {prefixRuleName} from '../../eslint/eslint-utils';
-import type {CliAdjustedRuleName} from '../../plugins.gen';
+import type {CliAdjustedRules} from '../../plugins.gen';
 import {
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
@@ -16,7 +16,7 @@ import {
  */
 export interface CliEslintConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
-> extends UnFlatConfigEntryBase<ExtraPlugins, Pick<UnRulesConfig, CliAdjustedRuleName>> {
+> extends UnFlatConfigEntryBase<ExtraPlugins, Pick<UnRulesConfig, CliAdjustedRules>> {
   /**
    * By default, files in directories on all levels are accounted for by this config.
    * Set this to true to only account for files in the top-level directories

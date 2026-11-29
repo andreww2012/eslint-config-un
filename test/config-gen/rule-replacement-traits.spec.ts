@@ -1,6 +1,6 @@
 import {resolveRuleReplacements} from '../../src/config-un/rule-replacements';
 import type {EslintPluginRule} from '../../src/eslint/eslint-utils';
-import {ALL_STYLISTIC_RULES, RULES_REQUIRING_TYPE_INFORMATION} from '../../src/plugins.gen';
+import {RULES_REQUIRING_TYPE_INFORMATION, RULES_STYLISTIC} from '../../src/plugins.gen';
 
 // The mock factory runs before the imports, so the constants it reads must be hoisted too
 const {RULE_NAME} = vi.hoisted(() => ({RULE_NAME: 'no-instanceof-builtins'}) as const);
@@ -10,14 +10,14 @@ vi.mock(import('../../src/plugins.gen'), async (importOriginal) => {
   const original = await importOriginal();
   return {
     ...original,
-    ALL_STYLISTIC_RULES: {
-      ...original.ALL_STYLISTIC_RULES,
-      unicorn: {...original.ALL_STYLISTIC_RULES['unicorn'], [RULE_NAME]: true as const},
+    RULES_STYLISTIC: {
+      ...original.RULES_STYLISTIC,
+      unicorn: {...original.RULES_STYLISTIC['unicorn'], [RULE_NAME]: true as const},
     },
-    BUILTIN_RULE_REPLACEMENTS: {
-      ...original.BUILTIN_RULE_REPLACEMENTS,
+    RULES_WITH_BUILTIN_REPLACEMENT: {
+      ...original.RULES_WITH_BUILTIN_REPLACEMENT,
       unicorn: {
-        ...original.BUILTIN_RULE_REPLACEMENTS['unicorn'],
+        ...original.RULES_WITH_BUILTIN_REPLACEMENT['unicorn'],
         [RULE_NAME]: {
           rule: 'un/vue-no-leading-text-whitespace',
           isOnByDefault: true,
@@ -39,7 +39,7 @@ describe('traits of the replaced rules', () => {
   it('are the generated tables themselves when nothing differs from the defaults', () => {
     const {ruleTraits} = resolveRuleReplacements({});
 
-    expect(ruleTraits.stylistic).toBe(ALL_STYLISTIC_RULES);
+    expect(ruleTraits.stylistic).toBe(RULES_STYLISTIC);
     expect(ruleTraits.requiresTypeInfo).toBe(RULES_REQUIRING_TYPE_INFORMATION);
   });
 

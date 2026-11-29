@@ -11,7 +11,7 @@ import {
   prefixRuleName,
 } from '../eslint/eslint-utils';
 import {PLUGIN_PREFIXES_LIST, type PluginPrefix} from '../loaders';
-import {BUILTIN_RULE_REPLACEMENTS} from '../plugins.gen';
+import {RULES_WITH_BUILTIN_REPLACEMENT} from '../plugins.gen';
 import type {MaybePromise} from '../types';
 import {
   arrayIncludes,
@@ -86,7 +86,7 @@ const readRuleReplacementRequests = (
   return {
     ...toReplacementRequests(
       mapValues(
-        BUILTIN_RULE_REPLACEMENTS[pluginPrefix] || {},
+        RULES_WITH_BUILTIN_REPLACEMENT[pluginPrefix] || {},
         (replacement) => areDefaultsApplied && replacement?.isOnByDefault === true,
       ),
     ),
@@ -135,7 +135,7 @@ const resolveRuleReplacement = (
   ruleName: string,
   {replacement, requester}: RuleReplacementRequest,
 ): RuleReplacementResolved | null => {
-  const builtinRule = BUILTIN_RULE_REPLACEMENTS[pluginPrefix]?.[ruleName]?.rule;
+  const builtinRule = RULES_WITH_BUILTIN_REPLACEMENT[pluginPrefix]?.[ruleName]?.rule;
   const replacementAsObject =
     typeof replacement === 'boolean'
       ? replacement && builtinRule && {rule: builtinRule}
@@ -189,7 +189,7 @@ export const resolveRuleReplacements = (
   const traitsChanges: RuleTraitsChange[] = [];
 
   arrayUnique([
-    ...Object.keys(BUILTIN_RULE_REPLACEMENTS),
+    ...Object.keys(RULES_WITH_BUILTIN_REPLACEMENT),
     ...Object.keys(rootOptions.plugins || {}),
     ...Object.keys(requestsOfOtherOptions),
   ])
