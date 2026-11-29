@@ -8,6 +8,7 @@ import {
   CASCADE_ANCHORS,
   type CascadeAnchor,
   type ConfigPhase,
+  type SubConfigOptionsTree,
 } from '../../../src/config-un/define-config';
 import {LOADABLE_PLUGIN_PREFIXES_LIST} from '../../../src/loaders';
 import {allUnionMembers, arrayIncludes} from '../../../src/utils';
@@ -85,7 +86,47 @@ export interface DiscoveredConfig {
    */
   prose: readonly string[];
   subConfigs: readonly string[];
+  subConfigOptions: SubConfigOptionsTree;
 }
+
+/**
+ * The Sub-config options of the options type, each mapped to the Sub-config options of its own
+ */
+const collectSubConfigOptions = (
+  checker: ts.TypeChecker,
+  optionsType: ts.Type,
+  ancestorTypes: ReadonlySet<ts.Type> = new Set(),
+): SubConfigOptionsTree =>
+  Object.fromEntries(
+    checker
+      .getPropertiesOfType(optionsType)
+      .filter(({name}) => SUB_CONFIG_PROPERTY_REGEXP.test(name))
+      .map((property) => {
+        const propertyType = checker.getNonNullableType(checker.getTypeOfSymbol(property));
+        // A Sub-config can also be set to a boolean or a string, which have no options
+        const objectTypes = (propertyType.isUnion() ? propertyType.types : [propertyType]).filter(
+          (memberType) =>
+            (memberType.flags & ts.TypeFlags.Object) !== 0 || memberType.isIntersection(),
+        );
+        return [
+          property.name,
+          Object.fromEntries(
+            objectTypes
+              .filter((objectType) => !ancestorTypes.has(objectType))
+              .flatMap((objectType) =>
+                Object.entries(
+                  collectSubConfigOptions(
+                    checker,
+                    objectType,
+                    new Set([...ancestorTypes, objectType]),
+                  ),
+                ),
+              ),
+          ),
+        ] as const;
+      })
+      .sort(([a], [b]) => a.localeCompare(b)),
+  );
 
 const getJsDocLines = (declaration: ts.Node) => {
   const jsDoc = ts
@@ -332,6 +373,11 @@ export const discoverConfigs = async () => {
         return;
       }
 
+      const subConfigOptions = collectSubConfigOptions(
+        checker,
+        checker.getDeclaredTypeOfSymbol(optionsSymbol),
+      );
+
       // A `file://` URL rather than the path itself: Windows reads the `<disk_letter>:`
       // of an absolute path as a URL scheme and refuses to load it
       const {default: manifest} =
@@ -353,11 +399,10 @@ export const discoverConfigs = async () => {
         isRequiredPluginKnown:
           !manifest.requires || KNOWN_PLUGIN_PREFIXES.has(manifest.requires.pluginLoadable),
         prose: getJsDocLines(optionsDeclaration),
-        subConfigs: checker
-          .getPropertiesOfType(checker.getDeclaredTypeOfSymbol(optionsSymbol))
-          .filter(({name}) => SUB_CONFIG_PROPERTY_REGEXP.test(name))
-          .map(({name}) => lowerFirst(substringAfter(name, 'config')))
+        subConfigs: Object.keys(subConfigOptions)
+          .map((name) => lowerFirst(substringAfter(name, 'config')))
           .sort(),
+        subConfigOptions,
       });
     }),
   );

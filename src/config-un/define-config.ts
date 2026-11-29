@@ -129,6 +129,14 @@ export interface ConfigModuleLoader extends ConfigManifest<readonly ConfigKey[]>
   load: () => Promise<{default: AnyConfigManifest}>;
 }
 
+/**
+ * The Sub-config options of a Config or Sub-config, each mapped to the Sub-config options of its
+ * own
+ */
+export interface SubConfigOptionsTree {
+  readonly [option: string]: SubConfigOptionsTree;
+}
+
 export const defineUnConfig =
   <Options, const Needs extends readonly ConfigKey[] = readonly [], Result = never>(
     key: ConfigKey,

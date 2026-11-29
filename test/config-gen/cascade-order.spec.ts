@@ -1,14 +1,8 @@
 import {eslintConfigInternal} from '../../src/config-un/config';
 
-// `testMode` force-enables Configs, but not the sub-configs gated on an installed package,
-// so these have to be declared explicitly for the order below to be complete
+// The `format` config creates nothing unless its formatter is installed
 beforeEach(() => {
-  addInstalledPackages({
-    '@sveltejs/kit': '2.27.0',
-    'jest-extended': '7.0.0',
-    prettier: '3.9.6',
-    'react-dom': '19.2.7',
-  });
+  addInstalledPackages({prettier: '3.9.6'});
 });
 
 describe('cascade order', () => {
@@ -29,6 +23,7 @@ describe('cascade order', () => {
       eslint-config-un/antfu
       eslint-config-un/arrow-return-style
       eslint-config-un/ava
+      eslint-config-un/ava/no-only-tests
       eslint-config-un/ava/package.json
       eslint-config-un/aws-cdk
       eslint-config-un/aws-cdk/@type-information
@@ -42,6 +37,7 @@ describe('cascade order', () => {
       eslint-config-un/compat
       eslint-config-un/cspell
       eslint-config-un/css
+      eslint-config-un/css/scss
       eslint-config-un/css/unicorn
       eslint-config-un/css-in-js
       eslint-config-un/cypress
@@ -63,11 +59,13 @@ describe('cascade order', () => {
       eslint-config-un/eslint-comments
       eslint-config-un/eslint-plugin
       eslint-config-un/eslint-plugin/@type-information
+      eslint-config-un/eslint-plugin/rule-tests
       eslint-config-un/expect-type
       eslint-config-un/expect-type/@type-information
       eslint-config-un/expo
       eslint-config-un/file-progress
       eslint-config-un/format/prettier
+      eslint-config-un/format/prettier/fenced-code-blocks
       eslint-config-un/functional
       eslint-config-un/functional/@type-information
       eslint-config-un/header
@@ -95,6 +93,9 @@ describe('cascade order', () => {
       eslint-config-un/json/jsonc
       eslint-config-un/json/json5
       eslint-config-un/jsonc/all
+      eslint-config-un/jsonc/json
+      eslint-config-un/jsonc/jsonc
+      eslint-config-un/jsonc/json5
       eslint-config-un/json-schema-validator/js-ts
       eslint-config-un/json-schema-validator/json
       eslint-config-un/json-schema-validator/yaml
@@ -143,12 +144,38 @@ describe('cascade order', () => {
       eslint-config-un/nx/json
       eslint-config-un/package-json
       eslint-config-un/perfectionist
+      eslint-config-un/perfectionist/sort-array-includes
+      eslint-config-un/perfectionist/sort-arrays
+      eslint-config-un/perfectionist/sort-classes
+      eslint-config-un/perfectionist/sort-constructor-parameters
+      eslint-config-un/perfectionist/sort-decorators
+      eslint-config-un/perfectionist/sort-enums
+      eslint-config-un/perfectionist/sort-export-attributes
+      eslint-config-un/perfectionist/sort-exports
+      eslint-config-un/perfectionist/sort-heritage-clauses
+      eslint-config-un/perfectionist/sort-imports
+      eslint-config-un/perfectionist/sort-import-attributes
+      eslint-config-un/perfectionist/sort-interfaces
+      eslint-config-un/perfectionist/sort-intersection-types
+      eslint-config-un/perfectionist/sort-jsx-props
+      eslint-config-un/perfectionist/sort-maps
+      eslint-config-un/perfectionist/sort-modules
+      eslint-config-un/perfectionist/sort-named-exports
+      eslint-config-un/perfectionist/sort-named-imports
+      eslint-config-un/perfectionist/sort-object-types
+      eslint-config-un/perfectionist/sort-objects
+      eslint-config-un/perfectionist/sort-sets
+      eslint-config-un/perfectionist/sort-switch-case
+      eslint-config-un/perfectionist/sort-union-types
+      eslint-config-un/perfectionist/sort-variable-declarations
       eslint-config-un/playwright
+      eslint-config-un/playwright/no-only-tests
       eslint-config-un/pnpm/package.json
       eslint-config-un/pnpm/pnpm-workspace-yaml
       eslint-config-un/prefer-arrow-functions
       eslint-config-un/promise
       eslint-config-un/qunit
+      eslint-config-un/qunit/no-only-tests
       eslint-config-un/qwik
       eslint-config-un/qwik/@type-information
       eslint-config-un/react/plugin-original
@@ -183,6 +210,8 @@ describe('cascade order', () => {
       eslint-config-un/tanstack-start/@type-information
       eslint-config-un/testing-library/angular
       eslint-config-un/testing-library/angular/no-only-tests
+      eslint-config-un/testing-library/marko
+      eslint-config-un/testing-library/marko/no-only-tests
       eslint-config-un/testing-library/react
       eslint-config-un/testing-library/react/no-only-tests
       eslint-config-un/testing-library/svelte
@@ -213,7 +242,9 @@ describe('cascade order', () => {
       eslint-config-un/ts/non-type-aware/rules
       eslint-config-un/ts/disable-handled-by-ts-compiler-rules
       eslint-config-un/ts/type-aware/rules
+      eslint-config-un/ts/disable-no-unsafe
       eslint-config-un/ts/dts
+      eslint-config-un/sort-tsconfig-keys
       eslint-config-un/angular/general
       eslint-config-un/angular/general/@type-information
       eslint-config-un/angular/template
@@ -226,6 +257,7 @@ describe('cascade order', () => {
       eslint-config-un/graphql/processor
       eslint-config-un/graphql
       eslint-config-un/jest
+      eslint-config-un/jest/no-only-tests
       eslint-config-un/jest/ts
       eslint-config-un/jest/extended
       eslint-config-un/svelte/system
@@ -235,22 +267,31 @@ describe('cascade order', () => {
       eslint-config-un/svelte/kit-app-template
       eslint-config-un/svelte/html
       eslint-config-un/unused-imports/no-unused-imports
+      eslint-config-un/unused-imports/no-unused-vars
       eslint-config-un/vitest
       eslint-config-un/vitest/ts
+      eslint-config-un/vitest/no-only-tests
       eslint-config-un/vue
       eslint-config-un/vue/allow-single-word-component-names
       eslint-config-un/vue/allow-implicit-slots
       eslint-config-un/vue/allow-default-export
       eslint-config-un/vue/enforce-typescript-in-script-section
+      eslint-config-un/vue/nuxt
+      eslint-config-un/vue/nuxt/nuxt-config
       eslint-config-un/vue/a11y
+      eslint-config-un/pinia
+      eslint-config-un/vue/i18n
       eslint-config-un/vue/scoped-css
       eslint-config-un/check-file
+      eslint-config-un/check-file/processor
       eslint-config-un/civet
       eslint-config-un/civet/compiled
       eslint-config-un/formatjs
       eslint-config-un/markdown/markdown
       eslint-config-un/markdown/code-blocks-processor
       eslint-config-un/markdown/code-blocks
+      eslint-config-un/markdown/sentences-per-line
+      eslint-config-un/markdown/changesets
       eslint-config-un/mdx/mdx
       eslint-config-un/mdx/code-blocks-processor
       eslint-config-un/mdx/code-blocks
@@ -258,9 +299,11 @@ describe('cascade order', () => {
       eslint-config-un/parsing/ts/type-aware
       eslint-config-un/parsing/ts/type-aware/astro
       eslint-config-un/parsing/css
+      eslint-config-un/parsing/css/scss
       eslint-config-un/parsing/jsonc/auto
       eslint-config-un/parsing/jsonc/json
       eslint-config-un/parsing/jsonc/jsonc
+      eslint-config-un/parsing/jsonc/json5
       eslint-config-un/parsing/json/json
       eslint-config-un/parsing/json/jsonc
       eslint-config-un/parsing/json/json5

@@ -6,7 +6,7 @@ import {createDebug} from 'obug';
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
 import type {UnConfigs} from '../configs';
 import type {ManifestConfigKey, UnConfigResults} from '../configs/index.gen';
-import {CONFIG_MANIFESTS, CONFIG_ORDER} from '../configs/manifests.gen';
+import {CONFIG_MANIFESTS, CONFIG_ORDER, SUB_CONFIG_OPTIONS} from '../configs/manifests.gen';
 import {withAllowDefaultProject} from '../configs/shared';
 import {
   DEFAULT_GLOBAL_IGNORES,
@@ -72,7 +72,12 @@ import {
   recordPackageRequester,
   registerUsedPlugin,
 } from './config-utils';
-import {type AnyConfigManifest, CASCADE_ANCHORS, type CascadeAnchor} from './define-config';
+import {
+  type AnyConfigManifest,
+  CASCADE_ANCHORS,
+  type CascadeAnchor,
+  type SubConfigOptionsTree,
+} from './define-config';
 import {resolveGitignore} from './gitignore';
 import {
   getImportIntegrityRuleReplacements,
@@ -143,6 +148,35 @@ const resolveConfigOptions = (configOptions: unknown): unknown => {
         typeof key === 'string' && key.startsWith('config') ? resolveConfigOptions(value) : value,
       )
     : configOptions;
+};
+
+/**
+ * The options of a Config or Sub-config with every Sub-config they leave unset turned on, at any
+ * depth
+ */
+const enableUnsetSubConfigs = (
+  options: boolean | object | undefined,
+  subConfigOptions: SubConfigOptionsTree,
+): boolean | object | undefined => {
+  if (options === false || Object.keys(subConfigOptions).length === 0) {
+    return options;
+  }
+  const optionsObject: Readonly<Record<string, unknown>> = isPlainObject(options) ? options : {};
+  return {
+    ...optionsObject,
+    ...Object.fromEntries(
+      Object.entries(subConfigOptions).map(([option, nestedSubConfigOptions]) => {
+        const value = optionsObject[option];
+        return [
+          option,
+          enableUnsetSubConfigs(
+            value === false || isPlainObject(value) ? value : true,
+            nestedSubConfigOptions,
+          ),
+        ];
+      }),
+    ),
+  };
 };
 
 /**
@@ -513,7 +547,10 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
         packageRequester,
         requestParsing: createRequestParsing(parsingRequests, packageRequester),
       },
-      configOptions,
+      // Otherwise the Sub-configs off by default are never checked
+      context.isTestMode
+        ? enableUnsetSubConfigs(configOptions, SUB_CONFIG_OPTIONS[configKey] || {})
+        : configOptions,
       configResults,
     );
     return {result, configBuilders};

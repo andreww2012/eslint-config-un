@@ -477,7 +477,11 @@ const renderManifests = (configs: readonly DiscoveredConfig[], cascadeOrder: rea
       manifest[property] == null ? [] : `    ${property}: ${JSON.stringify(manifest[property])},`,
     ).join('\n');
 
-  return `import type {CascadeAnchor, ConfigModuleLoader} from '../config-un/define-config';
+  return `import type {
+  CascadeAnchor,
+  ConfigModuleLoader,
+  SubConfigOptionsTree,
+} from '../config-un/define-config';
 import type {ConfigKey} from './index.gen';
 
 export const CONFIG_MANIFESTS: Readonly<Partial<Record<ConfigKey, ConfigModuleLoader>>> = {
@@ -488,6 +492,16 @@ ${serializeStaticFacts(config)}
     load: () => import('${config.modulePath}'),
   },`,
   )
+  .join('\n')}
+};
+
+/**
+ * The Sub-config options of every Config having any
+ */
+export const SUB_CONFIG_OPTIONS: Readonly<Partial<Record<ConfigKey, SubConfigOptionsTree>>> = {
+${configs
+  .filter(({subConfigOptions}) => Object.keys(subConfigOptions).length > 0)
+  .map(({key, subConfigOptions}) => `  ${key}: ${JSON.stringify(subConfigOptions)},`)
   .join('\n')}
 };
 
