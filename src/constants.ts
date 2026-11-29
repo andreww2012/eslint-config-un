@@ -120,6 +120,8 @@ export const GLOB_SOML = '**/*.soml' as const;
 
 export const GLOB_MERMAID = '**/*.{mmd,mermaid}' as const;
 
+export const GLOB_SQL = '**/*.sql' as const;
+
 export const GLOB_VUE = '**/*.vue' as const;
 
 export const GLOB_CSS = '**/*.css' as const;
@@ -304,6 +306,12 @@ export const PACKAGES_TO_GET_INFO_FOR = [
   'aws-cdk-lib',
   'remeda',
   '@ts-safeql/sql-tag',
+  'pg',
+  'postgres',
+  '@neondatabase/serverless',
+  'pg-promise',
+  '@electric-sql/pglite',
+  '@vercel/postgres',
 
   'astro',
   'vue',

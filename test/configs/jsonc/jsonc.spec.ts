@@ -13,7 +13,7 @@ describe('basic tests', () => {
     expect(config?.files).toMatchInlineSnapshot('["**/*.json", "**/*.jsonc", "**/*.json5"]');
 
     expect(config?.ignores).toMatchInlineSnapshot(
-      '["**/*.css", "**/*.scss", "**/*.y?(a)ml", "**/*.toml", "**/*.soml", "**/*.{mmd,mermaid}", "**/*.md", "**/*.htm?(l)", "**/*.mdx", "**/*.{graphql,gql}"]',
+      '["**/*.css", "**/*.scss", "**/*.y?(a)ml", "**/*.toml", "**/*.soml", "**/*.{mmd,mermaid}", "**/*.sql", "**/*.md", "**/*.htm?(l)", "**/*.mdx", "**/*.{graphql,gql}"]',
     );
 
     expect(configResult.getLoadedPlugin('jsonc')).toBeDefined();

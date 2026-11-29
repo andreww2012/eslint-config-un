@@ -98,6 +98,14 @@ export const packagesLoaders = {
   mergeProcessors: generateInferredModuleLoader('mergeProcessors', 'eslint-merge-processors', () =>
     interopDefault(import('eslint-merge-processors')),
   ),
+  postgresqlEmbeddedSqlProcessor: generateInferredModuleLoader(
+    'postgresqlEmbeddedSqlProcessor',
+    'eslint-plugin-postgresql',
+    () =>
+      import('eslint-plugin-postgresql').then(
+        ({default: plugin}): EslintProcessor | undefined => plugin.processors?.['embedded-sql'],
+      ),
+  ),
   scsstree: generateInferredModuleLoader('scsstree', '@humanwhocodes/scsstree', () =>
     interopDefault(import('@humanwhocodes/scsstree')),
   ),

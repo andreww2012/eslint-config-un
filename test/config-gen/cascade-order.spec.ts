@@ -174,6 +174,8 @@ describe('cascade order', () => {
       eslint-config-un/playwright/no-only-tests
       eslint-config-un/pnpm/package.json
       eslint-config-un/pnpm/pnpm-workspace-yaml
+      eslint-config-un/postgresql
+      eslint-config-un/postgresql/embedded-sql
       eslint-config-un/prefer-arrow-functions
       eslint-config-un/promise
       eslint-config-un/qunit
@@ -319,6 +321,7 @@ describe('cascade order', () => {
       eslint-config-un/parsing/toml
       eslint-config-un/parsing/soml
       eslint-config-un/parsing/mermaid
+      eslint-config-un/parsing/sql
       eslint-config-un/parsing/markdown/commonmark
       eslint-config-un/parsing/markdown/gfm
       eslint-config-un/parsing/html

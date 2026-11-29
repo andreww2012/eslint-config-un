@@ -292,6 +292,7 @@
     "eslint-plugin-perfectionist": "5.14.0",
     "eslint-plugin-pinia": "0.4.2",
     "eslint-plugin-playwright": "2.12.2",
+    "eslint-plugin-postgresql": "0.31.0",
     "eslint-plugin-prefer-arrow-functions": "3.10.2",
     "eslint-plugin-qunit": "8.2.6",
     "eslint-plugin-qwik": "1.20.4",
@@ -448,6 +449,7 @@
     "eslint-plugin-perfectionist": "^5.14.0",
     "eslint-plugin-pinia": "^0.4.2",
     "eslint-plugin-playwright": "^2.12.2",
+    "eslint-plugin-postgresql": "^0.31.0",
     "eslint-plugin-prefer-arrow-functions": "^3.10.2",
     "eslint-plugin-qunit": "^8.2.6",
     "eslint-plugin-qwik": "^1.20.4",
@@ -717,6 +719,9 @@
       "optional": true
     },
     "eslint-plugin-playwright": {
+      "optional": true
+    },
+    "eslint-plugin-postgresql": {
       "optional": true
     },
     "eslint-plugin-prefer-arrow-functions": {

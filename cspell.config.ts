@@ -75,6 +75,8 @@ export default cspellConfig({
       'typesafe', // `typesafe-i18n`
       'valtio',
       'vike',
+      'neondatabase', // `@neondatabase/serverless`
+      'pglite', // `@electric-sql/pglite`
     ],
     terms: [
       'arrayify',

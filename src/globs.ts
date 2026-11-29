@@ -63,6 +63,7 @@ export {
   GLOB_TOML,
   GLOB_SOML,
   GLOB_MERMAID,
+  GLOB_SQL,
   GLOB_VUE,
   GLOB_CSS,
   GLOB_ASTRO,

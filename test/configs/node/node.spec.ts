@@ -24,7 +24,7 @@ describe('basic tests', () => {
     expect(config).toBeDefined();
     // They run in browsers
     expect(config?.ignores).toMatchInlineSnapshot(
-      '["**/*.css", "**/*.scss", "**/*.json", "**/*.jsonc", "**/*.json5", "**/*.y?(a)ml", "**/*.toml", "**/*.soml", "**/*.{mmd,mermaid}", "**/*.md", "**/*.htm?(l)", "**/*.mdx", "**/*.{graphql,gql}", "**/*.*/+([0-9])_script-+([0-9]).?(m)js", "**/*.astro/*.ts"]',
+      '["**/*.css", "**/*.scss", "**/*.json", "**/*.jsonc", "**/*.json5", "**/*.y?(a)ml", "**/*.toml", "**/*.soml", "**/*.{mmd,mermaid}", "**/*.sql", "**/*.md", "**/*.htm?(l)", "**/*.mdx", "**/*.{graphql,gql}", "**/*.*/+([0-9])_script-+([0-9]).?(m)js", "**/*.astro/*.ts"]',
     );
 
     const globals = await import('globals');

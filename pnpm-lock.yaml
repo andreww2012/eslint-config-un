@@ -774,6 +774,9 @@ importers:
       eslint-plugin-playwright:
         specifier: 2.12.2
         version: 2.12.2(eslint@10.16.0)
+      eslint-plugin-postgresql:
+        specifier: 0.31.0
+        version: 0.31.0(eslint@10.16.0)
       eslint-plugin-prefer-arrow-functions:
         specifier: 3.10.2
         version: 3.10.2(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
@@ -3367,6 +3370,9 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
+  '@libpg-query/parser@17.8.0':
+    resolution: {integrity: sha512-et34pvQ2SPX6uD5JmbBh/gZjIVr0bTt582odIaWJAUZM2UM8p2CZtdvWL6glkCs5D7Dg5h/4pfQo7eHuo5mWcQ==}
+
   '@loaderkit/resolve@1.0.6':
     resolution: {integrity: sha512-G8FdIoF5CypfwmD9rl8BXod5HDn8JqB0CCNBXDTaRZ+yRYhARrrSToX1zg1zy9jX3zLqigsELwhT4gNtkdQAUg==}
 
@@ -4839,6 +4845,9 @@ packages:
   '@parcel/watcher@2.6.0':
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
+
+  '@pgsql/types@17.6.2':
+    resolution: {integrity: sha512-1UtbELdbqNdyOShhrVfSz3a1gDi0s9XXiQemx+6QqtsrXe62a6zOGU+vjb2GRfG5jeEokI1zBBcfD42enRv0Rw==}
 
   '@pgsql/types@18.0.0':
     resolution: {integrity: sha512-jtAY4JU7jdVYZ/Vv3zlZqVP+FRWZokyCLKPPCnAApiaJAElpyyiMC3HRiquBu29kSrVs+rkqZD50SUIb/zyEGw==}
@@ -8713,6 +8722,11 @@ packages:
     resolution: {integrity: sha512-8++1Egww2cqc9Wylmt7P+xXNMQVCosAZ4m4W4Gc0V5lGea8HFByHTRvUI+ZvvpO8fLXGg2O4MQc90EhuI3mMdQ==}
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
+
+  eslint-plugin-postgresql@0.31.0:
+    resolution: {integrity: sha512-PWt/iDe7FGqrkRAAmXZBtpcAnqcF4YFWCvcKyXMGOaQ3RmriK/IVLdczpkxCeecuazcpo+j1vfg/z/R4lKxiXg==}
+    peerDependencies:
+      eslint: ^8.57.1 || ^9.0.0 || ^10.0.0
 
   eslint-plugin-prefer-arrow-functions@3.10.2:
     resolution: {integrity: sha512-vy4neIgDcqHNTEohqUXQH6WD7S4rJBDm9I1hoHYCc7ytMMCZ0+MgYcre+ZRP13W/1nYdL/ZtbrGKjhoz/UvhMg==}
@@ -16545,6 +16559,10 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
+  '@libpg-query/parser@17.8.0':
+    dependencies:
+      '@pgsql/types': 17.6.2
+
   '@loaderkit/resolve@1.0.6':
     dependencies:
       '@braidai/lang': 1.1.2
@@ -17977,6 +17995,8 @@ snapshots:
       '@parcel/watcher-linux-x64-musl': 2.6.0
       '@parcel/watcher-win32-arm64': 2.6.0
       '@parcel/watcher-win32-x64': 2.6.0
+
+  '@pgsql/types@17.6.2': {}
 
   '@pgsql/types@18.0.0': {}
 
@@ -21853,6 +21873,11 @@ snapshots:
       yaml-eslint-parser: 2.1.0
     transitivePeerDependencies:
       - '@eslint/json'
+
+  eslint-plugin-postgresql@0.31.0(eslint@10.16.0):
+    dependencies:
+      '@libpg-query/parser': 17.8.0
+      eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
 
   eslint-plugin-prefer-arrow-functions@3.10.2(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0):
     dependencies:

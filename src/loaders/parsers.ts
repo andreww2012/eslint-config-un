@@ -41,6 +41,19 @@ export const parsersLoaders = {
     'eslint-mdx',
     () => import('eslint-mdx'),
   ),
+  'postgresql-eslint-parser': generateModuleLoader(
+    'postgresql-eslint-parser',
+    'eslint-plugin-postgresql',
+    // The plugin bundles the parser and only exposes it through its presets, without the `meta`
+    // that ESLint needs to cache the lint results
+    () =>
+      import('eslint-plugin-postgresql').then(({default: plugin}) => ({
+        // eslint-disable-next-line un/no-type-assertion -- The plugin types its presets as any config
+        ...(plugin.configs?.['recommended'] as {languageOptions: {parser: EslintParser}})
+          .languageOptions.parser,
+        meta: {name: 'eslint-plugin-postgresql/parser', version: plugin.meta?.version},
+      })),
+  ),
   'svelte-eslint-parser': generateModuleLoader(
     'svelte-eslint-parser',
     'svelte-eslint-parser',

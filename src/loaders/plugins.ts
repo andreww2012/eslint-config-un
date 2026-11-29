@@ -407,6 +407,9 @@ export const pluginsLoaders = {
   pnpm: generateModuleLoader('pnpm', 'eslint-plugin-pnpm', () =>
     interopDefault(import('eslint-plugin-pnpm')),
   ),
+  postgresql: generateModuleLoader('postgresql', 'eslint-plugin-postgresql', () =>
+    interopDefault(import('eslint-plugin-postgresql')),
+  ),
   'prefer-arrow-functions': generateModuleLoader(
     'prefer-arrow-functions',
     'eslint-plugin-prefer-arrow-functions',

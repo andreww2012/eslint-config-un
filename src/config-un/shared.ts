@@ -594,6 +594,7 @@ export interface EslintConfigUnOptions<
    * - [`math/prefer-number-is-integer`](https://ota-meshi.github.io/eslint-plugin-math/rules/prefer-number-is-integer.html)
    * - [`playwright/prefer-lowercase-title`](https://github.com/mskelton/eslint-plugin-playwright/blob/HEAD/docs/rules/prefer-lowercase-title.md)
    * - [`playwright/valid-title`](https://github.com/mskelton/eslint-plugin-playwright/blob/HEAD/docs/rules/valid-title.md)
+   * - [`postgresql/consistent-current-timestamp-over-now`](https://baseballyama.github.io/eslint-plugin-postgresql/rules/consistent-current-timestamp-over-now/)
    * - [`promise/prefer-catch`](https://github.com/eslint-community/eslint-plugin-promise/blob/HEAD/docs/rules/prefer-catch.md)
    * - [`react/function-component-definition`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/function-component-definition.md)
    * - [`ts/method-signature-style`](https://typescript-eslint.io/rules/method-signature-style)

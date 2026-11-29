@@ -17,6 +17,7 @@ import {
   GLOB_RIPPLE,
   GLOB_SCSS,
   GLOB_SOML,
+  GLOB_SQL,
   GLOB_SVELTE,
   GLOB_SVELTE_SCRIPT,
   GLOB_TOML,
@@ -225,6 +226,16 @@ export const PARSING_LANGUAGES = defineParsingLanguages({
       },
     },
     dialectDefault: 'mermaid',
+  },
+
+  sql: {
+    dialects: {
+      postgresql: {
+        mechanism: {parser: 'postgresql-eslint-parser'},
+        filesDefault: [GLOB_SQL],
+      },
+    },
+    dialectDefault: 'postgresql',
   },
 
   markdown: {
