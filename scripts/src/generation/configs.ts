@@ -477,6 +477,8 @@ const renderManifests = (configs: readonly DiscoveredConfig[], cascadeOrder: rea
       manifest[property] == null ? [] : `    ${property}: ${JSON.stringify(manifest[property])},`,
     ).join('\n');
 
+  // We explicitly map the config import to the default export, because otherwise knip
+  // would count every export of a module as used
   return `import type {
   CascadeAnchor,
   ConfigModuleLoader,
@@ -489,7 +491,7 @@ ${configs
   .map(
     (config) => `  ${config.key}: {
 ${serializeStaticFacts(config)}
-    load: () => import('${config.modulePath}'),
+    load: () => import('${config.modulePath}').then(({default: manifest}) => manifest),
   },`,
   )
   .join('\n')}

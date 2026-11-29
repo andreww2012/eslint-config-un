@@ -126,7 +126,7 @@ export interface AnyConfigManifest extends ConfigManifest<readonly ConfigKey[]> 
 }
 
 export interface ConfigModuleLoader extends ConfigManifest<readonly ConfigKey[]> {
-  load: () => Promise<{default: AnyConfigManifest}>;
+  load: () => Promise<AnyConfigManifest>;
 }
 
 /**

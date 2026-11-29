@@ -562,7 +562,7 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
       return [];
     }
 
-    const {default: manifestWithSetup} = await manifest.load();
+    const manifestWithSetup = await manifest.load();
     const configOptions = context.rootOptions.configs?.[configKey];
 
     if (Array.isArray(configOptions)) {
