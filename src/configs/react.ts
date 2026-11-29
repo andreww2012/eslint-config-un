@@ -12,6 +12,9 @@ import type {EslintFlatConfigEntry} from '../eslint/eslint-types';
 import type {OmitStrict, Prettify} from '../types';
 import {allUnionMembers, isVersionAtLeast} from '../utils';
 import {
+  JSX_FILE_EXTENSIONS,
+  NEXT_EXPORTS,
+  REMIX_AND_REACT_ROUTER_EXPORTS,
   generateUseBaselineRuleOptions,
   noRestrictedHtmlElementsDefault,
   resolveFilesOption,
@@ -569,7 +572,6 @@ export interface ReactEslintConfigOptions<
 }
 
 const LATEST_REACT_VERSION = 19;
-const JSX_FILE_EXTENSIONS = ['.jsx', '.tsx', '.cjsx', '.mjsx', '.ctsx', '.mtsx'] as const;
 
 const getSeverity = (severity: boolean | 'warn' = true) =>
   severity === 'warn' ? WARNING : severity ? ERROR : OFF;
@@ -591,50 +593,6 @@ const NO_UNSTABLE_DEFAULT_PROPS_SEVERITY = WARNING;
 const NO_UNUSED_CLASS_COMPONENT_MEMBERS_SEVERITY = WARNING;
 const NO_UNUSED_STATE_SEVERITY = WARNING;
 const NO_USELESS_FRAGMENT_SEVERITY = WARNING;
-
-// The "supported exports" sections of both frameworks' HMR docs only list a subset of these, so the
-// Vite plugins' `SERVER_ONLY_ROUTE_EXPORTS` and `CLIENT_NON_COMPONENT_EXPORTS` are used instead
-const REMIX_AND_REACT_ROUTER_EXPORTS: readonly string[] = [
-  'action',
-  'clientAction',
-  'clientLoader',
-  'clientMiddleware', // React router only
-  'handle',
-  'headers',
-  'links',
-  'loader',
-  'meta',
-  'middleware', // React router only
-  'shouldRevalidate',
-];
-// Entries marked as removed or deprecated are still listed because they remain valid in the
-// versions which predate their removal
-const NEXT_EXPORTS: readonly string[] = [
-  'alt', // https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image#config-exports
-  'config', // https://nextjs.org/docs/pages/building-your-application/routing/api-routes#custom-config
-  'contentType', // https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image#config-exports
-  'dynamic', // Removed in v16 if Cache Components are enabled: https://nextjs.org/docs/app/guides/migrating-to-cache-components#dynamic--force-dynamic
-  'dynamicParams', // Removed in v16 if Cache Components are enabled: https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/dynamicParams
-  'experimental_ppr', // Removed in v16: https://nextjs.org/docs/app/guides/migrating-to-cache-components#experimental_ppr
-  'fetchCache', // Removed in v16 if Cache Components are enabled: https://nextjs.org/docs/app/guides/caching-without-cache-components#fetchcache
-  'generateImageMetadata', // https://nextjs.org/docs/app/api-reference/functions/generate-image-metadata
-  'generateMetadata', // https://nextjs.org/docs/app/api-reference/functions/generate-metadata
-  'generateSitemaps', // https://nextjs.org/docs/app/api-reference/functions/generate-sitemaps
-  'generateStaticParams', // https://nextjs.org/docs/app/api-reference/functions/generate-static-params
-  'generateViewport', // https://nextjs.org/docs/app/api-reference/functions/generate-viewport#generateviewport-function
-  'getServerSideProps', // https://nextjs.org/docs/pages/api-reference/functions/get-server-side-props
-  'getStaticPaths', // https://nextjs.org/docs/pages/api-reference/functions/get-static-paths
-  'getStaticProps', // https://nextjs.org/docs/pages/api-reference/functions/get-static-props
-  'instant', // https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/instant
-  'maxDuration', // https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/maxDuration
-  'metadata', // https://nextjs.org/docs/app/getting-started/metadata-and-og-images#static-metadata
-  'preferredRegion', // Deprecated in v16: https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/preferredRegion
-  'prefetch', // https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/prefetch
-  'revalidate', // Removed in v16 if Cache Components are enabled: https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config#version-history
-  'runtime', // Only its `edge` value is deprecated: https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/runtime
-  'size', // https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image#config-exports
-  'viewport', // https://nextjs.org/docs/app/api-reference/functions/generate-viewport
-];
 
 const REACT_ORIGINAL_DOM_RULES: ReadonlySet<string> = new Set([
   'button-has-type',

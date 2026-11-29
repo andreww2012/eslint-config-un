@@ -140,6 +140,9 @@ Do not copy the report blindly.
 Open the plugin source and confirm every rule it names, because the script cannot prove every case.
 If you decide a reported rule does not count, write `requiresTypeInfo: [false, '<why>']` so that the next run stops reporting it.
 
+Set `gitTag` from the tags the plugin's repo really has.
+You may list all of them with `git ls-remote --tags --refs <repo URL>`, because the GitHub tags API returns one page at a time, and in a monorepo its first page may hold only the tags of other packages.
+
 Two judgment calls the contract cannot spell out:
 
 - `stylistic`: after fixing the issue reported by the rule, the logic of the program should not change in any way.

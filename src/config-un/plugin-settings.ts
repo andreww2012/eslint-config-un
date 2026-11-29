@@ -31,6 +31,7 @@ import type {
   ReactPluginSettings,
   ReactXPluginSettings,
 } from '../configs/react';
+import type {ReactDoctorPluginSettings} from '../configs/react-doctor';
 import type {RegexpPluginSettings} from '../configs/regexp';
 import type {RemedaPluginSettings} from '../configs/remeda';
 import type {SolidPluginSettings} from '../configs/solid';
@@ -83,6 +84,7 @@ export interface PluginSettingsMap {
   playwright: PlaywrightPluginSettings;
   pnpm: PnpmPluginSettings;
   react: ReactPluginSettings;
+  'react-doctor': ReactDoctorPluginSettings;
   'react-hooks': ReactHooksPluginSettings;
   regexp: RegexpPluginSettings;
   remeda: RemedaPluginSettings;

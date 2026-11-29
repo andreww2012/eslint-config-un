@@ -195,6 +195,12 @@ export const testEslintConfig = async <const FixturePaths extends string | NonEm
     | string
     | {
         searchFixturesRelativeToPath?: string;
+
+        /**
+         * The directory, relative to the current working directory, to lint the fixtures as if
+         * they were in
+         */
+        lintAsIfInDirectory?: string;
         un?: UnOption;
         internalOptions?: OmitStrict<EslintConfigUnInternalOptions, 'testMode'>;
       },
@@ -239,10 +245,16 @@ export const testEslintConfig = async <const FixturePaths extends string | NonEm
       : optionsOrFixtureSearchRelativeToPath?.searchFixturesRelativeToPath) ||
     DEFAULT_FIXTURES_ROOT_PATH;
 
+  const lintAsIfInDirectory =
+    typeof optionsOrFixtureSearchRelativeToPath === 'object' &&
+    optionsOrFixtureSearchRelativeToPath.lintAsIfInDirectory;
+
   const fixtures = await Promise.all(
     arrayify(fixturePaths).map(async (fixturePath) => ({
       contents: await fs.readFile(path.resolve(fixturesRootPath, 'fixtures', fixturePath), 'utf8'),
-      filePath: pathe.join(fixturesRootPath, 'fixtures', fixturePath),
+      filePath: lintAsIfInDirectory
+        ? pathe.resolve(lintAsIfInDirectory, fixturePath)
+        : pathe.join(fixturesRootPath, 'fixtures', fixturePath),
     })),
   );
 

@@ -421,6 +421,9 @@ export const pluginsLoaders = {
   'react-debug': generateModuleLoader('react-debug', 'eslint-plugin-react-debug', () =>
     interopDefault(import('eslint-plugin-react-debug')),
   ),
+  'react-doctor': generateModuleLoader('react-doctor', 'eslint-plugin-react-doctor', () =>
+    interopDefault(import('eslint-plugin-react-doctor')),
+  ),
   'react-hooks': generateModuleLoader(
     'react-hooks',
     'eslint-plugin-react-hooks',

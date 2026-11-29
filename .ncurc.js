@@ -25,6 +25,7 @@ const PLUGINS_PUBLISHED_FROM_MONOREPO_WITH_PACKAGES_UNRELATED_TO_ESLINT = new Se
   'eslint-plugin-lit-a11y',
   'eslint-plugin-mobx',
   'eslint-plugin-qwik',
+  'eslint-plugin-react-doctor',
   'eslint-plugin-react-hooks',
   'eslint-plugin-storybook',
   'eslint-plugin-turbo',

@@ -188,6 +188,12 @@ describe('cascade order', () => {
       eslint-config-un/react/refresh
       eslint-config-un/react/you-might-not-need-an-effect
       eslint-config-un/react/html
+      eslint-config-un/react-doctor
+      eslint-config-un/react-doctor/nextjs
+      eslint-config-un/react-doctor/react-native
+      eslint-config-un/react-doctor/tanstack-start
+      eslint-config-un/react-doctor/tanstack-query
+      eslint-config-un/react-doctor/preact
       eslint-config-un/regexp
       eslint-config-un/remeda
       eslint-config-un/rxjs
