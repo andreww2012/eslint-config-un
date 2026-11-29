@@ -69,6 +69,7 @@ export default cspellConfig({
       'lycheeverse',
       'rambda',
       'mmd', // Mermaid file extension, `@mmd-toolkit/eslint-plugin`
+      'pandacss',
       'lingui',
       'tolgee',
       'typesafe', // `typesafe-i18n`

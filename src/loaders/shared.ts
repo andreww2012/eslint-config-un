@@ -52,7 +52,7 @@ const moduleLoadingMutex = new Mutex();
 function createModuleLoader<Module, PackageName extends string>(
   property: string,
   packageName: PackageName,
-  module: () => MaybePromise<Module | {default: Module}>,
+  module: (context: ModuleLoaderContext) => MaybePromise<Module | {default: Module}>,
   ignoredErrors?: string | readonly string[],
 ): ModuleLoader<Module, PackageName> {
   const result: ModuleLoader<Module, PackageName> = async (context, options) => {
@@ -78,7 +78,7 @@ function createModuleLoader<Module, PackageName extends string>(
       }
 
       return {
-        module: overriddenPluginModule || (await interopDefault(module())),
+        module: overriddenPluginModule || (await interopDefault(module(context))),
         packageName,
       };
     } catch (error) {
@@ -133,7 +133,9 @@ type ModuleLoaderFactory<EraseModuleType extends boolean> = <
 >(
   property: string,
   packageName: PackageName,
-  module: () => MaybePromise<
+  module: (
+    context: ModuleLoaderContext,
+  ) => MaybePromise<
     | (EraseModuleType extends true ? NoInfer<Module> : Module)
     | {default: EraseModuleType extends true ? NoInfer<Module> : Module}
   >,

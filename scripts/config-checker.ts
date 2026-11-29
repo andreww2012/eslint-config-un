@@ -13,6 +13,7 @@ import {
 import {ALWAYS_BUNDLED_DEPENDENCIES} from '../tsdown.config';
 import {generateAngularPluginsWithOldRules} from './shared';
 import {CONFIGS_META, PACKAGES_META} from './shared/packages-meta';
+import {PANDACSS_PLUGIN_OPTIONS} from './shared/pandacss';
 
 const {plugin: pluginAngular, pluginTemplate: pluginAngularTemplate} =
   await generateAngularPluginsWithOldRules();
@@ -23,6 +24,7 @@ const {errors} = await eslintConfigInternal(
     plugins: {
       angular: {plugin: pluginAngular},
       'angular-template': {plugin: pluginAngularTemplate},
+      pandacss: PANDACSS_PLUGIN_OPTIONS,
     },
     configs: {
       // Ensure all rules are enabled

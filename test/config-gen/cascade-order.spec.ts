@@ -1,3 +1,4 @@
+import {PANDACSS_PLUGIN_OPTIONS} from '../../scripts/shared/pandacss';
 import {eslintConfigInternal} from '../../src/config-un/config';
 
 // The `format` config creates nothing unless its formatter is installed
@@ -10,7 +11,7 @@ describe('cascade order', () => {
     const {configs} = await eslintConfigInternal(
       // Both options are environment-dependent by default: caching is on inside editors,
       // and offline mode follows an env var. Pinning them keeps the order reproducible
-      {cacheConfigs: false, offlineMode: false},
+      {cacheConfigs: false, offlineMode: false, plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}},
       {testMode: true},
     );
 
@@ -143,6 +144,7 @@ describe('cascade order', () => {
       eslint-config-un/nx
       eslint-config-un/nx/json
       eslint-config-un/package-json
+      eslint-config-un/pandacss
       eslint-config-un/perfectionist
       eslint-config-un/perfectionist/sort-array-includes
       eslint-config-un/perfectionist/sort-arrays

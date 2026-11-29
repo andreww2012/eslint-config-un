@@ -327,6 +327,7 @@ export const PACKAGES_TO_GET_INFO_FOR = [
   '@danielx/civet',
   'soml-lang',
   'mermaid',
+  '@pandacss/dev',
 
   // Used in various configs to determine the default values of their options
   '@changesets/cli',

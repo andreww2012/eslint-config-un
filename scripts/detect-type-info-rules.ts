@@ -16,6 +16,7 @@ import {
   styleRuleName,
   styleText,
 } from '../src/utils';
+import {PANDACSS_PLUGIN_OPTIONS} from './shared/pandacss';
 import {readPluginMetadata} from './shared/plugin-metadata';
 import {
   detectViaMeta,
@@ -30,7 +31,10 @@ const REPORT_STYLE_OPTIONS: Readonly<StyleTextOptions> = {stream: process.stdout
 
 const require = createRequire(import.meta.url);
 
-const LOADER_CONTEXT: Readonly<ModuleLoaderContext> = {rootOptions: {}, missingPackages: new Map()};
+const LOADER_CONTEXT: Readonly<ModuleLoaderContext> = {
+  rootOptions: {plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}},
+  missingPackages: new Map(),
+};
 
 // Both take over the process when their prerequisites are missing, which kills the probe
 const PLUGINS_BREAKING_THE_PROBE: ReadonlySet<string> = new Set([

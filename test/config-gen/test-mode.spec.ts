@@ -1,9 +1,14 @@
+import {PANDACSS_PLUGIN_OPTIONS} from '../../scripts/shared/pandacss';
 import {eslintConfigInternal} from '../../src/config-un/config';
 
 describe('internal option: `testMode`', () => {
   it('returns the resolved configs along with the collected errors', async () => {
     const {configs, errors} = await eslintConfigInternal(
-      {defaultConfigsStatus: 'all-disabled', cacheConfigs: false},
+      {
+        defaultConfigsStatus: 'all-disabled',
+        cacheConfigs: false,
+        plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS},
+      },
       {testMode: true},
     );
 
@@ -16,6 +21,7 @@ describe('internal option: `testMode`', () => {
       {
         defaultConfigsStatus: 'all-disabled',
         cacheConfigs: false,
+        plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS},
         configs: {
           css: {configScss: false},
           vue: {configNuxt: {configNuxtConfig: false}},

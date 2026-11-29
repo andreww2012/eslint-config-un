@@ -26,6 +26,7 @@ import type {ModuleLoaderContext} from '../src/loaders/shared';
 import {pluralize, styleRuleName} from '../src/utils';
 import {generateAngularPluginsWithOldRules} from './shared';
 import {formatTypescript} from './shared/format';
+import {PANDACSS_PLUGIN_OPTIONS} from './shared/pandacss';
 import {collectRuleReplacementsOnByDefault, readPluginMetadata} from './shared/plugin-metadata';
 import {writeBaselineArtifacts} from './src/generation/baseline';
 import {writeConfigArtifacts} from './src/generation/configs';
@@ -41,7 +42,7 @@ const TYPE_ALIAS_DECLARATION_REGEXP = /^type /gm;
 const LINTER_RULE_ENTRY_REGEXP = /: Linter.RuleEntry<([^>]*)>/g;
 
 const PLUGIN_LOADER_CONTEXT: Readonly<ModuleLoaderContext> = {
-  rootOptions: {},
+  rootOptions: {plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}},
   missingPackages: new Map(),
 };
 

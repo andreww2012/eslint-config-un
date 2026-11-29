@@ -16,6 +16,7 @@ import {
 } from '../eslint/eslint-utils';
 import {
   type LoadablePackagePrefix,
+  type LoadablePluginPrefix,
   type PackageToLoadInfo,
   type ParserPrefix,
   type PluginPrefix,
@@ -33,6 +34,7 @@ import {
   getByPath,
   isEmptyValue,
   isKeyIn,
+  isNodeError,
   keyedBy,
   mapGetOrInsert,
   mapMapValues,
@@ -76,6 +78,8 @@ const checkIfModuleCorrectlyLoaded = async (
   }
   return null;
 };
+
+const PANDA_CONFIG_NOT_FOUND_ERROR_CODE = 'ERR_PANDA_CONFIG_NOT_FOUND';
 
 const VERSION_IN_OUR_PEER_DEPENDENCIES_PREFIX_REGEX = /^(?:\^|~)/;
 
@@ -213,11 +217,45 @@ export const resolveConfigAsyncData = async (
     callAll(...configModifyFns)();
   };
 
+  const packageRequesters: Map<string, Set<PackageRequester>> = cacheData
+    ? new Map(
+        Object.entries(cacheData.packageRequesters).map(([packageName, requesters]) => [
+          packageName,
+          new Set(requesters),
+        ]),
+      )
+    : mapMapValues(context.packageRequesters, (requesters) => new Set(requesters));
+
+  const loadPlugin = async (pluginPrefix: LoadablePluginPrefix) => {
+    const loader = pluginsLoaders[pluginPrefix];
+    try {
+      return await loader(context);
+    } catch (error) {
+      const isOnlyLoadedWithEveryPlugin =
+        loadPluginsOnDemand === false &&
+        // The option itself is the only requester
+        packageRequesters.get(loader.packageName)?.size === 1;
+      // A project without a Panda config cannot load the plugin.
+      // This must not break loading every plugin, unless something else asks for this one
+      if (
+        isOnlyLoadedWithEveryPlugin &&
+        isNodeError(error) &&
+        error.code === PANDA_CONFIG_NOT_FOUND_ERROR_CODE
+      ) {
+        debug(
+          `Plugin \`${stylePluginPrefix(pluginPrefix)}\` was not loaded, because no Panda config was found`,
+        );
+        return null;
+      }
+      throw error;
+    }
+  };
+
   const [loadedPluginsRaw, , loadedPackages] = await Promise.all([
     Promise.all(
       usedPluginPrefixes.map(async (pluginPrefix) => {
         const pluginResult = isKeyIn(pluginPrefix, pluginsLoaders)
-          ? await pluginsLoaders[pluginPrefix](context)
+          ? await loadPlugin(pluginPrefix)
           : extraPlugins[pluginPrefix]
             ? await Promise.resolve(maybeCall(extraPlugins[pluginPrefix])).then((module) => ({
                 module: castTsEslintTypedPlugin(module),
@@ -296,15 +334,6 @@ export const resolveConfigAsyncData = async (
       }),
     ),
   ]);
-
-  const packageRequesters: Map<string, Set<PackageRequester>> = cacheData
-    ? new Map(
-        Object.entries(cacheData.packageRequesters).map(([packageName, requesters]) => [
-          packageName,
-          new Set(requesters),
-        ]),
-      )
-    : mapMapValues(context.packageRequesters, (requesters) => new Set(requesters));
 
   // Must be read only after the modules above were loaded: any of them might have failed to
   // resolve a dependency of its own. Nothing is cached when missing packages are found

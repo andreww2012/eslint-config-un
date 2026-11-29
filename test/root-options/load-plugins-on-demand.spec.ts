@@ -1,3 +1,4 @@
+import {PANDACSS_PLUGIN_OPTIONS} from '../../scripts/shared/pandacss';
 import {LOADABLE_PLUGIN_PREFIXES_LIST} from '../../src/loaders';
 
 const getPluginPrefixes = async (
@@ -6,9 +7,11 @@ const getPluginPrefixes = async (
   >[1] & {})['un'] & {})['loadPluginsOnDemand'],
 ) =>
   Object.keys(
-    (await computeEslintConfig('unicorn', {un: {loadPluginsOnDemand}})).getConfigByUnPostfix(
-      'global-setup/plugins',
-    )?.plugins || {},
+    (
+      await computeEslintConfig('unicorn', {
+        un: {loadPluginsOnDemand, plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}},
+      })
+    ).getConfigByUnPostfix('global-setup/plugins')?.plugins || {},
   );
 
 describe('option: `loadPluginsOnDemand`', () => {

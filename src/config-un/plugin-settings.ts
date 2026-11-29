@@ -23,6 +23,7 @@ import type {MochaPluginSettings} from '../configs/mocha';
 import type {NextJsPluginSettings} from '../configs/nextjs';
 import type {NodePluginSettings} from '../configs/node';
 import type {PackageJsonPluginSettings} from '../configs/package-json';
+import type {PandacssPluginSettings} from '../configs/pandacss';
 import type {PerfectionistPluginSettings} from '../configs/perfectionist';
 import type {PlaywrightPluginSettings} from '../configs/playwright';
 import type {PnpmPluginSettings} from '../configs/pnpm';
@@ -80,6 +81,7 @@ export interface PluginSettingsMap {
   nextjs: NextJsPluginSettings;
   node: NodePluginSettings;
   'package-json': PackageJsonPluginSettings;
+  pandacss: PandacssPluginSettings;
   perfectionist: PerfectionistPluginSettings;
   playwright: PlaywrightPluginSettings;
   pnpm: PnpmPluginSettings;

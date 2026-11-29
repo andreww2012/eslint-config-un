@@ -383,6 +383,12 @@ export const pluginsLoaders = {
   'package-json': generateModuleLoader('package-json', 'eslint-plugin-package-json', () =>
     interopDefault(import('eslint-plugin-package-json')),
   ),
+  pandacss: generateModuleLoader('pandacss', '@pandacss/eslint-plugin', async (context) => {
+    const {createPandaPlugin, pluginMeta} = await import('@pandacss/eslint-plugin');
+    // The rules only exist bound to a Panda config, which is loaded here
+    const {rules} = await createPandaPlugin(context.rootOptions.plugins?.pandacss?.settings);
+    return {meta: pluginMeta, rules};
+  }),
   perfectionist: generateModuleLoader('perfectionist', 'eslint-plugin-perfectionist', () =>
     interopDefault(import('eslint-plugin-perfectionist')),
   ),
