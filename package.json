@@ -219,6 +219,7 @@
     "@nuxt/eslint-plugin": "1.17.0",
     "@nx/eslint-plugin": "24.1.0",
     "@pandacss/eslint-plugin": "2.6.0",
+    "@rx-angular/eslint-plugin": "3.1.0",
     "@smarttools/eslint-plugin-rxjs": "1.0.22",
     "@tanstack/eslint-plugin-query": "5.108.4",
     "@tanstack/eslint-plugin-router": "1.162.0",
@@ -395,6 +396,7 @@
     "@nuxt/eslint-plugin": "^1.17.0",
     "@nx/eslint-plugin": "^24.1.0",
     "@pandacss/eslint-plugin": "^2.6.0",
+    "@rx-angular/eslint-plugin": "^3.1.0",
     "@smarttools/eslint-plugin-rxjs": "^1.0.22",
     "@tanstack/eslint-plugin-query": "^5.108.4",
     "@tanstack/eslint-plugin-router": "^1.162.0",
@@ -559,6 +561,9 @@
       "optional": true
     },
     "@pandacss/eslint-plugin": {
+      "optional": true
+    },
+    "@rx-angular/eslint-plugin": {
       "optional": true
     },
     "@smarttools/eslint-plugin-rxjs": {

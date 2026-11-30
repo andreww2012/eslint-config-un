@@ -324,6 +324,9 @@ export const PACKAGES_TO_GET_INFO_FOR = [
   'solid-js',
   '@angular/core',
   '@ngrx/store',
+  '@rx-angular/cdk',
+  '@rx-angular/state',
+  '@rx-angular/template',
   // We don't need to check for the presence of `@builder.io/qwik-city` because
   // it requires `@builder.io/qwik` to be installed anyway
   '@builder.io/qwik',

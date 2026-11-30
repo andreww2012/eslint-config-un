@@ -555,6 +555,9 @@ importers:
       '@pandacss/eslint-plugin':
         specifier: 2.6.0
         version: 2.6.0(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)(eslint@10.16.0)
+      '@rx-angular/eslint-plugin':
+        specifier: 3.1.0
+        version: 3.1.0(@typescript-eslint/parser@8.74.0)(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
       '@smarttools/eslint-plugin-rxjs':
         specifier: 1.0.22
         version: 1.0.22(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
@@ -5487,6 +5490,13 @@ packages:
 
   '@rviscomi/capo.js@2.3.1':
     resolution: {integrity: sha512-RW3MxHN/HujvKHgDFEq9+vg+6EeOJSgYSwCQ4c3HwGvHMSQNeW89IsEvAYFkKZDeqjGbblRBwNSJdkbl5RnL3Q==}
+
+  '@rx-angular/eslint-plugin@3.1.0':
+    resolution: {integrity: sha512-uYidePHTYoXqWpYzikrA87gUcah0mASLWtgaLeIFOu8dKNb5ZGlwTwrjkEM3wVolA3ia8h4p/VC4RV6Q2HB0pA==}
+    peerDependencies:
+      '@typescript-eslint/parser': ^6.13.2 || ^7.0.0 || ^8.0.0
+      eslint: '>=8.0.0'
+      typescript: '>=4.3.5'
 
   '@shaderfrog/glsl-parser@7.0.1':
     resolution: {integrity: sha512-8mpfsoPeRhesY3pOrzNZBL8uG6N5GVX1EHLBYbd4gzKs+c7vaEIqpTNK5VrffU33qQN4cwpP2v3u4aPPBU32sw==}
@@ -18384,6 +18394,16 @@ snapshots:
     optional: true
 
   '@rviscomi/capo.js@2.3.1': {}
+
+  '@rx-angular/eslint-plugin@3.1.0(@typescript-eslint/parser@8.74.0)(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)':
+    dependencies:
+      '@typescript-eslint/parser': 8.74.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
+      '@typescript-eslint/utils': 8.74.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
+      eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
+      typescript: '@typescript/typescript6@6.0.2'
+    transitivePeerDependencies:
+      - '@typescript/native'
+      - supports-color
 
   '@shaderfrog/glsl-parser@7.0.1': {}
 

@@ -1412,7 +1412,7 @@
   "@rushstack/eslint-plugin-security": {"status": "uncertain", "reason": "Only one rule same as `security/no-unsafe-regexp`"},
   "@ruya.sa/eslint-plugin": {"status": "declined", "reason": "Fork of `@payloadcms/eslint-plugin`"},
   "@rwxmad/eslint-plugin": {"status": "fetched"},
-  "@rx-angular/eslint-plugin": {"status": "fetched"},
+  "@rx-angular/eslint-plugin": {"status": "added"},
   "@rx-now/eslint-plugin": {"status": "fetched"},
   "@rxlint/eslint-plugin": {"status": "fetched"},
   "@rxts/eslint-plugin-mdx": {"status": "deprecated"},

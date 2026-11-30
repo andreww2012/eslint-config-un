@@ -200,6 +200,7 @@ describe('cascade order', () => {
       eslint-config-un/react-doctor/preact
       eslint-config-un/regexp
       eslint-config-un/remeda
+      eslint-config-un/rx-angular
       eslint-config-un/rxjs
       eslint-config-un/rxjs/@type-information
       eslint-config-un/safeql
