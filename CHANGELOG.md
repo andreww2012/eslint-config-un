@@ -1,5 +1,122 @@
 <!-- cspell:ignore fromasync asyncdisposablestack disposablestack iserror suppressederror sumprecise frombase fromhex setfrombase setfromhex tobase tohex classlist subpaths firstdayofweek getcalendars getcollations gethourcycles getnumberingsystems gettextinfo gettimezones getweekinfo -->
 
+## 1.0.0-rc.9
+
+### Minor Changes
+
+- [`3683d97`](https://github.com/andreww2012/eslint-config-un/commit/3683d97794db74242ced59d2c6bd36dc754a2b64) - Added a new config `pandacss` which uses [`@pandacss/eslint-plugin`](https://npmx.dev/@pandacss/eslint-plugin), ❓ enabled if `@pandacss/dev` package is installed
+
+- [`98c22e6`](https://github.com/andreww2012/eslint-config-un/commit/98c22e6fcf35989cf3600e0397a4f6b8dda6d1f3) - Added a new config `reactDoctor` which uses [`eslint-plugin-react-doctor`](https://npmx.dev/eslint-plugin-react-doctor), ❌ disabled by default
+
+- [`4d23f4e`](https://github.com/andreww2012/eslint-config-un/commit/4d23f4ecc72db653be7bdc18bf19bb334ca77a48) - nx: updated [`@nx/eslint-plugin` from v24.0.6 to v24.1.0](https://github.com/nrwl/nx/compare/24.0.6...24.1.0):
+  
+  - 🟢 enabled [`nx/directive-checks`](https://nx.dev/docs/kb/directive-checks) rule
+
+- [`d04149c`](https://github.com/andreww2012/eslint-config-un/commit/d04149c4ccd891a8dabea063dda6252665e79fb5) - cypress: updated [`eslint-plugin-cypress` from v7.1.0 to v7.2.0](https://github.com/cypress-io/eslint-plugin-cypress/compare/v7.1.0...v7.2.0):
+  
+  - 🟢 enabled [`cypress/no-unnecessary-assertions`](https://github.com/cypress-io/eslint-plugin-cypress/blob/HEAD/docs/rules/no-unnecessary-assertions.md) rule
+
+- [`b995f3c`](https://github.com/andreww2012/eslint-config-un/commit/b995f3cbe04597c0932c4014f311752dd3bd5f14) - jestDom: updated [`eslint-plugin-jest-dom` from v5.11.0 to v5.12.0](https://github.com/testing-library/eslint-plugin-jest-dom/compare/v5.11.0...v5.12.0):
+  
+  - 🟢 enabled [`jest-dom/prefer-to-be-invalid`](https://github.com/testing-library/eslint-plugin-jest-dom/blob/HEAD/docs/rules/prefer-to-be-invalid.md) rule
+
+- [`84612e2`](https://github.com/andreww2012/eslint-config-un/commit/84612e29da137383b18961bbef4a670c32a9f757) - vue: updated [`eslint-plugin-vue` from v10.12.1 to v10.13.0](https://github.com/vuejs/eslint-plugin-vue/compare/v10.12.1...v10.13.0):
+  
+  - [`vue/v-on-handler-style`](https://eslint.vuejs.org/rules/v-on-handler-style.html) rule now disallows `$event` in inline handlers and allows inline functions with parameters instead (new `["inline", "inline-function"]` option)
+  - 🟢 enabled [`vue/no-deprecated-html-elements`](https://eslint.vuejs.org/rules/no-deprecated-html-elements.html) rule, which now reports most of the tags disallowed by default instead of [`vue/no-restricted-html-elements`](https://eslint.vuejs.org/rules/no-restricted-html-elements.html). The `disallowedHtmlTags` option affects both rules
+
+- [`44bffd7`](https://github.com/andreww2012/eslint-config-un/commit/44bffd7a3f3a72a3a660c4b344818c7d0b7ac53e) - Added a new config `rxAngular` which uses [`@rx-angular/eslint-plugin`](https://npmx.dev/@rx-angular/eslint-plugin), ❓ enabled if `@rx-angular/cdk`, `@rx-angular/state` or `@rx-angular/template` package is installed
+
+- [`abf0342`](https://github.com/andreww2012/eslint-config-un/commit/abf034225739fdb6674012692e97cb390509779c) - vitest: added options to list custom test helpers:
+  
+  - `additionalSuiteFunctions`, for functions that group tests, like `describe`. [`vitest/require-hook`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/require-hook.md) allows calling them outside of hooks
+  - `additionalTestFunctions`, for functions that define a single test, like `it`. [`vitest/expect-expect`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/expect-expect.md), [`vitest/no-standalone-expect`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/no-standalone-expect.md) and [`vitest/require-hook`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/require-hook.md) treat them as tests
+
+- [`4bb82fe`](https://github.com/andreww2012/eslint-config-un/commit/4bb82fe5b79ff219dc93728e1c7fe5489aa883bf) - Added a new config `postgresql` which uses [`eslint-plugin-postgresql`](https://npmx.dev/eslint-plugin-postgresql), ❓ enabled if `pg`, `postgres`, `@neondatabase/serverless`, `pg-promise`, `@electric-sql/pglite` or `@vercel/postgres` package is installed
+
+- [`78672ae`](https://github.com/andreww2012/eslint-config-un/commit/78672ae8a1bc1c70658ac19578c5ee6f13b0c10b) - zod:
+  
+  - updated [`eslint-plugin-zod` from v5.3.0 to v5.4.0](https://github.com/marcalexiei/eslint-zod/compare/eslint-plugin-zod@5.3.0...eslint-plugin-zod@5.4.0):
+    - 🟢 enabled [`zod/no-duplicate-union-members`](https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/no-duplicate-union-members.md) rule
+  - updated [`eslint-plugin-zod-mini` from v2.2.0 to v2.3.0](https://github.com/marcalexiei/eslint-zod/compare/eslint-plugin-zod-mini@2.2.0...eslint-plugin-zod-mini@2.3.0):
+    - 🟢 enabled [`zod-mini/no-duplicate-union-members`](https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod-mini/docs/rules/no-duplicate-union-members.md) rule
+  - updated [`eslint-plugin-zod-core` from v2.1.4 to v2.2.0](https://github.com/marcalexiei/eslint-zod/compare/eslint-plugin-zod-core@2.1.4...eslint-plugin-zod-core@2.2.0):
+    - 🟢 enabled [`zod-core/no-duplicate-union-members`](https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod-core/docs/rules/no-duplicate-union-members.md) rule
+
+- [`8371053`](https://github.com/andreww2012/eslint-config-un/commit/8371053cf1a1a98a7b81cdf0e60174f07beb52e3) - Added a new config `vanillaExtract` which uses [`@antebudimir/eslint-plugin-vanilla-extract`](https://npmx.dev/@antebudimir/eslint-plugin-vanilla-extract), ❓ enabled if `@vanilla-extract/css` package is installed
+
+- [`2b4aa48`](https://github.com/andreww2012/eslint-config-un/commit/2b4aa481f25d41bd5558db0dd630d3ba9b3ee9f3) - formatJs: updated [`eslint-plugin-formatjs` from v8.1.4 to v8.4.1](https://github.com/formatjs/formatjs/compare/eslint-plugin-formatjs@8.1.4...eslint-plugin-formatjs@8.4.1):
+  
+  - 🟢 enabled [`formatjs/no-count-without-plural`](https://formatjs.github.io/docs/tooling/linter/#no-count-without-plural), [`formatjs/no-literal-number-symbol`](https://formatjs.github.io/docs/tooling/linter/#no-literal-number-symbol) and [`formatjs/no-literal-template-placeholder`](https://formatjs.github.io/docs/tooling/linter/#no-literal-template-placeholder) rules
+
+- [`220cf52`](https://github.com/andreww2012/eslint-config-un/commit/220cf5293afc34e2c4c87578baae355962b9fcc3) - sonar: updated [`eslint-plugin-sonarjs` from v4.2.2 to v4.2.3](https://github.com/SonarSource/SonarJS/blob/558d0ed8a8ea8e5848cccbee0229e61890d019d5/packages/analysis/src/jsts/rules/CHANGELOG.md#2026-11-25-version-423):
+  
+  - 🟡 enabled `sonar/links-identical-texts-different-targets` rule (warning)
+
+### Patch Changes
+
+- [`79a8363`](https://github.com/andreww2012/eslint-config-un/commit/79a8363d711d7a2b22501c984edd9cb00bcfc7c2) - ember: updated [`eslint-plugin-ember` from v13.11.3 to v13.11.6](https://github.com/ember-cli/eslint-plugin-ember/compare/v13.11.3...v13.11.6)
+
+- [`4f21afe`](https://github.com/andreww2012/eslint-config-un/commit/4f21afeb4b1df5b728dd8b152544a3c439616791) - css: updated [`@eslint/css-tree` from v4.1.3 to v4.1.4](https://github.com/eslint/csstree/compare/css-tree-v4.1.3...css-tree-v4.1.4)
+
+- [`24fc45e`](https://github.com/andreww2012/eslint-config-un/commit/24fc45e0456a2a2be18c3b01dd61bcf8f6e0f6d3) - unhead: updated [`@unhead/eslint-plugin` from v3.4.3 to v3.5.4](https://github.com/unjs/unhead/compare/v3.4.3...v3.5.4)
+
+- [`e8f6253`](https://github.com/andreww2012/eslint-config-un/commit/e8f62537cec3489110bece86c32a7bb70ef44a34) - svelte: updated [`svelte-eslint-parser` from v1.10.1 to v1.13.0](https://github.com/sveltejs/svelte-eslint-parser/compare/v1.10.1...v1.13.0)
+
+- [`5118823`](https://github.com/andreww2012/eslint-config-un/commit/5118823bde2b3dd832157c6ddefa0b1a8b14f15d) - node: updated [`eslint-plugin-n` from v18.5.0 to v18.6.0](https://github.com/eslint-community/eslint-plugin-n/compare/v18.5.0...v18.6.0):
+  
+  - 🔴 not enabled [`node/require-child-process-timeout`](https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/require-child-process-timeout.md) rule, as long-running child processes, like servers or watchers, often need neither a timeout nor a signal
+
+- [`8847250`](https://github.com/andreww2012/eslint-config-un/commit/88472501f617de8cddeedcf41f1fcefcdec8a3ab) - boundaries: updated [`eslint-plugin-boundaries` from v7.4.4 to v7.4.5](https://github.com/javierbrea/eslint-plugin-boundaries/compare/v7.4.4...v7.4.5)
+
+- [`3e58bdf`](https://github.com/andreww2012/eslint-config-un/commit/3e58bdf9d1f825bb2b24059a0295ccb299d0f699) - ts: updated [`typescript-eslint` from v8.73.0 to v8.74.0](https://github.com/typescript-eslint/typescript-eslint/compare/v8.73.0...v8.74.0)
+
+- [`8ec84d8`](https://github.com/andreww2012/eslint-config-un/commit/8ec84d8b2331f0009773990f2c2eba7122181b1a) - testingLibrary: updated [`eslint-plugin-testing-library` from v7.16.2 to v7.16.3](https://github.com/testing-library/eslint-plugin-testing-library/compare/v7.16.2...v7.16.3)
+
+- [`8e38b3a`](https://github.com/andreww2012/eslint-config-un/commit/8e38b3aed59d44fcdc7bf7d8a4b3ee2c76e1641e) - tanstackQuery: updated [`@tanstack/eslint-plugin-query` from v5.108.2 to v5.108.4](https://github.com/TanStack/query/compare/@tanstack/eslint-plugin-query@5.108.2...@tanstack/eslint-plugin-query@5.108.4)
+
+- [`e4bac78`](https://github.com/andreww2012/eslint-config-un/commit/e4bac78155646c102acf9980507d13f47d75f084) - jest: updated [`eslint-plugin-jest` from v29.17.1 to v29.17.2](https://github.com/jest-community/eslint-plugin-jest/compare/v29.17.1...v29.17.2)
+
+- [`8280866`](https://github.com/andreww2012/eslint-config-un/commit/8280866d118e1f21c958de4b4e5cc5510b456400) - graphql: updated [`@graphql-eslint/eslint-plugin` from v4.4.2 to v5.0.0](https://github.com/graphql-hive/graphql-eslint/compare/@graphql-eslint/eslint-plugin@4.4.2...@graphql-eslint/eslint-plugin@5.0.0)
+
+- [`9557a99`](https://github.com/andreww2012/eslint-config-un/commit/9557a990aa819b4bb1f46c038ed2f0d6570e71b3) - css: updated [`stylelint-config-recess-order` from v7.10.1 to v7.10.2](https://github.com/stormwarning/stylelint-config-recess-order/compare/v7.10.1...v7.10.2)
+
+- [`2562421`](https://github.com/andreww2012/eslint-config-un/commit/256242174baea5d95482f7b2a9e57d56af80edcb) - react: updated [`eslint-plugin-react-you-might-not-need-an-effect` from v1.2.0 to v1.3.3](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect/compare/v1.2.0...v1.3.3)
+
+- [`4035d0a`](https://github.com/andreww2012/eslint-config-un/commit/4035d0ae0ea989fa05f3a194de7e25000402af6c) - storybook: updated [`eslint-plugin-storybook` from v10.6.8 to v10.6.9](https://github.com/storybookjs/storybook/compare/v10.6.8...v10.6.9)
+
+- [`a41091d`](https://github.com/andreww2012/eslint-config-un/commit/a41091d0cb767e94a05691ea10e409d1dd28f583) - nodeDependencies: updated [`eslint-plugin-node-dependencies` from v2.3.0 to v2.4.0](https://github.com/ota-meshi/eslint-plugin-node-dependencies/compare/v2.3.0...v2.4.0), which now has the `allows` option of [`node-dependencies/compat-engines`](https://ota-meshi.github.io/eslint-plugin-node-dependencies/rules/compat-engines.html) built in, so we no longer patch the plugin and bundle its code into this package
+
+- [`7a3a024`](https://github.com/andreww2012/eslint-config-un/commit/7a3a024168d7d6f64fe41fd00bf23b47a057b58e) - jsdoc: updated [`eslint-plugin-jsdoc` from v65.5.1 to v65.6.0](https://github.com/gajus/eslint-plugin-jsdoc/compare/v65.5.1...v65.6.0)
+
+- [`fd28171`](https://github.com/andreww2012/eslint-config-un/commit/fd281712fe30006b32b8ab2ac077382470fb093a) - mobx: updated [`eslint-plugin-mobx` from v0.2.2 to v1.0.0](https://github.com/mobxjs/mobx/compare/eslint-plugin-mobx@0.2.2...eslint-plugin-mobx@1.0.0):
+  
+  - ❌ `mobx/missing-observer` and `mobx/no-anonymous-observer` rules were removed
+
+- [`f156212`](https://github.com/andreww2012/eslint-config-un/commit/f156212a95486f7ae0aa678571390e67198f1e9e) - toml: updated [`eslint-plugin-toml` from v1.5.0 to v1.5.1](https://github.com/ota-meshi/eslint-plugin-toml/compare/v1.5.0...v1.5.1)
+
+- [`c4f9dbe`](https://github.com/andreww2012/eslint-config-un/commit/c4f9dbe575937aa785a7059ac02269235d46e29c) - react: updated [`@eslint-react/eslint-plugin` and `eslint-plugin-react-debug` from v5.30.5 to v5.30.7](https://github.com/Rel1cx/eslint-react/compare/v5.30.5...v5.30.7)
+
+- [`d2bbfa4`](https://github.com/andreww2012/eslint-config-un/commit/d2bbfa4bc113c85790086570eaed8acfb1bf0aaf) - [**BREAKING**] vitest: renamed `vitestGlobalsImporting` option to `useGlobalApis`. Its values were renamed too: `enforce` to `never` (still the default), `disallow` to `always` and `any` to `optional`
+
+- [`ef05059`](https://github.com/andreww2012/eslint-config-un/commit/ef050595ba12c622091bc0a2e7d4f98ef080e1e4) - safeql: updated [`@ts-safeql/eslint-plugin` from v5.4.4 to v5.4.5](https://github.com/ts-safeql/safeql/compare/201ec541a57baa0213d83d43c26f56fbd077c64e...7777a1f972eff3315b1dc76139e5b0a1e6dad741)
+
+- [`312869f`](https://github.com/andreww2012/eslint-config-un/commit/312869f7855a80eaf4a1461212415b3bf77b5a30) - html, angular, react, svelte: updated [`@html-eslint/*` from v0.68.0 to v0.69.0](https://github.com/yeonjuan/html-eslint/compare/v0.68.0...v0.69.0)
+
+- [`8a56306`](https://github.com/andreww2012/eslint-config-un/commit/8a56306cb5b4f3b043457fa6c5ba79b1cce8495f) - expectType: updated [`eslint-plugin-expect-type` from v0.7.2 to v0.7.3](https://github.com/JoshuaKGoldberg/eslint-plugin-expect-type/compare/v0.7.2...v0.7.3)
+
+- [`c713f3f`](https://github.com/andreww2012/eslint-config-un/commit/c713f3f025f2bffa21f9fabdca1e7b37780796a5) - erasableSyntaxOnly: updated [`eslint-plugin-erasable-syntax-only` from v0.7.2 to v0.7.3](https://github.com/JoshuaKGoldberg/eslint-plugin-erasable-syntax-only/compare/0.7.2...0.7.3)
+
+- [`28a1156`](https://github.com/andreww2012/eslint-config-un/commit/28a1156df20e3c71c6150f9f99ad9a3cc63a8df8) - nodeDependencies: stopped [`node-dependencies/compat-engines`](https://ota-meshi.github.io/eslint-plugin-node-dependencies/rules/compat-engines.html) from checking `devDependencies`. The rule only knows about `engines`, which is meant for package consumers. `devEngines` is the right field to check the engines against for dev dependencies, and it's not supported yet by this plugin
+
+- [`9cd5350`](https://github.com/andreww2012/eslint-config-un/commit/9cd53500166a90c48f62f2f03ec0a340381218bb) - cspell: updated [`@cspell/eslint-plugin` from v10.5.2 to v10.6.0](https://github.com/streetsidesoftware/cspell/compare/v10.5.2...v10.6.0)
+
+- [`a2ce3bd`](https://github.com/andreww2012/eslint-config-un/commit/a2ce3bd00f52d3ad7fd9aa80d6e6ec62e33328ed) - yaml: updated [`eslint-plugin-yml` from v3.10.0 to v3.10.1](https://github.com/ota-meshi/eslint-plugin-yml/compare/v3.10.0...v3.10.1)
+
+- [`c00f31b`](https://github.com/andreww2012/eslint-config-un/commit/c00f31b8fe422175f17a30becfb83fbe40490cfa) - astro: updated [`eslint-plugin-astro` from v3.2.1 to v3.2.2](https://github.com/ota-meshi/eslint-plugin-astro/compare/v3.2.1...v3.2.2)
+
+- [`e05e194`](https://github.com/andreww2012/eslint-config-un/commit/e05e1941b45d14d99c4b68066ea2d87dab3e3f4c) - tsrx: updated [`@tsrx/eslint-{plugin,parser}` from v0.7.13 to v0.7.17](https://github.com/tsrx-org/tsrx/compare/@tsrx/eslint-plugin@0.7.13...@tsrx/eslint-plugin@0.7.17)
+
 ## 1.0.0-rc.8
 
 ### Minor Changes
