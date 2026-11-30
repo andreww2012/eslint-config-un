@@ -312,6 +312,7 @@ export const PACKAGES_TO_GET_INFO_FOR = [
   'pg-promise',
   '@electric-sql/pglite',
   '@vercel/postgres',
+  '@vanilla-extract/css',
 
   'astro',
   'vue',

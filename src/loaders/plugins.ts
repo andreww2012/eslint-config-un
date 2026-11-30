@@ -604,6 +604,11 @@ export const pluginsLoaders = {
         // @ts-expect-error Types mismatch
       ) satisfies Promise<EslintPlugin> as Promise<EslintPlugin>,
   ),
+  'vanilla-extract': generateModuleLoader(
+    'vanilla-extract',
+    '@antebudimir/eslint-plugin-vanilla-extract',
+    () => interopDefault(import('@antebudimir/eslint-plugin-vanilla-extract')),
+  ),
   vitest: generateInferredModuleLoader('vitest', '@vitest/eslint-plugin', () =>
     interopDefault(import('@vitest/eslint-plugin')),
   ),

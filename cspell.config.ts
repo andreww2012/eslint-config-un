@@ -77,6 +77,7 @@ export default cspellConfig({
       'vike',
       'neondatabase', // `@neondatabase/serverless`
       'pglite', // `@electric-sql/pglite`
+      'antebudimir', // `@antebudimir/eslint-plugin-vanilla-extract`
     ],
     terms: [
       'arrayify',
@@ -100,6 +101,7 @@ export default cspellConfig({
       'worktrees',
       'networkidle',
       'noopener',
+      'unitless',
     ],
     misc: [
       'multicol',

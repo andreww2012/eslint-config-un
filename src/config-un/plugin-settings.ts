@@ -42,6 +42,7 @@ import type {SveltePluginSettings} from '../configs/svelte';
 import type {TailwindPluginSettings} from '../configs/tailwind';
 import type {TestingLibraryPluginSettings} from '../configs/testing-library';
 import type {UnocssPluginSettings} from '../configs/unocss';
+import type {VanillaExtractPluginSettings} from '../configs/vanilla-extract';
 import type {VitestPluginSettings} from '../configs/vitest';
 import type {VueI18nPluginSettings} from '../configs/vue';
 import type {WebComponentsPluginSettings} from '../configs/web-components';
@@ -97,6 +98,7 @@ export interface PluginSettingsMap {
   tailwindcss: TailwindPluginSettings;
   'testing-library': TestingLibraryPluginSettings;
   unocss: UnocssPluginSettings;
+  'vanilla-extract': VanillaExtractPluginSettings;
   vitest: VitestPluginSettings;
   'vue-i18n': VueI18nPluginSettings;
   wc: WebComponentsPluginSettings;

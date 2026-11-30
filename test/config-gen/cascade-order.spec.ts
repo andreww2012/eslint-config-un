@@ -240,6 +240,7 @@ describe('cascade order', () => {
       eslint-config-un/unnecessary-abstractions
       eslint-config-un/unocss
       eslint-config-un/valibot
+      eslint-config-un/vanilla-extract
       eslint-config-un/web-components
       eslint-config-un/yaml
       eslint-config-un/yaml/pnpm-workspace.yaml

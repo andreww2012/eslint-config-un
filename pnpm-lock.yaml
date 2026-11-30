@@ -450,6 +450,9 @@ importers:
       '@angular-eslint/template-parser':
         specifier: 22.8.0
         version: 22.8.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)
+      '@antebudimir/eslint-plugin-vanilla-extract':
+        specifier: 2.0.0
+        version: 2.0.0(eslint@10.16.0)
       '@antfu/ni':
         specifier: 30.6.0
         version: 30.6.0
@@ -1134,6 +1137,12 @@ packages:
       '@typescript-eslint/utils': ^8.0.0
       eslint: ^9.0.0 || ^10.0.0
       typescript: '*'
+
+  '@antebudimir/eslint-plugin-vanilla-extract@2.0.0':
+    resolution: {integrity: sha512-EZsFIkfQVD9cNfNkUjsfCfkfOI0BsNqziTyEi6Ah9slcp3A16eilYy39WQ/1ZWCv89PHAG0tuI2t3REuhOgNnQ==}
+    engines: {node: '>=20.19.0'}
+    peerDependencies:
+      eslint: '>=8.57.0'
 
   '@antfu/ni@30.6.0':
     resolution: {integrity: sha512-vRZX+aPd9UzUMjsCeH0CR4ldbCwwGaKjbotF7PBRyZdbZRZJz3Em+HXUNaxGWcdajRpTBL1HQ0KECudftPs7CQ==}
@@ -13842,6 +13851,12 @@ snapshots:
       '@typescript-eslint/utils': 8.74.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
       typescript: '@typescript/typescript6@6.0.2'
+
+  '@antebudimir/eslint-plugin-vanilla-extract@2.0.0(eslint@10.16.0)':
+    dependencies:
+      '@babel/parser': 7.29.15
+      '@babel/types': 7.29.15
+      eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
 
   '@antfu/ni@30.6.0':
     dependencies:

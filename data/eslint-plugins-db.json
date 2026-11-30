@@ -94,7 +94,7 @@
   "@annangela/eslint-plugin": {"status": "deprecated"},
   "@annangela/eslint-plugin-prefer-reflect": {"status": "fetched"},
   "@ant-ai/eslint-plugin-ant-ai": {"status": "fetched"},
-  "@antebudimir/eslint-plugin-vanilla-extract": {"status": "accepted", "priority": 3},
+  "@antebudimir/eslint-plugin-vanilla-extract": {"status": "added"},
   "@antfu/eslint-plugin-import-x": {"status": "deprecated"},
   "@antfu/eslint-plugin-prettier": {"status": "fetched"},
   "@antfu/eslint-plugin-unused-imports": {"status": "deprecated"},
