@@ -1,6 +1,10 @@
+import {noRestrictedHtmlElementsDefault} from '../../../src/configs/shared';
 import {GLOB_VUE} from '../../../src/constants';
 
 const FIXTURES = {
+  allTagsDisallowedByDefault: 'all-tags-disallowed-by-default.vue',
+  componentsAndSvgElementsNamedLikeDeprecatedTags:
+    'components-and-svg-elements-named-like-deprecated-tags.vue',
   paragraphEndingWithWhitespace: 'paragraph-ending-with-whitespace.vue',
   scriptSetupWithTopLevelAwait: 'published-package/script-setup-with-top-level-await.vue',
   stringLiteralInTemplateMustache: 'string-literal-in-template-mustache.vue',
@@ -683,29 +687,50 @@ describe('options', () => {
   });
 
   describe('option: `disallowedHtmlTags`', () => {
-    it('uses default html tag restrictions except `image` by default', async () => {
-      const configResult = await computeEslintConfig('vue');
-      const ruleOptions = configResult.getRuleEntryOptions(
-        'vue',
-        'vue/no-restricted-html-elements',
-      );
+    const DEPRECATED_RULE_NAME = 'vue/no-deprecated-html-elements';
+    const RESTRICTED_RULE_NAME = 'vue/no-restricted-html-elements';
 
-      expect(ruleOptions).toIncludeAllMembers(['center', 'font', 'marquee', 'param']);
-      expect(ruleOptions).not.toIncludeAnyMembers(['image']);
+    const lintForDisallowedTags = async (fixture: string) => {
+      const results = await testEslintConfig('vue', fixture, import.meta.dirname);
+      return [DEPRECATED_RULE_NAME, RESTRICTED_RULE_NAME].flatMap((ruleName) =>
+        findLintMessageFromLintResults(results, fixture, ruleName, {all: true}),
+      );
+    };
+
+    it('splits default html tags except `image` between `vue/no-deprecated-html-elements` and `vue/no-restricted-html-elements` rules by default', async () => {
+      const configResult = await computeEslintConfig('vue');
+
+      expect(configResult.getRuleEntry('vue', DEPRECATED_RULE_NAME)).toMatchInlineSnapshot('2');
+      expect(configResult.getRuleEntry('vue', RESTRICTED_RULE_NAME)).toMatchInlineSnapshot(
+        '[2, "content", "shadow", "command", "element"]',
+      );
+    });
+
+    it('reports every tag disallowed by default exactly once', async () => {
+      const messages = await lintForDisallowedTags(FIXTURES.allTagsDisallowedByDefault);
+
+      expect(
+        messages.map(({message}) => /(?:<|forbidden element )([a-z]+)/.exec(message)?.[1]).sort(),
+      ).toStrictEqual(Object.keys(noRestrictedHtmlElementsDefault).sort());
+    });
+
+    it('does not report components and svg elements named like deprecated tags', async () => {
+      await expect(
+        lintForDisallowedTags(FIXTURES.componentsAndSvgElementsNamedLikeDeprecatedTags),
+      ).resolves.toStrictEqual([]);
     });
 
     it('adds tags to or removes them from the disallowed list when set', async () => {
       const configResult = await computeEslintConfig({
-        vue: {disallowedHtmlTags: {pre: true, center: true, marquee: false}},
+        vue: {disallowedHtmlTags: {pre: true, center: true, marquee: false, shadow: false}},
       });
 
-      const ruleOptions = configResult.getRuleEntryOptions(
-        'vue',
-        'vue/no-restricted-html-elements',
+      expect(configResult.getRuleEntry('vue', DEPRECATED_RULE_NAME)).toMatchInlineSnapshot(
+        '[2, {"ignores": ["marquee", "shadow"]}]',
       );
-
-      expect(ruleOptions).toIncludeAllMembers(['pre', 'center', 'big']);
-      expect(ruleOptions).not.toIncludeAnyMembers(['marquee']);
+      expect(configResult.getRuleEntry('vue', RESTRICTED_RULE_NAME)).toMatchInlineSnapshot(
+        '[2, "content", "command", "element", "pre"]',
+      );
     });
   });
 

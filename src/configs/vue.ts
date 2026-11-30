@@ -482,7 +482,7 @@ export interface VueEslintConfigOptions<
   enforceApiStyle?: 'setup' | 'options';
 
   /**
-   * Enforce either runtime or type-based `defineProps` declarations.
+   * Enforce either runtime or type-based `defineProps` and `defineModel` declarations.
    *
    * Affected rule:
    * - [`vue/define-props-declaration`](https://eslint.vuejs.org/rules/define-props-declaration.html)
@@ -544,6 +544,8 @@ export interface VueEslintConfigOptions<
    * Using the object syntax, you can re-allow any of them, or disallow other tags.
    *
    * Affected rules:
+   * - [`vue/no-deprecated-html-elements`](https://eslint.vuejs.org/rules/no-deprecated-html-elements.html)
+   *   (`vue` config)
    * - [`vue/no-restricted-html-elements`](https://eslint.vuejs.org/rules/no-restricted-html-elements.html)
    *   (`vue` config)
    * - [`svelte/no-restricted-html-elements`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-restricted-html-elements)
@@ -583,6 +585,14 @@ export interface VueEslintConfigOptions<
 }
 
 const DEFAULT_VUE_FILES: readonly string[] = [GLOB_VUE];
+
+// `vue/no-deprecated-html-elements` covers all the other tags disallowed by default
+const HTML_TAGS_NOT_COVERED_BY_DEPRECATED_RULE: ReadonlySet<string> = new Set([
+  'command',
+  'content',
+  'element',
+  'shadow',
+] satisfies (keyof typeof noRestrictedHtmlElementsDefault)[]);
 
 const VUE_KNOWN_COMPONENT_NAME_PATTERNS = ['^router-link$', '^router-view$'] as const;
 const NUXT_KNOWN_COMPONENT_NAME_PATTERNS = ['^(?:lazy-)?(?:nuxt-|(?:client|dev)-only$)'] as const;
@@ -770,6 +780,12 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     nuxtAutoImports?.directiveNames,
     optionsResolved.knownDirectiveNames,
   );
+
+  const disallowedHtmlTags: Partial<Record<string, boolean>> = {
+    ...noRestrictedHtmlElementsDefault,
+    ...optionsResolved.disallowedHtmlTags,
+  };
+  const allowedHtmlTags = Object.keys(disallowedHtmlTags).filter((tag) => !disallowedHtmlTags[tag]);
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'vue');
 
@@ -1010,6 +1026,11 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     .addRule('no-content-outside-block', ERROR) /** @since 10.12.0 */
     .addRule('no-define-model-default', ERROR) /** @since 10.12.0 */
     .addRule('no-deprecated-delete-set', vue3Severity(ERROR)) /** @since 9.29.0 */ // 3️⃣
+    .addRule(
+      'no-deprecated-html-elements',
+      ERROR,
+      allowedHtmlTags.length > 0 ? [{ignores: allowedHtmlTags}] : [],
+    ) /** @since 10.13.0 */
     .addRule('no-deprecated-model-definition', vue3Severity(ERROR)) /** @since 9.16.0 */ // 3️⃣
     .addRule('no-duplicate-attr-inheritance', ERROR) /** @since 7.0.0 */
     .addRule('no-empty-component-block', ERROR) /** @since 7.0.0 */
@@ -1029,10 +1050,11 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     .addRule(
       'no-restricted-html-elements',
       ERROR,
-      getKeysOfTruthyValues({
-        ...noRestrictedHtmlElementsDefault,
-        ...optionsResolved.disallowedHtmlTags,
-      }),
+      getKeysOfTruthyValues(disallowedHtmlTags).filter(
+        (tag) =>
+          !(tag in noRestrictedHtmlElementsDefault) ||
+          HTML_TAGS_NOT_COVERED_BY_DEPRECATED_RULE.has(tag),
+      ),
     ) /** @since 8.6.0 */
     .addRule('no-restricted-props', OFF) /** @since 7.3.0 */
     .addRule('no-restricted-static-attribute', OFF) /** @since 7.0.0 */
@@ -1099,9 +1121,7 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     .addRule('v-for-delimiter-style', ERROR, ['in' /* default */]) /** @since 7.0.0 */
     // This rule is not required in Vue 3, as the key is automatically assigned to the elements
     .addRule('v-if-else-key', vue2Severity(ERROR))
-    // TODO change to `[inline, inline-function]` once this is landed:
-    // https://github.com/vuejs/eslint-plugin-vue/issues/2460
-    .addRule('v-on-handler-style', ERROR, ['inline']) /** @since 9.7.0 */
+    .addRule('v-on-handler-style', ERROR, [['inline', 'inline-function']]) /** @since 9.7.0 */
     .addRule('valid-define-options', isMin3_3 ? ERROR : OFF) /** @since 9.13.0 */ // 3️⃣
     .markCategory('Extension Rules')
     .addRule('array-bracket-newline', OFF) /** @since 7.1.0 */

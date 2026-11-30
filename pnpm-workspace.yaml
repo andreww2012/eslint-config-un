@@ -14,85 +14,7 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeExclude: # []
-  - eslint-plugin-jsdoc@65.6.0
-  - '@effect/platform-node-shared@4.1.7'
-  - '@effect/platform-node@4.1.7'
-  - effect@4.1.7
-  - eslint-plugin-jest@29.17.2
-  - '@nx/devkit@24.1.0'
-  - '@nx/eslint-plugin@24.1.0'
-  - '@nx/js@24.1.0'
-  - '@nx/nx-darwin-arm64@24.1.0'
-  - '@nx/nx-darwin-x64@24.1.0'
-  - '@nx/nx-freebsd-x64@24.1.0'
-  - '@nx/nx-linux-arm-gnueabihf@24.1.0'
-  - '@nx/nx-linux-arm64-gnu@24.1.0'
-  - '@nx/nx-linux-arm64-musl@24.1.0'
-  - '@nx/nx-linux-x64-gnu@24.1.0'
-  - '@nx/nx-linux-x64-musl@24.1.0'
-  - '@nx/nx-win32-arm64-msvc@24.1.0'
-  - '@nx/nx-win32-x64-msvc@24.1.0'
-  - '@nx/workspace@24.1.0'
-  - nx@24.1.0
-  - eslint-plugin-yml@3.10.1
-  - jsonc-eslint-parser@3.3.2
-  - eslint-plugin-node-dependencies@2.4.0
-  - '@cspell/cspell-bundled-dicts@10.6.0'
-  - '@cspell/cspell-performance-monitor@10.6.0'
-  - '@cspell/cspell-pipe@10.6.0'
-  - '@cspell/cspell-resolver@10.6.0'
-  - '@cspell/cspell-service-bus@10.6.0'
-  - '@cspell/cspell-types@10.6.0'
-  - '@cspell/dynamic-import@10.6.0'
-  - '@cspell/eslint-plugin@10.6.0'
-  - '@cspell/filetypes@10.6.0'
-  - '@cspell/rpc@10.6.0'
-  - '@cspell/url@10.6.0'
-  - cspell-config-lib@10.6.0
-  - cspell-dictionary@10.6.0
-  - cspell-glob@10.6.0
-  - cspell-grammar@10.6.0
-  - cspell-io@10.6.0
-  - cspell-lib@10.6.0
-  - cspell-trie-lib@10.6.0
-  - '@cspell/cspell-json-reporter@10.6.0'
-  - '@cspell/cspell-worker@10.6.0'
-  - cspell-gitignore@10.6.0
-  - cspell@10.6.0
-  - '@unhead/eslint-plugin@3.5.4'
-  - unhead@3.5.4
-  - '@eslint-react/ast@5.30.7'
-  - '@eslint-react/core@5.30.7'
-  - '@eslint-react/eslint-plugin@5.30.7'
-  - '@eslint-react/eslint@5.30.7'
-  - '@eslint-react/jsx@5.30.7'
-  - '@eslint-react/shared@5.30.7'
-  - '@eslint-react/var@5.30.7'
-  - eslint-plugin-react-debug@5.30.7
-  - eslint-plugin-react-dom@5.30.7
-  - eslint-plugin-react-jsx@5.30.7
-  - eslint-plugin-react-naming-convention@5.30.7
-  - eslint-plugin-react-rsc@5.30.7
-  - eslint-plugin-react-web-api@5.30.7
-  - eslint-plugin-react-x@5.30.7
-  - svelte-eslint-parser@1.13.0
-  - '@tsrx/core@0.12.0'
-  - '@tsrx/eslint-parser@0.7.17'
-  - '@tsrx/eslint-plugin@0.7.17'
-  - eslint-plugin-toml@1.5.1
-  - '@commitlint/cli@21.3.0'
-  - '@commitlint/config-conventional@21.3.0'
-  - '@commitlint/config-validator@21.3.0'
-  - '@commitlint/ensure@21.3.0'
-  - '@commitlint/format@21.3.0'
-  - '@commitlint/is-ignored@21.3.0'
-  - '@commitlint/lint@21.3.0'
-  - '@commitlint/load@21.3.0'
-  - '@commitlint/parse@21.3.0'
-  - '@commitlint/read@21.3.0'
-  - '@commitlint/resolve-extends@21.3.0'
-  - '@commitlint/rules@21.3.0'
-  - '@commitlint/types@21.3.0'
+  - eslint-plugin-vue@10.13.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
@@ -166,8 +88,6 @@ peerDependencyRules:
 
     eslint-plugin-markdown-links@^0.9>@eslint/markdown: ^9
     eslint-plugin-markdown-preferences@^0.43>@eslint/markdown: ^9
-
-    eslint-plugin-vue@^10>@stylistic/eslint-plugin: ^6
 
 packageExtensions:
   # We only inline their property lists, and an installed `stylelint` would turn off our `css` config

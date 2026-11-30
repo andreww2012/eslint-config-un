@@ -93,7 +93,7 @@ export default definePluginMetadata('vue', {
     'no-restricted-html-elements': {
       disableInCodeBlocks: [
         false,
-        'our config uses it to flag obsolete elements like `<marquee>` and `<center>`',
+        'our config uses it to flag non-standard elements like `<content>` and `<shadow>`',
       ],
     },
     'no-restricted-props': {disableInCodeBlocks: 'tooStrict'},
