@@ -83,6 +83,7 @@ describe('rules', async () => {
 
   it('correctly sets severities by default', () => {
     expect(configResult.getRuleSeverities('package-json')).toMatchObject({
+      'package-json/no-nonportable-scripts': 2,
       'package-json/no-redundant-files': 2,
       'package-json/require-author': 0,
     });

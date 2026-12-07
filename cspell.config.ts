@@ -85,6 +85,7 @@ export default cspellConfig({
       'renamer',
       'nonconstructor',
       'nonoctal',
+      'nonportable',
       'thenables',
       'callees',
       'pseudorandomness',
