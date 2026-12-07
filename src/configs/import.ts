@@ -394,7 +394,8 @@ export default defineUnConfig<ImportEslintConfigOptions>(
     .addRule('no-relative-parent-imports', OFF) /** @since 2.13.0 */
     .addRule('no-rename-default', OFF) /** @since 4.1.0 */ // ✖️
     .addRule('no-restricted-paths', OFF) /** @since 1.10.0 */
-    .addRule('no-self-import', ERROR) /** @since 2.9.0 */
+    .addRule('no-self-import', ERROR) /** @since 2.9.0 */ // 🟡
+    .addRule('no-self-package-import', OFF) /** @since 4.19.0 */ // ✖️
     .addRule('no-unassigned-import', OFF) /** @since 2.0.0 */
     .addRule('no-unresolved', ERROR, [
       {

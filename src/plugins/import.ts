@@ -58,6 +58,7 @@ export default definePluginMetadata('import', {
     'no-relative-parent-imports': {disableInCodeBlocks: 'imports'},
     'no-rename-default': {disableInCodeBlocks: 'imports'},
     'no-restricted-paths': {disableInCodeBlocks: 'imports'},
+    'no-self-package-import': {disableInCodeBlocks: 'imports'},
     'no-unassigned-import': {disableInCodeBlocks: 'imports'},
     'no-unresolved': {
       disableInCodeBlocks: 'imports',
