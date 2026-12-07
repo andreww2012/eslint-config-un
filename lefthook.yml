@@ -60,8 +60,9 @@ pre-commit:
     changeset-template:
       glob: '.changeset/*.md'
       # Searches the staged content, which may differ from the files on disk. Only the template
-      # starts a line with a colon
-      run: '! git grep --cached -n -e SAMPLE-RULE-NAME -e ___REPLACE_ME___ -e "^:" -- {staged_files}'
+      # starts a line with a colon. Lefthook runs commands in a terminal, where Git would open a
+      # pager that waits for a key press
+      run: '! git --no-pager grep --cached -n -e SAMPLE-RULE-NAME -e ___REPLACE_ME___ -e "^:" -- {staged_files}'
       fail_text: >-
         Fill in or remove the changeset template leftovers
 
