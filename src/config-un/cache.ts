@@ -119,8 +119,13 @@ const MAX_CACHE_VALID_MS = 3_600_000 satisfies Ms<'1h'>;
 const isCacheFresh = (cacheMetadata: CacheMetadata): boolean =>
   Date.now() < new Date(cacheMetadata.date).getTime() + MAX_CACHE_VALID_MS;
 
+/**
+ * Returns the cache directory of the project for this package, creating it if needed
+ */
+export const getCacheDirectory = () => packageUtils.cache('eslint-config-un', {create: true});
+
 const resolveCacheFilePath = (context: UnConfigContext): string | undefined => {
-  const cachePath = packageUtils.cache('eslint-config-un', {create: true});
+  const cachePath = getCacheDirectory();
   if (!cachePath) {
     context.logger.warn('Could not determine the cache path');
     return cachePath;

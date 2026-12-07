@@ -34,7 +34,10 @@ export default definePluginMetadata('stylistic', {
     'function-paren-newline': {prettierIncompatible: true},
     'generator-star-spacing': {prettierIncompatible: true},
     'implicit-arrow-linebreak': {prettierIncompatible: true},
-    indent: {prettierIncompatible: true},
+    indent: {
+      prettierIncompatible: true,
+      disableInOxlint: ['componentFiles', 'reports the indentation of the whole script part'],
+    },
     'indent-binary-ops': {prettierIncompatible: true},
     'jsx-child-element-spacing': {prettierIncompatible: true},
     'jsx-closing-bracket-location': {prettierIncompatible: true},

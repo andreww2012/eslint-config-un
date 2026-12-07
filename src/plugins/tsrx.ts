@@ -8,7 +8,10 @@ export default definePluginMetadata('tsrx', {
     'jsx-curly-brace-presence': {stylistic: true},
     'no-await-in-loop': {disableInCodeBlocks: 'performance'},
     'no-unreachable': {disableInCodeBlocks: 'alternatives'},
-    'no-unused-vars': {disableInCodeBlocks: 'unused'},
+    'no-unused-vars': {
+      disableInCodeBlocks: 'unused',
+      disableInOxlint: ['componentFiles', 'does not see the variables the template uses'],
+    },
     'no-useless-assignment': {disableInCodeBlocks: 'unused'},
   },
 });

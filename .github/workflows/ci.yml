@@ -79,6 +79,15 @@ jobs:
       - uses: $/.github/actions/prepare
       - run: pnpm eslint
 
+  oxlint:
+    name: oxlint
+    needs: install
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/prepare
+      - run: pnpm oxlint
+
   type-info:
     name: Type information rules
     needs: install
@@ -87,6 +96,15 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: $/.github/actions/prepare
       - run: pnpm check:type-info
+
+  oxlint-rules:
+    name: oxlint rules
+    needs: install
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/prepare
+      - run: pnpm check:oxlint-rules
 
   release-notes:
     name: Release notes size
@@ -247,6 +265,7 @@ jobs:
       - formatting
       - typecheck
       - eslint
+      - oxlint
       - release-notes
       - check-links
       - test

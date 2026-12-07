@@ -1,4 +1,7 @@
-import {definePluginMetadata} from './shared';
+import {REPORTS_MORE_WITHOUT_TYPE_INFO, definePluginMetadata} from './shared';
+
+const NEVER_REPORTS_WITH_NULL_ACCESSIBILITY =
+  'never reports, as it only takes `undefined` for a missing accessibility modifier, which is `null` in the AST of oxlint';
 
 export default definePluginMetadata('unicorn', {
   configs: ['unicorn'],
@@ -58,7 +61,11 @@ export default definePluginMetadata('unicorn', {
     'consistent-template-literal-escape': {stylistic: true},
     'consistent-tuple-labels': {stylistic: true},
     'default-export-style': {stylistic: true},
-    'dom-node-dataset': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
+    'dom-node-dataset': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      stylistic: true,
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'empty-brace-spaces': {stylistic: true, prettierIncompatible: true},
     'escape-case': {stylistic: true},
     'expiring-todo-comments': {disableInCodeBlocks: 'imports'},
@@ -117,7 +124,13 @@ export default definePluginMetadata('unicorn', {
     'no-barrel-files': {disableInCodeBlocks: 'imports'},
     'no-boolean-sort-comparator': {requiresTypeInfo: ['optional', 'indirect']},
     'no-canvas-to-image': {disableInCodeBlocks: 'performance'},
-    'no-chained-comparison': {requiresTypeInfo: ['optional', 'indirect']},
+    'no-chained-comparison': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      disableInOxlint: [
+        'typedFiles',
+        'without type information, it also reports comparing a comparison with a boolean variable',
+      ],
+    },
     'no-collection-bracket-access': {requiresTypeInfo: ['optional', 'indirect']},
     'no-computed-property-existence-check': {requiresTypeInfo: ['optional', 'indirect']},
     'no-confusing-array-splice': {requiresTypeInfo: ['optional', 'indirect']},
@@ -136,6 +149,7 @@ export default definePluginMetadata('unicorn', {
     },
     'no-empty-file': {
       disableInCivetCompiledCode: [true, 'TypeScript syntax compiled to JavaScript'],
+      disableInOxlint: ['componentFiles', 'reports a component whose script part is empty'],
     },
     'no-for-each': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'no-for-loop': {requiresTypeInfo: 'optional', stylistic: true},
@@ -163,7 +177,10 @@ export default definePluginMetadata('unicorn', {
     'no-lonely-if': {stylistic: true},
     'no-loop-iterable-mutation': {requiresTypeInfo: ['optional', 'indirect']},
     'no-magic-array-flat-depth': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
-    'no-mismatched-map-key': {requiresTypeInfo: ['optional', 'indirect']},
+    'no-mismatched-map-key': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'no-missing-local-resource': {disableInCodeBlocks: 'imports'},
     'no-named-default': {stylistic: true},
     'no-negated-array-predicate': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
@@ -198,7 +215,10 @@ export default definePluginMetadata('unicorn', {
     'no-selector-as-dom-name': {
       stylistic: [false, 'the fix changes which class is set or which element is found'],
     },
-    'no-static-only-class': {disableInCodeBlocks: 'tooStrict'},
+    'no-static-only-class': {
+      disableInCodeBlocks: 'tooStrict',
+      disableInOxlint: [true, NEVER_REPORTS_WITH_NULL_ACCESSIBILITY],
+    },
     'no-subtraction-comparison': {
       requiresTypeInfo: [
         false,
@@ -264,10 +284,14 @@ export default definePluginMetadata('unicorn', {
     'no-unsafe-buffer-conversion': {requiresTypeInfo: 'optional'},
     'no-unsafe-json-serialization': {requiresTypeInfo: ['optional', 'indirect']},
     'no-unsafe-promise-all-settled-values': {requiresTypeInfo: 'optional'},
-    'no-unsafe-property-key': {requiresTypeInfo: 'optional'},
+    'no-unsafe-property-key': {
+      requiresTypeInfo: 'optional',
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'no-unsafe-string-replacement': {
       requiresTypeInfo: ['optional', 'indirect'],
       disableInCodeBlocks: 'tooStrict',
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
     },
     'no-unused-array-method-return': {disableInCodeBlocks: 'unused'},
     'no-unused-builtin-method-return': {
@@ -353,6 +377,10 @@ export default definePluginMetadata('unicorn', {
         'without type information, it also rewrites array-likes like `NodeList`, which have no `at()` method',
       ],
       disableInCivetCompiledCode: [true, 'negative indexes'],
+      disableInOxlint: [
+        'typedFiles',
+        'without type information, it also reports array-likes like `NodeList`',
+      ],
     },
     'prefer-await': {requiresTypeInfo: 'optional'},
     'prefer-bigint-literals': {stylistic: true},
@@ -382,6 +410,10 @@ export default definePluginMetadata('unicorn', {
         false,
         'a default parameter only applies to undefined, while the reassignment it replaces also catches other falsy values, and the arity changes',
       ],
+      disableInOxlint: [
+        'typedFiles',
+        'without type information, it also reports the fallbacks for `null` and other falsy values, which a default value does not replace',
+      ],
     },
     'prefer-direct-iteration': {requiresTypeInfo: 'optional', stylistic: true},
     'prefer-dispose': {requiresTypeInfo: 'optional', disableInCodeBlocks: 'runtimeOnly'},
@@ -409,7 +441,14 @@ export default definePluginMetadata('unicorn', {
     'prefer-identifier-import-export-specifiers': {stylistic: true},
     'prefer-import-meta-properties': {stylistic: true},
     'prefer-includes': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
-    'prefer-includes-over-repeated-comparisons': {requiresTypeInfo: 'optional', stylistic: true},
+    'prefer-includes-over-repeated-comparisons': {
+      requiresTypeInfo: 'optional',
+      stylistic: true,
+      disableInOxlint: [
+        'typedFiles',
+        'without type information, it also reports the comparisons of a value of a union type, which `includes()` does not narrow',
+      ],
+    },
     'prefer-iterable-in-constructor': {stylistic: true},
     'prefer-iterator-concat': {
       requiresTypeInfo: ['optional', 'indirect'],
@@ -443,7 +482,11 @@ export default definePluginMetadata('unicorn', {
     'prefer-math-abs': {requiresTypeInfo: ['optional', 'indirect']},
     'prefer-math-min-max': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'prefer-math-trunc': {stylistic: [false, 'the bitwise forms it reports wrap above 2**31']},
-    'prefer-minimal-ternary': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
+    'prefer-minimal-ternary': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      stylistic: true,
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'prefer-modern-dom-apis': {requiresTypeInfo: 'optional', stylistic: true},
     'prefer-modern-math-apis': {
       stylistic: [
@@ -485,6 +528,7 @@ export default definePluginMetadata('unicorn', {
         true,
         'as per the rule description itself, it skips some patterns that could be used to access autofixed non-private fields',
       ],
+      disableInOxlint: [true, NEVER_REPORTS_WITH_NULL_ACCESSIBILITY],
     },
     'prefer-promise-static-methods': {
       stylistic: [
@@ -540,6 +584,10 @@ export default definePluginMetadata('unicorn', {
       requiresTypeInfo: 'optional',
       stylistic: true,
       disableInCivetCompiledCode: [true, 'interpolated `///` regexes'],
+      disableInOxlint: [
+        'typedFiles',
+        'without type information, it also reports the strings whose literal types are needed, which `String.raw` loses',
+      ],
     },
     'prefer-string-repeat': {stylistic: true},
     'prefer-string-replace-all': {
@@ -582,8 +630,13 @@ export default definePluginMetadata('unicorn', {
       requiresTypeInfo: ['optional', 'indirect'],
       stylistic: true,
       disableInCivetCompiledCode: [true, 'implicit returns'],
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
     },
-    'prefer-then-catch': {requiresTypeInfo: 'optional', disableInCodeBlocks: 'runtimeOnly'},
+    'prefer-then-catch': {
+      requiresTypeInfo: 'optional',
+      disableInCodeBlocks: 'runtimeOnly',
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'prefer-toggle-attribute': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'prefer-top-level-await': {
       requiresTypeInfo: ['optional', 'indirect'],

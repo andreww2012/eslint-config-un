@@ -8,6 +8,7 @@ export default definePluginMetadata('ts', {
     '@typescript-eslint',
     'more concise and convenient to use; `@` feels redundant',
   ],
+  oxlintNativePlugin: 'typescript',
   rules: {
     'adjacent-overload-signatures': {stylistic: true},
     'array-type': {stylistic: true},
@@ -22,6 +23,7 @@ export default definePluginMetadata('ts', {
     'consistent-type-imports': {
       stylistic: true,
       disableInCodeBlocks: [false, 'only reads how the snippet itself uses each import'],
+      disableInOxlint: ['componentFiles', 'does not see the imports the template uses as values'],
     },
     'dot-notation': {stylistic: true},
     'explicit-function-return-type': {disableInCodeBlocks: 'typeStrictness'},
@@ -85,7 +87,10 @@ export default definePluginMetadata('ts', {
     'no-unsafe-function-type': {disableInCodeBlocks: 'typeStrictness'},
     'no-unused-expressions': {disableInCodeBlocks: 'unused'},
     'no-unused-private-class-members': {disableInCodeBlocks: 'unused'},
-    'no-unused-vars': {disableInCodeBlocks: 'unused'},
+    'no-unused-vars': {
+      disableInCodeBlocks: 'unused',
+      disableInOxlint: ['componentFiles', 'does not see the variables the template uses'],
+    },
     'no-use-before-define': {disableInCodeBlocks: 'tooStrict'},
     'no-useless-constructor': {disableInCodeBlocks: 'tooStrict'},
     'no-useless-empty-export': {disableInCodeBlocks: 'imports'},
@@ -105,7 +110,13 @@ export default definePluginMetadata('ts', {
     'prefer-includes': {stylistic: true},
     'prefer-literal-enum-member': {disableInCodeBlocks: 'typeStrictness'},
     'prefer-nullish-coalescing': {stylistic: true},
-    'prefer-optional-chain': {stylistic: true},
+    'prefer-optional-chain': {
+      stylistic: true,
+      disableInOxlint: [
+        true,
+        "the rule oxlint runs in its place also reports comparisons and assignments an optional chain can't replace, and its fix removes them",
+      ],
+    },
     'prefer-readonly': {stylistic: true},
     'prefer-regexp-exec': {stylistic: true},
     'prefer-string-starts-ends-with': {stylistic: true},

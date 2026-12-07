@@ -64,26 +64,37 @@ export const getRuleUnSeverityAndOptionsFromEntry = <Options extends unknown[]>(
   ];
 };
 
-const getPluginPrefixByFullRuleName = <ExtraPlugins extends ExtraPluginsType>(
-  context: Pick<UnConfigContext<ExtraPlugins>, 'rootOptions'>,
+/**
+ * Returns the longest leading part of the rule name that is a plugin prefix by the given check,
+ * `''` if none is
+ */
+// Both a prefix and a rule name may contain slashes
+export const findPluginPrefixOfRuleName = <Prefix extends string>(
   ruleName: string,
-): PluginPrefix | keyof ExtraPlugins => {
-  const ruleNameSplitted = ruleName.split('/');
-  if (ruleNameSplitted.length === 1) {
-    return '';
-  }
-  for (let i = 0; i < ruleNameSplitted.length; i++) {
-    const possiblePrefix = ruleNameSplitted.slice(0, ruleNameSplitted.length - i - 1).join('/');
-    if (
-      possiblePrefix &&
-      (arrayIncludes(PLUGIN_PREFIXES_LIST, possiblePrefix) ||
-        (context.rootOptions.extraPlugins && possiblePrefix in context.rootOptions.extraPlugins))
-    ) {
-      return possiblePrefix;
+  isPluginPrefix: (candidate: string) => candidate is Prefix,
+): Prefix | '' => {
+  const segments = ruleName.split('/');
+  for (let length = segments.length - 1; length > 0; length--) {
+    const candidate = segments.slice(0, length).join('/');
+    if (isPluginPrefix(candidate)) {
+      return candidate;
     }
   }
   return '';
 };
+
+const getPluginPrefixByFullRuleName = <ExtraPlugins extends ExtraPluginsType>(
+  context: Pick<UnConfigContext<ExtraPlugins>, 'rootOptions'>,
+  ruleName: string,
+) =>
+  findPluginPrefixOfRuleName(
+    ruleName,
+    (candidate): candidate is PluginPrefix | Extract<keyof ExtraPlugins, string> =>
+      candidate.length > 0 &&
+      (arrayIncludes(PLUGIN_PREFIXES_LIST, candidate) ||
+        (context.rootOptions.extraPlugins != null &&
+          candidate in context.rootOptions.extraPlugins)),
+  );
 
 export const resolvePluginPrefix = (
   context: Pick<UnConfigContext, 'rootOptions'>,
@@ -149,7 +160,7 @@ export const isUnFlatConfigEntry = (flatConfigEntry: EslintFlatConfigEntry) =>
 export const mapPluginRules = (
   rules: EslintPluginRules,
   ruleNamesToMap: readonly string[],
-  mapRule: (rule: EslintPluginRule) => EslintPluginRule,
+  mapRule: (rule: EslintPluginRule, ruleName: string) => EslintPluginRule,
 ): EslintPluginRules => {
   const descriptors: PropertyDescriptorMap = Object.getOwnPropertyDescriptors(rules);
   ruleNamesToMap.forEach((ruleName) => {
@@ -163,7 +174,7 @@ export const mapPluginRules = (
           if (!mappedRule) {
             const rule = rules[ruleName];
             /* v8 ignore next The getter returns a rule */
-            mappedRule = rule && mapRule(rule);
+            mappedRule = rule && mapRule(rule, ruleName);
           }
           return mappedRule;
         },
@@ -173,7 +184,7 @@ export const mapPluginRules = (
     const rule = rules[ruleName];
     /* v8 ignore else Only the names of existing rules are passed */
     if (descriptor && rule) {
-      descriptor.value = mapRule(rule);
+      descriptor.value = mapRule(rule, ruleName);
     }
   });
   return Object.defineProperties({}, descriptors);

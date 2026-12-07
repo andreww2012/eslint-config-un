@@ -53,7 +53,10 @@ export default definePluginMetadata('', {
     'grouped-accessor-pairs': {stylistic: true},
     'handle-callback-err': {disableInCodeBlocks: 'unused'},
     'implicit-arrow-linebreak': {prettierIncompatible: true},
-    indent: {prettierIncompatible: true},
+    indent: {
+      prettierIncompatible: true,
+      disableInOxlint: ['componentFiles', 'reports the indentation of the whole script part'],
+    },
     'indent-legacy': {prettierIncompatible: true},
     'jsx-quotes': {prettierIncompatible: true},
     'key-spacing': {prettierIncompatible: true},
@@ -155,8 +158,17 @@ export default definePluginMetadata('', {
     'no-tabs': {prettierIncompatible: true},
     'no-ternary': {stylistic: true},
     'no-trailing-spaces': {prettierIncompatible: true},
-    'no-unassigned-vars': {disableInCodeBlocks: 'tooStrict'},
-    'no-undef': {disableInCodeBlocks: 'processorDefault'},
+    'no-unassigned-vars': {
+      disableInCodeBlocks: 'tooStrict',
+      disableInOxlint: ['componentFiles', 'does not see the assignments in the template'],
+    },
+    'no-undef': {
+      disableInCodeBlocks: 'processorDefault',
+      disableInOxlint: [
+        'frameworkFiles',
+        'does not see the compiler macros and the stores the framework parsers define',
+      ],
+    },
     'no-undef-init': {
       stylistic: true,
       disableInCivetCompiledCode: [true, '`let x?` declarations and `for first` reductions'],
@@ -168,9 +180,15 @@ export default definePluginMetadata('', {
     'no-unused-expressions': {disableInCodeBlocks: 'processorDefault'},
     'no-unused-labels': {disableInCodeBlocks: 'unused'},
     'no-unused-private-class-members': {disableInCodeBlocks: 'unused'},
-    'no-unused-vars': {disableInCodeBlocks: 'processorDefault'},
+    'no-unused-vars': {
+      disableInCodeBlocks: 'processorDefault',
+      disableInOxlint: ['componentFiles', 'does not see the variables the template uses'],
+    },
     'no-use-before-define': {disableInCodeBlocks: 'tooStrict'},
-    'no-useless-assignment': {disableInCodeBlocks: 'unused'},
+    'no-useless-assignment': {
+      disableInCodeBlocks: 'unused',
+      disableInOxlint: ['componentFiles', 'does not see the values the template uses'],
+    },
     'no-useless-concat': {stylistic: true},
     'no-useless-constructor': {disableInCodeBlocks: 'tooStrict'},
     'no-useless-rename': {

@@ -757,7 +757,10 @@ export interface EslintConfigUnOptions<
    *
    * Consequently, in `asIs`/`disabled` modes they have an effect only if the `ts` config is enabled
    * (and in `disabled` mode that combination is contradictory, since it both turns off throwing
-   * rules and configures type information)
+   * rules and configures type information).
+   *
+   * In the config `oxlintConfig` generates, `mode` and `ignores` apply to the type-aware rules of
+   * oxlint the same way, while `allowDefaultProject` and `parserOptions` have no effect
    * @default 'splitOnly'
    * @default 'standalone' // if the `ts` config is disabled and `typescript` is installed
    */

@@ -14,6 +14,7 @@ import {
   RULES_STYLISTIC,
   RULES_TO_DISABLE_IN_CIVET_COMPILED_CODE,
   RULES_TO_DISABLE_IN_CODE_BLOCKS,
+  RULES_TO_DISABLE_IN_OXLINT,
   RULES_TO_DISABLE_IN_TEST_FILES,
   RULES_WITH_AUTOFIX_DISABLED,
   RULES_WITH_BUILTIN_REPLACEMENT,
@@ -30,6 +31,7 @@ const generatedRuleTraits = {
   disableInCodeBlocks: RULES_TO_DISABLE_IN_CODE_BLOCKS,
   disableInCivetCompiledCode: RULES_TO_DISABLE_IN_CIVET_COMPILED_CODE,
   disableInTestFiles: RULES_TO_DISABLE_IN_TEST_FILES,
+  disableInOxlint: RULES_TO_DISABLE_IN_OXLINT,
   cliFiles: RULES_ADJUSTED_FOR_CLI_FILES,
 } satisfies Record<RuleTrait, unknown>;
 
@@ -122,6 +124,7 @@ const TRAIT_TABLES_ACCESS: Readonly<{
   disableInCodeBlocks: ruleListAccess,
   disableInCivetCompiledCode: ruleListAccess,
   disableInTestFiles: ruleListAccess,
+  disableInOxlint: createRulesPerPluginAccess(),
   cliFiles: createRulesPerPluginAccess(),
 };
 
@@ -205,6 +208,7 @@ const withOverriddenTraits = (
     overrides.disableInCivetCompiledCode,
   ),
   disableInTestFiles: overrideTrait(traits.disableInTestFiles, overrides.disableInTestFiles),
+  disableInOxlint: overrideTrait(traits.disableInOxlint, overrides.disableInOxlint),
   cliFiles: overrideTrait(traits.cliFiles, overrides.cliFiles),
 });
 

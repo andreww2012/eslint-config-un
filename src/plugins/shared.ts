@@ -11,6 +11,14 @@ import {allUnionMembers} from '../utils';
 export type MaybeWithReason<Value> = Value | readonly [value: Value | false, reason: string];
 
 /**
+ * The value of the `disableInOxlint` trait for the rules that report more without type information
+ */
+export const REPORTS_MORE_WITHOUT_TYPE_INFO = [
+  'typedFiles',
+  'without type information, it also reports the cases the types of the values rule out',
+] as const;
+
+/**
  * Why a rule is meaningless or misleading in an isolated snippet.
  *
  * - `processorDefault` means the rule is already disabled by the default markdown processor config.
@@ -97,6 +105,21 @@ export interface RuleTraits {
   disableInTestFiles?: MaybeWithReason<true>;
 
   /**
+   * The rule is turned off in the config generated for oxlint, as it does not work there.
+   * For a rule oxlint runs as its own rule, that one is left out.
+   * `'componentFiles'` turns it off only in Vue, Svelte and Astro files, where oxlint gives the
+   * rules the script parts without the parsers of these frameworks.
+   * `'frameworkFiles'` also turns it off in the other files these parsers parse, like
+   * `*.svelte.ts`.
+   * `'typedFiles'` turns it off only in the files ESLint lints with type information, where the
+   * rule reports what type information rules out
+   */
+  // Not written for the rules throwing without type information, unless oxlint runs them as its own
+  // rules: the others are left out of its config anyway.
+  // CI fails for a rule with it that oxlint lints as ESLint does, as the rule works there now
+  disableInOxlint?: MaybeWithReason<true | 'componentFiles' | 'frameworkFiles' | 'typedFiles'>;
+
+  /**
    * The severity the `cli` Config sets for the rule in the files meant to be run as executables
    */
   cliFiles?: MaybeWithReason<'off' | 'error'>;
@@ -128,6 +151,7 @@ export const RULE_TRAITS_ORDERED = allUnionMembers<keyof RuleTraits, {readonly: 
   'disableInCodeBlocks',
   'disableInCivetCompiledCode',
   'disableInTestFiles',
+  'disableInOxlint',
   'cliFiles',
 ]);
 
@@ -176,6 +200,21 @@ export interface BuiltinRuleReplacement {
 export type RulesPerPlugin<Value> = Readonly<
   Partial<Record<string, Readonly<Partial<Record<string, Value>>>>>
 >;
+
+/**
+ * The rules of a plugin that run in oxlint as the type-aware rules of one of its own plugins
+ */
+export interface OxlintNativeTypeAwareRules<PluginName extends string = string> {
+  /**
+   * The name of the plugin of oxlint
+   */
+  plugin: PluginName;
+
+  /**
+   * Whether `oxlint --fix` applies the fixes of each rule
+   */
+  rules: Partial<Record<string, {isFixable: boolean}>>;
+}
 
 /**
  * The generated shape the type-information split reads
@@ -228,6 +267,13 @@ export interface PluginMetadata<Prefix extends PluginPrefix = PluginPrefix> {
   prettierLanguage?: string;
 
   /**
+   * The plugin of oxlint that has its own versions of the rules of this plugin, by the name oxlint
+   * gives it.
+   * In oxlint, the rules requiring type information run as these versions
+   */
+  oxlintNativePlugin?: string;
+
+  /**
    * Every rule of the plugin is stylistic, so none of them is listed individually
    */
   allRulesStylistic?: true;
@@ -277,6 +323,7 @@ export const PLUGIN_METADATA_KEY_ORDER = allUnionMembers<
   'gitTag',
   'suggestedPrefix',
   'prettierLanguage',
+  'oxlintNativePlugin',
   'allRulesStylistic',
   'directDependencyReason',
   'optionalPeerDependencyReason',

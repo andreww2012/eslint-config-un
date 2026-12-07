@@ -1,6 +1,6 @@
 import consola from 'consola';
 import ourPackageJson from '../package.json' with {type: 'json'};
-import {eslintConfigInternal} from '../src/config-un/config';
+import {eslintConfigInternal} from '../src/config-un/config-eslint';
 import {CONFIG_MANIFESTS, MISC_GROUP_CONFIGS} from '../src/configs/manifests.gen';
 import {
   arrayPartition,

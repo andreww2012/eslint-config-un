@@ -1,4 +1,4 @@
-import {eslintConfigInternal} from '../../src/config-un/config';
+import {eslintConfigInternal} from '../../src/config-un/config-eslint';
 import type {
   EslintConfigUnInternalOptions,
   EslintConfigUnOptions,

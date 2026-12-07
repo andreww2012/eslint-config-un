@@ -100,7 +100,11 @@ const resolvePackageJsonPathFrom = (packageName: string, issuerDirectory: string
   return packageJsonUrl ? url.fileURLToPath(packageJsonUrl) : null;
 };
 
-const resolvePackageJsonPath = (packageName: string) =>
+/**
+ * Returns the path of the `package.json` of the installed package, `null` if it is not installed
+ */
+// Resolved from our own code first, and from the project otherwise
+export const resolvePackageJsonPath = (packageName: string) =>
   // In stores shared between projects or in Yarn PnP workspaces, we only reach our own dependencies
   (pnpApi
     ? resolvePackageJsonPathWithPnp(packageName, import.meta.filename)

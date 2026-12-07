@@ -78,6 +78,7 @@ export default cspellConfig({
       'neondatabase', // `@neondatabase/serverless`
       'pglite', // `@electric-sql/pglite`
       'antebudimir', // `@antebudimir/eslint-plugin-vanilla-extract`
+      'tsgolint', // `oxlint-tsgolint`
     ],
     terms: [
       'arrayify',
@@ -102,6 +103,8 @@ export default cspellConfig({
       'networkidle',
       'noopener',
       'unitless',
+      'extglob',
+      'extglobs',
     ],
     misc: [
       'multicol',

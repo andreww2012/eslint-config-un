@@ -3,6 +3,12 @@ import type {EslintPlugin} from '../../src/eslint/eslint-types';
 import {castTsEslintTypedPlugin} from '../../src/loaders/plugins';
 import {interopDefault} from '../../src/utils';
 
+// Both take over the process when their prerequisites are missing, which kills the probe
+export const PLUGINS_BREAKING_THE_PROBE: ReadonlySet<string> = new Set([
+  'file-progress',
+  'import-integrity',
+]);
+
 export const generateAngularPluginsWithOldRules = async () => {
   const [
     angularEslintPlugin,

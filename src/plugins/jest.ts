@@ -67,7 +67,13 @@ export default definePluginMetadata('jest', {
     'prefer-to-have-been-called-times': {stylistic: true},
     'prefer-to-have-length': {stylistic: true},
     'prefer-todo': {disableInCodeBlocks: 'emptiness'},
-    'require-hook': {disableInCodeBlocks: 'tooStrict'},
+    'require-hook': {
+      disableInCodeBlocks: 'tooStrict',
+      disableInOxlint: [
+        'componentFiles',
+        'reports the calls at the top level of the script part, where the Svelte parser does not put them',
+      ],
+    },
     'require-to-throw-message': {disableInCodeBlocks: 'tooStrict'},
     'require-top-level-describe': {disableInCodeBlocks: 'tooStrict'},
     'valid-mock-module-path': {disableInCodeBlocks: 'imports'},

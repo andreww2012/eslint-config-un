@@ -9,6 +9,8 @@ description: Adding support for a new ESLint plugin for eslint-config-un
 
 CRITICAL: when you're uncertain when making a decision, it's always better to ask than make a questionable assumption.
 
+The scripts this guide tells you to run are `package.json` scripts.
+
 ## Guide
 
 ### Step 0: installation
@@ -49,7 +51,7 @@ If you installed new packages for that, make sure to add them to `src/loaders/{p
 
 For every new plugin, create `src/plugins/<plugin prefix>.ts` with `configs` and an empty `rules` object first, otherwise the next command fails.
 
-Then run `nr prep`.
+Then run the `prep` script.
 It generates two kinds of artifacts:
 
 - The plugin rules' types: its output gives you the exact rules that this plugin provides;
@@ -114,7 +116,7 @@ After every `addRule` statement, we annotate the rule with:
 
 - `@since` custom JSDoc tag.
   It signifies the first version of the plugin in which this rule appeared.
-  You can find this out by inspecting the results of `nr rules-finder <full plugin package name>` script output.
+  You can find this out from the output of the `rules-finder` script, which takes the full plugin package name.
 - Emojis like `🟢`, `🟡`, etc.
   They signify if the rule is included in one of the main rule presets, usually named "recommended", "strict", "stylistic", etc.
   You can find more information on presets in the plugin docs and/or by directly inspecting the plugin object, specifically `configs` property.
@@ -135,10 +137,15 @@ After every `addRule` statement, we annotate the rule with:
 Fill in `src/plugins/<plugin prefix>.ts`, which holds what we know about the plugin and each of its rules.
 Read `src/plugins/shared.ts` for the contract, and `src/plugins/unicorn.ts` (or any other plugin file) for a file exercising most of it.
 
-Run `nr type-info-rules --plugin <plugin prefix>` to find out which rules consume TypeScript type information, and fill in `requiresTypeInfo` from what it reports.
+Run the `type-info-rules` script with `--plugin <plugin prefix>` to find out which rules consume TypeScript type information, and fill in `requiresTypeInfo` from what it reports.
 Do not copy the report blindly.
 Open the plugin source and confirm every rule it names, because the script cannot prove every case.
 If you decide a reported rule does not count, write `requiresTypeInfo: [false, '<why>']` so that the next run stops reporting it.
+
+Run the `oxlint-rules` script to find the rules that fail or report differently in oxlint, and record the confirmed ones with `disableInOxlint`.
+It can't find the rules that report more without type information: record one with `'typedFiles'` when oxlint reports in our own code what ESLint does not.
+The `check:oxlint-rules` script fails for a recorded rule that lints the fixtures in oxlint as in ESLint: add code the rule goes wrong on to `FIXTURE_FILES_FOR_RULES_DISABLED_IN_OXLINT` in `scripts/src/oxlint/fixtures.ts`, or drop the trait if the rule works in oxlint now.
+If oxlint has its own versions of the rules of the plugin, set `oxlintNativePlugin` to the name of that oxlint plugin.
 
 Set `gitTag` from the tags the plugin's repo really has.
 You may list all of them with `git ls-remote --tags --refs <repo URL>`, because the GitHub tags API returns one page at a time, and in a monorepo its first page may hold only the tags of other packages.
@@ -150,7 +157,7 @@ Two judgment calls the contract cannot spell out:
 - `disableInCodeBlocks`: for rules that realistically fire on natural snippets and whose value doesn't carry over to them, since a snippet is never run, type-checked or maintained as part of a codebase.
   That is, they guard how code behaves when it runs (`runtimeOnly`), ask for strict or explicit types (`typeStrictness`), guard how a codebase is organized or a project's own conventions (`tooStrict`), depend on context a snippet lacks (imports, the file name, declarations elsewhere, the rest of a Markdown document: `fragment`), flag what examples do on purpose (placeholders, unused values, alternatives in one block), or only concern performance.
   Rules about how code reads (formatting, ordering, naming, readability limits like `complexity`) and rules catching a mistake visible in the snippet itself stay enabled.
-  Rules that throw without type information are disabled there automatically, because type information is not available there, so `nr prep` rejects an entry on them.
+  Rules that throw without type information are disabled there automatically, because type information is not available there, so the `prep` script rejects an entry on them.
 
 ### Step 5: Documentation
 
@@ -159,10 +166,10 @@ Do NOT add a config logo if it doesn't exist.
 
 ### Step 6: Testing
 
-Run `nr prep` first: it validates the manifest and will name the exact problem if there is one.
+Run the `prep` script first: it validates the manifest and will name the exact problem if there is one.
 
 Then ensure there are no TypeScript/ESLint/oxfmt/knip/... errors.
-Run `nr check`, or run the individual commands separately if one of them prevents the chain from completing: `nr ts`, `nr eslint <changed files>`, `nr format`, `nr knip`, `nr check:spelling`.
+Run the `check` script, or run the individual scripts separately if one of them prevents the chain from completing: `ts`, `eslint` (pass it the changed files), `format`, `knip`, `check:spelling`.
 IMPORTANT: ignore errors in files you haven't modified!
 
 Write tests for the new Config following [`eslint-config-un-config-tests`](../eslint-config-un-config-tests/SKILL.md) instructions.
@@ -170,7 +177,7 @@ Ensure the coverage of the new Config satisfies the numbers outlined in the afor
 IMPORTANT: code within `enableConfigTesterForPlugin` options should be skipped for coverage using `v8 ignore` comments; see `src/configs/svelte.ts` and `src/configs/react.ts` for examples.
 
 Adding a Config changes the resolved cascade order, so `test/config-gen/cascade-order.spec.ts` will fail.
-Confirm the new entries appear where you expect, then update the snapshot with `nr t run test/config-gen/cascade-order.spec.ts -u`.
+Confirm the new entries appear where you expect, then update the snapshot by running the `t` script with `run test/config-gen/cascade-order.spec.ts -u`.
 
 ### Step 7: Changelog
 

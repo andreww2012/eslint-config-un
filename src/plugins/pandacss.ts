@@ -11,6 +11,12 @@ export default definePluginMetadata('pandacss', {
   suggestedPrefix: ['@pandacss', 'more concise and convenient to use; `@` feels redundant'],
   rules: {
     'consistent-property-style': {stylistic: true},
+    'extraction-diagnostics': {
+      disableInOxlint: [
+        'componentFiles',
+        'parses the text it gets as a whole component, which is only the script part in oxlint',
+      ],
+    },
     'file-not-included': {
       disableInCodeBlocks: [
         'fragment',

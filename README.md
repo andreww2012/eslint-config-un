@@ -31,6 +31,7 @@ You can change any of that without rewriting the defaults by hand.
 - **Well documented**: every config and all of its options are documented with JSDoc, available right in your editor;
 - **Respects your `.gitignore`**: files listed in `.gitignore`, including nested ones, are excluded from linting by default;
 - **Works great with Prettier and oxfmt**: conflicting rules are automatically disabled if you use any of them;
+- **Supports [oxlint]**: the same options give an [oxlint config][Usage with oxlint] with the same rules;
 - **Rename plugin prefixes** if you want to; many of them are shortened by default;
 - **Bring your own plugins** and their rules will also be typed as much as possible.
 
@@ -50,12 +51,12 @@ You can change any of that without rewriting the defaults by hand.
 - **Rule options are not always convenient to write.**
   Configs come with [options of their own](#custom-options) which are often simpler and can cover several rules at once: one `jest` option sets up all the `jest/padding-around-*` rules.
 - **A rule whose autofix you don't trust has to be turned off entirely.**
-  ESLint has [no way to turn off the autofix of a single rule](https://github.com/eslint/rfcs/pull/125), so this config [does it for you](#disabling-rule-autofix), either for a rule as a whole or per file.
+  ESLint has [no way to turn off the autofix of a single rule](https://github.com/eslint/rfcs/pull/125), so this config [does it for you][Disabling rule autofix], either for a rule as a whole or per file.
   Autofixes that are known to be unsafe are [already disabled](#autofixdisabledgloballyfor) by default, and you can turn them back on.
 - **Limiting a rule to certain files means writing another config block.**
   Every [rule entry](#rule-entry-unruleentry-interface) accepts its own `files` and `ignores`.
 - **Rules requiring type information need a config and a parser of their own.**
-  Every such rule is [moved into a separate config](#typeinforules) for TypeScript files, with the parser set up.
+  Every such rule is [moved into a separate config][`typeInfoRules`] for TypeScript files, with the parser set up.
 
 ## Installation
 
@@ -94,6 +95,8 @@ export default eslintConfig({
 > We strongly recommend a TypeScript config file.
 > If you stay with JavaScript, add the [`@ts-check` directive](https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html#ts-check) at the start of the file instead.
 
+To run the same rules with oxlint, see [oxlint][Usage with oxlint].
+
 <!-- eslint-disable-next-line markdown-preferences/heading-casing -- Intentional -->
 ## Configs and Sub-configs
 
@@ -109,7 +112,7 @@ Passing an empty array to `files` disables the Config, but not its Sub-configs.
 A Sub-config is a Config located within another Config's options.
 If the parent Config is disabled by passing `false`, all its Sub-configs are disabled too.
 
-Once every flat config is built, eslint-config-un **loads only the plugins that are actually used**, unless the [`loadPluginsOnDemand`](#loadpluginsondemand) option is set to `false`.
+Once every flat config is built, eslint-config-un **loads only the plugins that are actually used**, unless the [`loadPluginsOnDemand`] option is set to `false`.
 
 ### Config (`UnConfig`) interface
 
@@ -758,7 +761,7 @@ The copy is named `disable-autofix/<rule name>` and replaces the `<rule name>` e
 ### TypeScript
 
 Rules [requiring type information](https://typescript-eslint.io/rules/?=typeInformation) are *enabled* by default, and typed linting [is not free](https://typescript-eslint.io/getting-started/typed-linting/#performance), so decide for yourself whether to keep them.
-Such rules come not only from `typescript-eslint` but from many other plugins too, and they are all controlled by one root option, [`typeInfoRules`](#typeinforules).
+Such rules come not only from `typescript-eslint` but from many other plugins too, and they are all controlled by one root option, [`typeInfoRules`].
 Set it to `disabled` to opt out of typed linting, or use its `ignores`/`allowDefaultProject` for TypeScript files that are not part of any `tsconfig.json` and would otherwise make [the project service](https://typescript-eslint.io/packages/parser/#projectservice) throw.
 
 Things that are easy to miss:
@@ -1009,6 +1012,182 @@ noPrettierIncompatibleRules: {
 },
 ```
 
+## Usage with oxlint
+
+[oxlint] can run the rules of this config too.
+`oxlintConfig` takes the same options as `eslintConfig` and generates an oxlint config that applies the same rules, with the same severities and options, to the same files.
+oxlint runs most of them with the same ESLint plugins, not with its own rules.
+Only the rules requiring type information run as the own type-aware rules of oxlint.
+
+> [!WARNING]
+> This relies on the [JS plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins) of oxlint, which are in alpha and not covered by semver.
+
+### Setup
+
+Install [`oxlint`](https://npmx.dev/oxlint), which is an optional peer dependency, and add an `oxlint.config.ts`:
+
+```ts
+import {oxlintConfig} from 'eslint-config-un';
+
+export default oxlintConfig({
+  // ... the same options as for `eslintConfig` ...
+});
+```
+
+To lint with both tools, pass the same options to both functions.
+
+To run the rules requiring type information too, also install [`oxlint-tsgolint`](https://npmx.dev/oxlint-tsgolint), the type-aware linter oxlint runs them with.
+Without it, they are left out with a warning.
+
+Each time oxlint starts, the config is generated again.
+oxlint can only load a plugin from a file, so a small module for each plugin is written to `node_modules/.cache/eslint-config-un/oxlint-plugins`.
+These modules hand oxlint the plugins as eslint-config-un sets them up, with the [prefixes][plugin prefix renames], the [replacements][Replacing rule implementations] and the [disabled autofixes][Disabling rule autofix] applied.
+
+### What is left out
+
+oxlint can't run everything ESLint runs, so the following is left out of the generated config automatically:
+
+- **Files other than JavaScript and TypeScript.**
+  oxlint only lints `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts` and `.tsx` files, and the script parts of `.vue`, `.svelte` and `.astro` files.
+  So the Configs for JSON, YAML, TOML, Markdown, CSS, HTML, SQL and other languages have no effect, and neither has the code that processors extract, like the code blocks of Markdown files.
+- **The files ESLint does not lint.**
+  ESLint only lints the files a Config is on for, while oxlint lints every file it can parse.
+  So the TypeScript, JSX, Vue, Svelte and Astro files that no Config names are added to the `ignorePatterns`.
+- **The templates of components.**
+  oxlint gives the rules only the script parts of Vue, Svelte and Astro files, without the parsers of these frameworks.
+  The rules of the Configs for these frameworks run on the script parts too.
+  A rule that reports the missing framework parser before linting anything is left out of the file.
+  The rules of `eslint-plugin-vue` linting the templates do that, so they report nothing.
+- **Most rules requiring type information.**
+  The ones of the `ts` Config run as the type-aware rules of oxlint, which follow [`typeInfoRules`] like ESLint does.
+  oxlint gives no other rule type information, so the rest of the rules that don't work without it are left out.
+  The rules that only work better with it are kept, see below how they report differently.
+  In the files ESLint parses with `typescript-eslint`, these rules get its parser services as they are without type information.
+- **The rules requiring type information whose autofix is disabled**, if oxlint fixes them, as it can't disable the autofix of its own rules.
+  This includes the rules of the `ts` Config whose autofix is [disabled by default][Disabling rule autofix], which are left out without a warning.
+- **The rule entries giving the rules of oxlint options it does not accept, or options JSON can't hold**, with a warning, as oxlint refuses the whole config for them.
+  In the files of such a rule entry, the rule keeps the severity and options its earlier rule entries give.
+- **The rules that don't work in oxlint**, listed below.
+  Most of them are only turned off in Vue, Svelte and Astro files, where oxlint gives the rules only the script part, so they would report, for example, the variables only the template uses.
+  The ones not seeing what the parsers of these frameworks define, like the compiler macros, are also turned off in the other files these parsers parse, like the Svelte runes modules (`*.svelte.ts`).
+  The ones reporting more without type information are only turned off in the files ESLint lints with it, where they would report what it rules out.
+
+<!-- OXLINT-DISABLED-RULES-TABLE:START - generated, do not edit manually -->
+
+| Rule                                                                                                                                                                           | Turned off                                              | Reason                                                                                                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [`react/jsx-props-no-multi-spaces`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-props-no-multi-spaces.md)                                       | Everywhere                                              | Throws on the `null` oxlint gives for missing type arguments, where it expects `undefined`                                           |
+| [`ts/prefer-optional-chain`](https://typescript-eslint.io/rules/prefer-optional-chain)                                                                                         | Everywhere                                              | The rule oxlint runs in its place also reports comparisons and assignments an optional chain can't replace, and its fix removes them |
+| [`unicorn/no-static-only-class`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-static-only-class.md)                                           | Everywhere                                              | Never reports, as it only takes `undefined` for a missing accessibility modifier, which is `null` in the AST of oxlint               |
+| [`unicorn/prefer-private-class-fields`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-private-class-fields.md)                             | Everywhere                                              | Never reports, as it only takes `undefined` for a missing accessibility modifier, which is `null` in the AST of oxlint               |
+| [`vitest/require-mock-type-parameters`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/require-mock-type-parameters.md)                               | Everywhere                                              | Never reports, as it only takes `undefined` for a missing type argument, which is `null` in the AST of oxlint                        |
+| `e18e/prefer-array-at`                                                                                                                                                         | In the files ESLint lints with type information         | Without type information, it also reports array-likes like `NodeList`                                                                |
+| `e18e/prefer-array-to-reversed`                                                                                                                                                | In the files ESLint lints with type information         | Without type information, it also reports copies of sets and strings                                                                 |
+| `e18e/prefer-array-to-sorted`                                                                                                                                                  | In the files ESLint lints with type information         | Without type information, it also reports copies of sets and iterators                                                               |
+| [`eslint-react/jsx-no-key-after-spread`](https://eslint-react.xyz/docs/rules/jsx-no-key-after-spread)                                                                          | In the files ESLint lints with type information         | Without the compiler options, it takes the JSX runtime to be the automatic one                                                       |
+| `un/no-array-reverse`                                                                                                                                                          | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| `un/no-array-sort`                                                                                                                                                             | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| `un/no-array-splice`                                                                                                                                                           | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| [`unicorn/dom-node-dataset`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/dom-node-dataset.md)                                                   | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| [`unicorn/no-chained-comparison`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-chained-comparison.md)                                         | In the files ESLint lints with type information         | Without type information, it also reports comparing a comparison with a boolean variable                                             |
+| [`unicorn/no-mismatched-map-key`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-mismatched-map-key.md)                                         | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| [`unicorn/no-unsafe-property-key`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-unsafe-property-key.md)                                       | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| [`unicorn/no-unsafe-string-replacement`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-unsafe-string-replacement.md)                           | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| [`unicorn/prefer-at`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-at.md)                                                                 | In the files ESLint lints with type information         | Without type information, it also reports array-likes like `NodeList`                                                                |
+| [`unicorn/prefer-default-parameters`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-default-parameters.md)                                 | In the files ESLint lints with type information         | Without type information, it also reports the fallbacks for `null` and other falsy values, which a default value does not replace    |
+| [`unicorn/prefer-includes-over-repeated-comparisons`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-includes-over-repeated-comparisons.md) | In the files ESLint lints with type information         | Without type information, it also reports the comparisons of a value of a union type, which `includes()` does not narrow             |
+| [`unicorn/prefer-minimal-ternary`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-minimal-ternary.md)                                       | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| [`unicorn/prefer-string-raw`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-string-raw.md)                                                 | In the files ESLint lints with type information         | Without type information, it also reports the strings whose literal types are needed, which `String.raw` loses                       |
+| [`unicorn/prefer-ternary`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-ternary.md)                                                       | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| [`unicorn/prefer-then-catch`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-then-catch.md)                                                 | In the files ESLint lints with type information         | Without type information, it also reports the cases the types of the values rule out                                                 |
+| [`no-undef`](https://eslint.org/docs/latest/rules/no-undef)                                                                                                                    | In Vue, Svelte and Astro files and Svelte runes modules | Does not see the compiler macros and the stores the framework parsers define                                                         |
+| `sonar/no-reference-error`                                                                                                                                                     | In Vue, Svelte and Astro files and Svelte runes modules | Does not see the compiler macros and the stores the framework parsers define                                                         |
+| [`indent`](https://eslint.org/docs/latest/rules/indent)                                                                                                                        | In Vue, Svelte and Astro files                          | Reports the indentation of the whole script part                                                                                     |
+| [`jest/require-hook`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/require-hook.md)                                                               | In Vue, Svelte and Astro files                          | Reports the calls at the top level of the script part, where the Svelte parser does not put them                                     |
+| [`no-unassigned-vars`](https://eslint.org/docs/latest/rules/no-unassigned-vars)                                                                                                | In Vue, Svelte and Astro files                          | Does not see the assignments in the template                                                                                         |
+| [`no-unused-vars`](https://eslint.org/docs/latest/rules/no-unused-vars)                                                                                                        | In Vue, Svelte and Astro files                          | Does not see the variables the template uses                                                                                         |
+| [`no-useless-assignment`](https://eslint.org/docs/latest/rules/no-useless-assignment)                                                                                          | In Vue, Svelte and Astro files                          | Does not see the values the template uses                                                                                            |
+| [`pandacss/extraction-diagnostics`](https://github.com/chakra-ui/panda/blob/HEAD/packages/eslint-plugin/README.md#rules)                                                       | In Vue, Svelte and Astro files                          | Parses the text it gets as a whole component, which is only the script part in oxlint                                                |
+| [`playwright/require-hook`](https://github.com/mskelton/eslint-plugin-playwright/blob/HEAD/docs/rules/require-hook.md)                                                         | In Vue, Svelte and Astro files                          | Reports the calls at the top level of the script part, where the Svelte parser does not put them                                     |
+| [`prefer-arrow-functions/prefer-arrow-functions`](https://github.com/JamieMason/eslint-plugin-prefer-arrow-functions/blob/HEAD/README.md)                                      | In Vue, Svelte and Astro files                          | Does not see the template using the functions                                                                                        |
+| `sonar/file-header`                                                                                                                                                            | In Vue, Svelte and Astro files                          | Reads the header at the start of the script part                                                                                     |
+| `sonar/unused-import`                                                                                                                                                          | In Vue, Svelte and Astro files                          | Does not see the variables the template uses                                                                                         |
+| [`stylistic/indent`](https://eslint.style/rules/indent)                                                                                                                        | In Vue, Svelte and Astro files                          | Reports the indentation of the whole script part                                                                                     |
+| [`svelte/indent`](https://sveltejs.github.io/eslint-plugin-svelte/rules/indent)                                                                                                | In Vue, Svelte and Astro files                          | Reports the indentation of the whole script part                                                                                     |
+| [`svelte/no-top-level-browser-globals`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-top-level-browser-globals)                                                    | In Vue, Svelte and Astro files                          | Reports the scripts inside the template, which are not a part of the component                                                       |
+| [`svelte/prefer-const`](https://sveltejs.github.io/eslint-plugin-svelte/rules/prefer-const)                                                                                    | In Vue, Svelte and Astro files                          | Does not see the assignments in the template                                                                                         |
+| [`tree-shaking/no-side-effects-in-initialization`](https://github.com/lukastaegert/eslint-plugin-tree-shaking/blob/HEAD/docs/rules/no-side-effects-in-initialization.md)       | In Vue, Svelte and Astro files                          | Does not see the compiler macros and the stores the framework parsers define                                                         |
+| [`ts/consistent-type-imports`](https://typescript-eslint.io/rules/consistent-type-imports)                                                                                     | In Vue, Svelte and Astro files                          | Does not see the imports the template uses as values                                                                                 |
+| [`ts/no-unused-vars`](https://typescript-eslint.io/rules/no-unused-vars)                                                                                                       | In Vue, Svelte and Astro files                          | Does not see the variables the template uses                                                                                         |
+| [`tsrx/no-unused-vars`](https://github.com/tsrx-org/tsrx/blob/HEAD/packages/eslint-plugin/README.md)                                                                           | In Vue, Svelte and Astro files                          | Does not see the variables the template uses                                                                                         |
+| [`unicorn/no-empty-file`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-empty-file.md)                                                         | In Vue, Svelte and Astro files                          | Reports a component whose script part is empty                                                                                       |
+| [`unused-imports/no-unused-imports`](https://github.com/sweepline/eslint-plugin-unused-imports/blob/HEAD/docs/rules/no-unused-imports.md)                                      | In Vue, Svelte and Astro files                          | Does not see the variables the template uses                                                                                         |
+| [`unused-imports/no-unused-vars`](https://github.com/sweepline/eslint-plugin-unused-imports/blob/HEAD/docs/rules/no-unused-vars.md)                                            | In Vue, Svelte and Astro files                          | Does not see the variables the template uses                                                                                         |
+| [`vitest/require-hook`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/require-hook.md)                                                               | In Vue, Svelte and Astro files                          | Reports the calls at the top level of the script part, where the Svelte parser does not put them                                     |
+| [`vue/no-multi-spaces`](https://eslint.vuejs.org/rules/no-multi-spaces.html)                                                                                                   | In Vue, Svelte and Astro files                          | Asks for the Vue parser in Vue files                                                                                                 |
+
+<!-- OXLINT-DISABLED-RULES-TABLE:END -->
+
+### Differences from ESLint
+
+- **Some rule names are different.**
+  oxlint reserves the names of its own plugins, so the plugins with such prefixes get `-js` appended: `import-js`, `jest-js`, `jsdoc-js`, `jsx-a11y-js`, `nextjs-js`, `node-js`, `promise-js`, `react-js`, `react-hooks-js`, `unicorn-js`, `vitest-js` and `vue-js`.
+  The rules of ESLint itself, which have no prefix, get the `eslint-js` one.
+  The same goes for a prefix you set with [`plugins.<pluginName>.prefix`][plugins option] if oxlint reserves it.
+  You see these names in what oxlint reports, while in `overrides` and other options you write the usual ones.
+- **`eslint-disable*` comments work with both names**, so the ones you have keep working.
+  For example, [`no-console`](https://eslint.org/docs/latest/rules/no-console) and [`eslint-js/no-console`](https://eslint.org/docs/latest/rules/no-console) turn off the same rule.
+  oxlint matches its own rules by the rule name alone, so [`ts/no-floating-promises`](https://typescript-eslint.io/rules/no-floating-promises) turns off [`typescript/no-floating-promises`](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises.html) too.
+  Use the usual names, as ESLint doesn't know the other ones.
+  Unlike ESLint, oxlint doesn't report the rules it doesn't know in these comments.
+  The comments configuring rules, like `/* eslint no-console: "off" */`, only work for turning a rule off: a severity or options given this way are ignored, and so are these comments for the rules oxlint runs as its own.
+  These comments also work with `linterOptionsNoInlineConfig`, which has no effect in oxlint.
+  A comment disabling every rule to the end of the file also hides the reports about itself, like the ones of [`eslint-comments/no-unlimited-disable`](https://eslint-community.github.io/eslint-plugin-eslint-comments/rules/no-unlimited-disable.html).
+- **Unused `eslint-disable*` comments are only reported if [`linterOptionsReportUnusedDisableDirectives`](#linteroptionsnoinlineconfigreportunuseddisabledirectivesreportunusedinlineconfigs) is set**, while ESLint reports them by default, and as errors with [`noWarnings`](#nowarnings).
+  Only a value for every file is applied, and one for some files is ignored.
+  oxlint also reports the comments naming the rules it doesn't run, and the ones naming the rules of the plugins above by their usual names.
+- **Settings apply to every file**, as oxlint only has settings for the whole config, so the settings of all the flat config entries are merged.
+- **Whether a file is a module or a script depends on its extension and its code.**
+  oxlint parses `.cjs` and `.cts` files as scripts, and so it does `.js` and `.ts` files without `import` or `export`, while ESLint parses every file as a module.
+  The top-level declarations of a script are globals, so [`no-redeclare`](https://eslint.org/docs/latest/rules/no-redeclare) and [`ts/no-redeclare`](https://typescript-eslint.io/rules/no-redeclare) get `builtinGlobals: false`.
+  Without it, they would report every `const crypto = require('node:crypto')`.
+- **In component files, the problems with the whole file are reported at the start of the script part**, not at the start of the file.
+- **In Svelte files, the scripts inside the template are linted too**, like one in `<svelte:head>`, while ESLint only lints the scripts of the component.
+- **In Astro files, the component and its client scripts get the same rules and globals.**
+  ESLint lints these scripts as TypeScript files of their own, like `page.astro/1_0.ts`, and only when the `ts` Config is on, while oxlint always lints them as a part of the component.
+  So what a Config ignoring these scripts turns on is left out of the whole Astro file, like the rules of the `node` Config, which would report their browser code.
+  The browser globals these scripts get are known in the whole file too.
+  The rules that TypeScript files get and Astro files don't are not run on these scripts.
+- **The missing optional parts of the syntax tree are `null`**, like the type arguments of a call without them, while they are `undefined` in the parser of `typescript-eslint`.
+  The rules telling these two apart report differently, and the ones known to never report because of that are listed above.
+- **The rule options JSON can't hold**, like regular expressions, are given to the rules directly instead of through oxlint, as ESLint processes them.
+  For a rule with such options, the oxlint config only holds the index of the options of each of its rule entries, like `["error", {"inProcessOptions": 0}]`.
+  The rule entries giving options ESLint does not accept either, like functions, are left out with a warning, so the rule keeps what its earlier rule entries give.
+- **A fix that needs the TypeScript nodes is not offered**, as oxlint doesn't have them, while the problem is still reported.
+- **The rules requiring type information that run as the rules of oxlint have the names it gives them**, like [`typescript/no-floating-promises`](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises.html), and some of their messages and positions are different.
+  So an `eslint-disable-next-line` comment may be on a line that oxlint does not report.
+  They are written separately from the rules of `typescript-eslint`, so they also differ a bit in what they report.
+  For example, [`ts/no-unsafe-member-access`](https://typescript-eslint.io/rules/no-unsafe-member-access) also reports the tag of a JSX element like `<Context.Provider>` if `Context` is `any`.
+  The ones known to report or fix what they should not are left out, see [the list above](#what-is-left-out).
+- **These rules don't run in Vue, Svelte and Astro files**, as oxlint only type-checks TypeScript files.
+- **oxlint finds the `tsconfig.json` of each file itself, and type-checks the files that no `tsconfig.json` includes too**, so the `allowDefaultProject` and `parserOptions` of [`typeInfoRules`] and of the `ts` Config have no effect.
+- **The rules that work without type information but use it when it's there report differently.**
+  ESLint gives type information to the TypeScript files the `ts` Config sets up, even with [`typeInfoRules: 'disabled'`][`typeInfoRules`], while in oxlint only its own rules get it.
+  Some of these rules use it to report more, so they report less in oxlint.
+  For example, [`node/no-unsupported-features/es-syntax`](https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/no-unsupported-features/es-syntax.md) only knows that a variable holds an array from its type.
+  Others use it to rule out false reports, so without it they would report what ESLint does not.
+  The ones known to do that are turned off in those files, see [the list above](#what-is-left-out).
+  These rules are the ones whose `requiresTypeInfo` is `'optional'` in the metadata of their plugins, in `src/plugins` of the repository.
+- **The rules get no TypeScript nodes** in the parser services of `typescript-eslint`, as oxlint doesn't have them, so the few rules reading these nodes without type information may report less.
+- **Some file patterns can't be converted for oxlint**, which supports fewer of them: the extglobs other than `?(...)` and `@(...)`, the negated `ignores` of Configs, and some combinations of the `files` of a [rule entry](#files-and-ignores-1) with the ones of its Config.
+  Such patterns are left out with a warning.
+- **oxlint always skips the files ignored by Git**, even with [`gitignore: false`](#gitignore).
+- **Several oxlint configs in one run**, like nested `oxlint.config.ts` files, share the plugins, as oxlint loads each plugin only once.
+  The plugins must be set up the same way in all of them.
+- **The plugins you add are not checked**, unlike the built-in ones.
+  When a rule of a plugin from [`extraPlugins`](#extraplugins) or `plugins.<pluginName>.plugin` throws in oxlint, oxlint drops what all the plugins report for that file.
+- **These options have no effect:** [`cacheConfigs`], [`loadPluginsOnDemand`], [`markdownCodeBlocksRules`](#markdowncodeblocksrules), [`parsing`](#parsing), `linterOptionsReportUnusedInlineConfigs` and `linterOptionsNoInlineConfig`, which warns when turned on.
+
 ## Root options
 
 ### `configs`
@@ -1249,6 +1428,9 @@ The object notation additionally accepts:
 
 See the JSDoc of this option for more details.
 
+> [!NOTE]
+> In the config generated for oxlint, the mode and `ignores` apply to the type-aware rules of oxlint the same way, while `allowDefaultProject` and `parserOptions` have no effect, see [Usage with oxlint].
+
 ### `baselineAvailability`
 
 **Type**: `'widely' | 'newly' | number`
@@ -1337,7 +1519,7 @@ Boolean ones are read through the `Boolean` constructor, so any non-empty value 
 
 ### `ESLINT_CONFIG_UN_CACHE_CONFIGS`
 
-See the [`cacheConfigs` option](#cacheconfigs).
+See the [`cacheConfigs` option][`cacheConfigs`].
 
 ### `ESLINT_CONFIG_UN_DISABLE_WARNINGS`
 
@@ -1532,12 +1714,12 @@ The config is built every time ESLint starts, and some of the things it is built
 - The [`offlineMode`] option: the rules that make network requests are turned off.
 - The installed packages: a config needs its packages installed, and the detected framework version decides which of its rules are on.
   An install without dev dependencies changes the result, since a [declared](#how-exactly-does-eslint-config-un-know-if-some-package-is-installed) package that isn't installed doesn't count.
-- The [`cacheConfigs`](#cacheconfigs) option, on by default in editors: an earlier config is reused for up to an hour, and not every input is part of the cache key.
+- The [`cacheConfigs`] option, on by default in editors: an earlier config is reused for up to an hour, and not every input is part of the cache key.
 
 `eslint-disable` comments suffer from this the most.
 A comment for a rule that is off in the current run is reported as *Unused eslint-disable directive*, and `--fix` deletes it.
 Many editors run `--fix` on save, so the report the comment was written for comes back in the next run where the rule is on.
-If the plugin is not loaded at all (see [`loadPluginsOnDemand`](#loadpluginsondemand)), you get an error instead: *Definition for rule ... was not found*.
+If the plugin is not loaded at all (see [`loadPluginsOnDemand`]), you get an error instead: *Definition for rule ... was not found*.
 
 Keep these differences as small as you can.
 Where you do want them, turn the report off in the runs with fewer rules, and add `--fix-type problem,suggestion,layout` to your `--fix` commands so they don't delete such comments (editors rarely let you choose the fix types):
@@ -1645,10 +1827,15 @@ Non-breaking improvements ship continuously as minor and patch releases of the c
 </table>
 
 [Replacing rule implementations]: #replacing-rule-implementations-pluginspluginnamereplacements-option
+[Disabling rule autofix]: #disabling-rule-autofix
 
 [@eslint-community/eslint-plugin-eslint-comments]: https://npmx.dev/@eslint-community/eslint-plugin-eslint-comments
 
 [`offlineMode`]: #offlinemode
+[`cacheConfigs`]: #cacheconfigs
+[`loadPluginsOnDemand`]: #loadpluginsondemand
+[`typeInfoRules`]: #typeinforules
+[Usage with oxlint]: #usage-with-oxlint
 
 [the current working directory]: https://nodejs.org/api/process.html#processcwd
 
@@ -1691,3 +1878,4 @@ Non-breaking improvements ship continuously as minor and patch releases of the c
 [npm]: ./assets/devicon-npm.svg
 [pnpm]: ./assets/devicon-pnpm.svg
 [Zod]: ./assets/logos-zod.svg
+[oxlint]: https://oxc.rs/docs/guide/usage/linter

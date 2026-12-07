@@ -70,6 +70,7 @@ export {
   pick,
   regexEscape,
   setByPath,
+  setHas,
   substringAfter,
   substringAfterLast,
   substringBefore,

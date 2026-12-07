@@ -1,25 +1,32 @@
 import fs from 'node:fs/promises';
 import pathe from 'pathe';
-import {invariant, keyedBy, mapEntries, mapValues} from 'utilery';
+import {arrayUnique, invariant, keyedBy, mapEntries, mapValues} from 'utilery';
 import {prefixRuleName} from '../../../src/eslint/eslint-utils';
 import {RULE_CATEGORIES_PER_PLUGIN} from '../../../src/eslint-rule-categories.gen';
 import {ALL_RULES_PER_PLUGIN} from '../../../src/eslint-rules.gen';
 import {FIXABLE_RULES_PER_PLUGIN} from '../../../src/eslint-types-fixable-only.gen';
 import {pluginsLoaders} from '../../../src/loaders/plugins';
 import {
-  type MaybeWithReason,
   type PluginMetadata,
   RULE_TRAITS_ORDERED,
   type RuleTrait,
-  type RuleTraits,
 } from '../../../src/plugins/shared';
 import {stylePluginPrefix, styleRuleName, styleText} from '../../../src/utils';
+import {
+  type OxlintNativeRule,
+  readOxlintNativeRules,
+  resolveOxlintNativeTypeAwareRules,
+} from '../../shared/oxlint';
 import {
   type DiscoveredPlugin,
   collectRuleReplacements,
   collectRuleReplacementsOnByDefault,
+  collectTrait,
   getRuleDocsUrl,
   readPluginMetadata,
+  readTrait,
+  renderRuleName,
+  ruleEntries,
 } from '../../shared/plugin-metadata';
 
 const ROOT_DIRECTORY = pathe.join(import.meta.dirname, '../../..');
@@ -42,32 +49,10 @@ const TYPE_AWARE_CATEGORIES: Readonly<Partial<Record<string, readonly string[]>>
   (prefix, categories) => ('typeAware' in categories ? [prefix, categories.typeAware] : undefined),
 );
 
-interface TraitEntry {
-  value: boolean | string;
-  reason: string | null;
-}
-
-/**
- * Collapses the terse and the annotated notations into the same pair
- */
-const readTrait = (traits: RuleTraits, trait: RuleTrait): TraitEntry | null => {
-  const entry: MaybeWithReason<boolean | string> | undefined = traits[trait];
-  if (entry == null) {
-    return null;
-  }
-  return typeof entry === 'object'
-    ? {value: entry[0], reason: entry[1]}
-    : {value: entry, reason: null};
-};
-
-const ruleEntries = ({prefix, metadata}: DiscoveredPlugin) =>
-  Object.entries(metadata.rules).map(([ruleName, traits]) => ({
-    ruleName,
-    fullRuleName: prefixRuleName(prefix, ruleName),
-    traits,
-  }));
-
-const validate = (plugins: readonly DiscoveredPlugin[]) => {
+const validate = (
+  plugins: readonly DiscoveredPlugin[],
+  oxlintNativeRules: readonly OxlintNativeRule[],
+) => {
   const errors: string[] = [];
   const warnings: string[] = [];
 
@@ -152,6 +137,23 @@ const validate = (plugins: readonly DiscoveredPlugin[]) => {
         );
       }
 
+      const disableInOxlint = readTrait(traits, 'disableInOxlint')?.value;
+      if (throwsWithoutTypeInfo && disableInOxlint) {
+        const hasOxlintVersion = oxlintNativeRules.some(
+          ({scope, value, type_aware: isTypeAware}) =>
+            isTypeAware && scope === metadata.oxlintNativePlugin && value === ruleName,
+        );
+        if (!hasOxlintVersion) {
+          errors.push(
+            `${styleRuleName(fullRuleName)} throws without type information and oxlint has no version of it, so it is left out already: drop its ${styleTrait('disableInOxlint')} entry`,
+          );
+        } else if (disableInOxlint !== true) {
+          errors.push(
+            `${styleRuleName(fullRuleName)} runs in oxlint as its own rule, which can only be left out everywhere: set its ${styleTrait('disableInOxlint')} to \`true\``,
+          );
+        }
+      }
+
       if (
         readTrait(traits, 'prettierIncompatible')?.value === true &&
         readTrait(traits, 'disableInCivetCompiledCode')?.value
@@ -208,27 +210,11 @@ const withAllStylisticRules = (plugins: readonly DiscoveredPlugin[], rules: Coll
           ruleName,
           fullRuleName: prefixRuleName(prefix, ruleName),
           value: true,
+          reason: null,
         }))
       : [],
   ),
 ];
-
-/**
- * Every rule carrying the trait, with the rejections left out
- */
-const collectTrait = (
-  plugins: readonly DiscoveredPlugin[],
-  trait: RuleTrait,
-  {includeRejections = false} = {},
-) =>
-  plugins.flatMap((plugin) =>
-    ruleEntries(plugin).flatMap(({ruleName, fullRuleName, traits}) => {
-      const entry = readTrait(traits, trait);
-      return entry == null || (!includeRejections && entry.value === false)
-        ? []
-        : {prefix: plugin.prefix, ruleName, fullRuleName, value: entry.value};
-    }),
-  );
 
 type CollectedRules = ReturnType<typeof collectTrait>;
 
@@ -271,6 +257,7 @@ const withTypeAwareCategories = (plugins: readonly DiscoveredPlugin[], rules: Co
               ruleName,
               fullRuleName: prefixRuleName(prefix, ruleName),
               value: true,
+              reason: null,
             },
       ),
     ),
@@ -398,7 +385,10 @@ const renderReplacements = (
     },
   ).join('\n');
 
-const renderArtifacts = (plugins: readonly DiscoveredPlugin[]) => {
+const renderArtifacts = (
+  plugins: readonly DiscoveredPlugin[],
+  oxlintNativeRules: readonly OxlintNativeRule[],
+) => {
   const typeInfoAuthored = withTypeAwareCategories(
     plugins,
     collectTrait(plugins, 'requiresTypeInfo'),
@@ -416,6 +406,7 @@ const renderArtifacts = (plugins: readonly DiscoveredPlugin[]) => {
     ),
     disableInCivetCompiledCode: collectTrait(plugins, 'disableInCivetCompiledCode'),
     disableInTestFiles: collectTrait(plugins, 'disableInTestFiles'),
+    disableInOxlint: collectTrait(plugins, 'disableInOxlint'),
     cliFiles: collectTrait(plugins, 'cliFiles'),
   };
 
@@ -430,9 +421,16 @@ const renderArtifacts = (plugins: readonly DiscoveredPlugin[]) => {
     defaultReplacements,
   );
 
+  // From the rules the installed oxlint lists
+  const oxlintNativeTypeAwareRules = resolveOxlintNativeTypeAwareRules(
+    plugins,
+    tables.requiresTypeInfo,
+    oxlintNativeRules,
+  );
+
   // The table of a trait is declared with the shape it has, and not `as const`: the type of each
   // table also describes it after the rule replacements of the user changed it
-  return `import type {BuiltinRuleReplacement, RulesPerPlugin, TypeInfoRequirement} from './plugins/shared';
+  return `import type {BuiltinRuleReplacement, OxlintNativeTypeAwareRules, RulesPerPlugin, TypeInfoRequirement} from './plugins/shared';
 
 export const RULES_REQUIRING_TYPE_INFORMATION: Readonly<Partial<Record<string, TypeInfoRequirement>>> = {
 ${renderTypeInfo(plugins, tables.requiresTypeInfo)}
@@ -478,11 +476,23 @@ export const RULES_TO_DISABLE_IN_TEST_FILES: readonly string[] = [
 ${renderFlatList(fullRuleNames(tables.disableInTestFiles))}
 ];
 
+export const RULES_TO_DISABLE_IN_OXLINT: RulesPerPlugin<true | 'componentFiles' | 'frameworkFiles' | 'typedFiles'> = {
+${renderPerPlugin(tables.disableInOxlint, (value) => (value === true ? 'true' : `'${String(value)}'`))}
+};
+
 export const RULES_ADJUSTED_FOR_CLI_FILES: RulesPerPlugin<'off' | 'error'> = {
 ${renderPerPlugin(tables.cliFiles, (value) => `'${String(value)}'`)}
 };
 
 export type CliAdjustedRules =${renderUnion(fullRuleNames(tables.cliFiles))};
+
+/**
+ * The rules requiring type information that oxlint runs as its own type-aware rules, by the
+ * canonical plugin prefix
+ */
+export const RULES_WITH_OXLINT_TYPE_AWARE_VERSION: Readonly<Partial<Record<string, OxlintNativeTypeAwareRules<OxlintNativePluginName>>>> = ${JSON.stringify(oxlintNativeTypeAwareRules)};
+
+export type OxlintNativePluginName =${renderUnion(arrayUnique(Object.values(oxlintNativeTypeAwareRules).map(({plugin}) => plugin)))};
 
 /**
  * The rules that have a built-in replacement, keyed by the canonical plugin prefix and the rule
@@ -523,8 +533,7 @@ const writeAutofixDefaultsJsdoc = async (plugins: readonly DiscoveredPlugin[]) =
   )
     .map(({prefix, ruleName, fullRuleName}) => {
       const plugin = pluginsByPrefix.get(prefix);
-      const url = plugin && getRuleDocsUrl(plugin.metadata, ruleName);
-      return `   * - ${url ? `[\`${fullRuleName}\`](${url})` : `\`${fullRuleName}\``}\n`;
+      return `   * - ${renderRuleName(fullRuleName, plugin && getRuleDocsUrl(plugin.metadata, ruleName))}\n`;
     })
     .join('');
   // The rules are listed in the JSDoc too, so that they show up on hover
@@ -535,15 +544,18 @@ const writeAutofixDefaultsJsdoc = async (plugins: readonly DiscoveredPlugin[]) =
 };
 
 export const writePluginMetadataArtifacts = async (format: (code: string) => Promise<string>) => {
-  const plugins = await readPluginMetadata();
+  const [plugins, oxlintNativeRules] = await Promise.all([
+    readPluginMetadata(),
+    readOxlintNativeRules(),
+  ]);
 
-  const {errors, warnings} = validate(plugins);
+  const {errors, warnings} = validate(plugins, oxlintNativeRules);
   invariant(
     errors.length === 0,
     `Invalid plugin metadata:\n${errors.map((error) => `- ${error}`).join('\n')}`,
   );
 
-  const code = await format(renderArtifacts(plugins));
+  const code = await format(renderArtifacts(plugins, oxlintNativeRules));
   await Promise.all([
     fs.writeFile(pathe.join(ROOT_DIRECTORY, 'src/plugins.gen.ts'), code),
     writeAutofixDefaultsJsdoc(plugins),

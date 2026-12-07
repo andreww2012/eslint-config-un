@@ -3,7 +3,12 @@ import {pathToFileURL} from 'node:url';
 import pathe from 'pathe';
 import {prefixRuleName} from '../../src/eslint/eslint-utils';
 import type {PluginPrefix} from '../../src/loaders';
-import type {PluginMetadata} from '../../src/plugins/shared';
+import type {
+  MaybeWithReason,
+  PluginMetadata,
+  RuleTrait,
+  RuleTraits,
+} from '../../src/plugins/shared';
 import type {Prettify} from '../../src/types';
 
 const PLUGINS_DIRECTORY = pathe.join(import.meta.dirname, '../../src/plugins');
@@ -28,6 +33,54 @@ export const getRuleDocsUrl = (metadata: PluginMetadata, ruleName: string) => {
     (typeof metadata.docsUrl === 'string' ? metadata.docsUrl : metadata.docsUrl?.url)
   );
 };
+
+/**
+ * Renders the rule name in Markdown, as a link when a URL is given
+ */
+export const renderRuleName = (fullRuleName: string, url: string | undefined) =>
+  url ? `[\`${fullRuleName}\`](${url})` : `\`${fullRuleName}\``;
+
+interface TraitEntry {
+  value: boolean | string;
+  reason: string | null;
+}
+
+/**
+ * Collapses the terse and the annotated notations into the same pair
+ */
+export const readTrait = (traits: RuleTraits, trait: RuleTrait): TraitEntry | null => {
+  const entry: MaybeWithReason<boolean | string> | undefined = traits[trait];
+  if (entry == null) {
+    return null;
+  }
+  return typeof entry === 'object'
+    ? {value: entry[0], reason: entry[1]}
+    : {value: entry, reason: null};
+};
+
+export const ruleEntries = ({prefix, metadata}: DiscoveredPlugin) =>
+  Object.entries(metadata.rules).map(([ruleName, traits]) => ({
+    ruleName,
+    fullRuleName: prefixRuleName(prefix, ruleName),
+    traits,
+  }));
+
+/**
+ * Every rule carrying the trait, with the rejections left out
+ */
+export const collectTrait = (
+  plugins: readonly DiscoveredPlugin[],
+  trait: RuleTrait,
+  {includeRejections = false} = {},
+) =>
+  plugins.flatMap((plugin) =>
+    ruleEntries(plugin).flatMap(({ruleName, fullRuleName, traits}) => {
+      const entry = readTrait(traits, trait);
+      return entry == null || (!includeRejections && entry.value === false)
+        ? []
+        : {prefix: plugin.prefix, ruleName, fullRuleName, value: entry.value, reason: entry.reason};
+    }),
+  );
 
 /**
  * Returns every rule the metadata declares as replaced by a rule of another plugin, with the names

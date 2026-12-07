@@ -74,7 +74,10 @@ export default definePluginMetadata('vue', {
     'no-extra-parens': {prettierIncompatible: true},
     'no-implicit-coercion': {stylistic: true},
     'no-literals-in-template': {disableInCodeBlocks: 'performance'},
-    'no-multi-spaces': {prettierIncompatible: true},
+    'no-multi-spaces': {
+      prettierIncompatible: true,
+      disableInOxlint: ['componentFiles', 'asks for the Vue parser in Vue files'],
+    },
     'no-multiple-template-root': {disableInCodeBlocks: 'runtimeOnly'},
     'no-negated-condition': {stylistic: true},
     'no-negated-v-if-condition': {stylistic: true},

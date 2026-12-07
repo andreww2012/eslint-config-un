@@ -67,7 +67,7 @@ export const computeEslintConfig = async (
 ) => {
   // Imported dynamically so that `vi.mock()` calls in spec files can intercept the modules it
   // loads. A static import would be resolved by the setup files before the mocks are registered
-  const {eslintConfigInternal: eslintConfig} = await import('../../src/config-un/config');
+  const {eslintConfigInternal: eslintConfig} = await import('../../src/config-un/config-eslint');
 
   const unOptions = options?.un;
 
@@ -212,7 +212,7 @@ export const testEslintConfig = async <const FixturePaths extends string | NonEm
       }
 > => {
   // See the comment in `computeEslintConfig` for why this is a dynamic import
-  const {eslintConfigInternal: eslintConfig} = await import('../../src/config-un/config');
+  const {eslintConfigInternal: eslintConfig} = await import('../../src/config-un/config-eslint');
 
   const config = await eslintConfig(
     asEslintConfigUnOptions({

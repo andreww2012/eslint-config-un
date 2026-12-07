@@ -1,0 +1,9 @@
+---
+const {title} = Astro.props;
+---
+
+<h1>{title}</h1>
+<script>
+  var theme = sessionStorage.getItem('theme');
+  window?.document.body.classList.add(theme);
+</script>

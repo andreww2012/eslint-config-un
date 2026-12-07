@@ -77,8 +77,20 @@ export default definePluginMetadata('vitest', {
     'prefer-to-have-been-called-times': {stylistic: true},
     'prefer-to-have-length': {stylistic: true},
     'prefer-todo': {disableInCodeBlocks: 'emptiness'},
-    'require-hook': {disableInCodeBlocks: 'tooStrict'},
-    'require-mock-type-parameters': {disableInCodeBlocks: 'typeStrictness'},
+    'require-hook': {
+      disableInCodeBlocks: 'tooStrict',
+      disableInOxlint: [
+        'componentFiles',
+        'reports the calls at the top level of the script part, where the Svelte parser does not put them',
+      ],
+    },
+    'require-mock-type-parameters': {
+      disableInCodeBlocks: 'typeStrictness',
+      disableInOxlint: [
+        true,
+        'never reports, as it only takes `undefined` for a missing type argument, which is `null` in the AST of oxlint',
+      ],
+    },
     'require-test-timeout': {disableInCodeBlocks: 'tooStrict'},
     'require-to-throw-message': {disableInCodeBlocks: 'tooStrict'},
     'require-top-level-describe': {disableInCodeBlocks: 'tooStrict'},

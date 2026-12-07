@@ -53,7 +53,13 @@ export default definePluginMetadata('playwright', {
     'prefer-to-have-count': {stylistic: true},
     'prefer-to-have-length': {stylistic: true},
     'require-annotation-reason': {disableInCodeBlocks: 'tooStrict'},
-    'require-hook': {disableInCodeBlocks: 'tooStrict'},
+    'require-hook': {
+      disableInCodeBlocks: 'tooStrict',
+      disableInOxlint: [
+        'componentFiles',
+        'reports the calls at the top level of the script part, where the Svelte parser does not put them',
+      ],
+    },
     'require-soft-assertions': {disableInCodeBlocks: 'tooStrict'},
     'require-tags': {disableInCodeBlocks: 'tooStrict'},
     'require-to-pass-timeout': {disableInCodeBlocks: 'tooStrict'},

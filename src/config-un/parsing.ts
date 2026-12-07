@@ -75,7 +75,7 @@ type ParsingMechanism =
       processorPackage: LoadablePackagePrefix;
     };
 
-interface ParsingDialectDefinition {
+export interface ParsingDialectDefinition {
   mechanism: ParsingMechanism;
   filesDefault: string[];
 

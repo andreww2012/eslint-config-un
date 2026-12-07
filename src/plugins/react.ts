@@ -48,7 +48,14 @@ export default definePluginMetadata('react', {
     'jsx-no-undef': {disableInCodeBlocks: 'tooStrict'},
     'jsx-one-expression-per-line': {stylistic: true, prettierIncompatible: true},
     'jsx-pascal-case': {stylistic: true},
-    'jsx-props-no-multi-spaces': {stylistic: true, prettierIncompatible: true},
+    'jsx-props-no-multi-spaces': {
+      stylistic: true,
+      prettierIncompatible: true,
+      disableInOxlint: [
+        true,
+        'throws on the `null` oxlint gives for missing type arguments, where it expects `undefined`',
+      ],
+    },
     'jsx-props-no-spreading': {disableInCodeBlocks: 'tooStrict'},
     'jsx-sort-props': {stylistic: true},
     'jsx-space-before-closing': {prettierIncompatible: true},

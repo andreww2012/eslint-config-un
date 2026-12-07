@@ -1,12 +1,21 @@
 import fs from 'node:fs/promises';
 import pathe from 'pathe';
+import {upperFirst} from 'utilery';
 import {pluginsLoaders} from '../../../src/loaders/plugins';
 import {capitalize, invariant} from '../../../src/utils';
-import {readPluginMetadata} from '../../shared/plugin-metadata';
+import {
+  type DiscoveredPlugin,
+  collectTrait,
+  getRuleDocsUrl,
+  readPluginMetadata,
+  renderRuleName,
+} from '../../shared/plugin-metadata';
 
 const README_PATH = pathe.join(import.meta.dirname, '../../../README.md');
 
 const RENAMES_MARKER = 'DEFAULT-RENAMES-TABLE';
+
+const OXLINT_DISABLED_RULES_MARKER = 'OXLINT-DISABLED-RULES-TABLE';
 
 const GENERATED_NOTICE = 'generated, do not edit manually';
 
@@ -82,6 +91,45 @@ const renderRenamesTable = (rows: readonly RenameRow[], readme: string) => {
   );
 };
 
+// In the order of the rows, from where the most files lose the rule
+const OXLINT_TURNED_OFF_IN: ReadonlyMap<boolean | string, string> = new Map<
+  boolean | string,
+  string
+>([
+  [true, 'Everywhere'],
+  ['typedFiles', 'In the files ESLint lints with type information'],
+  ['frameworkFiles', 'In Vue, Svelte and Astro files and Svelte runes modules'],
+  ['componentFiles', 'In Vue, Svelte and Astro files'],
+]);
+const OXLINT_TURNED_OFF_ORDER: readonly (boolean | string)[] = [...OXLINT_TURNED_OFF_IN.keys()];
+
+/**
+ * Lists the rules turned off in oxlint, the ones turned off in the most files first
+ */
+const renderOxlintDisabledRulesTable = (plugins: readonly DiscoveredPlugin[]) => {
+  const metadataByPrefix = new Map(plugins.map(({prefix, metadata}) => [prefix, metadata]));
+  const rows = collectTrait(plugins, 'disableInOxlint').map((row) => {
+    const metadata = metadataByPrefix.get(row.prefix);
+    return {...row, url: metadata && getRuleDocsUrl(metadata, row.ruleName)};
+  });
+  rows.sort(
+    (a, b) =>
+      OXLINT_TURNED_OFF_ORDER.indexOf(a.value) - OXLINT_TURNED_OFF_ORDER.indexOf(b.value) ||
+      a.fullRuleName.localeCompare(b.fullRuleName),
+  );
+  // Only the pages of a single row are linked, as the readme would need a link reference for a
+  // repeated link
+  const rowsPerUrl = Map.groupBy(rows, ({url}) => url);
+  return renderTable(
+    ['Rule', 'Turned off', 'Reason'],
+    rows.map(({value, fullRuleName, url, reason}) => [
+      renderRuleName(fullRuleName, url && rowsPerUrl.get(url)?.length === 1 ? url : undefined),
+      OXLINT_TURNED_OFF_IN.get(value) || '',
+      escapeCell(upperFirst(reason || '')),
+    ]),
+  );
+};
+
 const replaceBetweenMarkers = (readme: string, marker: string, content: string) => {
   const start = readme.indexOf(`<!-- ${marker}:START`);
   const end = readme.indexOf(`<!-- ${marker}:END -->`);
@@ -95,7 +143,8 @@ const replaceBetweenMarkers = (readme: string, marker: string, content: string) 
 };
 
 export const writeReadmeArtifacts = async () => {
-  const rows = (await readPluginMetadata()).flatMap(({prefix, metadata}): readonly RenameRow[] => {
+  const plugins = await readPluginMetadata();
+  const rows = plugins.flatMap(({prefix, metadata}): readonly RenameRow[] => {
     const packageName = PLUGIN_LOADERS[prefix]?.packageName;
     if (packageName == null || !metadata.suggestedPrefix) {
       return [];
@@ -105,7 +154,11 @@ export const writeReadmeArtifacts = async () => {
   });
 
   const readme = await fs.readFile(README_PATH, 'utf8');
-  const updated = replaceBetweenMarkers(readme, RENAMES_MARKER, renderRenamesTable(rows, readme));
+  const updated = replaceBetweenMarkers(
+    replaceBetweenMarkers(readme, RENAMES_MARKER, renderRenamesTable(rows, readme)),
+    OXLINT_DISABLED_RULES_MARKER,
+    renderOxlintDisabledRulesTable(plugins),
+  );
   await fs.writeFile(README_PATH, updated);
 
   return {renamesCount: rows.length};

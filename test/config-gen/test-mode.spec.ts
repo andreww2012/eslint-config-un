@@ -1,5 +1,5 @@
 import {PANDACSS_PLUGIN_OPTIONS} from '../../scripts/shared/pandacss';
-import {eslintConfigInternal} from '../../src/config-un/config';
+import {eslintConfigInternal} from '../../src/config-un/config-eslint';
 
 describe('internal option: `testMode`', () => {
   it('returns the resolved configs along with the collected errors', async () => {

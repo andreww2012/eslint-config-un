@@ -16,6 +16,7 @@ import {
   styleRuleName,
   styleText,
 } from '../src/utils';
+import {PLUGINS_BREAKING_THE_PROBE} from './shared';
 import {PANDACSS_PLUGIN_OPTIONS} from './shared/pandacss';
 import {readPluginMetadata} from './shared/plugin-metadata';
 import {
@@ -35,12 +36,6 @@ const LOADER_CONTEXT: Readonly<ModuleLoaderContext> = {
   rootOptions: {plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}},
   missingPackages: new Map(),
 };
-
-// Both take over the process when their prerequisites are missing, which kills the probe
-const PLUGINS_BREAKING_THE_PROBE: ReadonlySet<string> = new Set([
-  'file-progress',
-  'import-integrity',
-]);
 
 // Their entries are derived from what the plugin itself declares, so a candidate the plugin does
 // not flag is a decision taken upstream, not a gap here
@@ -329,7 +324,7 @@ const main = async () => {
   // Strict mode only says how many there are, to keep an automated run quiet
   if (argv.flags.strict) {
     console.log(
-      `\n${styleText('dim', `${undetected.length} declared ${pluralize(undetected.length, 'rule')} the probe did not reach, ${contradicted.length} whose requirement it read differently. Run \`nr type-info-rules\` for the detail.`, REPORT_STYLE_OPTIONS)}`,
+      `\n${styleText('dim', `${undetected.length} declared ${pluralize(undetected.length, 'rule')} the probe did not reach, ${contradicted.length} whose requirement it read differently. Run the \`type-info-rules\` script for the detail.`, REPORT_STYLE_OPTIONS)}`,
     );
   } else {
     report('Declared but nothing detected', undetected, ({declared}) =>

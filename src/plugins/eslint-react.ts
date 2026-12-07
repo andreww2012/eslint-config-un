@@ -22,6 +22,10 @@ export default definePluginMetadata('eslint-react', {
     'jsx-no-key-after-spread': {
       requiresTypeInfo: [false, 'only reads the `jsx` compiler options, never asks about a type'],
       disableInCodeBlocks: 'performance',
+      disableInOxlint: [
+        'typedFiles',
+        'without the compiler options, it takes the JSX runtime to be the automatic one',
+      ],
     },
     'jsx-no-useless-fragment': {
       requiresTypeInfo: [false, 'only reads the `jsx` compiler options, never asks about a type'],

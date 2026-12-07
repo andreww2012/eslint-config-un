@@ -179,16 +179,77 @@ interface ResolveConfigAsyncDataOptions {
   usedPackagesPrefixes: readonly LoadablePackagePrefix[];
 }
 
+/**
+ * Resolves the rules whose autofix `autofixDisabledGloballyFor` and the `autofixDisabled` trait
+ * disable, with the canonical plugin prefixes.
+ * With `withDefaults: false`, only `autofixDisabledGloballyFor` itself disables autofixes
+ */
+export const resolveAutofixDisabledGlobally = (
+  context: UnConfigContext,
+  {withDefaults = true}: {withDefaults?: boolean} = {},
+) => {
+  const autofixDisabledGloballyForRaw = context.rootOptions.autofixDisabledGloballyFor;
+  const autofixDisabledGloballyFor: EslintConfigUnOptions['autofixDisabledGloballyFor'] =
+    autofixDisabledGloballyForRaw === true ||
+    (autofixDisabledGloballyForRaw === false
+      ? {}
+      : {
+          ...autofixDisabledGloballyForRaw,
+          rules: {
+            ...(withDefaults && context.ruleTraits.autofixDisabled),
+            ...autofixDisabledGloballyForRaw?.rules,
+          },
+        });
+
+  const rulesAutofixDisabledStatuses = mapValues(
+    Object.groupBy(
+      Object.entries(
+        typeof autofixDisabledGloballyFor === 'object'
+          ? autofixDisabledGloballyFor.rules || {}
+          : {},
+      ).map(([ruleName, isAutofixDisabled]) => ({
+        ...getRuleNameAndPluginPrefixByFullName(context, ruleName),
+        isAutofixDisabled,
+      })),
+      /* v8 ignore next The rules listed in the option are always prefixed */
+      (item) => item.pluginPrefixCanonical || '',
+    ),
+    (rules = []): Partial<Record<string, boolean>> =>
+      Object.fromEntries(
+        rules.map(({ruleNameUnprefixed, isAutofixDisabled}) => [
+          ruleNameUnprefixed,
+          isAutofixDisabled,
+        ]),
+      ),
+  );
+
+  const pluginsAutofixDisabledStatuses: Partial<Record<string, boolean>> =
+    (typeof autofixDisabledGloballyFor === 'object' && autofixDisabledGloballyFor.plugins) || {};
+
+  /**
+   * Whether the autofix of every rule of the plugin is disabled, unless a rule says otherwise
+   */
+  const isAutofixDisabledForAllRules = (pluginPrefixCanonical: string) =>
+    autofixDisabledGloballyFor === true ||
+    pluginsAutofixDisabledStatuses[pluginPrefixCanonical] ||
+    false;
+
+  return {
+    autofixDisabledGloballyFor,
+    rulesAutofixDisabledStatuses,
+    isAutofixDisabledForAllRules,
+    isAutofixDisabled: (pluginPrefixCanonical: string, ruleName: string) =>
+      rulesAutofixDisabledStatuses[pluginPrefixCanonical]?.[ruleName] ??
+      isAutofixDisabledForAllRules(pluginPrefixCanonical),
+  };
+};
+
 export const resolveConfigAsyncData = async (
   context: UnConfigContext,
   options: ResolveConfigAsyncDataOptions | {cachedData: CacheDataInFs},
 ) => {
   const {debug, internalOptions, rootOptions} = context;
-  const {
-    autofixDisabledGloballyFor: autofixDisabledGloballyForRaw,
-    extraPlugins = {},
-    loadPluginsOnDemand,
-  } = rootOptions;
+  const {extraPlugins = {}, loadPluginsOnDemand} = rootOptions;
 
   const {usedPluginPrefixes, usedParserPrefixes, usedPackagesPrefixes} =
     'cachedData' in options
@@ -411,28 +472,8 @@ ${renderInstallationCommand(
     });
   }
 
-  const autofixDisabledGloballyFor: EslintConfigUnOptions['autofixDisabledGloballyFor'] =
-    autofixDisabledGloballyForRaw === true ||
-    (autofixDisabledGloballyForRaw === false
-      ? {}
-      : {
-          ...autofixDisabledGloballyForRaw,
-          rules: {
-            ...context.ruleTraits.autofixDisabled,
-            ...autofixDisabledGloballyForRaw?.rules,
-          },
-        });
-
-  const disableAutofixPluginsWithUnprefixedMethod = Object.groupBy(
-    Object.entries(
-      typeof autofixDisabledGloballyFor === 'object' ? autofixDisabledGloballyFor.rules || {} : {},
-    ).map(([ruleName, isAutofixDisabled]) => ({
-      ...getRuleNameAndPluginPrefixByFullName(context, ruleName),
-      isAutofixDisabled,
-    })),
-    /* v8 ignore next The rules listed in the option are always prefixed */
-    (item) => item.pluginPrefixCanonical || '',
-  );
+  const {autofixDisabledGloballyFor, rulesAutofixDisabledStatuses, isAutofixDisabledForAllRules} =
+    resolveAutofixDisabledGlobally(context);
 
   const disableAutofixPluginsWithPrefixedMethod = objectEntriesUnsafe(
     context.disabledAutofixes,
@@ -481,11 +522,8 @@ ${renderInstallationCommand(
         objectEntriesUnsafe(loadedPlugins).map(([pluginPrefixCanonical, plugin]) => {
           /* v8 ignore next The vanilla rules are not registered as a plugin */
           const pluginPrefix = resolvePluginPrefix(context, pluginPrefixCanonical);
-          const pluginRulesAutofixDisabledStatuses = Object.fromEntries(
-            (disableAutofixPluginsWithUnprefixedMethod[pluginPrefixCanonical] || []).map(
-              ({ruleNameUnprefixed, isAutofixDisabled}) => [ruleNameUnprefixed, isAutofixDisabled],
-            ),
-          );
+          const pluginRulesAutofixDisabledStatuses =
+            rulesAutofixDisabledStatuses[pluginPrefixCanonical] || {};
 
           if (
             !plugin ||
@@ -496,10 +534,7 @@ ${renderInstallationCommand(
           }
 
           const isAutofixDisabledForAllPluginRulesByDefault =
-            autofixDisabledGloballyFor === true ||
-            (typeof autofixDisabledGloballyFor === 'object' &&
-              autofixDisabledGloballyFor.plugins?.[pluginPrefixCanonical]) ||
-            false;
+            isAutofixDisabledForAllRules(pluginPrefixCanonical);
           // Selected by name: checking `meta.fixable` here would load every lazily loaded rule
           const rulesToDisableAutofixFor = Object.keys(
             /* v8 ignore next A plugin whose autofixes are disabled always has rules */
@@ -582,8 +617,8 @@ ${renderInstallationCommand(
           })
           .filter((value) => value != null),
       )
-    : [...context.usedPackages.values()].flatMap((packageUses) =>
-        packageUses.map((packageUse) => ({
+    : usedPackagesPrefixes.flatMap((packagePrefix) =>
+        (context.usedPackages.get(packagePrefix) || []).map((packageUse) => ({
           ...packageUse,
           path: arrayWithoutFalsy([packageUse.path, packageUse.info.property]).join('.'),
         })),

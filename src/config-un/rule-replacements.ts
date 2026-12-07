@@ -244,19 +244,21 @@ export const resolveRuleReplacements = (
 // #region 🟠 Shared helpers
 
 /**
- * Marks the plugins of the replacing rules given by name as used, so that they get loaded.
+ * Marks the plugins of the replacing rules given by name as used, so that they get loaded, and
+ * returns their prefixes.
  * Only for the replaced rules whose own plugin `isPluginLoaded` says is going to be loaded
  */
 export const registerRuleReplacementSources = (
   context: UnConfigContext,
   isPluginLoaded: (pluginPrefix: string) => boolean,
-) => {
-  context.ruleReplacements.forEach(({targetPrefix, sourceByName, requester}) => {
+) =>
+  [...context.ruleReplacements.values()].flatMap(({targetPrefix, sourceByName, requester}) => {
     if (sourceByName?.pluginPrefix && isPluginLoaded(targetPrefix)) {
       context.registerUsedPlugin(sourceByName.pluginPrefix, requester);
+      return sourceByName.pluginPrefix;
     }
+    return [];
   });
-};
 
 /**
  * Whether a rule of the plugin replaces another one

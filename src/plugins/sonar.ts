@@ -53,7 +53,10 @@ export default definePluginMetadata('sonar', {
     'elseif-without-else': {disableInCodeBlocks: 'runtimeOnly'},
     'empty-string-repetition': {requiresTypeInfo: 'optional'},
     'existing-groups': {requiresTypeInfo: SILENT_WITHOUT_TYPE_INFO},
-    'file-header': {disableInCodeBlocks: 'fileName'},
+    'file-header': {
+      disableInCodeBlocks: 'fileName',
+      disableInOxlint: ['componentFiles', 'reads the header at the start of the script part'],
+    },
     'file-name-differ-from-class': {disableInCodeBlocks: 'fileName'},
     'file-uploads': {disableInCodeBlocks: 'runtimeOnly'},
     'fixme-tag': {disableInCodeBlocks: 'emptiness'},
@@ -131,7 +134,13 @@ export default definePluginMetadata('sonar', {
       disableInCivetCompiledCode: [true, 'implicit returns'],
     },
     'no-redundant-optional': {requiresTypeInfo: SILENT_WITHOUT_TYPE_INFO, stylistic: true},
-    'no-reference-error': {disableInCodeBlocks: 'tooStrict'},
+    'no-reference-error': {
+      disableInCodeBlocks: 'tooStrict',
+      disableInOxlint: [
+        'frameworkFiles',
+        'does not see the compiler macros and the stores the framework parsers define',
+      ],
+    },
     'no-regex-spaces': {requiresTypeInfo: 'optional'},
     'no-require-or-define': {requiresTypeInfo: 'optional', disableInCodeBlocks: 'imports'},
     'no-return-type-any': {requiresTypeInfo: SILENT_WITHOUT_TYPE_INFO},
@@ -184,7 +193,11 @@ export default definePluginMetadata('sonar', {
     'table-header-reference': {disableInCodeBlocks: 'runtimeOnly'},
     'todo-tag': {disableInCodeBlocks: 'emptiness'},
     'unicode-aware-regex': {requiresTypeInfo: 'optional'},
-    'unused-import': {requiresTypeInfo: 'optional', disableInCodeBlocks: 'unused'},
+    'unused-import': {
+      requiresTypeInfo: 'optional',
+      disableInCodeBlocks: 'unused',
+      disableInOxlint: ['componentFiles', 'does not see the variables the template uses'],
+    },
     'unused-named-groups': {
       requiresTypeInfo: SILENT_WITHOUT_TYPE_INFO,
     },

@@ -17,6 +17,10 @@ export default definePluginMetadata('e18e', {
         // Fixed only with type information: https://github.com/e18e/eslint-plugin/issues/45
         'without type information, it also rewrites array-likes like `NodeList`, which have no `at()` method',
       ],
+      disableInOxlint: [
+        'typedFiles',
+        'without type information, it also reports array-likes like `NodeList`',
+      ],
     },
     'prefer-array-fill': {stylistic: true},
     'prefer-array-from-map': {
@@ -49,6 +53,10 @@ export default definePluginMetadata('e18e', {
         // Fixed only with type information: https://github.com/e18e/eslint-plugin/issues/54
         'without type information, it also rewrites copies of sets and strings, which have no `toReversed()` method',
       ],
+      disableInOxlint: [
+        'typedFiles',
+        'without type information, it also reports copies of sets and strings',
+      ],
     },
     'prefer-array-to-sorted': {
       requiresTypeInfo: 'optional',
@@ -56,6 +64,10 @@ export default definePluginMetadata('e18e', {
         true,
         // Fixed only with type information: https://github.com/e18e/eslint-plugin/issues/54
         'without type information, it also rewrites copies of sets and iterators, which have no `toSorted()` method',
+      ],
+      disableInOxlint: [
+        'typedFiles',
+        'without type information, it also reports copies of sets and iterators',
       ],
     },
     'prefer-charcode-at-in-loop': {

@@ -27,7 +27,11 @@ export default definePluginMetadata('svelte', {
     'html-closing-bracket-spacing': {stylistic: true, prettierIncompatible: true},
     'html-quotes': {stylistic: true, prettierIncompatible: true},
     'html-self-closing': {stylistic: true, prettierIncompatible: true},
-    indent: {stylistic: true, prettierIncompatible: true},
+    indent: {
+      stylistic: true,
+      prettierIncompatible: true,
+      disableInOxlint: ['componentFiles', 'reports the indentation of the whole script part'],
+    },
     'max-attributes-per-line': {stylistic: true, prettierIncompatible: true},
     'mustache-spacing': {stylistic: true, prettierIncompatible: true},
     'no-add-event-listener': {disableInCodeBlocks: 'runtimeOnly'},
@@ -57,7 +61,13 @@ export default definePluginMetadata('svelte', {
       ],
     },
     'no-target-blank': {disableInCodeBlocks: 'runtimeOnly'},
-    'no-top-level-browser-globals': {disableInCodeBlocks: 'runtimeOnly'},
+    'no-top-level-browser-globals': {
+      disableInCodeBlocks: 'runtimeOnly',
+      disableInOxlint: [
+        'componentFiles',
+        'reports the scripts inside the template, which are not a part of the component',
+      ],
+    },
     'no-trailing-spaces': {stylistic: true, prettierIncompatible: true},
     'no-unused-class-name': {disableInCodeBlocks: 'tooStrict'},
     'no-unused-props': {
@@ -66,7 +76,10 @@ export default definePluginMetadata('svelte', {
     'no-unused-svelte-ignore': {disableInCodeBlocks: 'runtimeOnly'},
     'prefer-attribute-interpolation': {stylistic: true},
     'prefer-class-directive': {stylistic: true},
-    'prefer-const': {disableInCodeBlocks: 'runtimeOnly'},
+    'prefer-const': {
+      disableInCodeBlocks: 'runtimeOnly',
+      disableInOxlint: ['componentFiles', 'does not see the assignments in the template'],
+    },
     'prefer-destructured-store-props': {disableInCodeBlocks: 'performance'},
     'prefer-style-directive': {stylistic: true},
     'require-each-key': {
