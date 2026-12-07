@@ -288,8 +288,8 @@ importers:
         specifier: 0.3.0
         version: 0.3.0(@eslint/css@2.0.1)(eslint@10.16.0)
       eslint-import-resolver-typescript:
-        specifier: 4.4.5
-        version: 4.4.5(eslint-plugin-import-x@4.18.1)(eslint@10.16.0)(supports-color@7.2.0)
+        specifier: 4.4.6
+        version: 4.4.6(eslint-plugin-import-x@4.18.1)(eslint@10.16.0)(supports-color@7.2.0)
       eslint-mdx:
         specifier: 3.10.1
         version: 3.10.1(@types/estree@1.0.11)(eslint@10.16.0)(supports-color@7.2.0)
@@ -482,7 +482,7 @@ importers:
         version: 10.6.0(eslint@10.16.0)
       '@darraghor/eslint-plugin-nestjs-typed':
         specifier: 7.5.10
-        version: 7.5.10(@typescript-eslint/parser@8.75.0)(@typescript/typescript6@6.0.2)(class-validator@0.15.1)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.5)(eslint@10.16.0)(supports-color@7.2.0)
+        version: 7.5.10(@typescript-eslint/parser@8.75.0)(@typescript/typescript6@6.0.2)(class-validator@0.15.1)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.6)(eslint@10.16.0)(supports-color@7.2.0)
       '@docusaurus/eslint-plugin':
         specifier: 3.10.2
         version: 3.10.2(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
@@ -671,7 +671,7 @@ importers:
         version: 4.11.0(@eslint/css@2.0.1)(@typescript/typescript6@6.0.2)(eslint@10.16.0)(oxlint@1.97.0)(tailwindcss@4.3.5)
       eslint-plugin-boundaries:
         specifier: 7.4.5
-        version: 7.4.5(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-typescript@4.4.5)(eslint@10.16.0)(supports-color@7.2.0)
+        version: 7.4.5(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-typescript@4.4.6)(eslint@10.16.0)(supports-color@7.2.0)
       eslint-plugin-case-police:
         specifier: 2.2.1
         version: 2.2.1(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
@@ -8373,8 +8373,8 @@ packages:
   eslint-import-resolver-node@0.3.9:
     resolution: {integrity: sha512-WFj2isz22JahUv+B788TlO3N6zL3nNJGU8CcZbPZvVEkBPaJdCV4vy5wyghty5ROFbCRnm132v8BScu5/1BQ8g==}
 
-  eslint-import-resolver-typescript@4.4.5:
-    resolution: {integrity: sha512-nbE5XLph6TLtGYcu/U6e6ZVXyKBhbDWK5cLGk76eJ7NdZpwf1P9EFkpt1Z01mNZNrrilsAYWKH6zUkL4reoXbw==}
+  eslint-import-resolver-typescript@4.4.6:
+    resolution: {integrity: sha512-RQYEDzopHS1KBruU5uJyHp2gNCOCL9qCCGCL7w4B1WVOvjm6nVRSsy0UC5+tcBSEHlBvW7S89zOchr1bXXQWUA==}
     engines: {node: ^16.17.0 || >=18.6.0}
     peerDependencies:
       eslint: '*'
@@ -15547,7 +15547,7 @@ snapshots:
       typescript: '@typescript/typescript6@6.0.2'
       yaml: 2.9.1
 
-  '@darraghor/eslint-plugin-nestjs-typed@7.5.10(@typescript-eslint/parser@8.75.0)(@typescript/typescript6@6.0.2)(class-validator@0.15.1)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.5)(eslint@10.16.0)(supports-color@7.2.0)':
+  '@darraghor/eslint-plugin-nestjs-typed@7.5.10(@typescript-eslint/parser@8.75.0)(@typescript/typescript6@6.0.2)(class-validator@0.15.1)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.6)(eslint@10.16.0)(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/parser': 8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
       '@typescript-eslint/scope-manager': 8.75.0
@@ -15556,7 +15556,7 @@ snapshots:
       '@typescript-eslint/utils': 8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
       class-validator: 0.15.1
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
-      eslint-module-utils: 2.14.0(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.5)(eslint@10.16.0)(supports-color@7.2.0)
+      eslint-module-utils: 2.14.0(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.6)(eslint@10.16.0)(supports-color@7.2.0)
       glob: 14.0.6
       reflect-metadata: 0.2.2
       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
@@ -21451,7 +21451,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-import-resolver-typescript@4.4.5(eslint-plugin-import-x@4.18.1)(eslint@10.16.0)(supports-color@7.2.0):
+  eslint-import-resolver-typescript@4.4.6(eslint-plugin-import-x@4.18.1)(eslint@10.16.0)(supports-color@7.2.0):
     dependencies:
       debug: 4.4.3(supports-color@7.2.0)
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
@@ -21504,14 +21504,14 @@ snapshots:
     dependencies:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  eslint-module-utils@2.14.0(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.5)(eslint@10.16.0)(supports-color@7.2.0):
+  eslint-module-utils@2.14.0(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.6)(eslint@10.16.0)(supports-color@7.2.0):
     dependencies:
       debug: 3.2.7(supports-color@7.2.0)
     optionalDependencies:
       '@typescript-eslint/parser': 8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(supports-color@7.2.0)
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-import-resolver-node: 0.3.9(supports-color@7.2.0)
-      eslint-import-resolver-typescript: 4.4.5(eslint-plugin-import-x@4.18.1)(eslint@10.16.0)(supports-color@7.2.0)
+      eslint-import-resolver-typescript: 4.4.6(eslint-plugin-import-x@4.18.1)(eslint@10.16.0)(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
 
@@ -21602,7 +21602,7 @@ snapshots:
       - '@eslint/css'
       - typescript
 
-  eslint-plugin-boundaries@7.4.5(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-typescript@4.4.5)(eslint@10.16.0)(supports-color@7.2.0):
+  eslint-plugin-boundaries@7.4.5(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-typescript@4.4.6)(eslint@10.16.0)(supports-color@7.2.0):
     dependencies:
       '@boundaries/config': 1.0.3
       '@boundaries/elements': 3.3.4
@@ -21610,7 +21610,7 @@ snapshots:
       chalk: 4.1.2
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-import-resolver-node: 0.3.9(supports-color@7.2.0)
-      eslint-module-utils: 2.14.0(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.5)(eslint@10.16.0)(supports-color@7.2.0)
+      eslint-module-utils: 2.14.0(@typescript-eslint/parser@8.75.0)(eslint-import-resolver-node@0.3.9)(eslint-import-resolver-typescript@4.4.6)(eslint@10.16.0)(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@typescript-eslint/parser'
       - eslint-import-resolver-typescript

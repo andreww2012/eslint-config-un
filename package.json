@@ -131,7 +131,7 @@
     "empathic": "2.1.0",
     "enhanced-resolve": "5.27.2",
     "eslint-cssicorn": "0.3.0",
-    "eslint-import-resolver-typescript": "4.4.5",
+    "eslint-import-resolver-typescript": "4.4.6",
     "eslint-mdx": "3.10.1",
     "eslint-merge-processors": "2.0.0",
     "eslint-no-restricted": "0.1.2",
