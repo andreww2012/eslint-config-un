@@ -34,6 +34,7 @@ minimumReleaseAgeExclude: # []
   - '@oxlint/binding-win32-ia32-msvc@1.97.0'
   - '@oxlint/binding-win32-x64-msvc@1.97.0'
   - oxlint@1.97.0
+  - '@stylistic/eslint-plugin@6.1.0'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
