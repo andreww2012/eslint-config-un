@@ -234,6 +234,16 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
     expect(stderrOutput()).toContain(`npm i --save-dev ${DE_MORGAN_PACKAGE}`);
   });
 
+  it('suggests an installation command of Yarn Berry running ESLint when no package manager is detected', async () => {
+    vi.mocked(detectPackageManager).mockResolvedValueOnce(null);
+    vi.mocked(getPackageManagerFromUserAgent).mockReturnValueOnce('yarn@berry');
+    mockUnresolvablePackage(DE_MORGAN_PACKAGE);
+
+    await computeEslintConfig('deMorgan');
+
+    expect(stderrOutput()).toContain(`yarn add --dev ${DE_MORGAN_PACKAGE}`);
+  });
+
   it('falls back to a generic installation command when no package manager is detected and ESLint does not run through one', async () => {
     vi.mocked(detectPackageManager).mockResolvedValueOnce(null);
     vi.mocked(getPackageManagerFromUserAgent).mockReturnValueOnce(null);

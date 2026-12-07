@@ -170,7 +170,7 @@
     "is-in-editor": "0.4.0",
     "json-schema-to-ts": "3.1.1",
     "obug": "3.0.0",
-    "package-manager-detector": "1.9.0",
+    "package-manager-detector": "1.10.0",
     "prettier-linter-helpers": "1.0.1",
     "synckit": "0.12.3",
     "typescript-eslint": "8.75.0",

@@ -411,8 +411,11 @@ export const resolveConfigAsyncData = async (
 
   if (packagesToManuallyInstallOrUpdate.size > 0) {
     const {usedPackageManager} = context.meta;
-    // Without a lockfile, the package manager running ESLint is the best guess
-    const packageManagerName = usedPackageManager?.name || getUserAgent();
+    const userAgent = getUserAgent();
+    // Without a lockfile, the package manager running ESLint is the best guess. Its agent may
+    // have a suffix like `yarn@berry`
+    const packageManagerName =
+      usedPackageManager?.name || (userAgent && substringBefore(userAgent, '@'));
     const workspaceRootFlag = await resolveWorkspaceRootFlag(usedPackageManager);
     const areColorsEnabled = styleText('cyan', ' ') !== ' ';
     const renderInstallationCommand = (packageNames: readonly string[], isExact?: boolean) =>
