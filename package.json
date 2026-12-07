@@ -129,7 +129,7 @@
     "console-table-printer": "2.16.1",
     "css-selector-parser": "catalog:html-scripts",
     "empathic": "2.1.0",
-    "enhanced-resolve": "5.27.0",
+    "enhanced-resolve": "5.27.2",
     "eslint-cssicorn": "0.3.0",
     "eslint-import-resolver-typescript": "4.4.5",
     "eslint-mdx": "3.10.1",
