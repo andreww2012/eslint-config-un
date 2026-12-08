@@ -511,8 +511,8 @@ importers:
         specifier: 3.5.0
         version: 3.5.0(crossws@0.4.17)(eslint@10.16.0)(srvx@1.0.8)
       '@eslint/css-tree':
-        specifier: 4.1.4
-        version: 4.1.4
+        specifier: 4.1.5
+        version: 4.1.5
       '@eslint/json':
         specifier: 2.1.1
         version: 2.1.1
@@ -527,7 +527,7 @@ importers:
         version: 0.69.0(eslint@10.16.0)(svelte-eslint-parser@1.13.0)
       '@humanwhocodes/scsstree':
         specifier: 0.1.1
-        version: 0.1.1(@eslint/css-tree@4.1.4)(@eslint/css@2.0.1)
+        version: 0.1.1(@eslint/css-tree@4.1.5)(@eslint/css@2.0.1)
       '@intlify/eslint-plugin-vue-i18n':
         specifier: 4.5.1
         version: 4.5.1(eslint@10.16.0)(jsonc-eslint-parser@3.3.2)(supports-color@7.2.0)(vue-eslint-parser@10.4.2)(yaml-eslint-parser@2.1.0)
@@ -2826,8 +2826,8 @@ packages:
     resolution: {integrity: sha512-MwcE1P+AZ4C6DWlpin/OmOA54mmIZ/+xZuJiQd4SyB29oAJjN30UW9wkKNptW2ctp4cEsvhlLY/CsQ1uoHDloQ==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@eslint/css-tree@4.1.4':
-    resolution: {integrity: sha512-JZPkyGyD9+4/RxtZoKMcR2E8yVL1vb/ZUKEthURj1Y22YbonGcnrrEI+XTV1Xv2N9Hwj59QAuHHddbydNX8qoQ==}
+  '@eslint/css-tree@4.1.5':
+    resolution: {integrity: sha512-9ME5iv3FufIP9pb8x1XykowZG7WjjcIQfbZo1pciGEtnSQ2NURlSZnB/SrD7ajKKRcHiQo4VvPJxDKRrIxHUpw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   '@eslint/css@2.0.1':
@@ -16048,7 +16048,7 @@ snapshots:
     dependencies:
       '@types/json-schema': 7.0.15
 
-  '@eslint/css-tree@4.1.4':
+  '@eslint/css-tree@4.1.5':
     dependencies:
       mdn-data: 2.38.1
       source-map-js: 1.2.4
@@ -16056,7 +16056,7 @@ snapshots:
   '@eslint/css@2.0.1':
     dependencies:
       '@eslint/core': 1.2.1
-      '@eslint/css-tree': 4.1.4
+      '@eslint/css-tree': 4.1.5
       '@eslint/plugin-kit': 0.7.3
 
   '@eslint/eslintrc@3.3.7(supports-color@7.2.0)':
@@ -16443,9 +16443,9 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@humanwhocodes/scsstree@0.1.1(@eslint/css-tree@4.1.4)(@eslint/css@2.0.1)':
+  '@humanwhocodes/scsstree@0.1.1(@eslint/css-tree@4.1.5)(@eslint/css@2.0.1)':
     dependencies:
-      '@eslint/css-tree': 4.1.4
+      '@eslint/css-tree': 4.1.5
     optionalDependencies:
       '@eslint/css': 2.0.1
 
@@ -21437,7 +21437,7 @@ snapshots:
   eslint-cssicorn@0.3.0(@eslint/css@2.0.1)(eslint@10.16.0):
     dependencies:
       '@eslint/css': 2.0.1
-      '@eslint/css-tree': 4.1.4
+      '@eslint/css-tree': 4.1.5
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
       html-tags: 5.1.0
       svg-tags: 1.0.0
@@ -21598,7 +21598,7 @@ snapshots:
 
   eslint-plugin-better-tailwindcss@4.11.0(@eslint/css@2.0.1)(@typescript/typescript6@6.0.2)(eslint@10.16.0)(oxlint@1.97.0)(tailwindcss@4.3.5):
     dependencies:
-      '@eslint/css-tree': 4.1.4
+      '@eslint/css-tree': 4.1.5
       '@valibot/to-json-schema': 1.8.0(valibot@1.5.0)
       enhanced-resolve: 5.27.2
       jiti: 2.7.0
@@ -22547,7 +22547,7 @@ snapshots:
   eslint-plugin-unicorn@80.0.0(@typescript/typescript6@6.0.2)(eslint@10.16.0):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0)
-      '@eslint/css-tree': 4.1.4
+      '@eslint/css-tree': 4.1.5
       browserslist: 4.29.6
       change-case: 5.4.4
       ci-info: 4.5.0
