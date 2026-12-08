@@ -182,6 +182,7 @@ export default defineUnConfig<FormatjsEslintConfigOptions>('formatJs', {
     .addRule('no-multiple-plurals', ERROR) /** @since 1.1.0 */ // 🟢
     .addRule('no-multiple-whitespaces', ERROR) /** @since 2.1.0 */ // 🟢
     .addRule('no-offset', ERROR) /** @since 1.1.0 */ // 🟢
+    .addRule('no-plural-one-without-count', ERROR) /** @since 8.5.0 */ // 🟣
     .addRule('no-useless-message', ERROR) /** @since 4.4.0 */ // 🟢
     .addRule('prefer-formatted-message', OFF) /** @since 4.7.0 */
     .addRule('prefer-full-sentence', ERROR) /** @since 6.2.0 */ // 🟢
