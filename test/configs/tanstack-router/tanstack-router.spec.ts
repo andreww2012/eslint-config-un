@@ -114,8 +114,22 @@ describe('rules', async () => {
   it('correctly sets severities by default', () => {
     expect(configResult.getRuleSeverities('tanstack-router')).toMatchObject({
       'tanstack-router/create-route-property-order': 2,
+      'tanstack-router/no-unselected-router-state': 2,
       'tanstack-router/route-param-names': 2,
     });
+  });
+
+  it('enables `tanstack-router/prefer-structural-sharing` rule in the config for files with type information', async () => {
+    const configResultWithTypeInfoSplit = await computeEslintConfig('tanstackRouter', {
+      internalOptions: {},
+    });
+
+    expect(
+      configResultWithTypeInfoSplit.getRuleEntrySeverity(
+        'tanstack-router/@type-information',
+        'tanstack-router/prefer-structural-sharing',
+      ),
+    ).toBe(2);
   });
 
   it('`tanstack-router/create-route-property-order` rule fires on a file with wrong property order', async () => {

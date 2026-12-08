@@ -27,6 +27,7 @@ export const RULE_CATEGORIZATIONS: Readonly<Record<string, PluginRuleCategorizat
   ngrx: typeAwareRuleCategorization,
   pnpm: pnpmRuleCategorization,
   svelte: createDocsCategoryCategorization('system', 'System'),
+  'tanstack-router': typeAwareRuleCategorization,
   ts: typeAwareRuleCategorization,
   unicorn: unicornRuleCategorization,
   vitest: typeAwareRuleCategorization,

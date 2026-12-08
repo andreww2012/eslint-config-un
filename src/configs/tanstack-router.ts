@@ -24,10 +24,14 @@ export default defineUnConfig<TanstackRouterEslintConfigOptions>('tanstackRouter
 
   // Legend:
   // 🟢 - in recommended
+  // ⚛️ - in react-recommended
+  // 🔷 - in react-recommended-type-checked only
 
   configBuilder
     ?.addConfig('tanstack-router')
     .addRule('create-route-property-order', ERROR) /** @since 1.20.3-alpha.1 */ // 🟢
+    .addRule('no-unselected-router-state', ERROR) /** @since 1.163.0 */ // ⚛️
+    .addRule('prefer-structural-sharing', ERROR) /** @since 1.163.0 */ // 🔷
     .addRule('route-param-names', ERROR) /** @since 1.155.0 */ // 🟢
     .enableConfigTesterForPlugin('tanstack-router')
     .addOverrides();

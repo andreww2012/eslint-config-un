@@ -217,6 +217,7 @@ describe('cascade order', () => {
       eslint-config-un/tailwind
       eslint-config-un/tanstack-query
       eslint-config-un/tanstack-router
+      eslint-config-un/tanstack-router/@type-information
       eslint-config-un/tanstack-start
       eslint-config-un/tanstack-start/@type-information
       eslint-config-un/testing-library/angular

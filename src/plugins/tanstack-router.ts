@@ -9,5 +9,7 @@ export default definePluginMetadata('tanstack-router', {
   },
   gitTag: gitTagUnknown,
   suggestedPrefix: ['@tanstack/router', 'more concise and convenient to use; `@` feels redundant'],
-  rules: {},
+  rules: {
+    'no-unselected-router-state': {disableInCodeBlocks: 'performance'},
+  },
 });
