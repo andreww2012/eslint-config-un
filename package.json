@@ -364,7 +364,7 @@
     "svelte": "5.60.2",
     "svelte-eslint-parser": "1.13.0",
     "tailwind-csstree": "0.4.3",
-    "tinyexec": "1.4.0",
+    "tinyexec": "1.5.1",
     "tsdown": "0.23.7",
     "tsx": "4.23.15",
     "typescript": "npm:@typescript/typescript6@6.0.2",
