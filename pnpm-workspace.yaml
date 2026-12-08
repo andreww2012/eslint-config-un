@@ -76,7 +76,7 @@ allowBuilds:
   # executable - not strictly needed even if we actually used `esbuild` from cli
   esbuild@0.28.2: true
   # Critical: sets up git hooks
-  lefthook@2.2.4: true
+  lefthook@2.3.2: true
 
   # Script body is guarded by `process.env.npm_config_build_from_source === 'true'`
   '@parcel/watcher': false
