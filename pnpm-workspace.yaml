@@ -14,38 +14,6 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeExclude: # []
-  - '@oxlint/binding-android-arm-eabi@1.97.0'
-  - '@oxlint/binding-android-arm64@1.97.0'
-  - '@oxlint/binding-darwin-arm64@1.97.0'
-  - '@oxlint/binding-darwin-x64@1.97.0'
-  - '@oxlint/binding-freebsd-x64@1.97.0'
-  - '@oxlint/binding-linux-arm-gnueabihf@1.97.0'
-  - '@oxlint/binding-linux-arm-musleabihf@1.97.0'
-  - '@oxlint/binding-linux-arm64-gnu@1.97.0'
-  - '@oxlint/binding-linux-arm64-musl@1.97.0'
-  - '@oxlint/binding-linux-ppc64-gnu@1.97.0'
-  - '@oxlint/binding-linux-riscv64-gnu@1.97.0'
-  - '@oxlint/binding-linux-riscv64-musl@1.97.0'
-  - '@oxlint/binding-linux-s390x-gnu@1.97.0'
-  - '@oxlint/binding-linux-x64-gnu@1.97.0'
-  - '@oxlint/binding-linux-x64-musl@1.97.0'
-  - '@oxlint/binding-openharmony-arm64@1.97.0'
-  - '@oxlint/binding-win32-arm64-msvc@1.97.0'
-  - '@oxlint/binding-win32-ia32-msvc@1.97.0'
-  - '@oxlint/binding-win32-x64-msvc@1.97.0'
-  - oxlint@1.97.0
-  - '@stylistic/eslint-plugin@6.1.0'
-  - '@typescript-eslint/eslint-plugin@8.75.0'
-  - '@typescript-eslint/parser@8.75.0'
-  - '@typescript-eslint/project-service@8.75.0'
-  - '@typescript-eslint/scope-manager@8.75.0'
-  - '@typescript-eslint/tsconfig-utils@8.75.0'
-  - '@typescript-eslint/type-utils@8.75.0'
-  - '@typescript-eslint/types@8.75.0'
-  - '@typescript-eslint/typescript-estree@8.75.0'
-  - '@typescript-eslint/utils@8.75.0'
-  - '@typescript-eslint/visitor-keys@8.75.0'
-  - typescript-eslint@8.75.0
   - eslint-plugin-jsdoc@65.7.5
   - '@tanstack/eslint-plugin-query@5.108.7'
   - '@tsrx/eslint-parser@0.7.26'
