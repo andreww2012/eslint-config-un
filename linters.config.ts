@@ -144,9 +144,14 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
             severity,
             {
               ...options?.[0],
-              // Requires Node.js 24+, but it's an optional peer dependency only needed by NestJS
-              // projects, which have to meet its requirements anyway
-              allows: ['@darraghor/eslint-plugin-nestjs-typed'],
+              allows: [
+                // Requires Node.js 24+, but it's an optional peer dependency only needed by NestJS
+                // projects, which have to meet its requirements anyway
+                '@darraghor/eslint-plugin-nestjs-typed',
+                // Requires Node.js 24+, but it's an optional peer dependency only needed by the
+                // `preferArrowFunctions` Config, which is disabled by default
+                'eslint-plugin-prefer-arrow-functions',
+              ],
             },
           ],
         },
