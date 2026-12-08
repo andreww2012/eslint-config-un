@@ -53,7 +53,7 @@ describe('react: sub config `youMightNotNeedAnEffect`', () => {
       );
 
       expect(error?.message).toMatchInlineSnapshot(
-        '"Avoid storing derived state. Instead, compute "derivedTitle" directly during render."',
+        '"Avoid storing derived state. Instead, compute `derivedTitle` during render."',
       );
     });
   });
