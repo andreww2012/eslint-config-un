@@ -47,6 +47,7 @@ minimumReleaseAgeExclude: # []
   - '@typescript-eslint/visitor-keys@8.75.0'
   - typescript-eslint@8.75.0
   - eslint-plugin-jsdoc@65.7.5
+  - '@tanstack/eslint-plugin-query@5.108.7'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
