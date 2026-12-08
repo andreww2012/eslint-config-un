@@ -2,4 +2,4 @@
 "eslint-config-un": patch
 ---
 
-react: updated [`@eslint-react/eslint-plugin` and `eslint-plugin-react-debug` from v5.30.5 to v5.30.7](https://github.com/Rel1cx/eslint-react/compare/v5.30.5...v5.30.7)
+react: updated [`@eslint-react/eslint-plugin` and `eslint-plugin-react-debug` from v5.30.5 to v5.30.8](https://github.com/Rel1cx/eslint-react/compare/v5.30.5...v5.30.8)
