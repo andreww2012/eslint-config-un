@@ -48,7 +48,6 @@ export default defineUnConfig<StorybookEslintConfigOptions>('storybook', {
     .addRule('csf-component', ERROR) /** @since 0.0.1-alpha.0 */ // 🩷
     .addRule('default-exports', ERROR) /** @since 0.0.1-alpha.0 */ // 🟢🩷
     .addRule('hierarchy-separator', ERROR) /** @since 0.0.1-alpha.0 */ // 🟡🩷
-    .addRule('meta-inline-properties', WARNING) /** @since 0.0.1-alpha.0 */
     .addRule(
       'meta-satisfies-type',
       typescriptVersion != null && isVersionAtLeast(typescriptVersion, '4.9') ? WARNING : OFF,
@@ -59,6 +58,7 @@ export default defineUnConfig<StorybookEslintConfigOptions>('storybook', {
     .addRule('no-title-property-in-meta', ERROR) /** @since 0.0.1-alpha.0 */ // ❤️
     .addRule('no-uninstalled-addons', OFF) /** @since 0.6.0 */ // 🟢 (for main.* files)
     .addRule('prefer-pascal-case', ERROR) /** @since 0.0.1-alpha.0 */ // 🟡
+    .addRule('static-csf-properties', ERROR) /** @since 11.0.0 */ // 🟢🩷
     .addRule('story-exports', ERROR) /** @since 0.4.0 */ // 🟢🩷
     .addRule('use-storybook-expect', ERROR) /** @since 0.0.1-alpha.0 */ // 🟢🤝
     .addRule('use-storybook-testing-library', ERROR) /** @since 0.0.1-alpha.0 */ // 🟢🤝

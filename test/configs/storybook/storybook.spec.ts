@@ -95,7 +95,7 @@ describe('rules', async () => {
   it('correctly sets severities by default', () => {
     expect(configResult.getRuleSeverities('storybook')).toMatchObject({
       'storybook/default-exports': 2,
-      'storybook/meta-inline-properties': 1,
+      'storybook/static-csf-properties': 2,
       'storybook/no-uninstalled-addons': 0,
     });
   });
