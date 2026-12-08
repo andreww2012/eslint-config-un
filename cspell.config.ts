@@ -45,6 +45,7 @@ export default cspellConfig({
       'verkit',
       'knip',
       'tsdown',
+      'yuku',
       'commitlint',
       'vitest',
       'formatjs',
