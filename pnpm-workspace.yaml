@@ -48,6 +48,8 @@ minimumReleaseAgeExclude: # []
   - typescript-eslint@8.75.0
   - eslint-plugin-jsdoc@65.7.5
   - '@tanstack/eslint-plugin-query@5.108.7'
+  - '@tsrx/eslint-parser@0.7.26'
+  - '@tsrx/eslint-plugin@0.7.26'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
