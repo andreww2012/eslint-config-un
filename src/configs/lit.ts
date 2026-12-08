@@ -102,7 +102,9 @@ export default defineUnConfig<LitEslintConfigOptions>('lit', {enabledBy: {packag
     .addRule('attribute-value-entities', ERROR) /** @since 0.1.0 */
     .addRule('ban-attributes', OFF) /** @since 1.7.0 */
     .addRule('binding-positions', ERROR) /** @since 0.1.0 */
+    .addRule('boolean-property-default-false', ERROR) /** @since 2.4.0 */
     .addRule('lifecycle-super', ERROR) /** @since 1.9.0 */
+    .addRule('missing-accessor-keyword', OFF) /** @since 2.4.0 */
     .addRule(
       'no-classfield-shadowing', // cspell:disable-line
       ERROR,
@@ -125,6 +127,9 @@ export default defineUnConfig<LitEslintConfigOptions>('lit', {enabledBy: {packag
     .addRule('prefer-query-decorators', ERROR) /** @since 2.3.1 */
     .addRule('prefer-static-styles', ERROR) /** @since 1.5.0 */
     .addRule('quoted-expressions', ERROR, ['never']) /** @since 1.4.0 */
+    .addRule('require-id-localization-msg', OFF) /** @since 2.4.0 */
+    .addRule('require-localized-annotation', OFF) /** @since 2.4.0 */
+    .addRule('state-visibility', OFF) /** @since 2.4.0 */
     .addRule('value-after-constraints', ERROR) /** @since 1.7.0 */
     .enableConfigTesterForPlugin('lit')
     .addOverrides();

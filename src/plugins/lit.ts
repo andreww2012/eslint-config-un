@@ -13,5 +13,7 @@ export default definePluginMetadata('lit', {
     'no-template-bind': {disableInCodeBlocks: 'performance'},
     'prefer-static-styles': {disableInCodeBlocks: 'performance'},
     'quoted-expressions': {stylistic: true},
+    'require-id-localization-msg': {disableInCodeBlocks: 'tooStrict'},
+    'state-visibility': {disableInCodeBlocks: 'tooStrict'},
   },
 });
