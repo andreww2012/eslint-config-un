@@ -430,8 +430,8 @@ importers:
         specifier: 1.4.0
         version: 1.4.0
       '@all-contributors/cli':
-        specifier: 7.1.0
-        version: 7.1.0(@types/node@22.20.7)
+        specifier: 7.2.0
+        version: 7.2.0
       '@andreww2012/commitlint-config':
         specifier: 0.2.0
         version: 0.2.0(cspell-lib@10.7.0)
@@ -1030,8 +1030,8 @@ packages:
   '@2captcha/captcha-solver@1.4.0':
     resolution: {integrity: sha512-JIjdNBNMdD+2dpnwqAdgYUlXqv5XnKg56qJ7Wy4CBdypoJWrJVci+chO41vnbM99Xo+qmt1wAsHtYLXVCPB4dQ==}
 
-  '@all-contributors/cli@7.1.0':
-    resolution: {integrity: sha512-Thgs3+J8DzM7QtsxUekytv35hbPiRe3DBNikTMRzjjpkQbGI31GeasJ/9glpNxrwROHLcH/5WZmwyrRlQGpKaA==}
+  '@all-contributors/cli@7.2.0':
+    resolution: {integrity: sha512-sfCrGrhnvubUHTQa/MeK16rnUfJFo9A3LaOZ3T3Wl9exnqE8kyy8B0M478xCFq+tGMAz1bhdUvCZA8O3WEdXWQ==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -3208,15 +3208,6 @@ packages:
   '@inquirer/prompts@8.8.0':
     resolution: {integrity: sha512-yYVT2Eo3mafb9tnU2Mr3+wh5wLCWyspExqVoPSMCIfBIn3ZUTE4IDfbCMbMgXaOH0tH+JZEhOtfczQhDzOjIGg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
-    peerDependencies:
-      '@types/node': '>=18'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
-  '@inquirer/prompts@8.8.1':
-    resolution: {integrity: sha512-8zlCcD72QWvFAKnrT2TFckcgKOMXjPAaeBjp0IXXMpPLo8v41OZ8hS6MDUI5mw/Ow8NfOnSXguONheAxwdzrNw==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
     peerDependenciesMeta:
@@ -10010,15 +10001,6 @@ packages:
   inline-style-parser@0.2.7:
     resolution: {integrity: sha512-Nb2ctOyNR8DqQoR0OwRG95uNWIC0C1lCgf5Naz5H6Ji72KZ8OcFZLz2P5sNgwlyoJ8Yif11oMuYs5pBQa86csA==}
 
-  inquirer@14.3.1:
-    resolution: {integrity: sha512-Y1EN2/2qR2kfAdNKMs0N2D4+bXexmdBqVNfJ0jHuNYuS/mv/yv4KutTrr3MQv3QA3HZhipJNVGlbWCaqGDRfcw==}
-    engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
-    peerDependencies:
-      '@types/node': '>=18'
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-
   internal-slot@1.1.0:
     resolution: {integrity: sha512-4gd7VpWNQNB4UKKCFFVcp1AVv+FMOgs9NKzjHKusc8jTMhd5eL1NqQqOpE0KzMds804/yHlglp3uxgluOqAPLw==}
     engines: {node: '>= 0.4'}
@@ -12298,10 +12280,6 @@ packages:
     resolution: {integrity: sha512-DPe5pVFaAsinSaV6QjQ6gdiedWDcRCbUuiQfQa2wmWV7+xC9bGulGI8+TdRmoFkAPaBXk8CrAbnlY2ISniJ47Q==}
     engines: {node: '>=18'}
 
-  run-async@4.0.6:
-    resolution: {integrity: sha512-IoDlSLTs3Yq593mb3ZoKWKXMNu3UpObxhgA/Xuid5p4bbfi2jdY1Hj0m1K+0/tEuQTxIGMhQDqGjKb7RuxGpAQ==}
-    engines: {node: '>=0.12.0'}
-
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
 
@@ -13881,17 +13859,15 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@all-contributors/cli@7.1.0(@types/node@22.20.7)':
+  '@all-contributors/cli@7.2.0':
     dependencies:
+      '@clack/prompts': 1.9.0
       eta: 4.6.0
-      inquirer: 14.3.1(@types/node@22.20.7)
       json-fixer: 1.6.15
       yargs: 18.2.0
       yoctocolors: 2.2.0
     optionalDependencies:
       prettier: 3.10.2
-    transitivePeerDependencies:
-      - '@types/node'
 
   '@altano/repository-tools@2.1.3': {}
 
@@ -16504,21 +16480,6 @@ snapshots:
       '@types/node': 22.20.7
 
   '@inquirer/prompts@8.8.0(@types/node@22.20.7)':
-    dependencies:
-      '@inquirer/checkbox': 5.3.1(@types/node@22.20.7)
-      '@inquirer/confirm': 6.4.1(@types/node@22.20.7)
-      '@inquirer/editor': 5.5.0(@types/node@22.20.7)
-      '@inquirer/expand': 5.2.1(@types/node@22.20.7)
-      '@inquirer/input': 5.2.1(@types/node@22.20.7)
-      '@inquirer/number': 4.3.1(@types/node@22.20.7)
-      '@inquirer/password': 5.3.1(@types/node@22.20.7)
-      '@inquirer/rawlist': 5.4.1(@types/node@22.20.7)
-      '@inquirer/search': 4.4.1(@types/node@22.20.7)
-      '@inquirer/select': 5.3.1(@types/node@22.20.7)
-    optionalDependencies:
-      '@types/node': 22.20.7
-
-  '@inquirer/prompts@8.8.1(@types/node@22.20.7)':
     dependencies:
       '@inquirer/checkbox': 5.3.1(@types/node@22.20.7)
       '@inquirer/confirm': 6.4.1(@types/node@22.20.7)
@@ -23458,17 +23419,6 @@ snapshots:
 
   inline-style-parser@0.2.7: {}
 
-  inquirer@14.3.1(@types/node@22.20.7):
-    dependencies:
-      '@inquirer/ansi': 2.1.1
-      '@inquirer/core': 12.1.1(@types/node@22.20.7)
-      '@inquirer/prompts': 8.8.1(@types/node@22.20.7)
-      '@inquirer/type': 4.3.1(@types/node@22.20.7)
-      mute-stream: 3.0.0
-      run-async: 4.0.6
-    optionalDependencies:
-      '@types/node': 22.20.7
-
   internal-slot@1.1.0:
     dependencies:
       es-errors: 1.3.0
@@ -26665,8 +26615,6 @@ snapshots:
   rou3@1.0.0: {}
 
   run-applescript@7.1.0: {}
-
-  run-async@4.0.6: {}
 
   run-parallel@1.2.0:
     dependencies:
