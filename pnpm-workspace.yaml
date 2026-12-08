@@ -118,8 +118,6 @@ peerDependencyRules:
     eslint-plugin-jest-extended@^3>eslint: '>=10'
     eslint-plugin-react@^7>eslint: '>=10'
 
-    eslint-plugin-markdown-links@^0.9>@eslint/markdown: ^9
-
 packageExtensions:
   # We only inline their property lists, and an installed `stylelint` would turn off our `css` config
   stylelint-config-clean-order:
