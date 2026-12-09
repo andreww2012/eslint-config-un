@@ -30,6 +30,7 @@ minimumReleaseAgeExclude: # []
   - yuku@0.30.1
   - '@tsrx/core@0.13.3'
   - '@tsrx/runtime@0.2.6'
+  - '@dprint/markdown@0.31.1'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade

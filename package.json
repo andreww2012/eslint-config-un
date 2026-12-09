@@ -200,7 +200,7 @@
     "@darraghor/eslint-plugin-nestjs-typed": "7.5.10",
     "@docusaurus/eslint-plugin": "3.10.2",
     "@dprint/formatter": "0.6.0",
-    "@dprint/markdown": "0.31.0",
+    "@dprint/markdown": "0.31.1",
     "@effect/language-service": "0.87.5",
     "@effect/platform-node": "4.2.1",
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
