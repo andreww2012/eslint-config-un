@@ -2,6 +2,6 @@
 "eslint-config-un": minor
 ---
 
-cypress: updated [`eslint-plugin-cypress` from v7.1.0 to v7.2.0](https://github.com/cypress-io/eslint-plugin-cypress/compare/v7.1.0...v7.2.0):
+cypress: updated [`eslint-plugin-cypress` from v7.1.0 to v7.2.1](https://github.com/cypress-io/eslint-plugin-cypress/compare/v7.1.0...v7.2.1):
 
 - 🟢 enabled [`cypress/no-unnecessary-assertions`](https://github.com/cypress-io/eslint-plugin-cypress/blob/HEAD/docs/rules/no-unnecessary-assertions.md) rule
