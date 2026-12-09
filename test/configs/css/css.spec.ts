@@ -285,7 +285,7 @@ describe('options', () => {
         configResult.getConfigByUnPostfix('parsing/css')?.languageOptions?.['customSyntax'],
       ).toMatchObject({
         atrules: {
-          utility: {prelude: '<ident>'},
+          utility: expect.any(Object) as unknown,
           theme: expect.any(Object) as unknown,
         },
         node: {TailwindThemeKey: {}, TailwindUtilityClass: {}},

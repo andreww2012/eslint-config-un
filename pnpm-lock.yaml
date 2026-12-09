@@ -979,8 +979,8 @@ importers:
         specifier: 1.13.0
         version: 1.13.0(svelte@5.60.2)
       tailwind-csstree:
-        specifier: 0.4.3
-        version: 0.4.3(@eslint/css@2.0.1)
+        specifier: 0.4.4
+        version: 0.4.4(@eslint/css@2.0.1)
       tinyexec:
         specifier: 1.5.1
         version: 1.5.1
@@ -12774,8 +12774,8 @@ packages:
       '@eslint/css':
         optional: true
 
-  tailwind-csstree@0.4.3:
-    resolution: {integrity: sha512-M5ZXh9OSO55lcI4L1cZFJUkD3CGUu4Fwcv2O76JJdoAnj3A8neky5mNcdTiQmUQxtl8Z4yZoqY9dOZg1jvhqaw==}
+  tailwind-csstree@0.4.4:
+    resolution: {integrity: sha512-gRtdjVliiDSplHqd4M5ZwHLE90UNW8vt64ITFNsIO/NuaC8L628u0e5uXR26hFY5uLA4LI2g05m1lv5Rr24uDQ==}
     engines: {node: '>=18.18'}
     peerDependencies:
       '@eslint/css': '>=1.0.0'
@@ -27273,7 +27273,7 @@ snapshots:
     optionalDependencies:
       '@eslint/css': 2.0.1
 
-  tailwind-csstree@0.4.3(@eslint/css@2.0.1):
+  tailwind-csstree@0.4.4(@eslint/css@2.0.1):
     optionalDependencies:
       '@eslint/css': 2.0.1
 
