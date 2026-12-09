@@ -210,7 +210,10 @@ const main = async () => {
       const oldVersion =
         // eslint-disable-next-line ts/no-non-null-assertion -- The dependency list contains only entries from the previous manifest
         dependenciesBeforeChanges[dependency]!;
-      const codeDiffResult = await exec('npm', [
+      const codeDiffResult = await exec('pnpm', [
+        '--silent',
+        'dlx',
+        'npm@11',
         'diff',
         '--force',
         `--diff=${dependency}@${oldVersion}`,
@@ -480,6 +483,18 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
 
   console.log(styleText('underline', 'Source code diff:'));
 
+  // Otherwise a failure would look like a release without code changes
+  if (codeDiffResult.exitCode !== 0) {
+    console.log(`  ${styleText('red', 'Failed to compare the versions:')}`);
+    console.log(
+      codeDiffResult.stderr
+        .trim()
+        .split('\n')
+        .map((line) => `  ${line}`)
+        .join('\n'),
+    );
+  }
+
   const lines = codeDiffResult.stdout.trim().split('\n');
   const filesInDiff = lines
     .map((line) => {
@@ -672,10 +687,14 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
     const changesetId = await writeChangeset(
       {summary: changesetSummary, releases: [{name: ourPackageJson.name, type: 'patch'}]},
       REPO_ROOT_PATH,
+      {format: false},
     );
 
     const changesetPath = path.join(CHANGESETS_DIRECTORY_PATH, `${changesetId}.md`);
-    await fs.writeFile(changesetPath, (await fs.readFile(changesetPath, 'utf8')).trimEnd());
+    await fs.writeFile(
+      changesetPath,
+      `---\n"${ourPackageJson.name}": patch\n---\n\n${changesetSummary.trimEnd()}`,
+    );
 
     unreleasedChangesets.push({id: changesetId, summary: changesetSummary});
     console.log(
