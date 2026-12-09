@@ -355,7 +355,7 @@
     "pathe": "2.0.3",
     "prettier": "3.10.2",
     "publint": "0.3.25",
-    "puppeteer": "26.0.0",
+    "puppeteer": "26.1.0",
     "release-it": "21.2.0",
     "shiki": "4.6.1",
     "smol-toml": "1.9.1",
