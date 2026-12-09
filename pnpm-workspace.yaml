@@ -33,8 +33,7 @@ trustPolicyIgnoreAfter: 43200 # 30 days in minutes
 trustPolicyExclude: []
 
 audit:
-  ignore: # []
-    - GHSA-ggr8-5vv4-36mx # Can't safely override the version resulting in major version number change
+  ignore: []
   ignorePrune: true
 
 allowBuilds:
@@ -66,6 +65,14 @@ catalogs:
 
 overrides:
   eslint-plugin-arrow-return-style-x>@typescript-eslint/utils: ^8.56.0
+
+  # The vulnerability is only fixed in v8, whose breaking changes don't touch the plain `deepmerge`
+  # function, the only one `eslint-plugin-functional` uses
+  deepmerge-ts@<8.0.0: ^8.0.0
+  # Vulnerabilities are only fixed in v8, which drops the stream API that `pacote` and other
+  # dependents use to pack and unpack archives. Nothing here runs that code, as
+  # `eslint-plugin-lockfile` only fetches registry manifests and tarballs
+  tar@<8.0.2: ^8.0.2
 
   '@angular-eslint/eslint-plugin-template@15>eslint:peer': '*'
   '@angular-eslint/eslint-plugin-template@17>eslint:peer': '*'
