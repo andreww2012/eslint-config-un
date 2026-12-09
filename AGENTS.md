@@ -56,6 +56,8 @@ In changesets, describe only what changes in this package, like its output, opti
 Don't describe behavior changes inside a dependency, like a rule that now reports more cases.
 Don't add a changeset for changes that don't affect the output, options or API, like performance or other internal improvements.
 
+After updating ESLint plugins, end your report with every rule decision, grouped by plugin, like rules enabled/disabled, removed or renamed rules, changed severities, options or plugin metadata, etc.
+
 <!-- eslint-disable-next-line markdown-preferences/no-heading-trailing-punctuation -- The heading introduces a list -->
 ## When you're asked to...
 
