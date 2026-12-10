@@ -118,7 +118,7 @@ const getPluginModuleFileName = (pluginName: string) =>
  * Registers the plugins and writes a module to a real FS for each of them (because oxlint is only
  * able to load them by their path).
  * Returns the
- * [`jsPlugins` entries](https://oxc.rs/docs/guide/usage/linter/config-file-reference.html#jsplugins)
+ * [`jsPlugins` entries](https://oxc.rs/docs/guide/usage/linter/config-file-reference#jsplugins)
  */
 export const registerOxlintPlugins = async (
   plugins: ReadonlyMap<string, EslintPlugin>,

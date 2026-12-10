@@ -1137,7 +1137,7 @@ oxlint can't run everything ESLint runs, so the following is left out of the gen
   You see these names in what oxlint reports, while in `overrides` and other options you write the usual ones.
 - **`eslint-disable*` comments work with both names**, so the ones you have keep working.
   For example, [`no-console`](https://eslint.org/docs/latest/rules/no-console) and [`eslint-js/no-console`](https://eslint.org/docs/latest/rules/no-console) turn off the same rule.
-  oxlint matches its own rules by the rule name alone, so [`ts/no-floating-promises`](https://typescript-eslint.io/rules/no-floating-promises) turns off [`typescript/no-floating-promises`](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises.html) too.
+  oxlint matches its own rules by the rule name alone, so [`ts/no-floating-promises`](https://typescript-eslint.io/rules/no-floating-promises) turns off [`typescript/no-floating-promises`](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises) too.
   Use the usual names, as ESLint doesn't know the other ones.
   Unlike ESLint, oxlint doesn't report the rules it doesn't know in these comments.
   The comments configuring rules, like `/* eslint no-console: "off" */`, only work for turning a rule off: a severity or options given this way are ignored, and so are these comments for the rules oxlint runs as its own.
@@ -1164,7 +1164,7 @@ oxlint can't run everything ESLint runs, so the following is left out of the gen
   For a rule with such options, the oxlint config only holds the index of the options of each of its rule entries, like `["error", {"inProcessOptions": 0}]`.
   The rule entries giving options ESLint does not accept either, like functions, are left out with a warning, so the rule keeps what its earlier rule entries give.
 - **A fix that needs the TypeScript nodes is not offered**, as oxlint doesn't have them, while the problem is still reported.
-- **The rules requiring type information that run as the rules of oxlint have the names it gives them**, like [`typescript/no-floating-promises`](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises.html), and some of their messages and positions are different.
+- **The rules requiring type information that run as the rules of oxlint have the names it gives them**, like [`typescript/no-floating-promises`](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises), and some of their messages and positions are different.
   So an `eslint-disable-next-line` comment may be on a line that oxlint does not report.
   They are written separately from the rules of `typescript-eslint`, so they also differ a bit in what they report.
   For example, [`ts/no-unsafe-member-access`](https://typescript-eslint.io/rules/no-unsafe-member-access) also reports the tag of a JSX element like `<Context.Provider>` if `Context` is `any`.
