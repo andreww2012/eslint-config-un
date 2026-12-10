@@ -26,6 +26,19 @@ minimumReleaseAgeExclude: # []
   - array-includes@3.2.1
   - electron-to-chromium@1.5.504
   - seroval@1.9.1
+  - '@pandacss/compiler-darwin-arm64@2.7.0'
+  - '@pandacss/compiler-darwin-x64@2.7.0'
+  - '@pandacss/compiler-linux-arm64-gnu@2.7.0'
+  - '@pandacss/compiler-linux-arm64-musl@2.7.0'
+  - '@pandacss/compiler-linux-x64-gnu@2.7.0'
+  - '@pandacss/compiler-linux-x64-musl@2.7.0'
+  - '@pandacss/compiler-shared@2.7.0'
+  - '@pandacss/compiler-win32-arm64-msvc@2.7.0'
+  - '@pandacss/compiler-win32-x64-msvc@2.7.0'
+  - '@pandacss/compiler@2.7.0'
+  - '@pandacss/config@2.7.0'
+  - '@pandacss/eslint-plugin@2.7.0'
+  - '@pandacss/types@2.7.0'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade

@@ -570,8 +570,8 @@ importers:
         specifier: 24.1.1
         version: 24.1.1(@babel/traverse@7.29.18(supports-color@7.2.0))(@eslint/js@10.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0)))(@typescript-eslint/parser@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(nx@24.1.1(@typescript/typescript6@6.0.2))(supports-color@7.2.0)(typescript-eslint@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))
       '@pandacss/eslint-plugin':
-        specifier: 2.6.0
-        version: 2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
+        specifier: 2.7.0
+        version: 2.7.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))
       '@rx-angular/eslint-plugin':
         specifier: 3.1.0
         version: 3.1.0(@typescript-eslint/parser@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -4859,78 +4859,78 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@pandacss/compiler-darwin-arm64@2.6.0':
-    resolution: {integrity: sha512-L341IRp/4SJE7KFsySpnExWAgCFT+6YZ7lCax4EZPhWe8Uj5lPKQixhBxC5gjbwlro9JK6nE3/XxYdAcytIN2g==}
+  '@pandacss/compiler-darwin-arm64@2.7.0':
+    resolution: {integrity: sha512-U/5IdDeXYVRj92PIabNjf4AawY1yloJsNII7YSLkLOMwIukOaR+FEAvsexRE948DcdKgjVuBkRuMEuihEHAwSg==}
     engines: {node: '>=22'}
     cpu: [arm64]
     os: [darwin]
 
-  '@pandacss/compiler-darwin-x64@2.6.0':
-    resolution: {integrity: sha512-1sKrkBTu31x0WzB2xwSlwyaXhb6xVA1SF+nF79ttMohPCtYiBj5/AEByEf5jFiJcZuHsNiRhWa2r9jDVcSCx4A==}
+  '@pandacss/compiler-darwin-x64@2.7.0':
+    resolution: {integrity: sha512-CkXNFty1L+zSiGLSD8Mv+R8n7ENg6RpmRPEPCgDW1NNxvCMoHUcKoTH466fr+UIXAdIUAD55WxQ6ULHbkhkg8w==}
     engines: {node: '>=22'}
     cpu: [x64]
     os: [darwin]
 
-  '@pandacss/compiler-linux-arm64-gnu@2.6.0':
-    resolution: {integrity: sha512-3k5Ohwwr8l94SLyLCg7VYiLzO/bFj1Sc5Bs5PPR8bxq/Jkr+YyAISt8oxNIwx2FDzylZOhxKpguKTCQrdtu4oQ==}
+  '@pandacss/compiler-linux-arm64-gnu@2.7.0':
+    resolution: {integrity: sha512-Q0kOGjlvZwHKvPcXaqBiNYl4TQGS2b+Wz6/N/pqfVpNtv3kOrTXBTfgo5pVjcrqMtlngNaJbwAouVsxTkTIk1g==}
     engines: {node: '>=22'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@pandacss/compiler-linux-arm64-musl@2.6.0':
-    resolution: {integrity: sha512-55/wMpPYR57a7l9F4QVz45MKNx8soAsTz7KByXnmPfVfjyTvnM3AylCRRtWgQJ7HipOv4OCcL0nixhzbG1qTFQ==}
+  '@pandacss/compiler-linux-arm64-musl@2.7.0':
+    resolution: {integrity: sha512-pmLRMByXOiX2wsKQwvMzv36Yo3MsgRK3n2W67R1+lyHuacv7H1EtU67dC6gIEjdLHF09WGNkBGlzfW2UkKvkFQ==}
     engines: {node: '>=22'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@pandacss/compiler-linux-x64-gnu@2.6.0':
-    resolution: {integrity: sha512-OrJoJ8xad84REa7XPOQKUUftXotnhCaCcOnfoV4L+uAK4DZDgzafFIVo9uGdxgRAzfOOxymKgiaNsUX3T5tkTw==}
+  '@pandacss/compiler-linux-x64-gnu@2.7.0':
+    resolution: {integrity: sha512-C2rXkKGv6RsUgfKiSWRMkoeQ4iwl9c0R9pQb6dwsO6Frm66LTOoeM44r8jvlpItnXHbFUM69NG0X8DkeDsInjg==}
     engines: {node: '>=22'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@pandacss/compiler-linux-x64-musl@2.6.0':
-    resolution: {integrity: sha512-ueO4c47ytMy5JDsXvsbRCq0ytiPKE1RkeEnrmClNd/xsmE4v3GUD68WmR+4lxa0LiL4Svk6hjhZWWR8u0xl9PA==}
+  '@pandacss/compiler-linux-x64-musl@2.7.0':
+    resolution: {integrity: sha512-PJn80Jm+Ehvff49aGE/poST7rahn77whRW9Tt/ddB0CPHRzd98uW2N8a09l2AO9CvLG4nXpl/uefVFB0CnWGoA==}
     engines: {node: '>=22'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@pandacss/compiler-shared@2.6.0':
-    resolution: {integrity: sha512-lYYK0hqDj58/4VmiFpJkAD/PaIPPOH4mRBtBSBDM4zqV7y0H3UnyKriEROfqDF4Ayr3u3LPaGALtUYO2NN0q3A==}
+  '@pandacss/compiler-shared@2.7.0':
+    resolution: {integrity: sha512-xVuf9buPrE7UDcUrsqJCVUn3xZ5SNoyM7LqCdVue3UzRGt/+yhLJak+je7jLcSVgF0x40MMSVg2mElfkxFIqjw==}
     engines: {node: '>=22'}
 
-  '@pandacss/compiler-win32-arm64-msvc@2.6.0':
-    resolution: {integrity: sha512-8QPnR7cCBaTljhjw8C19XJIAc5rmr2oftyDfvfF24ya+jSmsvEVI1OSicQFPlYEKebhl5iQLvxEcFMUWzEquXw==}
+  '@pandacss/compiler-win32-arm64-msvc@2.7.0':
+    resolution: {integrity: sha512-cmvxuQgYOrtqnr7+cxIXH6EZya480vgUewDVvDyAJpIws5zsZ0KVOla9kF6zdO8uAWhmF9aZT+JPqh2NbyLk6g==}
     engines: {node: '>=22'}
     cpu: [arm64]
     os: [win32]
 
-  '@pandacss/compiler-win32-x64-msvc@2.6.0':
-    resolution: {integrity: sha512-fNrqNaEhtYSglRsgQsc+vps8Sjxv5uBQX4JFQTe1PHFSgAaxxNOHs45ZGWHVx/SaEUax0y6f1CcdM9x2Z7kA5g==}
+  '@pandacss/compiler-win32-x64-msvc@2.7.0':
+    resolution: {integrity: sha512-7/WiE5yOZHvCvpF1YAbeoOZLF4fBTGQWDm4kSyHAK8/mDrZybes/saSul2LYPZQNeF1/0bjiTkjcaGvs5ky0mA==}
     engines: {node: '>=22'}
     cpu: [x64]
     os: [win32]
 
-  '@pandacss/compiler@2.6.0':
-    resolution: {integrity: sha512-GqWTvwXuMVDOT7QyXeliczRkRxSWzvlf5bVg21ojxsB3Isz8Ewbz0M36Kpg2r/7epys24zalRac5Hz4gG0jn/w==}
+  '@pandacss/compiler@2.7.0':
+    resolution: {integrity: sha512-bB++IS9rL8ixR4qIFKXmvqRndVGvqabIpKuNSaMIUOUItvOX02n6UcXAqYNpy5j/x8dTbZ4FWbz5zh6QfDFyNw==}
     engines: {node: '>=22'}
 
-  '@pandacss/config@2.6.0':
-    resolution: {integrity: sha512-hikLmafAV5Je7Zc8Pmh2w/r/YUiMfqyKITWUjUlcFzW+6h63QnIoJL1YOnbS9quCJybbc4M/2dIpXi1a0N4Y2Q==}
+  '@pandacss/config@2.7.0':
+    resolution: {integrity: sha512-Jc23vMdFlSHCSA3Vz95XnuHm1HPLHg1njfPQJ/akQeBog2XZJoeMStrY6XJpXJgoXFmv9u10gJi0tvsvK32cnw==}
     engines: {node: '>=22'}
 
-  '@pandacss/eslint-plugin@2.6.0':
-    resolution: {integrity: sha512-y8i9nqOygjNIKsul90ZvssqqSpjCDcc7tO92X9eBdp75gx2JlmbSuPcivKxyPd6aAk6TvkY+Dr0BCBj43ouI+Q==}
+  '@pandacss/eslint-plugin@2.7.0':
+    resolution: {integrity: sha512-b1FurpAjU3MBafQM1JPZpq8XxqDSuvWKfgP0XlDOYE/Nbirn9wo29J5rFJVo4WzzZyXJT5FsGmi5K5h2F5cO0w==}
     engines: {node: '>=22'}
     peerDependencies:
       eslint: '>=9'
 
-  '@pandacss/types@2.6.0':
-    resolution: {integrity: sha512-8Z0/n/5GNPt7lQcpC/qJHkcEtMKf7GvxYlJGY5kgOuOxLEhTAEhazfp69rnx1iD2uqnKHSWKMaiOXpMwE0V2LQ==}
+  '@pandacss/types@2.7.0':
+    resolution: {integrity: sha512-Rgzkfel+4+FXL5YBAf/ko380Hd+Nf51ViJgpRELgn5ahpaI/XZWsVZ8jbwhGhGe4ZMAE4YpLvHYXU962YQ5F8g==}
     engines: {node: '>=22'}
 
   '@parcel/watcher-android-arm64@2.6.0':
@@ -6923,10 +6923,6 @@ packages:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
     peerDependencies:
       acorn: ^6.0.0 || ^7.0.0 || ^8.0.0
-
-  acorn-walk@8.3.5:
-    resolution: {integrity: sha512-HEHNfbars9v4pgpW6SO1KSPkfoS0xVOM/9UzkJltjlsHZmJasxg8aXkuZa7SMf8vKGIBhpUsPluQSqhJFCqebw==}
-    engines: {node: '>=0.4.0'}
 
   acorn@8.19.0:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
@@ -18133,76 +18129,73 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.97.0':
     optional: true
 
-  '@pandacss/compiler-darwin-arm64@2.6.0':
+  '@pandacss/compiler-darwin-arm64@2.7.0':
     optional: true
 
-  '@pandacss/compiler-darwin-x64@2.6.0':
+  '@pandacss/compiler-darwin-x64@2.7.0':
     optional: true
 
-  '@pandacss/compiler-linux-arm64-gnu@2.6.0':
+  '@pandacss/compiler-linux-arm64-gnu@2.7.0':
     optional: true
 
-  '@pandacss/compiler-linux-arm64-musl@2.6.0':
+  '@pandacss/compiler-linux-arm64-musl@2.7.0':
     optional: true
 
-  '@pandacss/compiler-linux-x64-gnu@2.6.0':
+  '@pandacss/compiler-linux-x64-gnu@2.7.0':
     optional: true
 
-  '@pandacss/compiler-linux-x64-musl@2.6.0':
+  '@pandacss/compiler-linux-x64-musl@2.7.0':
     optional: true
 
-  '@pandacss/compiler-shared@2.6.0':
+  '@pandacss/compiler-shared@2.7.0':
     dependencies:
-      '@pandacss/types': 2.6.0
+      '@pandacss/types': 2.7.0
 
-  '@pandacss/compiler-win32-arm64-msvc@2.6.0':
+  '@pandacss/compiler-win32-arm64-msvc@2.7.0':
     optional: true
 
-  '@pandacss/compiler-win32-x64-msvc@2.6.0':
+  '@pandacss/compiler-win32-x64-msvc@2.7.0':
     optional: true
 
-  '@pandacss/compiler@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
+  '@pandacss/compiler@2.7.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
     dependencies:
       '@napi-rs/wasm-runtime': 1.3.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
-      '@pandacss/compiler-shared': 2.6.0
-      '@pandacss/config': 2.6.0
-      '@pandacss/types': 2.6.0
+      '@pandacss/compiler-shared': 2.7.0
+      '@pandacss/config': 2.7.0
+      '@pandacss/types': 2.7.0
     optionalDependencies:
-      '@pandacss/compiler-darwin-arm64': 2.6.0
-      '@pandacss/compiler-darwin-x64': 2.6.0
-      '@pandacss/compiler-linux-arm64-gnu': 2.6.0
-      '@pandacss/compiler-linux-arm64-musl': 2.6.0
-      '@pandacss/compiler-linux-x64-gnu': 2.6.0
-      '@pandacss/compiler-linux-x64-musl': 2.6.0
-      '@pandacss/compiler-win32-arm64-msvc': 2.6.0
-      '@pandacss/compiler-win32-x64-msvc': 2.6.0
+      '@pandacss/compiler-darwin-arm64': 2.7.0
+      '@pandacss/compiler-darwin-x64': 2.7.0
+      '@pandacss/compiler-linux-arm64-gnu': 2.7.0
+      '@pandacss/compiler-linux-arm64-musl': 2.7.0
+      '@pandacss/compiler-linux-x64-gnu': 2.7.0
+      '@pandacss/compiler-linux-x64-musl': 2.7.0
+      '@pandacss/compiler-win32-arm64-msvc': 2.7.0
+      '@pandacss/compiler-win32-x64-msvc': 2.7.0
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
 
-  '@pandacss/config@2.6.0':
+  '@pandacss/config@2.7.0':
     dependencies:
-      '@pandacss/compiler-shared': 2.6.0
-      '@pandacss/types': 2.6.0
-      acorn: 8.19.0
-      acorn-walk: 8.3.5
+      '@pandacss/compiler-shared': 2.7.0
+      '@pandacss/types': 2.7.0
       get-tsconfig: 4.14.7
       javascript-stringify: 2.1.0
-      magic-string: 0.30.21
       microdiff: 1.5.0
       rolldown: 1.2.7
 
-  '@pandacss/eslint-plugin@2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))':
+  '@pandacss/eslint-plugin@2.7.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))':
     dependencies:
-      '@pandacss/compiler': 2.6.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
-      '@pandacss/compiler-shared': 2.6.0
-      '@pandacss/config': 2.6.0
+      '@pandacss/compiler': 2.7.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
+      '@pandacss/compiler-shared': 2.7.0
+      '@pandacss/config': 2.7.0
       eslint: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
     transitivePeerDependencies:
       - '@emnapi/core'
       - '@emnapi/runtime'
 
-  '@pandacss/types@2.6.0': {}
+  '@pandacss/types@2.7.0': {}
 
   '@parcel/watcher-android-arm64@2.6.0':
     optional: true
@@ -19955,10 +19948,6 @@ snapshots:
       acorn: 8.19.0
 
   acorn-jsx@5.3.2(acorn@8.19.0):
-    dependencies:
-      acorn: 8.19.0
-
-  acorn-walk@8.3.5:
     dependencies:
       acorn: 8.19.0
 
