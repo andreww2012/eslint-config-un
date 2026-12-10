@@ -14,18 +14,15 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeExclude: # []
-  - '@tsrx/eslint-parser@0.7.28'
-  - '@tsrx/eslint-plugin@0.7.28'
-  - '@tsrx/core@0.13.3'
-  - '@tsrx/runtime@0.2.6'
-  - '@dprint/markdown@0.31.1'
-  - '@puppeteer/browsers@3.3.2'
-  - puppeteer-core@26.1.0
-  - puppeteer@26.1.0
-  - '@rolldown/pluginutils@1.1.2'
-  - array-includes@3.2.1
-  - electron-to-chromium@1.5.504
-  - seroval@1.9.1
+  - '@graphql-tools/batch-execute@11.0.2'
+  - '@graphql-tools/delegate@14.0.2'
+  - '@graphql-tools/executor-common@2.1.0'
+  - '@graphql-tools/executor-graphql-ws@4.0.3'
+  - '@graphql-tools/wrap@12.0.3'
+  - '@intlify/core-base@11.4.28'
+  - '@intlify/devtools-types@11.4.28'
+  - '@intlify/message-compiler@11.4.28'
+  - '@intlify/shared@11.4.28'
   - '@pandacss/compiler-darwin-arm64@2.7.0'
   - '@pandacss/compiler-darwin-x64@2.7.0'
   - '@pandacss/compiler-linux-arm64-gnu@2.7.0'
@@ -39,8 +36,6 @@ minimumReleaseAgeExclude: # []
   - '@pandacss/config@2.7.0'
   - '@pandacss/eslint-plugin@2.7.0'
   - '@pandacss/types@2.7.0'
-  - eslint-plugin-storybook@11.0.4
-  - '@types/node@22.20.8'
   - '@rolldown/binding-android-arm-eabi@1.5.0'
   - '@rolldown/binding-android-arm64@1.5.0'
   - '@rolldown/binding-darwin-arm64@1.5.0'
@@ -57,10 +52,24 @@ minimumReleaseAgeExclude: # []
   - '@rolldown/binding-wasm32-wasi@1.5.0'
   - '@rolldown/binding-win32-arm64-msvc@1.5.0'
   - '@rolldown/binding-win32-x64-msvc@1.5.0'
+  - '@rollup/plugin-commonjs@29.1.1'
+  - '@rollup/plugin-inject@5.1.0'
+  - '@rollup/plugin-node-resolve@16.1.0'
+  - '@rollup/plugin-replace@6.1.0'
+  - '@rollup/pluginutils@5.6.1'
+  - '@types/babel__generator@7.27.1'
+  - '@types/node@22.20.8'
+  - chokidar@6.0.1
+  - eslint-plugin-import-x@4.19.1
+  - eslint-plugin-storybook@11.0.4
+  - lru-cache@11.6.0
   - rolldown-plugin-dts@0.31.0
   - rolldown@1.5.0
+  - simple-html-tokenizer@1.0.1
+  - srvx@1.0.9
+  - tar@8.1.7
   - tsdown@0.23.10
-  - eslint-plugin-import-x@4.19.1
+  - vue-router@5.7.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
@@ -108,6 +117,8 @@ overrides:
   # dependents use to pack and unpack archives. Nothing here runs that code, as
   # `eslint-plugin-lockfile` only fetches registry manifests and tarballs
   tar@<8.0.2: ^8.0.2
+  # Depends on `@graphql-mesh/hash-sha256`, which isn't published
+  '@graphql-tools/executor-http@4.1.0': 4.0.3
 
   '@angular-eslint/eslint-plugin-template@15>eslint:peer': '*'
   '@angular-eslint/eslint-plugin-template@17>eslint:peer': '*'
