@@ -44,7 +44,14 @@ export default defineConfig([
         // `rolldown-plugin-dts` cannot bundle as `typescript` ships CJS `.d.ts`.
         // But types we actually consume don't reference `typescript`, so keeping
         // it external drops the warning without leaking the import into our output
-        neverBundle: ['typescript'],
+        neverBundle: [
+          'typescript',
+          // CommonJS as well, imported by the types of Jest packages that `jest` config options use
+          'chalk',
+          'stack-utils',
+          'yargs',
+          'yargs-parser',
+        ],
       },
     },
     checks: {
