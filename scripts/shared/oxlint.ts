@@ -7,16 +7,21 @@ import type {OxlintNativeTypeAwareRules, PluginMetadata} from '../../src/plugins
 
 const require = createRequire(import.meta.url);
 
-const resolveBinPath = (packageName: string, binPath: string) =>
-  pathe.join(pathe.dirname(require.resolve(`${packageName}/package.json`)), binPath);
-
 /**
  * The path of the oxlint binary installed for this repository
  */
-export const OXLINT_BIN_PATH = resolveBinPath('oxlint', 'bin/oxlint');
+export const OXLINT_BIN_PATH = pathe.join(
+  pathe.dirname(require.resolve('oxlint/package.json')),
+  'bin/oxlint',
+);
 
-// oxlint only looks for it in the project, which the fixtures are outside of
-const TYPE_AWARE_LINTER_PATH = resolveBinPath('oxlint-tsgolint', 'bin/tsgolint.js');
+// oxlint only looks for it in the project, which the fixtures are outside of. It starts the file
+// as a program, so this is the native binary the package wraps, as Windows can't start a JS file
+const TYPE_AWARE_LINTER_PATH = createRequire(
+  require.resolve('oxlint-tsgolint/package.json'),
+).resolve(
+  `@oxlint-tsgolint/${process.platform}-${process.arch}/tsgolint${process.platform === 'win32' ? '.exe' : ''}`,
+);
 
 const TSX_LOADER_URL = import.meta.resolve('tsx/esm');
 

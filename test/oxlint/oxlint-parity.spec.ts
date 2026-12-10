@@ -120,21 +120,18 @@ const createProject = async (
     ),
   ]);
 
-  const run = async (binPath: string, arguments_: readonly string[]) => {
-    const {stdout} = await exec(process.execPath, [binPath, ...arguments_, ...fixtureNames], {
+  const run = (binPath: string, arguments_: readonly string[]) =>
+    exec(process.execPath, [binPath, ...arguments_, ...fixtureNames], {
       spawnOptions: {cwd: directory, env: getLinterProcessEnv()},
       throwOnNonZeroExitCode: false,
     });
-    return stdout;
-  };
 
   const lintWithEslint = async (arguments_: readonly string[] = []) => {
+    const {stdout, stderr} = await run(ESLINT_BIN_PATH, ['--format', 'json', ...arguments_]);
     // Returned as is when it is not JSON
-    const output = jsonParseSafe<EslintJsonOutput[] | string>(
-      await run(ESLINT_BIN_PATH, ['--format', 'json', ...arguments_]),
-    );
+    const output = jsonParseSafe<EslintJsonOutput[] | string>(stdout);
     if (typeof output === 'string') {
-      throw new TypeError(`ESLint failed: ${output}`);
+      throw new TypeError(`ESLint failed: ${output}${stderr}`);
     }
     return output.flatMap(({filePath, messages}) =>
       messages.map(
@@ -144,18 +141,17 @@ const createProject = async (
     );
   };
   const lintWithOxlint = async (arguments_: readonly string[] = []) => {
-    const output = parseOxlintJsonOutput(
-      await run(OXLINT_BIN_PATH, [
-        '--config',
-        'oxlint.config.mjs',
-        '--format',
-        'json',
-        ...arguments_,
-      ]),
-    );
+    const {stdout, stderr} = await run(OXLINT_BIN_PATH, [
+      '--config',
+      'oxlint.config.mjs',
+      '--format',
+      'json',
+      ...arguments_,
+    ]);
+    const output = parseOxlintJsonOutput(stdout);
     if (typeof output === 'string' || !output.diagnostics) {
       throw new TypeError(
-        `oxlint failed: ${typeof output === 'string' ? output : JSON.stringify(output)}`,
+        `oxlint failed: ${typeof output === 'string' ? output : JSON.stringify(output)}${stderr}`,
       );
     }
     return output.diagnostics.map(({code, filename, message, labels}) => {
