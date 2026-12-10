@@ -45,6 +45,8 @@ const git = (...arguments_: readonly string[]) =>
     {
       cwd: ROOT_DIRECTORY,
       encoding: 'utf8',
+      // The lockfile may outgrow the default limit of 1 MiB
+      maxBuffer: Number.POSITIVE_INFINITY,
       stdio: ['ignore', 'pipe', 'pipe'],
     },
   );
