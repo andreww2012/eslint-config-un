@@ -374,6 +374,7 @@ export default defineUnConfig<ZodEslintConfigOptions>('zod', {
     .addRule('require-brand-type-parameter', ERROR) /** @since 1.8.0 */ // 🟢
     .addRule('require-error-message', ERROR) /** @since 1.4.0 */ // 🟢
     .addRule('schema-error-property-style', OFF) /** @since 1.8.0 */ // 🎨
+    .addRule('union-intersection-style', ERROR) /** @since 5.5.0 */ // 🎨
     .enableConfigTesterForPlugin('zod')
     .addOverrides();
 

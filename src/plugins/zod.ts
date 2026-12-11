@@ -35,5 +35,6 @@ export default definePluginMetadata('zod', {
     },
     'require-error-message': {disableInCodeBlocks: 'runtimeOnly'},
     'schema-error-property-style': {stylistic: true},
+    'union-intersection-style': {stylistic: true},
   },
 });
