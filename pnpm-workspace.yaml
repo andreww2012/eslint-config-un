@@ -40,6 +40,8 @@ minimumReleaseAgeExclude: # []
   - h3@2.1.1
   - srvx@1.0.10
   - vue-router@5.7.1
+  - eslint-mdx@3.10.2
+  - eslint-plugin-mdx@3.10.2
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
