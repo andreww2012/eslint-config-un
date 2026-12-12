@@ -42,6 +42,20 @@ minimumReleaseAgeExclude: # []
   - vue-router@5.7.1
   - eslint-mdx@3.10.2
   - eslint-plugin-mdx@3.10.2
+  - '@eslint-react/ast@5.30.9'
+  - '@eslint-react/core@5.30.9'
+  - '@eslint-react/eslint-plugin@5.30.9'
+  - '@eslint-react/eslint@5.30.9'
+  - '@eslint-react/jsx@5.30.9'
+  - '@eslint-react/shared@5.30.9'
+  - '@eslint-react/var@5.30.9'
+  - eslint-plugin-react-debug@5.30.9
+  - eslint-plugin-react-dom@5.30.9
+  - eslint-plugin-react-jsx@5.30.9
+  - eslint-plugin-react-naming-convention@5.30.9
+  - eslint-plugin-react-rsc@5.30.9
+  - eslint-plugin-react-web-api@5.30.9
+  - eslint-plugin-react-x@5.30.9
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
