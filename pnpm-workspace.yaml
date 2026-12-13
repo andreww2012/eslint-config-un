@@ -58,6 +58,7 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-react-x@5.30.9
   - '@arethetypeswrong/cli@0.18.6'
   - eslint-plugin-unicorn@81.0.2
+  - '@ts-safeql/eslint-plugin@5.4.6'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade

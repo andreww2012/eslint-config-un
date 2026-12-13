@@ -588,8 +588,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       '@ts-safeql/eslint-plugin':
-        specifier: 5.4.5
-        version: 5.4.5(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(libpg-query@18.3.0)
+        specifier: 5.4.6
+        version: 5.4.6(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(libpg-query@18.3.0)
       '@tsrx/eslint-parser':
         specifier: 0.7.28
         version: 0.7.28(@typescript-eslint/types@8.75.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -5919,8 +5919,8 @@ packages:
   '@thepassle/axobject-query@4.0.0':
     resolution: {integrity: sha512-/LHo+2jOdxs2WtbGocr3/lDSzsnjgCV6DSoBf4Y1Q0D24Hu67NPWuneoJimfHu5auqqSWi1fAvtln2013VxVqg==}
 
-  '@ts-safeql/eslint-plugin@5.4.5':
-    resolution: {integrity: sha512-SZ5+vRSmE8u+Ls8Vs9U+LSvEAQtyWrc+c7v9KteKaR7RRh+clBUqTcTw05CUemQBPpN/mukBWJQVplp/Dxcbmg==}
+  '@ts-safeql/eslint-plugin@5.4.6':
+    resolution: {integrity: sha512-rJeY6GE6RG2DmiQjy5z4d9mQiMqtAxolQuBE1WPtQIyZumca4AyKDZJpKAwJbkCXQSINFBJbXsIvJOlFS7jVnQ==}
     peerDependencies:
       '@typescript-eslint/utils': '>=8.0.0'
       eslint: ^9.0.0 || ^10.0.0
@@ -18969,7 +18969,7 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  '@ts-safeql/eslint-plugin@5.4.5(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(libpg-query@18.3.0)':
+  '@ts-safeql/eslint-plugin@5.4.6(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(libpg-query@18.3.0)':
     dependencies:
       '@ts-safeql/plugin-utils': 5.3.1(@typescript-eslint/utils@8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)
       '@typescript-eslint/utils': 8.75.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
