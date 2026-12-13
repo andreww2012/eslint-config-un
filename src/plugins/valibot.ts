@@ -13,7 +13,9 @@ export default definePluginMetadata('valibot', {
     'no-recreated-schemas': {disableInCodeBlocks: 'performance', disableInTestFiles: true},
     'no-redundant-transformation': {stylistic: true},
     'no-shared-mutable-default': {disableInCodeBlocks: 'runtimeOnly'},
-    'no-single-member-union': {stylistic: true},
+    'no-single-member-union': {
+      stylistic: [false, 'unwrapping an optional member lets the key it requires be missing'],
+    },
     'no-unguarded-parse': {disableInCodeBlocks: 'runtimeOnly', disableInTestFiles: true},
     'no-unknown-schema': {disableInCodeBlocks: 'typeStrictness'},
     'prefer-exact-pipe-constraint': {
