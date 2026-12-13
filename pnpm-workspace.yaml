@@ -61,6 +61,7 @@ minimumReleaseAgeExclude: # []
   - '@ts-safeql/eslint-plugin@5.4.6'
   - eslint-plugin-valibot@1.7.0
   - svelte@5.61.0
+  - tsx@4.23.16
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
