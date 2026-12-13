@@ -62,6 +62,15 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-valibot@1.7.0
   - svelte@5.61.0
   - tsx@4.23.16
+  - '@html-eslint/core@0.70.0'
+  - '@html-eslint/eslint-plugin-angular-template@0.70.0'
+  - '@html-eslint/eslint-plugin-react@0.70.0'
+  - '@html-eslint/eslint-plugin-svelte@0.70.0'
+  - '@html-eslint/eslint-plugin@0.70.0'
+  - '@html-eslint/parser@0.70.0'
+  - '@html-eslint/template-parser@0.70.0'
+  - '@html-eslint/template-syntax-parser@0.70.0'
+  - '@html-eslint/types@0.70.0'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade

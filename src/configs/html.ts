@@ -101,7 +101,7 @@ export default defineUnConfig<HtmlEslintConfigOptions>('html', {
     )
     .markCategory('Best Practice')
     .addRule('css-no-empty-blocks', ERROR) /** @since 0.53.0 */ // 🎨
-    .addRule('head-order', ERROR) /** @since 0.57.0 */
+    .addRule('head-order', ERROR, [{enforceMetaOrder: true}]) /** @since 0.57.0 */
     .addRule('max-element-depth', OFF) /** @since 0.33.0 */
     .addRule('no-duplicate-attrs', ERROR) /** @since 0.9.0-0.9.0-alpha.1.0 */ // 🟢
     .addRule('no-duplicate-class', ERROR) /** @since 0.39.0 */
