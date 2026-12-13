@@ -104,8 +104,6 @@ overrides:
   # dependents use to pack and unpack archives. Nothing here runs that code, as
   # `eslint-plugin-lockfile` only fetches registry manifests and tarballs
   tar@<8.0.2: ^8.0.2
-  # Depends on `@graphql-mesh/hash-sha256`, which isn't published
-  '@graphql-tools/executor-http@4.1.0': 4.0.3
 
   '@angular-eslint/eslint-plugin-template@15>eslint:peer': '*'
   '@angular-eslint/eslint-plugin-template@17>eslint:peer': '*'

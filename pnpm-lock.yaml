@@ -210,7 +210,6 @@ overrides:
   eslint-plugin-arrow-return-style-x>@typescript-eslint/utils: ^8.56.0
   deepmerge-ts@<8.0.0: ^8.0.0
   tar@<8.0.2: ^8.0.2
-  '@graphql-tools/executor-http@4.1.0': 4.0.3
   '@angular-eslint/eslint-plugin-template@15>eslint:peer': '*'
   '@angular-eslint/eslint-plugin-template@17>eslint:peer': '*'
   '@angular-eslint/eslint-plugin@18>eslint:peer': '*'
