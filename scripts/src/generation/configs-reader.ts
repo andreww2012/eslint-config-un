@@ -338,7 +338,7 @@ export const discoverConfigs = async () => {
       const manifestProperties =
         manifestObject && ts.isObjectLiteralExpression(manifestObject)
           ? manifestObject.properties.flatMap((property) =>
-              property.name && ts.isIdentifier(property.name) ? [property.name.text] : [],
+              property.name && ts.isIdentifier(property.name) ? property.name.text : [],
             )
           : null;
 

@@ -160,12 +160,12 @@ export const formatRules = {
   prettier: createFormatRule<
     [PrettierOptions?, InferJsonSchemaType<typeof PRETTIER_RULE_OPTIONS_SCHEMA>?]
   >('Use Prettier to format code', [ANY_OBJECT_SCHEMA, PRETTIER_RULE_OPTIONS_SCHEMA], (context) => {
-    const [prettierOptions, ruleOptions] = context.options;
+    const [prettierOptions = {}, ruleOptions] = context.options;
     return {
       formatter: 'prettier',
       code: context.sourceCode.text,
       filePath: context.filename,
-      options: prettierOptions || {},
+      options: prettierOptions,
       shouldReadConfig: ruleOptions?.readConfig !== false,
     };
   }),

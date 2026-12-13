@@ -7,7 +7,7 @@ const isAutofixable = (
 ) => Boolean(configResult.getLoadedPlugin('unicorn')?.rules?.[ruleName]?.meta?.fixable);
 
 describe('option: `autofixDisabledGloballyFor`', () => {
-  const DISABLED_BY_DEFAULT_RULE = 'no-useless-undefined';
+  const DISABLED_BY_DEFAULT_RULE = 'catch-error-name';
   const NOT_DISABLED_BY_DEFAULT_RULE = 'comment-content';
 
   it('disables autofix only for the default rule list when option is not set', async () => {

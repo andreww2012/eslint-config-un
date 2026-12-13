@@ -238,7 +238,6 @@ export function getKeysOfTruthyValues<
     objectOrArray! || {},
   ).filter(([, value]) => value);
   if (mode === 'nonEmptyArray' && result.length === 0) {
-    // eslint-disable-next-line unicorn/no-useless-undefined -- The nonempty-array overload uses undefined for an empty result
     return undefined;
   }
   // eslint-disable-next-line un/no-typeof-like-comparisons -- Not the `typeof` comparison

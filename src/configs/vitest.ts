@@ -321,7 +321,7 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
     configNoOnlyTests,
     configTypescript,
     additionalAssertions,
-    additionalSuiteFunctions,
+    additionalSuiteFunctions = [],
     additionalTestFunctions,
     enforceEachOrFor: enforceEachOrForRaw,
     enforceToBeCalledStyle: enforceToBeCalledStyleRaw,
@@ -371,7 +371,7 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
     }),
   };
   const requireHookAllowedFunctionCalls = [
-    ...(additionalSuiteFunctions || []),
+    ...additionalSuiteFunctions,
     ...(additionalTestFunctions || []),
   ];
 

@@ -685,7 +685,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
       const configResolveResult = processUnOrFlatConfig(
         {...context, packageRequester: 'option:extraConfigs'},
         {...extraConfig, name: configName},
-        extraConfig.rules,
+        {overrides: extraConfig.rules},
       );
       const extraConfigFinal: EslintFlatConfigEntry = {
         ...omit(extraConfig, ['rules']),

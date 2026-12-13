@@ -33,7 +33,11 @@ export default definePluginMetadata('unicorn', {
   },
   prettierLanguage: 'js',
   rules: {
-    'better-dom-traversing': {stylistic: true},
+    'better-dom-traversing': {
+      requiresTypeInfo: 'optional',
+      stylistic: true,
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'better-regex': {stylistic: true},
     'catch-error-name': {
       stylistic: true,
@@ -55,7 +59,11 @@ export default definePluginMetadata('unicorn', {
     },
     'consistent-date-clone': {stylistic: true},
     'consistent-destructuring': {stylistic: true},
-    'consistent-existence-index-check': {stylistic: true},
+    'consistent-existence-index-check': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      stylistic: true,
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'consistent-export-decorator-position': {stylistic: true},
     'consistent-function-scoping': {disableInCodeBlocks: 'performance'},
     'consistent-template-literal-escape': {stylistic: true},
@@ -94,6 +102,13 @@ export default definePluginMetadata('unicorn', {
         'a snippet can skip linting with an `eslint-skip` comment, which stays out of the rendered code',
       ],
     },
+    'no-adjacent-block-comments': {
+      stylistic: true,
+      autofixDisabled: [
+        true,
+        'merging a comment with a tool directive, like `svelte-ignore` or `oxfmt-ignore`, can turn the directive off',
+      ],
+    },
     'no-anonymous-default-export': {disableInCodeBlocks: 'fileName'},
     'no-array-callback-reference': {
       requiresTypeInfo: 'optional',
@@ -120,7 +135,7 @@ export default definePluginMetadata('unicorn', {
     'no-asterisk-prefix-in-documentation-comments': {stylistic: true},
     'no-async-iterator-callback': {requiresTypeInfo: 'optional'},
     'no-async-promise-finally': {requiresTypeInfo: 'optional'},
-    'no-await-expression-member': {stylistic: true},
+    'no-await-expression-member': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'no-barrel-files': {disableInCodeBlocks: 'imports'},
     'no-boolean-sort-comparator': {requiresTypeInfo: ['optional', 'indirect']},
     'no-canvas-to-image': {disableInCodeBlocks: 'performance'},
@@ -155,16 +170,11 @@ export default definePluginMetadata('unicorn', {
     'no-for-loop': {requiresTypeInfo: 'optional', stylistic: true},
     'no-global-object-property-assignment': {disableInCodeBlocks: 'runtimeOnly'},
     'no-hex-escape': {stylistic: true},
-    'no-immediate-mutation': {
-      requiresTypeInfo: [
-        false,
-        'only checks whether the file is parsed as TypeScript, and the node maps it reads for that exist without type information too',
-      ],
-      stylistic: true,
-    },
+    'no-immediate-mutation': {stylistic: true},
     'no-invalid-boolean-attribute-value': {requiresTypeInfo: 'optional'},
     'no-invalid-character-comparison': {requiresTypeInfo: ['optional', 'indirect']},
     'no-invalid-dom-token': {requiresTypeInfo: 'optional'},
+    'no-invalid-fetch-options': {requiresTypeInfo: ['optional', 'indirect']},
     'no-invalid-intl-options': {requiresTypeInfo: ['optional', 'indirect']},
     'no-invalid-style-set-property': {requiresTypeInfo: ['optional', 'indirect']},
     'no-invalid-temporal-arithmetic': {requiresTypeInfo: ['optional', 'indirect']},
@@ -177,6 +187,7 @@ export default definePluginMetadata('unicorn', {
     'no-lonely-if': {stylistic: true},
     'no-loop-iterable-mutation': {requiresTypeInfo: ['optional', 'indirect']},
     'no-magic-array-flat-depth': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
+    'no-magic-escape-sequences': {stylistic: true},
     'no-mismatched-map-key': {
       requiresTypeInfo: ['optional', 'indirect'],
       disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
@@ -195,18 +206,13 @@ export default definePluginMetadata('unicorn', {
     'no-negation-in-equality-check': {stylistic: true},
     'no-nested-ternary': {stylistic: true, prettierIncompatible: true},
     'no-new-array': {disableInCodeBlocks: 'runtimeOnly'},
-    'no-new-buffer': {
-      requiresTypeInfo: [
-        false,
-        'the imported number check is AST-only; its checker-backed sibling is a different export',
-      ],
-    },
+    'no-new-buffer': {requiresTypeInfo: ['optional', 'indirect']},
     'no-non-function-verb-prefix': {
       requiresTypeInfo: [true, 'does nothing without it instead of throwing'],
       stylistic: true,
     },
     'no-nonstandard-builtin-properties': {disableInCodeBlocks: 'runtimeOnly'},
-    'no-null': {stylistic: true},
+    'no-null': {requiresTypeInfo: 'optional', stylistic: true},
     'no-object-methods-with-collections': {requiresTypeInfo: 'optional'},
     'no-optional-chaining-on-undeclared-variable': {disableInCodeBlocks: 'runtimeOnly'},
     'no-process-exit': {disableInCodeBlocks: 'runtimeOnly', cliFiles: 'off'},
@@ -219,13 +225,7 @@ export default definePluginMetadata('unicorn', {
       disableInCodeBlocks: 'tooStrict',
       disableInOxlint: [true, NEVER_REPORTS_WITH_NULL_ACCESSIBILITY],
     },
-    'no-subtraction-comparison': {
-      requiresTypeInfo: [
-        false,
-        'the imported number check is AST-only; its checker-backed sibling is a different export',
-      ],
-      stylistic: true,
-    },
+    'no-subtraction-comparison': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'no-this-assignment': {stylistic: true},
     'no-this-outside-of-class': {disableInCodeBlocks: 'runtimeOnly'},
     'no-top-level-assignment-in-function': {disableInCodeBlocks: 'runtimeOnly'},
@@ -236,6 +236,13 @@ export default definePluginMetadata('unicorn', {
         'does nothing in JS files without it, but CSS files never have it and work fine',
       ],
       disableInCodeBlocks: 'performance',
+    },
+    'no-two-element-array-literal-loop': {
+      requiresTypeInfo: [
+        false,
+        'the imported unwrap helper is AST-only, it just lives in a checker-backed module',
+      ],
+      stylistic: true,
     },
     'no-typeof-undefined': {stylistic: true},
     'no-uncalled-method': {requiresTypeInfo: ['optional', 'indirect']},
@@ -255,13 +262,7 @@ export default definePluginMetadata('unicorn', {
     'no-unnecessary-fetch-options': {requiresTypeInfo: 'optional', stylistic: true},
     'no-unnecessary-global-this': {stylistic: true},
     'no-unnecessary-nested-ternary': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
-    'no-unnecessary-parameters': {
-      requiresTypeInfo: [
-        false,
-        'only checks whether the file was parsed by a TypeScript parser to skip the autofix',
-      ],
-      stylistic: true,
-    },
+    'no-unnecessary-parameters': {requiresTypeInfo: 'optional', stylistic: true},
     'no-unnecessary-polyfills': {disableInCodeBlocks: 'runtimeOnly'},
     'no-unnecessary-slice-end': {requiresTypeInfo: ['optional', 'indirect']},
     'no-unnecessary-splice': {
@@ -306,11 +307,17 @@ export default definePluginMetadata('unicorn', {
     'no-url-in-search-params': {requiresTypeInfo: ['optional', 'indirect']},
     'no-useless-boolean-cast': {requiresTypeInfo: 'optional', stylistic: true},
     'no-useless-coercion': {requiresTypeInfo: 'optional', stylistic: true},
-    'no-useless-collection-argument': {stylistic: true},
+    'no-useless-collection-argument': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'no-useless-concat': {stylistic: true},
     'no-useless-continue': {stylistic: true},
     'no-useless-else': {stylistic: true, disableInCivetCompiledCode: [true, 'implicit returns']},
-    'no-useless-fallback-in-spread': {stylistic: true},
+    'no-useless-fallback-in-spread': {
+      requiresTypeInfo: [
+        false,
+        'the imported fallback helpers are AST-only, they just live in a checker-backed module',
+      ],
+      stylistic: true,
+    },
     'no-useless-iterator-to-array': {
       requiresTypeInfo: [
         false,
@@ -327,9 +334,9 @@ export default definePluginMetadata('unicorn', {
     'no-useless-spread': {requiresTypeInfo: ['optional', 'indirect']},
     'no-useless-template-literals': {requiresTypeInfo: 'optional', stylistic: true},
     'no-useless-undefined': {
-      autofixDisabled: [
-        true,
-        'dropping a returned `undefined` turns the inferred return type into `void`, and dropping a parameter default changes the function `length`',
+      requiresTypeInfo: [
+        false,
+        'the imported JSDoc type check is AST-only; its sibling reading the compiler options is a different export',
       ],
       disableInCivetCompiledCode: [true, '`let x?` declarations and `for first` reductions'],
     },
@@ -351,15 +358,13 @@ export default definePluginMetadata('unicorn', {
     'prefer-array-flat-map': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'prefer-array-from-async': {requiresTypeInfo: 'optional', stylistic: true},
     'prefer-array-from-map': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
-    'prefer-array-from-range': {stylistic: true},
-    'prefer-array-index-of': {
-      requiresTypeInfo: [
-        false,
-        'the shared array search rule only asks about types when told to check a boolean predicate, which this rule does not',
-      ],
-      stylistic: true,
-    },
+    'prefer-array-from-range': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
+    'prefer-array-index-of': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'prefer-array-iterable-methods': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
+    'prefer-array-last-methods': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'prefer-array-slice': {requiresTypeInfo: ['optional', 'indirect']},
     'prefer-array-some': {
       requiresTypeInfo: ['optional', 'indirect'],
@@ -386,7 +391,13 @@ export default definePluginMetadata('unicorn', {
     'prefer-bigint-literals': {stylistic: true},
     'prefer-block-statement-over-iife': {stylistic: true},
     'prefer-boolean-return': {stylistic: true},
-    'prefer-class-fields': {stylistic: true},
+    'prefer-class-fields': {
+      requiresTypeInfo: [
+        false,
+        'the imported JSDoc type check is AST-only; its sibling reading the compiler options is a different export',
+      ],
+      stylistic: true,
+    },
     'prefer-classlist-toggle': {stylistic: true},
     'prefer-code-point': {
       stylistic: true,
@@ -395,13 +406,7 @@ export default definePluginMetadata('unicorn', {
         'only needs the call it reports, and a snippet should show the Unicode-aware method too',
       ],
     },
-    'prefer-combined-guards': {
-      requiresTypeInfo: [
-        false,
-        'only checks whether the file is parsed as TypeScript, and the node maps it reads for that exist without type information too',
-      ],
-      stylistic: true,
-    },
+    'prefer-combined-guards': {requiresTypeInfo: 'optional', stylistic: true},
     'prefer-continue': {stylistic: true},
     'prefer-date-now': {stylistic: true},
     'prefer-default-parameters': {
@@ -409,6 +414,10 @@ export default definePluginMetadata('unicorn', {
       stylistic: [
         false,
         'a default parameter only applies to undefined, while the reassignment it replaces also catches other falsy values, and the arity changes',
+      ],
+      autofixDisabled: [
+        true,
+        'adding a default value to a parameter changes the function `length`',
       ],
       disableInOxlint: [
         'typedFiles',
@@ -479,9 +488,22 @@ export default definePluginMetadata('unicorn', {
       requiresTypeInfo: ['optional', 'indirect'],
       stylistic: true,
     },
+    'prefer-map-from-entries': {
+      requiresTypeInfo: [
+        false,
+        'only reads the `checkJs` compiler option, never asks about a type',
+      ],
+    },
+    'prefer-map-get': {
+      requiresTypeInfo: [true, 'does nothing without it instead of throwing'],
+    },
     'prefer-math-abs': {requiresTypeInfo: ['optional', 'indirect']},
     'prefer-math-min-max': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
-    'prefer-math-trunc': {stylistic: [false, 'the bitwise forms it reports wrap above 2**31']},
+    'prefer-math-trunc': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      stylistic: [false, 'the bitwise forms it reports wrap above 2**31'],
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'prefer-minimal-ternary': {
       requiresTypeInfo: ['optional', 'indirect'],
       stylistic: true,
@@ -494,25 +516,17 @@ export default definePluginMetadata('unicorn', {
         'the dedicated methods disagree with the arithmetic they replace in the last digit, and at the extremes',
       ],
     },
-    'prefer-module': {
-      requiresTypeInfo: [
-        false,
-        'only checks whether the file was parsed by a TypeScript parser to add parentheses in a suggestion',
-      ],
-      disableInCodeBlocks: 'imports',
+    'prefer-module': {disableInCodeBlocks: 'imports'},
+    'prefer-named-character-references': {stylistic: true},
+    'prefer-native-coercion-functions': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      stylistic: true,
     },
-    'prefer-native-coercion-functions': {stylistic: true},
     'prefer-negative-index': {stylistic: true},
     'prefer-node-protocol': {stylistic: true},
     'prefer-number-coercion': {disableInCodeBlocks: 'runtimeOnly'},
     'prefer-number-is-safe-integer': {disableInCodeBlocks: 'runtimeOnly'},
-    'prefer-number-properties': {
-      requiresTypeInfo: [
-        false,
-        'the imported number check is AST-only; its checker-backed sibling is a different export',
-      ],
-      stylistic: true,
-    },
+    'prefer-number-properties': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'prefer-object-define-properties': {stylistic: true},
     'prefer-object-from-entries': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'prefer-object-iterable-methods': {stylistic: true},
@@ -568,6 +582,7 @@ export default definePluginMetadata('unicorn', {
     'prefer-single-array-predicate': {requiresTypeInfo: ['optional', 'indirect']},
     'prefer-single-call': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'prefer-single-replace': {stylistic: true},
+    'prefer-smaller-scope': {requiresTypeInfo: 'optional'},
     'prefer-split-limit': {stylistic: true},
     'prefer-spread': {
       requiresTypeInfo: 'optional',
@@ -579,6 +594,7 @@ export default definePluginMetadata('unicorn', {
         'spreading throws on an array-like that is not iterable, and turns a copied string into an array of characters',
       ],
     },
+    'prefer-string-coercion': {requiresTypeInfo: 'optional', stylistic: true},
     'prefer-string-pad-start-end': {requiresTypeInfo: ['optional', 'indirect']},
     'prefer-string-raw': {
       requiresTypeInfo: 'optional',
@@ -589,7 +605,13 @@ export default definePluginMetadata('unicorn', {
         'without type information, it also reports the strings whose literal types are needed, which `String.raw` loses',
       ],
     },
-    'prefer-string-repeat': {stylistic: true},
+    'prefer-string-repeat': {
+      requiresTypeInfo: [
+        false,
+        'only reads the `checkJs` compiler option, never asks about a type',
+      ],
+      stylistic: true,
+    },
     'prefer-string-replace-all': {
       requiresTypeInfo: ['optional', 'indirect'],
       stylistic: true,
@@ -647,7 +669,7 @@ export default definePluginMetadata('unicorn', {
     'prefer-type-literal-last': {stylistic: true},
     'prefer-uint8array-base64': {requiresTypeInfo: 'optional', disableInCodeBlocks: 'runtimeOnly'},
     'prefer-uint8array-hex': {requiresTypeInfo: 'optional', disableInCodeBlocks: 'runtimeOnly'},
-    'prefer-unary-minus': {stylistic: true},
+    'prefer-unary-minus': {requiresTypeInfo: ['optional', 'indirect'], stylistic: true},
     'prefer-unicode-code-point-escapes': {stylistic: true},
     'prefer-url-can-parse': {stylistic: true},
     'prefer-url-href': {requiresTypeInfo: 'optional', stylistic: true},
@@ -667,6 +689,10 @@ export default definePluginMetadata('unicorn', {
     'require-module-specifiers': {
       disableInCodeBlocks: 'emptiness',
       disableInCivetCompiledCode: [true, 'TypeScript syntax compiled to JavaScript'],
+    },
+    'require-number-to-fixed-digits-argument': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
     },
     'require-passive-events': {disableInCodeBlocks: 'performance'},
     'require-post-message-target-origin': {requiresTypeInfo: 'optional'},

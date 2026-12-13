@@ -848,7 +848,7 @@ export const resolveParsingConfigs = (context: UnConfigContext) => {
     resolved.push({language, requests, entries});
   });
 
-  const filesParsedByAnyLanguage = new Set(resultConfigs.flatMap(({files}) => files || []));
+  const filesParsedByAnyLanguage = new Set(resultConfigs.flatMap(({files = []}) => files));
 
   // A code block is a virtual file named after its language, so only an extension glob matches it
   const extensionsParsed = arrayUnique(

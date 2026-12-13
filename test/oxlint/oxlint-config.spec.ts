@@ -22,8 +22,8 @@ const resolveOxlintConfig = async (options: EslintConfigUnOptions) => {
     gitignore: false,
     ...options,
   });
-  const ruleEntries = result.config.overrides.flatMap(({files, rules}) =>
-    Object.entries(rules || {}).map(([ruleName, entry]) => ({files, ruleName, entry})),
+  const ruleEntries = result.config.overrides.flatMap(({files, rules = {}}) =>
+    Object.entries(rules).map(([ruleName, entry]) => ({files, ruleName, entry})),
   );
   return {
     ...result,

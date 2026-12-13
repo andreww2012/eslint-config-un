@@ -417,7 +417,7 @@ const logQueueSizePeriodically = Effect.gen(function* () {
   return yield* Effect.forever(
     Effect.gen(function* () {
       yield* Effect.sleep('10 seconds');
-      logger.info(`Task queue size: ${styleText('blueBright', taskQueue.size.toString())}`);
+      logger.info(`Task queue size: ${styleText('blueBright', String(taskQueue.size))}`);
     }),
   );
 });
@@ -473,7 +473,7 @@ const mainProgram = Effect.gen(function* () {
   const fetchedPackagesCount = dbSize + newPackagesToCheck.size;
 
   logger.info(
-    `${fetchedPackagesCount} ${pluralize(fetchedPackagesCount, 'package')} info fetched: ${styleText('blueBright', dbSize.toString())} known and ${styleText('green', newPackagesToCheck.size.toString())} new`,
+    `${fetchedPackagesCount} ${pluralize(fetchedPackagesCount, 'package')} info fetched: ${styleText('blueBright', String(dbSize))} known and ${styleText('green', String(newPackagesToCheck.size))} new`,
   );
 
   yield* updateEslintPluginsDb(finalDb);

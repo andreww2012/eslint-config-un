@@ -111,7 +111,7 @@ export default defineUnConfig<FormatjsEslintConfigOptions>('formatJs', {
   });
 
   const {
-    icuElementsBlocklist: icuElementsBlocklistMap,
+    icuElementsBlocklist: icuElementsBlocklistMap = {},
     enforceDefaultMessage,
     enforceDescription,
     enforcePluralRules,
@@ -122,7 +122,7 @@ export default defineUnConfig<FormatjsEslintConfigOptions>('formatJs', {
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'formatjs');
 
-  const icuElementsBlocklist = getKeysOfTruthyValues(icuElementsBlocklistMap || {});
+  const icuElementsBlocklist = getKeysOfTruthyValues(icuElementsBlocklistMap);
 
   // Legend:
   // 🟢 - in recommended and strict

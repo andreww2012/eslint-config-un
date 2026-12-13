@@ -72,7 +72,7 @@ it('disabling autofix leaves the rules of the original plugin intact', async () 
 
   // Disabled by default
   expect(
-    configResult.getLoadedPlugin('unicorn')?.rules?.['no-useless-undefined']?.meta,
+    configResult.getLoadedPlugin('unicorn')?.rules?.['catch-error-name']?.meta,
   ).not.toContainKey('fixable');
-  expect(unicornPlugin.rules?.['no-useless-undefined']?.meta?.fixable).toBe('code');
+  expect(unicornPlugin.rules?.['catch-error-name']?.meta?.fixable).toBe('code');
 });

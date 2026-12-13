@@ -999,4 +999,54 @@ describe('options', () => {
       ).toMatchInlineSnapshot('[2, {"checkInfinity": true}]');
     });
   });
+
+  describe('option: `preferNamedCharacterReferences`', () => {
+    const RULE_NAME = 'unicorn/prefer-named-character-references';
+    const LANGUAGE_CONFIGS = {
+      css: true,
+      html: true,
+      json: true,
+      markdown: true,
+      soml: true,
+      toml: true,
+      yaml: true,
+    } as const;
+    const ESLINT_CONFIG_NAMES = [
+      'unicorn',
+      ...Object.keys(LANGUAGE_CONFIGS).map((name) => `unicorn/${name}`),
+    ];
+
+    it.each([
+      ['by default', undefined, [2, {checkStrings: true}]],
+      ['when set to `true`', true, [2, {checkStrings: true}]],
+      ['when set to `{checkStrings: false}`', {checkStrings: false}, [2, {checkStrings: false}]],
+      ['when set to an empty object', {}, [2, {checkStrings: true}]],
+      ['when set to `false`', false, 0],
+    ] as const)(
+      'sets `unicorn/prefer-named-character-references` in the main config and language sub-configs %s',
+      async (_, preferNamedCharacterReferences, expectedRuleEntry) => {
+        const configResult = await computeEslintConfig({
+          ...LANGUAGE_CONFIGS,
+          unicorn: {preferNamedCharacterReferences},
+        });
+
+        expect(
+          ESLINT_CONFIG_NAMES.map((name) => configResult.getRuleEntry(name, RULE_NAME)),
+        ).toStrictEqual(ESLINT_CONFIG_NAMES.map(() => expectedRuleEntry));
+      },
+    );
+
+    it('allows sub-configs to change the rule with their own `overrides`', async () => {
+      const configResult = await computeEslintConfig({
+        ...LANGUAGE_CONFIGS,
+        unicorn: {
+          preferNamedCharacterReferences: false,
+          configYaml: {overrides: {[RULE_NAME]: 1}},
+        },
+      });
+
+      expect(configResult.getRuleEntry('unicorn/yaml', RULE_NAME)).toBe(1);
+      expect(configResult.getRuleEntry('unicorn/json', RULE_NAME)).toBe(0);
+    });
+  });
 });

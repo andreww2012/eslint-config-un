@@ -498,7 +498,7 @@ export class ConfigEntryBuilder<
         configMetadata.skipTypeInfoSplit = true;
       }
 
-      processUnOrFlatConfig(this.context, configFinal, undefined);
+      processUnOrFlatConfig(this.context, configFinal);
 
       if (parseWithInfo != null) {
         const {language, dialect} = parseWithInfo;
@@ -628,13 +628,14 @@ export class ConfigEntryBuilder<
           return result;
         }
 
-        processUnOrFlatConfig(
-          this.context,
-          configFinal,
-          options?.onlyAny ? {} : this.options.overrides,
-          this,
-        );
-        processUnOrFlatConfig(this.context, configFinal, this.options.overridesAny, this);
+        processUnOrFlatConfig(this.context, configFinal, {
+          overrides: options?.onlyAny ? {} : this.options.overrides,
+          configBuilderToModify: this,
+        });
+        processUnOrFlatConfig(this.context, configFinal, {
+          overrides: this.options.overridesAny,
+          configBuilderToModify: this,
+        });
         return result;
       },
 
@@ -643,7 +644,10 @@ export class ConfigEntryBuilder<
           return result;
         }
 
-        processUnOrFlatConfig(this.context, configFinal, rules || {}, this);
+        processUnOrFlatConfig(this.context, configFinal, {
+          overrides: rules || {},
+          configBuilderToModify: this,
+        });
         return result;
       },
 
@@ -661,7 +665,10 @@ export class ConfigEntryBuilder<
             }),
           );
 
-          processUnOrFlatConfig(this.context, configFinal, newRuleEntries, this);
+          processUnOrFlatConfig(this.context, configFinal, {
+            overrides: newRuleEntries,
+            configBuilderToModify: this,
+          });
         }
 
         return result;

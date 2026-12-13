@@ -601,8 +601,9 @@ export interface EslintConfigUnOptions<
    * - [`ts/no-unnecessary-type-arguments`](https://typescript-eslint.io/rules/no-unnecessary-type-arguments)
    * - [`unicorn/catch-error-name`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/catch-error-name.md)
    * - [`unicorn/explicit-length-check`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/explicit-length-check.md)
-   * - [`unicorn/no-useless-undefined`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-useless-undefined.md)
+   * - [`unicorn/no-adjacent-block-comments`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-adjacent-block-comments.md)
    * - [`unicorn/prefer-at`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-at.md)
+   * - [`unicorn/prefer-default-parameters`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-default-parameters.md)
    * - [`unicorn/prefer-private-class-fields`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-private-class-fields.md)
    * - [`unicorn/prefer-spread`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-spread.md)
    * - [`unicorn/prefer-string-starts-ends-with`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-string-starts-ends-with.md)
@@ -1146,12 +1147,17 @@ export const intersectParentConfigFilesWithProvidedFiles = (
 export const processUnOrFlatConfig = (
   context: UnConfigContext,
   config: SetRequired<EslintFlatConfigEntry | UnFlagConfigEntry, 'name'>,
-  overrides: Record<string, UnFlatConfigEntryOverridesEntry | undefined> | undefined,
-  // Not the whole builder: relating a builder to it would compare their (huge) `options` types
-  configBuilderToModify?: Pick<
-    ConfigEntryBuilder,
-    'addFlatConfig' | 'getConfig' | 'setConfigMetadataForRule'
-  >,
+  {
+    overrides = {},
+    configBuilderToModify,
+  }: {
+    overrides?: Record<string, UnFlatConfigEntryOverridesEntry | undefined>;
+    // Not the whole builder: relating a builder to it would compare their (huge) `options` types
+    configBuilderToModify?: Pick<
+      ConfigEntryBuilder,
+      'addFlatConfig' | 'getConfig' | 'setConfigMetadataForRule'
+    >;
+  } = {},
 ) => {
   const extraConfigs: SetRequired<EslintFlatConfigEntry, 'name'>[] = [];
   const removedRules: string[] = [];
@@ -1163,7 +1169,7 @@ export const processUnOrFlatConfig = (
   }
 
   const overridesResolved: Record<string, EslintRuleEntry> = Object.fromEntries(
-    Object.entries(overrides || {}).flatMap(([ruleNameRaw, ruleOptions]) => {
+    Object.entries(overrides).flatMap(([ruleNameRaw, ruleOptions]) => {
       if (ruleOptions == null) {
         return [];
       }

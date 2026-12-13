@@ -623,7 +623,6 @@ if (!mainResult) {
   process.exit(1);
 }
 
-// eslint-disable-next-line unicorn/consistent-boolean-name -- Acceptable
 const result = await run(mainResult);
 
 if (!result) {

@@ -373,6 +373,7 @@ describe('assignDefaults', () => {
 });
 
 describe('styleText', () => {
+  const ESCAPE_CHARACTER = '\u{1B}';
   const CASES = [
     ['stderr by default', 'stderr', undefined],
     ['the given stream', 'stdout', {stream: process.stdout}],
@@ -383,8 +384,12 @@ describe('styleText', () => {
     (_, streamName, options) => {
       pinTerminalStreams({stdout: streamName === 'stdout', stderr: streamName === 'stderr'});
 
-      expect(styleText('green', 'text', options)).toBe('\u{1B}[32mtext\u{1B}[39m');
-      expect(styleRuleName('text', options)).toBe('\u{1B}[32mtext\u{1B}[39m');
+      expect(styleText('green', 'text', options)).toBe(
+        `${ESCAPE_CHARACTER}[32mtext${ESCAPE_CHARACTER}[39m`,
+      );
+      expect(styleRuleName('text', options)).toBe(
+        `${ESCAPE_CHARACTER}[32mtext${ESCAPE_CHARACTER}[39m`,
+      );
     },
   );
 

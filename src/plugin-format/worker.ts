@@ -140,8 +140,8 @@ const formatWithDprint = async (code: string, filePath: string, options: DprintO
 
     const newContext = dprint.createContext(globalConfig);
     // The order matters: a file is formatted by the first plugin matching it
-    loadedPlugins.forEach(({buffer, pluginOptions}) => {
-      newContext.addPlugin(buffer, pluginOptions || {});
+    loadedPlugins.forEach(({buffer, pluginOptions = {}}) => {
+      newContext.addPlugin(buffer, pluginOptions);
     });
     return newContext;
   });

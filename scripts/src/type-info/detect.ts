@@ -16,17 +16,15 @@ import {FIXTURE_FILES} from './fixture';
 
 /**
  * The members of the `typescript-eslint` parser services that only exist when type information
- * does.
+ * does, so not the node maps, which every parsed file has.
  * Reading any of them is what "the rule consumes type information" means
  */
 const TYPE_INFO_SERVICE_KEYS: ReadonlySet<string> = new Set([
   'emitDecoratorMetadata',
-  'esTreeNodeToTSNodeMap',
   'getSymbolAtLocation',
   'getTypeAtLocation',
   'hasFullTypeInformation',
   'program',
-  'tsNodeToESTreeNodeMap',
 ]);
 
 // A rule may build a visitor key out of its options, and an empty selector group like `:matches()`
@@ -36,7 +34,7 @@ const EMPTY_SELECTOR_GROUP_REGEX = /\(\s*\)/;
 const SOURCE_FILE_REGEX = /\.tsx?$/;
 
 const TS_CHECKER_TOKENS_REGEX =
-  /createBuiltinTypeCheckers|createTypeCheckers|esTreeNodeToTSNodeMap|getTypeAtLocation|getTypeChecker|hasFullTypeInformation|tsNodeToESTreeNodeMap|(?:Services|parserServices|services)[^\n.]{0,24}\.program\b/;
+  /createBuiltinTypeCheckers|createTypeCheckers|getTypeAtLocation|getTypeChecker|hasFullTypeInformation|(?:Services|parserServices|services)[^\n.]{0,24}\.program\b/;
 
 // A plugin may define its own `getParserServices` returning something else entirely, so the name
 // only counts next to a `typescript-eslint` import

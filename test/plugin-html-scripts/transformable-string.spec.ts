@@ -4,9 +4,14 @@ import {
   indexToLocation,
 } from '../../src/plugin-html-scripts/transformable-string';
 
+const LINE_SEPARATOR = '\u{2028}';
+const PARAGRAPH_SEPARATOR = '\u{2029}';
+
 describe('getLineStarts', () => {
   it('splits lines on the same line breaks as ESLint', () => {
-    expect(getLineStarts('a\nb\r\nc\rd\u{2028}e\u{2029}f')).toStrictEqual([0, 2, 5, 7, 9, 11]);
+    expect(getLineStarts(`a\nb\r\nc\rd${LINE_SEPARATOR}e${PARAGRAPH_SEPARATOR}f`)).toStrictEqual([
+      0, 2, 5, 7, 9, 11,
+    ]);
   });
 
   it('returns a single line for a text without line breaks', () => {

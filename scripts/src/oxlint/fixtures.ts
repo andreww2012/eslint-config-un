@@ -145,6 +145,7 @@ export interface Settings {
   isAscending: boolean;
   label: string | null;
   kind: 'first' | 'second' | 'third' | 'fourth';
+  total: bigint;
 }
 
 export interface Impostor {
@@ -157,6 +158,10 @@ export interface Impostor {
   get: (key: string) => string;
   then: (onFulfilled: () => void, onRejected: () => void) => void;
   replace: (pattern: string, replacement: string) => string;
+  indexOf: (key: string) => number;
+  find: (predicate: (entry: string) => boolean) => string;
+  toFixed: () => string;
+  parentElement: Impostor;
   size: number;
 }
 
@@ -213,6 +218,15 @@ export const pickLabel = (isShort: boolean) => {
 export const pickIdentity = (isText: boolean) => (isText ? identity('text') : identity(1));
 export const sum = (isText: boolean, count: number, text: string) =>
   isText ? text + 1 : count + 1;
+
+export const isMissing = () => {
+  const position = impostor.indexOf('first');
+  return position < 0;
+};
+export const lastMatch = impostor.reverse().find((entry) => entry === input);
+export const grandparent = impostor.parentElement.parentElement;
+export const truncatedTotal = ~~settings.total;
+export const price = impostor.toFixed();
 
 export const windowsPath = 'C:\\\\Users\\\\name';
 

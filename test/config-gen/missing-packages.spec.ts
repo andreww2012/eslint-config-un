@@ -14,6 +14,8 @@ vi.mock(import('package-manager-detector/detect'), async (importOriginal) => {
   };
 });
 
+const ESCAPE_CHARACTER = '\u{1B}';
+
 const mockedPackageNames: string[] = [];
 
 /**
@@ -288,9 +290,9 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
     const output = stderrOutput();
     const tableHeader = output.split('\n').find((line) => line.includes('Required by'));
 
-    expect(output).toContain(`\u{1B}[33m${DE_MORGAN_PACKAGE}\u{1B}[39m`);
+    expect(output).toContain(`${ESCAPE_CHARACTER}[33m${DE_MORGAN_PACKAGE}${ESCAPE_CHARACTER}[39m`);
     // The header has no colored text in it, so any colors there are the table's own
-    expect(tableHeader).toContain('\u{1B}[');
+    expect(tableHeader).toContain(`${ESCAPE_CHARACTER}[`);
   });
 
   it('does not color the table of packages or the rest of the message when stderr is not a terminal, even if stdout is', async () => {
@@ -299,7 +301,7 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
 
     await computeEslintConfig('deMorgan');
 
-    expect(stderrOutput()).not.toContain('\u{1B}[');
+    expect(stderrOutput()).not.toContain(`${ESCAPE_CHARACTER}[`);
   });
 
   it('reports a parser that cannot be loaded', async () => {

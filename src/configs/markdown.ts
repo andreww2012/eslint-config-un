@@ -343,14 +343,14 @@ export default defineUnConfig<MarkdownEslintConfigOptions>('markdown', {phase: '
 
     if (Array.isArray(language)) {
       const parentConfigIgnoresResolved = resolveIgnoresOption(parentConfigIgnores, []);
-      language.forEach(({language: dialect, files, ignores}, i) => {
+      language.forEach(({language: dialect, files, ignores = []}, i) => {
         configBuilder
           ?.addConfig([
             `markdown/language-override/${i}`,
             {
               applyUserFilesAndIgnores: false,
               filesDefault: files?.length ? files : parentConfigFiles,
-              ignoresDefault: [...parentConfigIgnoresResolved, ...(ignores || [])],
+              ignoresDefault: [...parentConfigIgnoresResolved, ...ignores],
               parseWith: ['markdown', dialect],
             },
           ])

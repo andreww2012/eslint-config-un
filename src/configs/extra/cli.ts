@@ -36,10 +36,11 @@ export default defineUnConfig<CliEslintConfigOptions>('cli', {phase: 'extra'})((
 
   const {onlyTopLevelDirs} = optionsResolved;
 
-  const cliRules = Object.entries(context.ruleTraits.cliFiles).flatMap(([pluginPrefix, rules]) =>
-    Object.entries(rules || {}).map(
-      ([ruleName, severity]) => [prefixRuleName(pluginPrefix, ruleName), severity] as const,
-    ),
+  const cliRules = Object.entries(context.ruleTraits.cliFiles).flatMap(
+    ([pluginPrefix, rules = {}]) =>
+      Object.entries(rules).map(
+        ([ruleName, severity]) => [prefixRuleName(pluginPrefix, ruleName), severity] as const,
+      ),
   );
 
   const configBuilder = context.createConfigBuilder(optionsResolved, null);

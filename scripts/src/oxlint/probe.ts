@@ -111,8 +111,8 @@ export const resolveProbeConfig = async (
     {testMode: true},
   );
   const optionsByRuleId = new Map<string, unknown[]>(
-    config.overrides.flatMap(({rules}) =>
-      Object.entries(rules || {}).flatMap(([ruleId, entry]) =>
+    config.overrides.flatMap(({rules = {}}) =>
+      Object.entries(rules).flatMap(([ruleId, entry]) =>
         Array.isArray(entry) && entry.length > 1 ? [[ruleId, entry.slice(1)] as const] : [],
       ),
     ),

@@ -8,6 +8,8 @@ import {remapMessages} from './remap-messages';
 import {deleteFileScripts, getScriptFilename, setFileScripts} from './scope-sharing';
 import {type Range, getLineStarts} from './transformable-string';
 
+const BYTE_ORDER_MARK = '\u{FEFF}';
+
 interface HtmlProcessorScriptTag {
   /**
    * CSS selector matching the tags whose content is a script, like `script[type="text/babel" i]`.
@@ -153,7 +155,7 @@ export const createProcessor = ({
 
     preprocess: (text, filename) => {
       // ESLint's locations and ranges don't count the BOM
-      const html = text.startsWith('\u{FEFF}') ? text.slice(1) : text;
+      const html = text.startsWith(BYTE_ORDER_MARK) ? text.slice(1) : text;
       const extractResult = extract(html, {
         isXml: xmlExtensions.includes(path.extname(filename).toLowerCase()),
         indent: indentDescriptor,

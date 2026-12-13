@@ -136,8 +136,8 @@ type DeclaredValue = NonNullable<RuleTraitValues['disableInOxlint']>;
  * The values of `disableInOxlint` in the metadata, keyed by the names the rules have in oxlint
  */
 const DECLARED_RULES: ReadonlyMap<string, DeclaredValue> = new Map(
-  Object.entries(RULES_TO_DISABLE_IN_OXLINT).flatMap(([pluginPrefix, rules]) =>
-    Object.entries(rules || {}).flatMap(([ruleName, value]) =>
+  Object.entries(RULES_TO_DISABLE_IN_OXLINT).flatMap(([pluginPrefix, rules = {}]) =>
+    Object.entries(rules).flatMap(([ruleName, value]) =>
       value == null ? [] : [[`${getOxlintPluginName(pluginPrefix)}/${ruleName}`, value] as const],
     ),
   ),
@@ -340,8 +340,8 @@ const describeReport = ({fileName, line, column, message}: Report) =>
 // The rules of oxlint itself report other messages and columns than the rules they stand for
 const describeReportLine = ({fileName, line}: Report) => `${fileName}:${line}`;
 
-const describeReports = (reports: readonly Report[] | undefined) =>
-  new Set((reports || []).map((report) => describeReport(report)));
+const describeReports = (reports: readonly Report[] = []) =>
+  new Set(reports.map((report) => describeReport(report)));
 
 /**
  * Returns the reports only one of the two linters gives

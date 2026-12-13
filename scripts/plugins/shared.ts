@@ -61,10 +61,8 @@ export const PackagesInfoStorageLayer = Layer.succeed(
   }),
 );
 
-export const getActualDependencyNames = (
-  dependencies: Partial<Record<string, string>> | undefined,
-) =>
-  Object.entries(dependencies || {})
+export const getActualDependencyNames = (dependencies: Partial<Record<string, string>> = {}) =>
+  Object.entries(dependencies)
     .map(([originalName, originalVersion]) => {
       try {
         if (originalVersion == null) {

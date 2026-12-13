@@ -227,14 +227,14 @@ const analyze = Effect.gen(function* () {
                   ? styleText('red', 'No rules')
                   : `${pluginInfo.customRules.length} ${pluralize(pluginInfo.customRules.length, 'rule')}`,
 
-          'Deps (plugins)': `${styleText(dependenciesCount === 0 ? 'green' : dependenciesCount < 10 ? 'yellow' : 'red', dependenciesCount.toString())}${pluginsDependenciesCount > 0 ? styleText(pluginsDependenciesCount < 2 ? 'yellow' : 'red', ` (${pluginsDependenciesCount})`) : ''}`,
+          'Deps (plugins)': `${styleText(dependenciesCount === 0 ? 'green' : dependenciesCount < 10 ? 'yellow' : 'red', String(dependenciesCount))}${pluginsDependenciesCount > 0 ? styleText(pluginsDependenciesCount < 2 ? 'yellow' : 'red', ` (${pluginsDependenciesCount})`) : ''}`,
 
           'Downloads per day (last month)': Math.round(
             plugin.downloadsPerDayAverage,
           ).toLocaleString(),
 
           'Last updated': formatDistanceToNow(plugin.lastUpdated),
-          Score: styleText('gray', round(plugin.score, 3).toString()),
+          Score: styleText('gray', String(round(plugin.score, 3))),
         };
       }),
     );

@@ -676,7 +676,7 @@ export default defineUnConfig<
       ],
     ] satisfies readonly ConfigsWithExtraExtensionsHandledByTs[] as readonly ConfigsWithExtraExtensionsHandledByTs[]
   ).forEach(([language, config, options = {}]) => {
-    const {filesDefault, additionalCondition, doNotTreatFilesAsTypeAware} = options;
+    const {filesDefault = [], additionalCondition, doNotTreatFilesAsTypeAware} = options;
     if (
       typeof config !== 'object' ||
       !config ||
@@ -686,7 +686,7 @@ export default defineUnConfig<
       return;
     }
 
-    const extraTsFiles = resolveFilesOption(config.files, filesDefault || []);
+    const extraTsFiles = resolveFilesOption(config.files, filesDefault);
     const extraTsIgnores = resolveIgnoresOption(config.ignores, []);
 
     extraFilesNONTypeAware.push(...extraTsFiles);
@@ -1307,13 +1307,14 @@ export default defineUnConfig<
 
   const configBuilderSortTsconfigKeys = context.createConfigBuilder(configSortTsconfigKeys, null);
   if (configSortTsconfigKeys) {
-    const {orderTopLevel, orderCompilerOptions, extraSortKeysConfigs} = assignDefaults(
-      configSortTsconfigKeys,
-      {
-        orderTopLevel: true,
-        orderCompilerOptions: true,
-      },
-    );
+    const {
+      orderTopLevel,
+      orderCompilerOptions,
+      extraSortKeysConfigs = [],
+    } = assignDefaults(configSortTsconfigKeys, {
+      orderTopLevel: true,
+      orderCompilerOptions: true,
+    });
 
     const topLevelOptionsOrder: string[] = Array.isArray(orderTopLevel)
       ? orderTopLevel
@@ -1369,7 +1370,7 @@ export default defineUnConfig<
           pathPattern: '^compilerOptions$',
           order: compilerOptionsOrder,
         },
-        ...(extraSortKeysConfigs || []),
+        ...extraSortKeysConfigs,
       ])
       .addOverrides();
   }

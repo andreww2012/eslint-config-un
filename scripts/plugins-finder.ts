@@ -173,7 +173,7 @@ const solveCaptcha = (browserPage: Page, dataRaw: string) => {
 
 const fetchPage = (browserPage: Page, page: number, eslintPluginsDbRef: Ref.Ref<EslintPluginsDb>) =>
   Effect.gen(function* () {
-    logger.info(`Fetching page ${styleText('green', page.toString())}`);
+    logger.info(`Fetching page ${styleText('green', String(page))}`);
 
     const url = `https://socket.dev/api/ecosystems/search?e=npm&q=eslint-plugin&page=${page}&page_size=100`;
 

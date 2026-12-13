@@ -32,6 +32,8 @@ const FIXTURES = {
   variablesAcrossScripts: 'variables-across-scripts.html',
 } as const;
 
+const BYTE_ORDER_MARK = '\u{FEFF}';
+
 const PARSER_NOT_USED_MESSAGE =
   "The parser of eslint-plugin-un-html-scripts is not used for this script, so it doesn't see the global variables of the previous scripts. Set it in `languageOptions.parser`, and your parser in `parserOptions.parser`.";
 
@@ -546,7 +548,7 @@ describe('fix', () => {
       fix: true,
     });
 
-    expect(result.output).toBe(`\u{FEFF}<!DOCTYPE html>
+    expect(result.output).toBe(`${BYTE_ORDER_MARK}<!DOCTYPE html>
 <html lang="en">
   <script>
     foo();
@@ -557,7 +559,7 @@ describe('fix', () => {
   });
 
   it('should not count the BOM in the columns of the first line, like ESLint', async () => {
-    const messages = await executeText('\u{FEFF}<script>console.log(1)</script>\n');
+    const messages = await executeText(`${BYTE_ORDER_MARK}<script>console.log(1)</script>\n`);
 
     expect(toLocatedMessages(messages)).toStrictEqual([
       '1:9 no-console Unexpected console statement.',
@@ -1112,7 +1114,7 @@ describe('compatibility with external HTML plugins', () => {
           '6:1 @html-eslint/require-img-alt Missing `alt` attribute at `<img>` tag',
         ]);
 
-        const textWithBOM = '\u{FEFF}<!-- eslint-disable --><script>{{ template }}</script>\n';
+        const textWithBOM = `${BYTE_ORDER_MARK}<!-- eslint-disable --><script>{{ template }}</script>\n`;
 
         await expect(executeText(textWithBOM, eslintOptions)).resolves.toStrictEqual([]);
       });

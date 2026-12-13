@@ -423,6 +423,25 @@ export interface UnicornEslintConfigOptions<
          */
         methods?: 'namespace';
       };
+
+  /**
+   * Enforces named character references like `&copy;` over numeric ones like `&#169;`, in JavaScript
+   * and in the Sub-configs of all the other languages the rule supports.
+   *
+   * Possible options:
+   * - `true`: use the default options;
+   * - `false`: do not enforce anything;
+   * - *object*: the rule options, shallow-merged with the default ones.
+   *
+   * To change the rule for only one language, use `overrides` of the corresponding Sub-config.
+   *
+   * Affected rule:
+   * - [`unicorn/prefer-named-character-references`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-named-character-references.md)
+   * @default {checkStrings: true}
+   */
+  preferNamedCharacterReferences?:
+    | boolean
+    | GetRuleOptions<'unicorn', 'prefer-named-character-references'>;
 }
 
 // ⚠️ DO NOT FORGET to sync this list with the corresponding option's jsdoc
@@ -532,6 +551,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     maxNestedCalls: 0,
     minComparisonsToPreferArrayIncludes: 3,
     minWhitespaceRepetitionsToPreferStringRepeat: 3,
+    preferNamedCharacterReferences: true,
   });
 
   const {
@@ -553,6 +573,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     maxNestedCalls,
     minComparisonsToPreferArrayIncludes,
     minWhitespaceRepetitionsToPreferStringRepeat,
+    preferNamedCharacterReferences,
   } = optionsResolved;
 
   const numberProperties =
@@ -618,6 +639,20 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     enforceTextEncodingCaseAndNotation
       ? [{withDash: enforceTextEncodingCaseAndNotation === 'dash'}]
       : [];
+
+  const namedReferencesSeverity = preferNamedCharacterReferences ? ERROR : OFF;
+  const namedReferencesOptions: GetRuleOptions<
+    'unicorn',
+    'prefer-named-character-references',
+    'all'
+  > = preferNamedCharacterReferences
+    ? [
+        {
+          checkStrings: true,
+          ...(preferNamedCharacterReferences !== true && preferNamedCharacterReferences),
+        },
+      ]
+    : [];
 
   const compoundWordsSeverity = compoundWordsSuggestedReplacements ? ERROR : OFF;
   const compoundWordsOptions: ConsistentCompoundWordsOptions = Array.isArray(
@@ -729,6 +764,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('new-for-builtins', ERROR) /** @since 3.0.0 */
     .addRule('no-accessor-recursion', ERROR) /** @since 57.0.0 */
     .addRule('no-accidental-bitwise-operator', ERROR) /** @since 68.0.0 */
+    .addRule('no-adjacent-block-comments', ERROR) /** @since 81.0.0 */ // 🟣
     .addRule('no-anonymous-default-export', OFF) /** @since 52.0.0 */ // Note: there's the same rule in import plugin
     .addRule(
       'no-array-callback-reference',
@@ -755,6 +791,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('no-boolean-sort-comparator', ERROR) /** @since 68.0.0 */
     .addRule('no-break-in-nested-loop', ERROR) /** @since 66.0.0 */ // 🟣
     .addRule('no-canvas-to-image', ERROR) /** @since 65.0.0 */
+    .addRule('no-caught-error-message-rewrite', ERROR) /** @since 81.0.0 */ // 🔴
     .addRule('no-chained-comparison', ERROR) /** @since 68.0.0 */
     .addRule('no-collection-bracket-access', ERROR) /** @since 68.0.0 */
     .addRule('no-computed-property-existence-check', OFF) /** @since 66.0.0 */ // 🟣
@@ -805,6 +842,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('no-loop-iterable-mutation', ERROR) /** @since 68.0.0 */ // 🟣
     // Passing `Infinity` doesn't work great with TypeScript
     .addRule('no-magic-array-flat-depth', OFF) /** @since 53.0.0 */
+    .addRule('no-magic-escape-sequences', ERROR) /** @since 81.0.0 */ // 🟣
     .addRule('no-manually-wrapped-comments', OFF) /** @since 65.0.0 */ // 🟣
     .addRule('no-mismatched-map-key', ERROR) /** @since 66.0.0 */ // 🟣
     .addRule(
@@ -852,6 +890,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('no-top-level-assignment-in-function', OFF) /** @since 67.0.0 */ // 🟣
     .addRule('no-top-level-side-effects', ERROR) /** @since 66.0.0 */ // 🟣
     .addRule('no-transition-all', ERROR) /** @since 72.0.0 */
+    .addRule('no-two-element-array-literal-loop', OFF) /** @since 81.0.0 */ // 🔴
     .addRule('no-typeof-undefined', ERROR) /** @since 45.0.0 */
     .addRule('no-uncalled-method', ERROR) /** @since 67.0.0 */ // 🟣
     .addRule('no-undeclared-class-members', ERROR) /** @since 65.0.0 */ // 🟣🟡
@@ -1012,6 +1051,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('prefer-location-assign', ERROR) /** @since 66.0.0 */ // 🟣
     .addRule('prefer-logical-operator-over-ternary', ERROR) /** @since 43.0.0 */
     .addRule('prefer-map-from-entries', ERROR) /** @since 67.0.0 */
+    .addRule('prefer-map-get', ERROR) /** @since 81.0.0 */ // 🟣
     .addRule('prefer-math-abs', ERROR) /** @since 65.0.0 */
     .addRule('prefer-math-constants', ERROR) /** @since 68.0.0 */
     .addRule('prefer-math-min-max', ERROR) /** @since 56.0.0 */
@@ -1020,6 +1060,11 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('prefer-modern-dom-apis', ERROR) /** @since 15.0.0 */
     .addRule('prefer-modern-math-apis', ERROR) /** @since 42.0.0 */
     .addRule('prefer-module', OFF) /** @since 31.0.0 */
+    .addRule(
+      'prefer-named-character-references',
+      namedReferencesSeverity,
+      namedReferencesOptions,
+    ) /** @since 81.0.0 */ // 🟣
     .addRule('prefer-native-coercion-functions', ERROR) /** @since 42.0.0 */
     .addRule('prefer-negative-index', ERROR) /** @since 14.0.0 */
     .addRule('prefer-node-protocol', OFF) /** @since 31.0.0 */ // `n/prefer-node-protocol` seems to be better as it checks supported node versions
@@ -1098,6 +1143,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('prefer-smaller-scope', ERROR) /** @since 66.0.0 */ // 🟣
     .addRule('prefer-split-limit', ERROR) /** @since 65.0.0 */
     .addRule('prefer-spread', ERROR) /** @since 4.0.0 */ // 🟣
+    .addRule('prefer-string-coercion', ERROR) /** @since 81.0.0 */ // 🟣
     .addRule('prefer-string-match-all', ERROR) /** @since 65.0.0 */
     .addRule('prefer-string-pad-start-end', ERROR) /** @since 65.0.0 */
     .addRule('prefer-string-raw', ERROR) /** @since 53.0.0 */
@@ -1220,6 +1266,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('id-match', OFF)
     .addRule('indent', OFF) /** @since 77.0.0 */ // 🔴
     .addRule('name-replacements', OFF)
+    .addRule('no-adjacent-block-comments', ERROR)
     .addRule('no-asterisk-prefix-in-documentation-comments', OFF)
     .addRule('no-conflicting-constraints', ERROR)
     .addRule('no-empty-file', ERROR)
@@ -1231,6 +1278,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('no-zero-fractions', ERROR)
     .addRule('number-literal-case', OFF)
     .addRule('prefer-literal-ascii', ERROR)
+    .addRule('prefer-named-character-references', namedReferencesSeverity, namedReferencesOptions)
     .addRule('relative-url-style', ERROR, ['always'])
     .addRule('single-line-block-comment-style', OFF)
     .addRule('string-content', OFF)
@@ -1264,6 +1312,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('no-invalid-file-input-accept', ERROR)
     .addRule('no-invalid-integrity', ERROR)
     .addRule('no-missing-local-resource', OFF)
+    .addRule('prefer-named-character-references', namedReferencesSeverity, namedReferencesOptions)
     .addRule('relative-url-style', ERROR, ['always'])
     .addRule(
       'text-encoding-identifier-case',
@@ -1295,6 +1344,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('indent', OFF) /** @since 77.0.0 */ // 🔴
     .addRule('key-name-casing', OFF) /** @since 77.0.0 */ // 🔴
     .addRule('name-replacements', OFF)
+    .addRule('no-adjacent-block-comments', ERROR)
     .addRule('no-asterisk-prefix-in-documentation-comments', OFF)
     .addRule('no-empty-file', ERROR)
     .addRule('no-loss-of-precision', ERROR) /** @since 77.0.0 */ // 🔴
@@ -1303,6 +1353,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('number-literal-case', OFF)
     .addRule('prefer-escaped-irregular-whitespace', ERROR)
     .addRule('prefer-literal-ascii', ERROR)
+    .addRule('prefer-named-character-references', namedReferencesSeverity, namedReferencesOptions)
     .addRule('prefer-short-escape-sequences', ERROR)
     .addRule('single-line-block-comment-style', OFF)
     .addRule('string-content', OFF)
@@ -1329,6 +1380,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('no-empty-link-text', ERROR) /** @since 77.0.0 */ // 🔴
     .addRule('no-javascript-url', ERROR) /** @since 77.0.0 */ // 🔴
     .addRule('no-missing-local-resource', OFF)
+    .addRule('prefer-named-character-references', namedReferencesSeverity, namedReferencesOptions)
     .addRule('relative-url-style', ERROR, ['always'])
     .addRule('require-frontmatter-fields', ERROR)
     .enableConfigTesterForPlugin('unicorn', {
@@ -1355,6 +1407,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('expiring-todo-comments', ERROR)
     .addRule('key-name-casing', OFF) /** @since 77.0.0 */ // 🔴
     .addRule('name-replacements', OFF)
+    .addRule('no-adjacent-block-comments', ERROR)
     .addRule('no-asterisk-prefix-in-documentation-comments', OFF)
     // Covered by `soml/no-loss-of-precision`
     .addRule('no-loss-of-precision', OFF) /** @since 77.0.0 */ // 🔴
@@ -1367,6 +1420,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     // Covered by `soml/no-invisible-characters`
     .addRule('prefer-escaped-irregular-whitespace', OFF)
     .addRule('prefer-literal-ascii', ERROR)
+    .addRule('prefer-named-character-references', namedReferencesSeverity, namedReferencesOptions)
     .addRule('prefer-short-escape-sequences', ERROR)
     .addRule('single-line-block-comment-style', OFF)
     .addRule('string-content', OFF)
@@ -1400,6 +1454,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('number-literal-case', OFF)
     .addRule('numeric-separators-style', ERROR, [{onlyIfContainsSeparator: true}])
     .addRule('prefer-escaped-irregular-whitespace', ERROR)
+    .addRule('prefer-named-character-references', namedReferencesSeverity, namedReferencesOptions)
     .addRule('prefer-short-escape-sequences', ERROR)
     .addRule('string-content', OFF)
     .enableConfigTesterForPlugin('unicorn', {
@@ -1431,6 +1486,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     // Unquoted `3.10` is the float `3.1`, so the fix would hide a version meant to be a string
     .addRule('no-zero-fractions', OFF)
     .addRule('number-literal-case', OFF)
+    .addRule('prefer-named-character-references', namedReferencesSeverity, namedReferencesOptions)
     .addRule('string-content', OFF)
     .enableConfigTesterForPlugin('unicorn', {
       /* v8 ignore start Only called in the test mode */

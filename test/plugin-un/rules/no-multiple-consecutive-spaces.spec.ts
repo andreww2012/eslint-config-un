@@ -6,6 +6,8 @@ import {noMultipleConsecutiveSpaces} from '../../../src/plugin-un/rules/no-multi
 
 const RULE_NAME = 'no-multiple-consecutive-spaces';
 
+const NO_BREAK_SPACE = '\u{A0}';
+
 const ruleTester = new RuleTester();
 
 const errorWithSuggestion = (output: string, messageId = 'noMultipleConsecutiveSpaces') => ({
@@ -89,7 +91,7 @@ ruleTester.run(RULE_NAME, noMultipleConsecutiveSpaces, {
     // Space characters
     String.raw`const value = 'a\t\tb';`,
     "const value = 'a\t\tb';",
-    "const value = 'a\u{A0}\u{A0}b';",
+    `const value = 'a${NO_BREAK_SPACE}${NO_BREAK_SPACE}b';`,
     String.raw`const value = 'a\u00A0\u00A0b';`,
     {
       code: "const value = 'a  b';",
@@ -102,7 +104,7 @@ ruleTester.run(RULE_NAME, noMultipleConsecutiveSpaces, {
 
     // Mixed spaces
     {
-      code: "const value = 'a \u{A0}b';",
+      code: `const value = 'a ${NO_BREAK_SPACE}b';`,
       options: [{reportMixedSpaces: false}],
     },
     'const value = `a\n\t\t  b`;',
@@ -293,9 +295,9 @@ ruleTester.run(RULE_NAME, noMultipleConsecutiveSpaces, {
       errors: [errorWithSuggestion("const value = 'a b';")],
     },
     {
-      code: "const value = 'a\u{A0}\u{A0}b';",
+      code: `const value = 'a${NO_BREAK_SPACE}${NO_BREAK_SPACE}b';`,
       options: [{spaceCharacters: {unicodeSpaces: true}}],
-      errors: [errorWithSuggestion("const value = 'a\u{A0}b';")],
+      errors: [errorWithSuggestion(`const value = 'a${NO_BREAK_SPACE}b';`)],
     },
     {
       code: String.raw`const value = 'a\u00A0\u00A0b';`,
@@ -310,7 +312,7 @@ ruleTester.run(RULE_NAME, noMultipleConsecutiveSpaces, {
 
     // Mixed spaces
     {
-      code: "const value = 'a \u{A0}b';",
+      code: `const value = 'a ${NO_BREAK_SPACE}b';`,
       errors: [mixedErrorWithSuggestion("const value = 'a b';")],
     },
     {
@@ -322,15 +324,15 @@ ruleTester.run(RULE_NAME, noMultipleConsecutiveSpaces, {
       errors: [mixedErrorWithSuggestion("const value = 'a b';")],
     },
     {
-      code: "const value = ' \u{A0}a';",
+      code: `const value = ' ${NO_BREAK_SPACE}a';`,
       errors: [mixedErrorWithSuggestion("const value = ' a';")],
     },
     {
-      code: "const value = ' \u{A0}';",
+      code: `const value = ' ${NO_BREAK_SPACE}';`,
       errors: [mixedErrorWithSuggestion("const value = ' ';")],
     },
     {
-      code: 'const value = `a \u{A0}${b}`;',
+      code: `const value = \`a ${NO_BREAK_SPACE}\${b}\`;`,
       errors: [mixedErrorWithSuggestion('const value = `a ${b}`;')],
     },
     {
@@ -339,7 +341,7 @@ ruleTester.run(RULE_NAME, noMultipleConsecutiveSpaces, {
       errors: [mixedErrorWithSuggestion('const value = `a\n b`;')],
     },
     {
-      code: 'const value = `a\n \u{A0}b`;',
+      code: `const value = \`a\n ${NO_BREAK_SPACE}b\`;`,
       errors: [mixedErrorWithSuggestion('const value = `a\n b`;')],
     },
 

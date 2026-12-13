@@ -8,6 +8,8 @@ const FIXTURES = {
 // The plugin only moves the cursor and erases lines when it's printing to a terminal
 const FAKE_TERMINAL_MODULE_URL = `data:text/javascript,${encodeURIComponent("import tty from 'node:tty'; tty.isatty = () => true;")}`;
 
+const ESCAPE_CHARACTER = '\u{1B}';
+
 const lintFixtureInTerminal = async (noVarSeverity: 0 | 1 | 2) => {
   const {stderr} = await exec(
     'eslint',
@@ -39,7 +41,7 @@ const lintFixtureInTerminal = async (noVarSeverity: 0 | 1 | 2) => {
     stderr
       .replaceAll(path.sep, '/')
       // Control pictures keep snapshots free of control characters and trailing spaces
-      .replaceAll('\u{1B}', '␛')
+      .replaceAll(ESCAPE_CHARACTER, '␛')
       .replaceAll('\n', '↵')
   );
 };
