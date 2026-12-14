@@ -15,6 +15,7 @@ const PLUGINS_PUBLISHED_FROM_MONOREPO_WITH_PACKAGES_UNRELATED_TO_ESLINT = new Se
   '@ngrx/eslint-plugin',
   '@nx/eslint-plugin',
   '@pandacss/eslint-plugin',
+  '@react-native/eslint-plugin',
   '@rx-angular/eslint-plugin',
   '@tanstack/eslint-plugin-query',
   '@tanstack/eslint-plugin-router',

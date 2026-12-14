@@ -442,6 +442,9 @@ export const pluginsLoaders = {
         // @ts-expect-error Types mismatch
       ) satisfies Promise<EslintPlugin> as Promise<EslintPlugin>,
   ),
+  'react-native': generateModuleLoader('react-native', '@react-native/eslint-plugin', () =>
+    interopDefault(import('@react-native/eslint-plugin')),
+  ),
   'react-refresh': generateModuleLoader('react-refresh', 'eslint-plugin-react-refresh', () =>
     interopDefault(import('eslint-plugin-react-refresh')),
   ),

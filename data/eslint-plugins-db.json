@@ -1356,7 +1356,7 @@
   "@re-taro/eslint-plugin": {"status": "fetched"},
   "@react-enhanced/eslint-plugin": {"status": "fetched"},
   "@react-native-community/eslint-plugin": {"status": "accepted", "priority": 3},
-  "@react-native/eslint-plugin": {"status": "accepted", "priority": 2},
+  "@react-native/eslint-plugin": {"status": "added"},
   "@react-native/eslint-plugin-specs": {"status": "fetched"},
   "@react-three/eslint-plugin": {"status": "fetched"},
   "@readme/eslint-plugin": {"status": "deprecated"},

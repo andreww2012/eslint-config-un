@@ -198,6 +198,7 @@ describe('cascade order', () => {
       eslint-config-un/react-doctor/tanstack-start
       eslint-config-un/react-doctor/tanstack-query
       eslint-config-un/react-doctor/preact
+      eslint-config-un/react-native
       eslint-config-un/regexp
       eslint-config-un/remeda
       eslint-config-un/rx-angular

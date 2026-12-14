@@ -100,6 +100,12 @@ declare module 'eslint-plugin-expo' {
   export = value;
 }
 
+declare module '@react-native/eslint-plugin' {
+  import type {Plugin as EslintPlugin} from '@eslint/core';
+  const value: EslintPlugin;
+  export = value;
+}
+
 declare module 'eslint-plugin-civet' {
   import type {
     Plugin as EslintPlugin,

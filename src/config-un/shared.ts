@@ -596,6 +596,7 @@ export interface EslintConfigUnOptions<
    * - [`playwright/valid-title`](https://github.com/mskelton/eslint-plugin-playwright/blob/HEAD/docs/rules/valid-title.md)
    * - [`postgresql/consistent-current-timestamp-over-now`](https://baseballyama.github.io/eslint-plugin-postgresql/rules/consistent-current-timestamp-over-now/)
    * - [`promise/prefer-catch`](https://github.com/eslint-community/eslint-plugin-promise/blob/HEAD/docs/rules/prefer-catch.md)
+   * - [`react-native/no-deep-imports`](https://github.com/react/react-native/blob/HEAD/packages/eslint-plugin-react-native/README.md)
    * - [`react/function-component-definition`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/function-component-definition.md)
    * - [`ts/method-signature-style`](https://typescript-eslint.io/rules/method-signature-style)
    * - [`ts/no-unnecessary-type-arguments`](https://typescript-eslint.io/rules/no-unnecessary-type-arguments)
