@@ -51,6 +51,8 @@ describe('cascade order', () => {
       eslint-config-un/e18e/module-replacements
       eslint-config-un/e18e/performance-improvements
       eslint-config-un/e18e/performance-improvements/@type-information
+      eslint-config-un/effector
+      eslint-config-un/effector/@type-information
       eslint-config-un/ember/glimmer-templates
       eslint-config-un/ember
       eslint-config-un/ember/@type-information

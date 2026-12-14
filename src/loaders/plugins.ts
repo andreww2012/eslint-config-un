@@ -159,6 +159,9 @@ export const pluginsLoaders = {
   e18e: generateModuleLoader('e18e', '@e18e/eslint-plugin', () =>
     interopDefault(import('@e18e/eslint-plugin')),
   ),
+  effector: generateModuleLoader('effector', 'eslint-plugin-effector', () =>
+    interopDefault(import('eslint-plugin-effector')).then(castTsEslintTypedPlugin),
+  ),
   ember: generateModuleLoader('ember', 'eslint-plugin-ember', () =>
     interopDefault(import('eslint-plugin-ember')),
   ),

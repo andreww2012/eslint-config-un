@@ -272,6 +272,7 @@
     "eslint-plugin-de-morgan": "2.3.0",
     "eslint-plugin-depend": "1.5.0",
     "eslint-plugin-drizzle": "0.2.3",
+    "eslint-plugin-effector": "0.20.0",
     "eslint-plugin-ember": "13.11.12",
     "eslint-plugin-erasable-syntax-only": "0.7.3",
     "eslint-plugin-es-x": "10.1.0",
@@ -435,6 +436,7 @@
     "eslint-plugin-de-morgan": "^2.3.0",
     "eslint-plugin-depend": "^1.5.0",
     "eslint-plugin-drizzle": "^0.2.3",
+    "eslint-plugin-effector": "^0.20.0",
     "eslint-plugin-ember": "^13.11.12",
     "eslint-plugin-erasable-syntax-only": "^0.7.3",
     "eslint-plugin-es-x": "^10.1.0",
@@ -666,6 +668,9 @@
       "optional": true
     },
     "eslint-plugin-drizzle": {
+      "optional": true
+    },
+    "eslint-plugin-effector": {
       "optional": true
     },
     "eslint-plugin-ember": {

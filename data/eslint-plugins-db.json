@@ -2891,7 +2891,7 @@
   "eslint-plugin-editorconfig": {"status": "fetched"},
   "eslint-plugin-edu-lint": {"status": "fetched"},
   "eslint-plugin-edudoc": {"status": "fetched"},
-  "eslint-plugin-effector": {"status": "accepted", "priority": 3},
+  "eslint-plugin-effector": {"status": "added"},
   "eslint-plugin-effector-alt-api": null,
   "eslint-plugin-effector-units-order": {"status": "accepted", "priority": 3},
   "eslint-plugin-egatsak-fsd-plugin": {"status": "fetched"},
