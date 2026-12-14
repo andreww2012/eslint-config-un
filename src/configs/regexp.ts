@@ -17,7 +17,7 @@ export interface RegexpPluginSettings {
    * Defines a set of allowed character ranges.
    * Rules will only allow, create, and fix character ranges defined here
    * @default 'alphanumeric'
-   * @see https://ota-meshi.github.io/eslint-plugin-regexp/settings/#allowedcharacterranges
+   * @see https://ota-meshi.github.io/eslint-plugin-regexp/settings#allowedcharacterranges
    */
   allowedCharacterRanges?: MaybeArray<'alphanumeric' | 'all' | `${string}-${string}`>;
 }

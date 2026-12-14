@@ -176,7 +176,7 @@ export interface PackageJsonEslintConfigOptions<ExtraPlugins extends ExtraPlugin
    * dependenciesMeta: true, 'pnpm.allowedDeprecatedVersions': true, 'pnpm.overrides': true,
    * 'pnpm.packageExtensions': true, 'pnpm.patchedDependencies': true,
    * 'pnpm.peerDependencyRules.allowedVersions': true}
-   * @see https://docs.npmjs.com/cli/v12/configuring-npm/package-json/
+   * @see https://docs.npmjs.com/cli/v12/configuring-npm/package-json
    */
   collectionsToSort?: PackageJsonCollectionsToSort;
 

@@ -303,7 +303,7 @@ export interface EsPluginSettings {
    * Because it's hard to know the type of objects, it will cause false positives.
    * If you configured the `aggressive` mode, this plugin reports prototype methods even if the
    * rules couldn't know the type of objects"
-   * - [plugin docs](https://eslint-community.github.io/eslint-plugin-es-x/#the-aggressive-mode)
+   * - [plugin docs](https://eslint-community.github.io/eslint-plugin-es-x#the-aggressive-mode)
    */
   aggressive?: boolean;
 
@@ -311,7 +311,7 @@ export interface EsPluginSettings {
    * "This plugin has rules to report forbidden property accesses.
    * These rules report all forbidden property accesses by default, but if you want to allow
    * existence-tested properties in your scripts, you can use the `allowTestedProperty` mode"
-   * - [plugin docs](https://eslint-community.github.io/eslint-plugin-es-x/#the-allowtestedproperty-mode)
+   * - [plugin docs](https://eslint-community.github.io/eslint-plugin-es-x#the-allowtestedproperty-mode)
    */
   allowTestedProperty?: boolean;
 }

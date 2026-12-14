@@ -25,7 +25,7 @@ import {
  * [`eslint-plugin-svelte`](https://npmx.dev/eslint-plugin-svelte) plugin
  * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
  * that will be assigned to the `svelte` property of the `settings` flat config option
- * @see [settings docs](https://sveltejs.github.io/eslint-plugin-svelte/user-guide/#settings-svelte)
+ * @see [settings docs](https://sveltejs.github.io/eslint-plugin-svelte/user-guide#settings-svelte)
  */
 export interface SveltePluginSettings {
   /**
@@ -132,7 +132,7 @@ export interface SvelteEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * TypeScript config, `ts`, is enabled).
    *
    * The plugin docs
-   * [recommend that you specify this](https://sveltejs.github.io/eslint-plugin-svelte/user-guide/#type-script-project).
+   * [recommend that you specify this](https://sveltejs.github.io/eslint-plugin-svelte/user-guide#type-script-project).
    *
    * SvelteKit 3 has no `svelte.config.js` for the parser to load, so for it, this is the only way
    * to pass the config.

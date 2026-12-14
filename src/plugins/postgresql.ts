@@ -3,9 +3,9 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('postgresql', {
   configs: ['postgresql'],
-  docsUrl: 'https://baseballyama.github.io/eslint-plugin-postgresql/',
+  docsUrl: 'https://baseballyama.github.io/eslint-plugin-postgresql',
   ruleDocsUrl: (ruleName) =>
-    `https://baseballyama.github.io/eslint-plugin-postgresql/rules/${ruleName}/`,
+    `https://baseballyama.github.io/eslint-plugin-postgresql/rules/${ruleName}`,
   rules: {
     'align-column-definitions': {stylistic: true},
     'align-values': {stylistic: true},

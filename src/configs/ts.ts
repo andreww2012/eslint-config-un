@@ -491,7 +491,7 @@ export interface TsEslintConfigOptions<
   configSortTsconfigKeys?: boolean | SortTsconfigKeysSubConfigOptions<ExtraPlugins>;
 
   /**
-   * For [extension rules](https://typescript-eslint.io/rules/?=extension), try to smartly inherit
+   * For [extension rules](https://typescript-eslint.io/rules?=extension), try to smartly inherit
    * corresponding base rule's severity and options
    * @default true
    */

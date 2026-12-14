@@ -18,7 +18,7 @@ export interface QwikEslintConfigOptions<
    * The directory holding the routes, if it is not the default `src/routes`.
    *
    * Affected rule:
-   * - [`qwik/loader-location`](https://qwik.dev/docs/advanced/eslint/#loader-location)
+   * - [`qwik/loader-location`](https://qwik.dev/docs/advanced/eslint#loader-location)
    */
   routesDir?: string;
 }

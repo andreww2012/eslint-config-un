@@ -431,7 +431,7 @@ interface ParsingLanguageCustomOptions {
   yaml: {
     /**
      * [`yaml-eslint-parser`](https://npmx.dev/yaml-eslint-parser) parser options
-     * @see https://ota-meshi.github.io/eslint-plugin-yml/user-guide/#parser-options
+     * @see https://ota-meshi.github.io/eslint-plugin-yml/user-guide#parser-options
      */
     parserOptions?: {
       /**

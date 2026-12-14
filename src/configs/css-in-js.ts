@@ -16,7 +16,7 @@ import {
 export interface CssInJsPluginSettings {
   /**
    * Specifies the attribute name or pattern that uses the style object
-   * @see https://ota-meshi.github.io/eslint-plugin-css/settings/#target-attributes
+   * @see https://ota-meshi.github.io/eslint-plugin-css/settings#target-attributes
    */
   attributes?: readonly string[];
 
@@ -24,7 +24,7 @@ export interface CssInJsPluginSettings {
    * Specifies the function paths that use the style object.
    * Keys are module names, values are the lists of the call paths within that module, where each
    * path is either a single name or an array of the path segments
-   * @see https://ota-meshi.github.io/eslint-plugin-css/settings/#target-definefunctions
+   * @see https://ota-meshi.github.io/eslint-plugin-css/settings#target-definefunctions
    * @example {'@emotion/react': [['css'], ['default', 'css']]}
    */
   defineFunctions?: Record<string, readonly MaybeArray<string>[]>;

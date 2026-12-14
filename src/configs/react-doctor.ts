@@ -185,7 +185,7 @@ export interface ReactDoctorPluginSettings {
   framework?: ReactDoctorFramework;
 
   /**
-   * The major version of [FlashList](https://shopify.github.io/flash-list/) checked by the rules
+   * The major version of [FlashList](https://shopify.github.io/flash-list) checked by the rules
    * about it.
    *
    * This config sets the installed one if the `reactNative` sub-config is enabled

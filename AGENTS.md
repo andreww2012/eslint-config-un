@@ -43,6 +43,8 @@ In the public options API, never use a lone `true` or `false` in a union - use `
 When referencing rule names in the docs, always wrap it in a link to the rule's docs page if it's available.
 
 Check new or changed links with lychee as [CI](./.github/workflows/ci.yml) does (local report: `.lychee.report.md`).
+Write URLs without a trailing slash.
+If lychee reports a missing one, adjust its config instead of the URL.
 
 GitHub Actions dependencies are locked with [`gh actions-lock`](https://github.com/github/gh-actions-lock).
 After adding or updating any `uses:` in workflows or actions, run it to update the lockfile.

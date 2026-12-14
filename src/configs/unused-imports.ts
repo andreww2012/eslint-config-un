@@ -29,7 +29,7 @@ interface NoUnusedVarsSubConfigOptions<
  *
  * Note: `typescript-eslint` since v8.53.0 has built-in ability for
  * [`ts/no-unused-vars`](https://typescript-eslint.io/rules/no-unused-vars) rule to
- * [automatically remove unused imports](https://typescript-eslint.io/rules/no-unused-vars/#enableautofixremovalimports).
+ * [automatically remove unused imports](https://typescript-eslint.io/rules/no-unused-vars#enableautofixremovalimports).
  *
  * 📁 Default `files`: all files
  */

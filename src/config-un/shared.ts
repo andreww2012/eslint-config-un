@@ -594,7 +594,7 @@ export interface EslintConfigUnOptions<
    * - [`math/prefer-number-is-integer`](https://ota-meshi.github.io/eslint-plugin-math/rules/prefer-number-is-integer.html)
    * - [`playwright/prefer-lowercase-title`](https://github.com/mskelton/eslint-plugin-playwright/blob/HEAD/docs/rules/prefer-lowercase-title.md)
    * - [`playwright/valid-title`](https://github.com/mskelton/eslint-plugin-playwright/blob/HEAD/docs/rules/valid-title.md)
-   * - [`postgresql/consistent-current-timestamp-over-now`](https://baseballyama.github.io/eslint-plugin-postgresql/rules/consistent-current-timestamp-over-now/)
+   * - [`postgresql/consistent-current-timestamp-over-now`](https://baseballyama.github.io/eslint-plugin-postgresql/rules/consistent-current-timestamp-over-now)
    * - [`promise/prefer-catch`](https://github.com/eslint-community/eslint-plugin-promise/blob/HEAD/docs/rules/prefer-catch.md)
    * - [`react-native/no-deep-imports`](https://github.com/react/react-native/blob/HEAD/packages/eslint-plugin-react-native/README.md)
    * - [`react/function-component-definition`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/function-component-definition.md)
@@ -710,11 +710,11 @@ export interface EslintConfigUnOptions<
    *   with the original config's `files`;
    * - the files that never have type information, like `.md(x)` code blocks, are appended to
    *   `ignores`;
-   * - [`languageOptions.parserOptions.projectService`](https://typescript-eslint.io/packages/parser/#projectservice)
+   * - [`languageOptions.parserOptions.projectService`](https://typescript-eslint.io/packages/parser#projectservice)
    *   is set to `true` (only in `standalone` mode, and only if the global parser options set
    *   neither `projectService` nor `project`);
    * - any custom file extensions required by the moved rules (like `.svelte`) are added to
-   *   [`extraFileExtensions`](https://typescript-eslint.io/packages/parser/#extrafileextensions);
+   *   [`extraFileExtensions`](https://typescript-eslint.io/packages/parser#extrafileextensions);
    * - `rules` consists solely of the moved entries, plus, in `standalone` mode, copies of the rules
    *   of the second group, so that they get type information there.
    *
@@ -781,7 +781,7 @@ export interface EslintConfigUnOptions<
 
         /**
          * A shortcut for
-         * [`parserOptions.projectService.allowDefaultProject`](https://typescript-eslint.io/packages/parser/#allowdefaultproject).
+         * [`parserOptions.projectService.allowDefaultProject`](https://typescript-eslint.io/packages/parser#allowdefaultproject).
          * Merged into `parserOptions`, winning over the same option set there
          */
         allowDefaultProject?: string[];

@@ -3,7 +3,7 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('qwik', {
   configs: ['qwik'],
   docsUrl: 'https://qwik.dev/docs/advanced/eslint',
-  ruleDocsUrl: (ruleName) => `https://qwik.dev/docs/advanced/eslint/#${ruleName}`,
+  ruleDocsUrl: (ruleName) => `https://qwik.dev/docs/advanced/eslint#${ruleName}`,
   ruleDocsRefs: {
     'no-async-prevent-default': null,
   },

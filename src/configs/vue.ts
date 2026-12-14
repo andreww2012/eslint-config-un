@@ -385,7 +385,7 @@ export interface VueEslintConfigOptions<
   majorVersion?: SupportedVueMajorVersion;
 
   /**
-   * Almost all [extension rules](https://eslint.vuejs.org/rules/#extension-rules) (with the
+   * Almost all [extension rules](https://eslint.vuejs.org/rules#extension-rules) (with the
    * exceptions listed below) will smartly inherit the corresponding base rule's severity and
    * options.
    * If you want to disable this behavior, set this option to `false`.

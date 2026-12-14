@@ -57,7 +57,7 @@ export interface ValibotEslintConfigOptions<
     | GetRuleOptions<'valibot', 'consistent-import'>;
 
   /**
-   * Enforces one of the [naming conventions](https://valibot.dev/guides/naming-convention/) of
+   * Enforces one of the [naming conventions](https://valibot.dev/guides/naming-convention) of
    * Valibot for exported schemas and the types inferred from them.
    *
    * Possible values:

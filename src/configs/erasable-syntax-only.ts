@@ -15,7 +15,7 @@ type CheckedSyntax =
 
 /**
  * ESLint plugin to granularly enforce TypeScript's
- * [`erasableSyntaxOnly`](https://devblogs.microsoft.com/typescript/announcing-typescript-5-8-rc/#the---erasablesyntaxonly-option)
+ * [`erasableSyntaxOnly`](https://devblogs.microsoft.com/typescript/announcing-typescript-5-8-rc#the---erasablesyntaxonly-option)
  * flag.
  *
  * 📁 Default `files`: <code>**&#47;*.?([cm])ts?(x)</code>

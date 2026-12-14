@@ -46,10 +46,12 @@ remap = [
   # Extra trailing slash, except on `.html` pages which are real files that 404
   # with a trailing slash. First-match wins, so the `.html` identity guard must
   # come before the slash rule (the `regex` crate has no lookahead to fold them)
-  '^(https://(?:eslint-community|ota-meshi|future-architect)\.github\.io/[^#]*\.html(?:#[^/]*)?)$ $1',
-  '^(https://(?:eslint-community|ota-meshi|future-architect)\.github\.io/[^#]*?)/*(#[^/]*)?$ $1/$2',
+  '^(https://(?:eslint-community|ota-meshi|future-architect|mmd-toolkit)\.github\.io/[^#]*\.html(?:#[^/]*)?)$ $1',
+  '^(https://(?:eslint-community|ota-meshi|future-architect|mmd-toolkit)\.github\.io/[^#]*?)/*(#[^/]*)?$ $1/$2',
   # Extra trailing slash
-  '^https://(dprint\.dev|typescript-eslint\.io|eslint-plugin-package-json\.dev|ota-meshi\.github\.io/eslint-plugin-\w+|sveltejs\.github\.io|github\.github\.com/gfm|nebrius\.github\.io/import-integrity-lint/rules|formatjs\.github\.io|e18e\.dev|qwik\.dev|tsdoc\.org|docs\.npmjs\.com|eslint\.org|testing-library\.com|alexop\.dev|www\.w3\.org/TR|effector\.dev)(/[^#/][^#]*?)?/*(#[^/]*)?$ https://$1$2/$3',
+  '^https://(dprint\.dev|typescript-eslint\.io|eslint-plugin-package-json\.dev|ota-meshi\.github\.io/eslint-plugin-\w+|sveltejs\.github\.io|github\.github\.com/gfm|nebrius\.github\.io/import-integrity-lint/rules|formatjs\.github\.io|e18e\.dev|qwik\.dev|tsdoc\.org|docs\.npmjs\.com|eslint\.org|testing-library\.com|alexop\.dev|www\.w3\.org/TR|effector\.dev|baseballyama\.github\.io/eslint-plugin-postgresql|shopify\.github\.io/flash-list|valibot\.dev|devblogs\.microsoft\.com|www\.typescriptlang\.org/tsconfig)(/[^#/?][^#?]*?)?/*(\?[^#]*)?(#[^/]*)?$ https://$1$2/$3$4',
+  # Extra trailing slash, but only on the list of rules: the rule pages redirect the other way
+  '^(https://eslint\.vuejs\.org/rules)/?(#[^/]*)?$ $1/$2',
   # Extra trailing slash + www
   '^https://jsboundaries\.dev/(.*)/?(#[^/]*)?$ https://www.jsboundaries.dev/$1/$2',
 ]

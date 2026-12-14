@@ -12,7 +12,7 @@ You can change any of that without rewriting the defaults by hand.
 
 - **100+ plugins supported**:
   [![JavaScript](./assets/devicon-javascript.svg) Vanilla JS rules](https://eslint.org/docs/latest/rules),
-  [![TypeScript] typescript-eslint](https://typescript-eslint.io/rules/),
+  [![TypeScript] typescript-eslint](https://typescript-eslint.io/rules),
   [🦄unicorn](https://npmx.dev/eslint-plugin-unicorn),
   [⭐regexp](https://npmx.dev/eslint-plugin-regexp),
   [![NodeJS](./assets/devicon-nodejs.svg) node](https://github.com/eslint-community/eslint-plugin-n),
@@ -763,9 +763,9 @@ The copy is named `disable-autofix/<rule name>` and replaces the `<rule name>` e
 
 ### TypeScript
 
-Rules [requiring type information](https://typescript-eslint.io/rules/?=typeInformation) are *enabled* by default, and typed linting [is not free](https://typescript-eslint.io/getting-started/typed-linting/#performance), so decide for yourself whether to keep them.
+Rules [requiring type information](https://typescript-eslint.io/rules?=typeInformation) are *enabled* by default, and typed linting [is not free](https://typescript-eslint.io/getting-started/typed-linting#performance), so decide for yourself whether to keep them.
 Such rules come not only from `typescript-eslint` but from many other plugins too, and they are all controlled by one root option, [`typeInfoRules`].
-Set it to `disabled` to opt out of typed linting, or use its `ignores`/`allowDefaultProject` for TypeScript files that are not part of any `tsconfig.json` and would otherwise make [the project service](https://typescript-eslint.io/packages/parser/#projectservice) throw.
+Set it to `disabled` to opt out of typed linting, or use its `ignores`/`allowDefaultProject` for TypeScript files that are not part of any `tsconfig.json` and would otherwise make [the project service](https://typescript-eslint.io/packages/parser#projectservice) throw.
 
 Things that are easy to miss:
 
@@ -1406,7 +1406,7 @@ The rules that only work partially without type information stay where they are,
 
 The mode (the string value, or the `mode` property) chooses the strategy:
 
-- `standalone`: the split happens, and the parser, including [`projectService`](https://typescript-eslint.io/packages/parser/#projectservice), is configured in the generated config.
+- `standalone`: the split happens, and the parser, including [`projectService`](https://typescript-eslint.io/packages/parser#projectservice), is configured in the generated config.
   That config only covers TypeScript files, and also gets copies of the rules that only work partially, so that they get type information there.
   This is the default when the `ts` config is **disabled** but `typescript` is installed.
 - `splitOnly`: the split happens, but no parser is configured, because the project service is expected to come from the `parsing` root option, which the `ts` config sets up.
@@ -1427,7 +1427,7 @@ The object notation additionally accepts:
 - `ignores`: glob patterns excluded from type-aware linting, added to the `ignores` of every generated config and of the never-split configs above.
   Useful for TypeScript files that are not part of any `tsconfig.json`.
 - `allowDefaultProject` or `parserOptions` (you cannot pass both): the default parser options for the type-aware linting we set up, which means the `standalone` split configs and, as a default, the `ts` type-aware config.
-  `allowDefaultProject` is a shortcut for [`parserOptions.projectService.allowDefaultProject`](https://typescript-eslint.io/packages/parser/#allowdefaultproject).
+  `allowDefaultProject` is a shortcut for [`parserOptions.projectService.allowDefaultProject`](https://typescript-eslint.io/packages/parser#allowdefaultproject).
   The `ts` config has options with the same names, and those win for the `ts` type-aware config (`allowDefaultProject` > `parserOptions` > global).
 
   > [!NOTE]
@@ -1742,14 +1742,14 @@ export default eslintConfig({
 
 ### I'm getting `The inferred type of 'default' cannot be named without a reference to './node_modules/eslint-config-un/dist/eslint.mjs'. This is likely not portable. A type annotation is necessary` kind of error when exporting the value returned by `eslintConfig()` in ESLint config file
 
-It means TypeScript compiles that file with the [`declaration: true` flag](https://www.typescriptlang.org/tsconfig/#declaration), but cannot reach a file it needs to infer the type of the returned value.
+It means TypeScript compiles that file with the [`declaration: true` flag](https://www.typescriptlang.org/tsconfig#declaration), but cannot reach a file it needs to infer the type of the returned value.
 
 Here are the possible fixes.
 
 #### Do not set `declaration: true` for ESLint config file
 
 Your ESLint config file may be included in the TypeScript project by mistake.
-It may also be included in a [`composite`](https://www.typescriptlang.org/tsconfig/#composite) project, which implies `declaration: true`.
+It may also be included in a [`composite`](https://www.typescriptlang.org/tsconfig#composite) project, which implies `declaration: true`.
 In that case, exclude the config file from the composite project if you can, and use one of the other fixes if you can't.
 
 #### Wrap the returned value in `defineConfig` from `eslint/config`
@@ -1766,7 +1766,7 @@ export default defineConfig(await eslintConfig(/* ... */));
 #### Mark the export with `@internal` JSDoc annotation and set `stripInternal: true` in tsconfig
 
 The heading describes the whole fix.
-See [the TypeScript docs](https://www.typescriptlang.org/tsconfig/#stripInternal) for the details.
+See [the TypeScript docs](https://www.typescriptlang.org/tsconfig#stripInternal) for the details.
 
 ### Some files are linted with a different config
 

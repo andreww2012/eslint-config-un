@@ -495,7 +495,7 @@ export const buildJsxA11yConfigs = (
     ) /** @since 6.3.0 */
     // "this rule probably doesn't work for Astro components because Astro components don't provide
     // an event listener as syntax" -
-    // https://ota-meshi.github.io/eslint-plugin-astro/rules/jsx-a11y/click-events-have-key-events/
+    // https://ota-meshi.github.io/eslint-plugin-astro/rules/jsx-a11y/click-events-have-key-events
     .addRule(rn('click-events-have-key-events'), isForAstro ? null : ERROR) /** @since 2.2.0 */
     .addRule(rn('control-has-associated-label'), isForLit ? null : ERROR, [
       {
@@ -585,7 +585,7 @@ export const buildJsxA11yConfigs = (
     ]) /** @since 5.0.0 */
     // "this rule probably doesn't work for Astro components because Astro components don't provide
     // an event listener as syntax" -
-    // https://ota-meshi.github.io/eslint-plugin-astro/rules/jsx-a11y/mouse-events-have-key-events/
+    // https://ota-meshi.github.io/eslint-plugin-astro/rules/jsx-a11y/mouse-events-have-key-events
     .addRule(
       rn('mouse-events-have-key-events'),
       isForAstro ? OFF : ERROR,
@@ -674,7 +674,7 @@ export const buildJsxA11yConfigs = (
     .addRule(isForLit ? 'no-redundant-role' : rn('no-redundant-roles'), ERROR) /** @since 4.0.0 */
     // "this rule probably doesn't work for Astro components because Astro components don't provide
     // an event listener as syntax" -
-    // https://ota-meshi.github.io/eslint-plugin-astro/rules/jsx-a11y/no-static-element-interactions/
+    // https://ota-meshi.github.io/eslint-plugin-astro/rules/jsx-a11y/no-static-element-interactions
     .addRule(rn('no-static-element-interactions'), isForAstro || isForLit ? null : ERROR, [
       // TODO copied from `recommended` config
       {

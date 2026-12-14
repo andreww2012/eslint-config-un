@@ -59,7 +59,7 @@ interface SharedConfigOptions<ExtraPlugins extends ExtraPluginsType> extends UnF
   /**
    * By default, DOM traversal using native HTML methods and properties is disallowed.
    * This option allows the use of `firstChild` property
-   * [to get the root element of the rendered element](https://testing-library.com/docs/react-testing-library/api/#container-1).
+   * [to get the root element of the rendered element](https://testing-library.com/docs/react-testing-library/api#container-1).
    *
    * Affected rule:
    * - [`testing-library/no-node-access`](https://github.com/testing-library/eslint-plugin-testing-library/blob/HEAD/docs/rules/no-node-access.md)

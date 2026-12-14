@@ -69,7 +69,7 @@ export interface YamlEslintConfigOptions<
 
   /**
    * `yaml-eslint-parser` parser options (used by `eslint-plugin-yml` under the hood)
-   * @see https://ota-meshi.github.io/eslint-plugin-yml/user-guide/#parser-options
+   * @see https://ota-meshi.github.io/eslint-plugin-yml/user-guide#parser-options
    */
   parserOptions?: {
     /**
