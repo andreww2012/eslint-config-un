@@ -17,6 +17,7 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-jsdoc@65.8.3
   - eslint-plugin-cypress@7.3.0
   - eslint-plugin-playwright@2.12.3
+  - eslint-plugin-ember@13.11.13
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
