@@ -343,7 +343,7 @@
     "json-schema-to-typescript": "16.0.0",
     "json-stringify-pretty-compact": "4.0.0",
     "jsonc-eslint-parser": "3.3.2",
-    "knip": "6.55.0",
+    "knip": "6.56.0",
     "lefthook": "2.3.3",
     "lychee-config-nick2bad4u": "3.0.2",
     "npm-check-updates": "23.1.1",
