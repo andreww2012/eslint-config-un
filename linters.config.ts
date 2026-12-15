@@ -195,6 +195,13 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
 
     extraConfigs: [
       {
+        name: 'pnpm-workspace.yaml',
+        files: ['pnpm-workspace.yaml'],
+        rules: {
+          'yaml/block-sequence': [2, 'always'],
+        },
+      },
+      {
         name: 'plugins-metadata-key-order',
         files: ['src/plugins/*.ts'],
         rules: {

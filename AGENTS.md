@@ -40,16 +40,12 @@ Declare the corresponding array using `allUnionMembers` helper.
 
 In the public options API, never use a lone `true` or `false` in a union - use `boolean` instead.
 
-When referencing rule names in the docs or in your output, always wrap it in a link to the rule's docs page if it's available and possible to do.
-
 Check new or changed links with lychee as [CI](./.github/workflows/ci.yml) does (local report: `.lychee.report.md`).
 Write URLs without a trailing slash.
 If lychee reports a missing one, adjust its config instead of the URL.
 
-GitHub Actions dependencies are locked with [`gh actions-lock`](https://github.com/github/gh-actions-lock).
-After adding or updating any `uses:` in workflows or actions, run it to update the lockfile.
-
 Reference rules by their "full name": `<default un plugin prefix>/<rule-name>`, i.e. `unicorn/prefer-dispose`, not just `prefer-dispose`.
+When referencing rule names in the docs or in your output, always wrap each in a link to the rule's docs page if it's available and possible to do.
 
 Scope commit messages and changesets by the Configs whose output actually changes.
 For example, marking rules as stylistic only changes what `noStylisticRules` disables, so scope it to `noStylisticRules`, not to the Configs of the rules' plugins.
@@ -58,12 +54,14 @@ In changesets, describe only what changes in this package, like its output, opti
 Don't describe behavior changes inside a dependency, like a rule that now reports more cases.
 Don't add a changeset for changes that don't affect the output, options or API, like performance or other internal improvements.
 
-After updating ESLint plugins, end your report with every rule decision, grouped by plugin, like rules enabled/disabled, removed or renamed rules, changed severities, options or plugin metadata, etc.
-
 Explain terms out of the current domain - always assume they might not be known by the reader.
+
+GitHub Actions dependencies are locked with [`gh actions-lock`](https://github.com/github/gh-actions-lock).
+After adding or updating any `uses:` in workflows or actions, run it to update the lockfile.
 
 <!-- eslint-disable-next-line markdown-preferences/no-heading-trailing-punctuation -- The heading introduces a list -->
 ## When you're asked to...
 
 - Add or modify config tests, follow [this skill](./.agents/skills/eslint-config-un-config-tests/SKILL.md).
 - Add support for a new plugin or add a new Config, follow [this skill](./.agents/skills/eslint-config-un-new-eslint-plugin/SKILL.md).
+- Update dependencies, follow [this skill](./.agents/skills/eslint-config-un-update-dependencies/SKILL.md).
