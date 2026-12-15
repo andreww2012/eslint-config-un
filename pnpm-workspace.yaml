@@ -19,6 +19,7 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-playwright@2.12.3
   - eslint-plugin-ember@13.11.13
   - eslint-plugin-storybook@11.0.6
+  - svelte@5.61.1
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
