@@ -14,21 +14,9 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeExclude: # []
-  - lefthook-android-arm64@2.3.3
-  - lefthook-darwin-arm64@2.3.3
-  - lefthook-darwin-x64@2.3.3
-  - lefthook-freebsd-arm64@2.3.3
-  - lefthook-freebsd-x64@2.3.3
-  - lefthook-linux-arm64@2.3.3
-  - lefthook-linux-x64@2.3.3
-  - lefthook-openbsd-arm64@2.3.3
-  - lefthook-openbsd-x64@2.3.3
-  - lefthook-windows-arm64@2.3.3
-  - lefthook-windows-x64@2.3.3
-  - lefthook@2.3.3
-  - eslint-plugin-import-x@4.20.2
   - eslint-plugin-jsdoc@65.8.3
   - eslint-plugin-cypress@7.3.0
+  - eslint-plugin-playwright@2.12.3
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
