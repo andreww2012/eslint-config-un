@@ -40,7 +40,7 @@ Declare the corresponding array using `allUnionMembers` helper.
 
 In the public options API, never use a lone `true` or `false` in a union - use `boolean` instead.
 
-When referencing rule names in the docs, always wrap it in a link to the rule's docs page if it's available.
+When referencing rule names in the docs or in your output, always wrap it in a link to the rule's docs page if it's available and possible to do.
 
 Check new or changed links with lychee as [CI](./.github/workflows/ci.yml) does (local report: `.lychee.report.md`).
 Write URLs without a trailing slash.
