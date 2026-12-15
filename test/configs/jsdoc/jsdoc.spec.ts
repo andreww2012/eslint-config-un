@@ -227,7 +227,7 @@ describe('options', () => {
       const rule = configResult.getRuleEntry('jsdoc', 'jsdoc/no-bad-blocks');
 
       expect(rule).toMatchInlineSnapshot(
-        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore"]}]',
+        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh"]}]',
       );
     });
 
@@ -238,7 +238,7 @@ describe('options', () => {
       const rule = configResult.getRuleEntry('jsdoc', 'jsdoc/no-bad-blocks');
 
       expect(rule).toMatchInlineSnapshot(
-        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "eslint-disable", "webpack-magic"]}]',
+        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh", "eslint-disable", "webpack-magic"]}]',
       );
     });
 
@@ -249,7 +249,7 @@ describe('options', () => {
       const rule = configResult.getRuleEntry('jsdoc', 'jsdoc/no-bad-blocks');
 
       expect(rule).toMatchInlineSnapshot(
-        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "eslint-disable"]}]',
+        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh", "eslint-disable"]}]',
       );
     });
 
@@ -260,7 +260,7 @@ describe('options', () => {
       const rule = configResult.getRuleEntry('jsdoc', 'jsdoc/no-bad-blocks');
 
       expect(rule).toMatchInlineSnapshot(
-        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore"]}]',
+        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh"]}]',
       );
     });
 

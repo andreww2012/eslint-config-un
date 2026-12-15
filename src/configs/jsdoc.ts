@@ -288,8 +288,7 @@ export interface JsdocEslintConfigOptions<
    *
    * Affected rule:
    * - [`jsdoc/no-bad-blocks`](https://github.com/gajus/eslint-plugin-jsdoc/blob/HEAD/docs/rules/no-bad-blocks.md)
-   * @default {'ts-check': true, 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true,
-   * '__PURE__': true, '__NO_SIDE_EFFECTS__': true, 'vite-ignore': true}
+   * @default {'ts-check': true, 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true, '__PURE__': true, '__NO_SIDE_EFFECTS__': true, 'vite-ignore': true, 'once': true, 'refresh': true}
    */
   extraMultilineCommentsStartingWithToIgnore?: ArrayOrBooleanRecord;
 
@@ -341,6 +340,9 @@ export const DEFAULT_MULTILINE_COMMENTS_STARTING_WITH_TO_IGNORE: Readonly<
   __PURE__: true,
   __NO_SIDE_EFFECTS__: true,
   'vite-ignore': true,
+  // Solid
+  once: true,
+  refresh: true,
 };
 
 export default defineUnConfig<JsdocEslintConfigOptions>(
