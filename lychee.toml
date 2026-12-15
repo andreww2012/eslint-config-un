@@ -31,6 +31,8 @@ remap = [
   # One-offs:
   # Link with a redirect inside an inline snapshot
   '^https://github\.com/es-tooling(/module-replacements(?:/.*)?)$ https://github.com/e18e$1',
+  # Link without `www` inside an inline snapshot
+  '^https://remotion\.dev(/.*)$ https://www.remotion.dev$1',
   # The site redirects links with anchors, despite them being valid
   '^(https://v2\.remix\.run/[^#]*?)/?#[^/]* $1/',
   # New GitHub repo issue page redirects crawlers (non-auth users)

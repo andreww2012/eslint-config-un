@@ -203,6 +203,7 @@ describe('cascade order', () => {
       eslint-config-un/react-native
       eslint-config-un/regexp
       eslint-config-un/remeda
+      eslint-config-un/remotion
       eslint-config-un/rx-angular
       eslint-config-un/rxjs
       eslint-config-un/rxjs/@type-information

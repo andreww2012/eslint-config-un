@@ -1374,7 +1374,7 @@
   "@relevia/eslint-plugin": null,
   "@reliverse/eslint-plugin": {"status": "fetched"},
   "@remidy/eslint-plugin": {"status": "fetched"},
-  "@remotion/eslint-plugin": {"status": "accepted", "priority": 3},
+  "@remotion/eslint-plugin": {"status": "added"},
   "@renya/eslint-plugin": null,
   "@reskript/eslint-plugin": {"status": "fetched"},
   "@reticlehq/eslint-plugin": null,

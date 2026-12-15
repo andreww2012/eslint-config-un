@@ -223,6 +223,7 @@
     "@nx/eslint-plugin": "24.1.1",
     "@pandacss/eslint-plugin": "2.7.0",
     "@react-native/eslint-plugin": "0.89.0",
+    "@remotion/eslint-plugin": "4.0.550",
     "@rx-angular/eslint-plugin": "3.1.0",
     "@smarttools/eslint-plugin-rxjs": "1.0.22",
     "@tanstack/eslint-plugin-query": "5.108.7",
@@ -404,6 +405,7 @@
     "@nx/eslint-plugin": "^24.1.1",
     "@pandacss/eslint-plugin": "^2.7.0",
     "@react-native/eslint-plugin": "^0.89.0",
+    "@remotion/eslint-plugin": "^4.0.550",
     "@rx-angular/eslint-plugin": "^3.1.0",
     "@smarttools/eslint-plugin-rxjs": "^1.0.22",
     "@tanstack/eslint-plugin-query": "^5.108.7",
@@ -575,6 +577,9 @@
       "optional": true
     },
     "@react-native/eslint-plugin": {
+      "optional": true
+    },
+    "@remotion/eslint-plugin": {
       "optional": true
     },
     "@rx-angular/eslint-plugin": {

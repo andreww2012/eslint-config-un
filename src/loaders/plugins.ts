@@ -469,6 +469,11 @@ export const pluginsLoaders = {
         // @ts-expect-error Types mismatch
       ) satisfies Promise<EslintPlugin> as Promise<EslintPlugin>,
   ),
+  remotion: generateModuleLoader('remotion', '@remotion/eslint-plugin', () =>
+    interopDefault(import('@remotion/eslint-plugin')).then(({rules}) =>
+      castTsEslintTypedPlugin({rules}),
+    ),
+  ),
   'rx-angular': generateModuleLoader('rx-angular', '@rx-angular/eslint-plugin', () =>
     // The bundled presets are in the eslintrc format, which the plugin type doesn't accept
     import('@rx-angular/eslint-plugin').then(({rules}) => castTsEslintTypedPlugin({rules})),
