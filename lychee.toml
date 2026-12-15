@@ -56,11 +56,6 @@ remap = [
   '^https://jsboundaries\.dev/(.*)/?(#[^/]*)?$ https://www.jsboundaries.dev/$1/$2',
 ]
 exclude = [
-  # TODO temporary - actually missing fragments for deprecated plugin settings, should remove links
-  # to them in future
-  # Matched after `remap`, hence the raw URL
-  '^https://raw\.githubusercontent\.com/schoero/eslint-plugin-better-tailwindcss/HEAD/docs/settings/settings\.md#\w+$',
-
   # Fragments exist in the served HTML but this SSG host intermittently drops
   # page content under the concurrent load of a full run, so lychee reports them
   # as missing. Verified present when the URLs are checked in isolation

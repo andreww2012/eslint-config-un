@@ -55,25 +55,25 @@ export type BetterTailwindPluginSettings = RequireExactlyOne<{
 
   /**
    * The name of the attribute that contains the tailwind classes
-   * @see https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/HEAD/docs/settings/settings.md#attributes
+   * @see https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/v4.2.0/docs/settings/settings.md#attributes
    */
   attributes?: AnyRuleOptions['attributes'];
 
   /**
    * List of function names whose arguments should also get linted
-   * @see https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/HEAD/docs/settings/settings.md#callees
+   * @see https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/v4.2.0/docs/settings/settings.md#callees
    */
   callees?: AnyRuleOptions['callees'];
 
   /**
    * List of variable names whose initializer should also get linted
-   * @see https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/HEAD/docs/settings/settings.md#variables
+   * @see https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/v4.2.0/docs/settings/settings.md#variables
    */
   variables?: AnyRuleOptions['variables'];
 
   /**
    * List of template literal tag names whose content should get linted
-   * @see https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/HEAD/docs/settings/settings.md#tags
+   * @see https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/v4.2.0/docs/settings/settings.md#tags
    */
   tags?: AnyRuleOptions['tags'];
 

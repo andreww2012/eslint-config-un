@@ -3,7 +3,13 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('import-integrity', {
   configs: ['importIntegrity'],
   docsUrl: 'https://github.com/nebrius/import-integrity-lint/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) => `https://nebrius.github.io/import-integrity-lint/rules/${ruleName}`,
+  ruleDocsUrl: (ruleName, ref) =>
+    ref
+      ? `https://github.com/nebrius/import-integrity-lint/blob/${ref}/src/rules/${ruleName}/README.md`
+      : `https://nebrius.github.io/import-integrity-lint/rules/${ruleName}`,
+  ruleDocsRefs: {
+    'no-node-builtins': 'v2.1.0',
+  },
   rules: {
     'no-cycle': {disableInCodeBlocks: 'imports'},
     'no-empty-entry-points': {disableInCodeBlocks: 'imports'},
