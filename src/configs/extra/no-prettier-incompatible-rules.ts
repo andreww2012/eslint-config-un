@@ -1,7 +1,7 @@
 import type {UnRulesConfig} from '../../eslint/eslint-types';
 import {prefixRuleName} from '../../eslint/eslint-utils';
 import {PLUGINS_PER_PRETTIER_LANGUAGE, type PrettierIncompatibleRules} from '../../plugins.gen';
-import {isKeyIn, objectEntriesUnsafe} from '../../utils';
+import {isKeyIn, isVersionAtLeast, objectEntriesUnsafe} from '../../utils';
 import {
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
@@ -9,11 +9,12 @@ import {
   defineUnConfig,
 } from '../index';
 
-// oxfmt formats TOML natively, Svelte only with its `svelte` option on, and Astro not at all
+// oxfmt formats TOML natively, Astro natively since v0.83.0, and Svelte only with its `svelte`
+// option on. Values are the minimum versions, `null` for any version
 const PACKAGES_ENABLING_LANGUAGE = {
-  astro: ['prettier-plugin-astro'],
-  svelte: ['prettier-plugin-svelte'],
-  toml: ['prettier-plugin-toml', 'oxfmt'],
+  astro: {'prettier-plugin-astro': null, oxfmt: '0.83.0'},
+  svelte: {'prettier-plugin-svelte': null},
+  toml: {'prettier-plugin-toml': null, oxfmt: null},
 } as const;
 
 type PrettierLanguage = keyof typeof PLUGINS_PER_PRETTIER_LANGUAGE;
@@ -37,7 +38,8 @@ export interface NoPrettierIncompatibleRulesEslintConfigOptions<
    *
    * Groups for languages Prettier only formats via an extra plugin are applied only if one of the
    * listed packages is detected as installed:
-   * - `astro`: [`prettier-plugin-astro`](https://npmx.dev/prettier-plugin-astro)
+   * - `astro`: [`prettier-plugin-astro`](https://npmx.dev/prettier-plugin-astro) or
+   *   [`oxfmt`](https://npmx.dev/oxfmt) v0.83.0+
    * - `svelte`: [`prettier-plugin-svelte`](https://npmx.dev/prettier-plugin-svelte)
    * - `toml`: [`prettier-plugin-toml`](https://npmx.dev/prettier-plugin-toml) or
    *   [`oxfmt`](https://npmx.dev/oxfmt)
@@ -66,8 +68,14 @@ export default defineUnConfig<NoPrettierIncompatibleRulesEslintConfigOptions>(
 
     return (
       !isKeyIn(language, PACKAGES_ENABLING_LANGUAGE) ||
-      PACKAGES_ENABLING_LANGUAGE[language].some(
-        (packageName) => context.packagesInfo[packageName] != null,
+      objectEntriesUnsafe(PACKAGES_ENABLING_LANGUAGE[language]).some(
+        ([packageName, minimumVersion]) => {
+          const packageInfo = context.packagesInfo[packageName];
+          return (
+            packageInfo != null &&
+            (minimumVersion == null || isVersionAtLeast(packageInfo.versions.full, minimumVersion))
+          );
+        },
       )
     );
   };

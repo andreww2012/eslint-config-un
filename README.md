@@ -991,11 +991,11 @@ The rule list is kept in this package, checked against what Prettier does today,
 Rules are grouped by the language Prettier formats.
 Groups for the languages Prettier can only format through an extra plugin are applied **only if one of these packages is installed**:
 
-| Group    | Applied when                                   |
-| -------- | ---------------------------------------------- |
-| `svelte` | `prettier-plugin-svelte` is installed          |
-| `astro`  | `prettier-plugin-astro` is installed           |
-| `toml`   | `prettier-plugin-toml` or `oxfmt` is installed |
+| Group    | Applied when                                             |
+| -------- | -------------------------------------------------------- |
+| `svelte` | `prettier-plugin-svelte` is installed                    |
+| `astro`  | `prettier-plugin-astro` or `oxfmt` v0.83.0+ is installed |
+| `toml`   | `prettier-plugin-toml` or `oxfmt` is installed           |
 
 All other groups (`js`, `vue`, `json`, `yaml`, `markdown`, `html`) are always applied.
 The `languages` option forces any group on or off.

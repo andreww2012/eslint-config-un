@@ -265,6 +265,22 @@ describe('options', () => {
       expect(configResult.getRuleEntrySeverity(CONFIG_POSTFIX, 'toml/indent')).toBe(0);
     });
 
+    it('applies the `astro` group when `oxfmt` v0.83.0 or later is installed', async () => {
+      setInstalledPackages({oxfmt: '0.83.0'});
+
+      const configResult = await computeEslintConfig('noPrettierIncompatibleRules');
+
+      expect(configResult.getRuleEntrySeverity(CONFIG_POSTFIX, 'astro/semi')).toBe(0);
+    });
+
+    it('does not apply the `astro` group when `oxfmt` older than v0.83.0 is installed', async () => {
+      setInstalledPackages({oxfmt: '0.82.0'});
+
+      const configResult = await computeEslintConfig('noPrettierIncompatibleRules');
+
+      expect(configResult.getRuleEntry(CONFIG_POSTFIX, 'astro/semi')).toBeUndefined();
+    });
+
     it('does not apply the `svelte` group when only `oxfmt` is installed', async () => {
       setInstalledPackages({oxfmt: '0.72.0'});
 
