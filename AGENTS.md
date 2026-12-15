@@ -60,6 +60,8 @@ Don't add a changeset for changes that don't affect the output, options or API, 
 
 After updating ESLint plugins, end your report with every rule decision, grouped by plugin, like rules enabled/disabled, removed or renamed rules, changed severities, options or plugin metadata, etc.
 
+Explain terms out of the current domain - always assume they might not be known by the reader.
+
 <!-- eslint-disable-next-line markdown-preferences/no-heading-trailing-punctuation -- The heading introduces a list -->
 ## When you're asked to...
 
