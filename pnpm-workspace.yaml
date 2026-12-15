@@ -26,6 +26,7 @@ minimumReleaseAgeExclude: # []
   - lefthook-windows-arm64@2.3.3
   - lefthook-windows-x64@2.3.3
   - lefthook@2.3.3
+  - eslint-plugin-import-x@4.20.2
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
