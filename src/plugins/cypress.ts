@@ -11,6 +11,7 @@ export default definePluginMetadata('cypress', {
     'no-debug': {disableInCodeBlocks: 'runtimeOnly'},
     'no-force': {disableInCodeBlocks: 'tooStrict'},
     'no-pause': {disableInCodeBlocks: 'runtimeOnly'},
+    'prefer-cypress-actions': {disableInCodeBlocks: 'runtimeOnly'},
     'require-data-selectors': {disableInCodeBlocks: 'tooStrict'},
     'unsafe-to-chain-command': {requiresTypeInfo: 'optional'},
   },
