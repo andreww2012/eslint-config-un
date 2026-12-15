@@ -3,6 +3,7 @@ import path from 'node:path';
 import {renderTable} from 'console-table-printer';
 import {getUserAgent} from 'package-manager-detector/detect';
 import {satisfies} from 'verkit';
+import ourPackageJson from '../../package.json' with {type: 'json'};
 import {type DisableAutofixPrefix, OPTIONAL_PEER_DEPENDENCIES} from '../constants';
 import {eslintPluginVanillaRules} from '../eslint/eslint-shared';
 import type {EslintFlatConfigEntry, EslintPlugin} from '../eslint/eslint-types';
@@ -454,7 +455,7 @@ ${renderTable(
   })),
   {shouldDisableColors: !areColorsEnabled},
 )}
-${isUpdates ? 'Update' : 'Install'} ${pluralize(packages.length, 'it', 'them')} in the package that depends on ${stylePackageName('eslint-config-un')}, with:
+${isUpdates ? 'Update' : 'Install'} ${pluralize(packages.length, 'it', 'them')} in the package that depends on ${stylePackageName(ourPackageJson.name)}, with:
 ${renderInstallationCommand(packages.map(({name}) => name))}
 ... with explicit version ranges:
 ${renderInstallationCommand(packages.map(({name, versionRange}) => `${name}@${versionRange || 'latest'}`))}

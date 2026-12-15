@@ -5,6 +5,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import type * as Eslint from 'eslint';
 import type {OxlintConfig} from 'oxlint';
+import ourPackageJson from '../../../package.json' with {type: 'json'};
 import type {EslintPlugin} from '../../eslint/eslint-types';
 import {mapPluginRules, prefixRuleName} from '../../eslint/eslint-utils';
 import {allUnionMembers, isObject, isPlainObject, readFileSafe, sha256} from '../../utils';
@@ -86,7 +87,7 @@ export const getOxlintPluginName = (pluginPrefix: string) => {
   return RESERVED_PLUGIN_NAMES.has(name) ? `${name}${RESERVED_PLUGIN_NAME_SUFFIX}` : name;
 };
 
-const PLUGINS_REGISTRY_KEY = 'eslint-config-un:oxlint-plugins';
+const PLUGINS_REGISTRY_KEY = `${ourPackageJson.name}:oxlint-plugins`;
 
 // `rules` is read when oxlint registers the plugin, so a language server reloading the config
 // gets the rules it registered last
@@ -137,7 +138,7 @@ export const registerOxlintPlugins = async (
   });
 
   const oxlintPluginsPath = path.join(
-    getCacheDirectory() || path.join(os.tmpdir(), 'eslint-config-un'),
+    getCacheDirectory() || path.join(os.tmpdir(), ourPackageJson.name),
     'oxlint-plugins',
   );
   await fs.mkdir(oxlintPluginsPath, {recursive: true});

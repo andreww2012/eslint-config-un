@@ -4,6 +4,7 @@ import * as packageUtils from 'empathic/package';
 import globals from 'globals';
 import {createDebug} from 'obug';
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
+import ourPackageJson from '../../package.json' with {type: 'json'};
 import type {UnConfigs} from '../configs';
 import type {ManifestConfigKey, UnConfigResults} from '../configs/index.gen';
 import {CONFIG_MANIFESTS, CONFIG_ORDER, SUB_CONFIG_OPTIONS} from '../configs/manifests.gen';
@@ -178,7 +179,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
   options: EslintConfigUnOptions<ExtraPlugins>,
   internalOptions: EslintConfigUnInternalOptions,
 ) => {
-  const logger = consola.withTag('eslint-config-un');
+  const logger = consola.withTag(ourPackageJson.name);
   logger.addReporter({
     log(logObject) {
       if (logObject.type === 'fatal') {
@@ -193,7 +194,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
     logger.pauseLogs();
   }
 
-  const debug = createDebug('eslint-config-un');
+  const debug = createDebug(ourPackageJson.name);
 
   debug('Initialization');
 

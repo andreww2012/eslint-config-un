@@ -1,4 +1,5 @@
 import type * as Eslint from 'eslint';
+import ourPackageJson from '../../package.json' with {type: 'json'};
 import type {ExtraPluginsType, UnConfigContext} from '../config-un/shared';
 import {ERROR, OFF, type RuleSeverity, WARNING} from '../constants';
 import {PLUGIN_PREFIXES_LIST, type PluginPrefix} from '../loaders';
@@ -145,7 +146,7 @@ export const getRuleSeverityFromEslintRuleEntry = (
   entry: Nullable<EslintRuleEntry>,
 ): RuleSeverity => eslintToUnRuleSeverity(Array.isArray(entry) ? entry[0] : (entry ?? OFF));
 
-const FLAT_CONFIG_UN_NAME_PREFIX = 'eslint-config-un/';
+const FLAT_CONFIG_UN_NAME_PREFIX = `${ourPackageJson.name}/`;
 export const generateFlatConfigEntryName = (name: string, {isGlobalSetup = false} = {}) =>
   `${FLAT_CONFIG_UN_NAME_PREFIX}${isGlobalSetup ? 'global-setup/' : ''}${name}`;
 /* v8 ignore next Every generated config is named */

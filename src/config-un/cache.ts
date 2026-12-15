@@ -4,6 +4,7 @@ import * as findUp from 'empathic/find';
 import * as packageUtils from 'empathic/package';
 import type {AgentName} from 'package-manager-detector';
 import {LOCKS as packageManagerLockfilesReversed} from 'package-manager-detector/constants';
+import ourPackageJson from '../../package.json' with {type: 'json'};
 import type {EslintFlatConfigEntry} from '../eslint/eslint-types';
 import type {LoadablePackagePrefix, PackageToLoadInfo, ParserPrefix} from '../loaders';
 import type {Ms, Prettify, SetFieldType} from '../types';
@@ -122,7 +123,7 @@ const isCacheFresh = (cacheMetadata: CacheMetadata): boolean =>
 /**
  * Returns the cache directory of the project for this package, creating it if needed
  */
-export const getCacheDirectory = () => packageUtils.cache('eslint-config-un', {create: true});
+export const getCacheDirectory = () => packageUtils.cache(ourPackageJson.name, {create: true});
 
 const resolveCacheFilePath = (context: UnConfigContext): string | undefined => {
   const cachePath = getCacheDirectory();

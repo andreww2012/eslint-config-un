@@ -1,5 +1,6 @@
 import {optionalPeerDependencyVersionShouldMatchInstalledVersion} from './eslint-local-rules/optional-peer-dependency-version-should-match-installed-version';
 import oxfmtConfig from './oxfmt.config';
+import ourPackageJson from './package.json' with {type: 'json'};
 import {type eslintConfig, isInCi, type oxlintConfig} from './src';
 import {PLUGIN_METADATA_KEY_ORDER, RULE_METADATA_KEY_ORDER} from './src/plugins/shared';
 import {createNoRestrictedSyntaxRule, forbidImportingFromUtilityLibraries} from './src/snippets';
@@ -127,7 +128,7 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
       markdownPreferences: {
         ignores: ['LICENSE.md'],
         enforceCasing: true,
-        wordsToPreserveCasingOf: ['eslint-config-un', 'Description/Notes', 'Tailwind', 'JSDoc'],
+        wordsToPreserveCasingOf: [ourPackageJson.name, 'Description/Notes', 'Tailwind', 'JSDoc'],
         casingEnforcementIgnorePatterns: [
           '/changes/i',
         ] /* Added by changeset CLI to CHANGELOG.md */,

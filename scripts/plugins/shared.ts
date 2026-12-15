@@ -6,10 +6,11 @@ import type {FullMetadata, FullVersion} from 'package-json';
 import {type Storage as UnStorage, createStorage} from 'unstorage';
 import unstorageFsDriver from 'unstorage/drivers/fs';
 import * as z from 'zod';
+import ourPackageJson from '../../package.json' with {type: 'json'};
 import type {Prettify} from '../../src/types';
 import type {EslintPluginsDb} from './plugins-db';
 
-export const CACHE_BASE_PATH = '../../node_modules/.cache/eslint-config-un/packages-info';
+export const CACHE_BASE_PATH = `../../node_modules/.cache/${ourPackageJson.name}/packages-info`;
 
 export class LoggerTag extends Context.Service<LoggerTag, ConsolaInstance>()('Logger') {}
 

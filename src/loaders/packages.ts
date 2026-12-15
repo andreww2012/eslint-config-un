@@ -1,4 +1,5 @@
 import path from 'node:path';
+import ourPackageJson from '../../package.json' with {type: 'json'};
 import type {OmitStrict} from '../types';
 import {type MaybeArray, cloneDeep, interopDefault} from '../utils';
 import {type EslintProcessor, generateInferredModuleLoader} from './shared';
@@ -136,7 +137,7 @@ export const packagesLoaders = {
 
 export type LoadablePackagePrefix = keyof typeof packagesLoaders;
 
-export const packageToLoadSymbol = Symbol('eslint-config-un packageToLoad');
+export const packageToLoadSymbol = Symbol(`${ourPackageJson.name} packageToLoad`);
 export interface PackageToLoadInfo<
   Packages extends LoadablePackagePrefix = LoadablePackagePrefix,
   ValueTransformFnContext = unknown,

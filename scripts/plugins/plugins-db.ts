@@ -3,6 +3,7 @@ import {Data, Effect, FileSystem} from 'effect';
 import jsonStringifyCompact from 'json-stringify-pretty-compact';
 import {sortKeys} from 'utilery';
 import * as z from 'zod';
+import ourPackageJson from '../../package.json' with {type: 'json'};
 
 const EslintPluginsDbZod = z.record(
   z.string().min(1),
@@ -50,7 +51,7 @@ const writeEslintPluginsDb = (data: EslintPluginsDb) =>
     // already locked on Windows
     const temporaryFileDirectoryPath = path.join(
       import.meta.dirname,
-      '../../node_modules/.cache/eslint-config-un/temp',
+      `../../node_modules/.cache/${ourPackageJson.name}/temp`,
     );
 
     yield* fs.makeDirectory(temporaryFileDirectoryPath, {recursive: true});
