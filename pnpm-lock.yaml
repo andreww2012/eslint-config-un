@@ -754,8 +754,8 @@ importers:
         specifier: 4.0.0
         version: 4.0.0(patch_hash=ecec73ce0847a21faf9e229531be6e8d71066c26b4002c1ca7f52c5824b2aa68)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-formatjs:
-        specifier: 8.5.0
-        version: 8.5.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+        specifier: 8.6.0
+        version: 8.6.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-functional:
         specifier: 10.0.1
         version: 10.0.1(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
@@ -8714,8 +8714,8 @@ packages:
     peerDependencies:
       eslint: ^10.0.0
 
-  eslint-plugin-formatjs@8.5.0:
-    resolution: {integrity: sha512-F1t82y9hoHUzxQH1vTbyufkmoT5cp4mH79UhcDNTACA4JAjljx/5xLvhi8HGnRQLAiODI7k5OUJWLNgkZjk9Ug==}
+  eslint-plugin-formatjs@8.6.0:
+    resolution: {integrity: sha512-QghFb8dSRGAI2k4yWYD3+pM6j0kQtW9imiLWCdAAV25g4F5ZK4fufpyRNR5ef57l2uMRc4qZ16YlJWH3OOeLsg==}
     peerDependencies:
       eslint: 9 || 10
 
@@ -21960,7 +21960,7 @@ snapshots:
       nanospinner: 1.2.2
       picocolors: 1.1.1
 
-  eslint-plugin-formatjs@8.5.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
+  eslint-plugin-formatjs@8.6.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
       '@formatjs/icu-messageformat-parser': 3.5.23
       '@formatjs/ts-transformer': 4.5.3
