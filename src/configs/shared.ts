@@ -147,10 +147,13 @@ export const generateConfigNoOnlyTests = (
     filesDefault?: readonly string[];
   } = {},
 ) => {
+  // TODO inlining this fails the type tests with "Type instantiation is excessively deep"
+  const parentFilesAndIgnores =
+    typeof parentConfig === 'object' && pick(parentConfig, ['files', 'ignores']);
   const configBuilderNoOnlyTests = context.createConfigBuilder(
     configNoOnlyTests
       ? {
-          ...(typeof parentConfig === 'object' && pick(parentConfig, ['files', 'ignores'])),
+          ...parentFilesAndIgnores,
           ...(typeof configNoOnlyTests === 'object' && configNoOnlyTests),
         }
       : configNoOnlyTests,

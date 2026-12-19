@@ -41,10 +41,13 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
       ].filter((value) => value != null),
     },
     typeInfoRules: {
-      parserOptions: {
-        projectService: false,
-        project: './tsconfig.eslint.json',
-        tsconfigRootDir: import.meta.dirname,
+      experimental: {
+        // With the native backend, some parts of the TypeScript API are missing, and the rules
+        // that need them are skipped. To ensure every rule runs there, CI uses the classic backend.
+        // TODO switch to the native one in CI too once these are fixed:
+        // https://github.com/typescript-eslint/typescript-eslint/issues/13407
+        // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/4105
+        backend: isInCi ? undefined : 'tsrs',
       },
     },
 

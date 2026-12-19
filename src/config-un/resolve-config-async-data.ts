@@ -15,6 +15,7 @@ import {
   removeRuleLanguagesFromPlugin,
   resolvePluginPrefix,
 } from '../eslint/eslint-utils';
+import {createTypescriptNativeBackend} from '../eslint/typescript-native-backend';
 import {
   type LoadablePackagePrefix,
   type LoadablePluginPrefix,
@@ -250,7 +251,17 @@ export const resolveConfigAsyncData = async (
   options: ResolveConfigAsyncDataOptions | {cachedData: CacheDataInFs},
 ) => {
   const {debug, internalOptions, rootOptions} = context;
-  const {extraPlugins = {}, loadPluginsOnDemand} = rootOptions;
+  const {extraPlugins = {}, loadPluginsOnDemand, typeInfoRules} = rootOptions;
+
+  const typescriptNativeBackend = (() => {
+    const {backend, runExternalCode} =
+      (typeof typeInfoRules === 'object' && typeInfoRules.experimental) || {};
+    if (!backend) {
+      return null;
+    }
+
+    return createTypescriptNativeBackend({backend, runExternalCode, debug, logger: context.logger});
+  })();
 
   const {usedPluginPrefixes, usedParserPrefixes, usedPackagesPrefixes} =
     'cachedData' in options
@@ -391,7 +402,7 @@ export const resolveConfigAsyncData = async (
 
         return {
           packagePrefix,
-          packageModule,
+          packageModule: typescriptNativeBackend?.wrapParser(packageModule) || packageModule,
         };
       }),
     ),
@@ -654,12 +665,14 @@ ${renderInstallationCommand(
     );
   });
 
+  const allPlugins: EslintFlatConfigEntry['plugins'] & {} = {
+    ...plugins,
+    ['disable-autofix' satisfies DisableAutofixPrefix]: disableAutofixPlugin,
+  };
+
   return {
     loadedPlugins,
-    plugins: {
-      ...plugins,
-      ['disable-autofix' satisfies DisableAutofixPrefix]: disableAutofixPlugin,
-    } satisfies EslintFlatConfigEntry['plugins'] & {} as EslintFlatConfigEntry['plugins'] & {},
+    plugins: typescriptNativeBackend?.wrapPlugins(allPlugins) || allPlugins,
     disableAutofixPlugin,
     modifyConfigs,
   };

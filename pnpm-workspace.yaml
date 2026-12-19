@@ -59,6 +59,8 @@ catalogs:
 
 overrides:
   eslint-plugin-arrow-return-style-x>@typescript-eslint/utils: ^8.56.0
+  # TODO remove the workaround once https://github.com/pnpm/pnpm/issues/18971 is fixed
+  '@typescript-eslint/typescript-estree>@typescript/native': '-'
 
   # The vulnerability is only fixed in v8, whose breaking changes don't touch the plain `deepmerge`
   # function, the only one `eslint-plugin-functional` uses

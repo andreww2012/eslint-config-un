@@ -10,4 +10,4 @@ export default commitlintConfig({
   coAuthors: {
     deny: ['ai'],
   },
-});
+}) satisfies ReturnType<typeof commitlintConfig> as ReturnType<typeof commitlintConfig>;

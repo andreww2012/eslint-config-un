@@ -27,6 +27,7 @@ import {
   getRuleNameAndPluginPrefixByFullName,
   getRuleSeverityFromEslintRuleEntry,
 } from '../eslint/eslint-utils';
+import type {TypescriptNativeBackendName} from '../eslint/typescript-native-backend';
 import type {
   LoadablePackagePrefix,
   LoadablePluginPrefix,
@@ -790,6 +791,49 @@ export interface EslintConfigUnOptions<
          * Parser options of the type-aware configs
          */
         parserOptions?: TsEslintParserOptions;
+
+        /**
+         * ⚠️ Experimental settings: any of them may change or be removed at any time
+         */
+        experimental?: {
+          /**
+           * Gets type information from a native implementation of the TypeScript compiler, through
+           * one of the `typescript-eslint`'s [experimental backends](https://typescript-eslint.io/packages/parser#experimental-native-backends):
+           * - `tsgo`: the compiler of TypeScript 7, written in Go.
+           *   It needs `typescript`>=7.1 installed under the `@typescript/native` name, like `"@typescript/native": "npm:typescript@7.1.2"`;
+           * - `tsrs`: [a port](https://github.com/oxc-project/tsrs) of that compiler to Rust.
+           *
+           * How much faster linting gets, if at all, depends on the project and on how many files
+           * are linted, and **more memory may be used**.
+           *
+           * The classic backend is still used:
+           * - for the files not written in JavaScript or TypeScript, like Vue or Svelte ones, even
+           *   with `runExternalCode`;
+           * - where type information comes from
+           *   [`project`](https://typescript-eslint.io/packages/parser#project) or
+           *   [`programs`](https://typescript-eslint.io/packages/parser#programs), not from
+           *   [`projectService`](https://typescript-eslint.io/packages/parser#projectservice);
+           * - for the files that are not part of any `tsconfig.json`;
+           * - if the backend cannot be loaded, which is reported with a warning.
+           *
+           * A type-aware rule that fails with the backend, or uses a part of the TypeScript API
+           * missing from it, is skipped, with a warning, in the files where that happens
+           * @default // the classic backend
+           */
+          backend?: TypescriptNativeBackendName;
+
+          /**
+           * Lets the `backend` run the external programs that a `tsconfig.json` asks for, like its
+           * `contentMappers`, which turn the files in other languages into TypeScript code.
+           * With it, JavaScript and TypeScript files get the types of the files in other languages
+           * that they import.
+           * Those files themselves, like Vue ones, are still linted with the classic backend, which
+           * has no content mappers.
+           * `typescript-eslint` can't lint them with the native backends [(yet)](https://github.com/typescript-eslint/typescript-eslint/issues/13375)
+           * @default false
+           */
+          runExternalCode?: boolean;
+        };
       };
 
   /**

@@ -1400,7 +1400,7 @@ The plugin's settings are set through [`plugins.import-integrity.settings`][plug
 
 ### `typeInfoRules`
 
-**Type**: `'standalone' | 'splitOnly' | 'asIs' | 'disabled' | { mode?, ignores?: string[] } & ({ allowDefaultProject?: string[] } | { parserOptions? })`
+**Type**: `'standalone' | 'splitOnly' | 'asIs' | 'disabled' | { mode?, ignores?: string[], experimental?: { backend?: 'tsgo' | 'tsrs', runExternalCode?: boolean } } & ({ allowDefaultProject?: string[] } | { parserOptions? })`
 
 Controls how the rules that we know require type information are handled.
 By default, every such rule that *throws* without type information is *automatically **moved*** into a separate ESLint config limited to the files that have it: TypeScript files, plus the Astro, Svelte and Vue files the `ts` config sets up type information for.
@@ -1435,6 +1435,28 @@ The object notation additionally accepts:
   > [!NOTE]
   > These two only take effect where a type-aware parser is actually set up: the `standalone` split configs (so only when the resolved `mode` is `standalone`), and the parser of the `ts` type-aware config whenever that config is enabled, no matter the `mode`.
   > In `asIs` and `disabled` modes they therefore matter only if the `ts` type-aware config is enabled, and in `disabled` that pairing contradicts itself, since it both turns off the throwing rules and sets up type information for them.
+
+- `experimental`: the settings of the features that are not stable yet.
+
+  > [!WARNING]
+  > These settings may change or be removed at any time.
+
+  - `backend`: set it to `'tsgo'` or `'tsrs'` to get type information from a native implementation of the TypeScript compiler, through one of the [experimental backends](https://typescript-eslint.io/packages/parser#experimental-native-backends) of `typescript-eslint`.
+    `tsgo` is the compiler of TypeScript 7, written in Go, and it needs `typescript` 7.1 installed under the `@typescript/native` name, for example as `"@typescript/native": "npm:typescript@^7.1.2"`.
+    `tsrs` is [a port](https://github.com/oxc-project/tsrs) of that compiler to Rust, and it needs the `tsrs` package installed.
+    Both also need `typescript` 6.0 installed under its own name.
+
+    How much faster linting gets, if at all, depends on the project and on how many files are linted.
+    More memory may be used, and a few rules may report differently.
+
+    The classic backend is still used for the files not written in JavaScript or TypeScript (like Vue or Svelte ones, even with `runExternalCode`), for the files that are not part of any `tsconfig.json`, and where type information comes from [`project`](https://typescript-eslint.io/packages/parser#project) or [`programs`](https://typescript-eslint.io/packages/parser#programs) instead of the project service.
+    It is also used, with a warning, if the backend cannot be loaded.
+    A type-aware rule that fails with the backend, or uses a part of the TypeScript API missing from it, is skipped, with a warning, in the files where that happens.
+
+  - `runExternalCode`: set it to `true` to let the `backend` run the external programs that a `tsconfig.json` asks for, like its `contentMappers`, which turn the files in other languages into TypeScript code.
+    With it, JavaScript and TypeScript files get the types of the files in other languages that they import.
+    Those files themselves, like Vue ones, are still linted with the classic backend, which has no content mappers.
+    `typescript-eslint` [can't lint them with the `backend` yet](https://github.com/typescript-eslint/typescript-eslint/issues/13375).
 
 See the JSDoc of this option for more details.
 

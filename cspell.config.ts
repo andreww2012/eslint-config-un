@@ -39,6 +39,7 @@ export default cspellConfig({
       'unhead',
       'attw',
       'tsgo',
+      'tsrs',
       'tinyexec',
       'cleye',
       'utilery',

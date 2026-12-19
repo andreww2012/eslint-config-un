@@ -253,6 +253,10 @@ const mergeRulesPresenceResults = (
   };
 };
 
+// TODO remove the return type once this is fixed:
+// https://github.com/sindresorhus/eslint-plugin-unicorn/issues/4105
+// With the native TypeScript backends, the rule disabled below can't read an inferred promise
+// type, which would leave the directive unused
 // eslint-disable-next-line unicorn/consistent-boolean-name -- Acceptable
 const run = async ({
   packageName,
@@ -264,7 +268,7 @@ const run = async ({
   ignorePrereleaseRegexes,
   concurrency,
   batchSize,
-}: ReturnType<typeof main> & {}) => {
+}: ReturnType<typeof main> & {}): Promise<boolean> => {
   const projectDirectory = path.join(import.meta.dirname, 'temp', packageName);
   const generatePathInProject = (...paths: readonly string[]) =>
     path.join(projectDirectory, ...paths);

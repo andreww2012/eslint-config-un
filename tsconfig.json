@@ -1,7 +1,10 @@
 {
-  // Modules imported from `src` and `scripts` that `include` misses: `composite` requires every input file to be listed
-  "files": ["type-decls.d.ts", "package.json", "oxfmt.config.ts", "tsdown.config.ts"],
-  "include": ["src", "scripts", "eslint-local-rules"],
+  // `composite` requires every input file to be listed, and `include` misses `package.json`, which
+  // `src` imports. The declarations are listed too, as the configs extending this one inherit
+  // `files`, but not `include`
+  "files": ["type-decls.d.ts", "package.json"],
+  // The files in the root are here for the linter, which finds the project of every file by itself
+  "include": ["src", "scripts", "eslint-local-rules", "*.ts", ".*.ts"],
   "exclude": ["node_modules", "scripts/temp", ".claude/worktrees"],
 
   // Based on https://www.totaltypescript.com/tsconfig-cheat-sheet
