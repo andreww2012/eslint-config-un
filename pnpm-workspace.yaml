@@ -13,13 +13,7 @@ lockfile:
 
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
-minimumReleaseAgeExclude: # []
-  - eslint-plugin-jsdoc@65.8.3
-  - eslint-plugin-cypress@7.3.0
-  - eslint-plugin-playwright@2.12.3
-  - eslint-plugin-ember@13.11.13
-  - eslint-plugin-storybook@11.0.6
-  - svelte@5.61.1
+minimumReleaseAgeExclude: []
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
