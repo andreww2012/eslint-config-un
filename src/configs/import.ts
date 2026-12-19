@@ -13,7 +13,11 @@ import {
   objectFromKeys,
   toKebabCase,
 } from '../utils';
-import {TESTS_CONFIG_DEFAULT_FILES, resolveFilesOption} from './shared';
+import {
+  TESTS_CONFIG_DEFAULT_FILES,
+  detectVirtualModuleProviders,
+  resolveFilesOption,
+} from './shared';
 import {
   type ExtraPluginsType,
   type GetRuleOptions,
@@ -29,7 +33,7 @@ const VIRTUAL_MODULE_PATTERNS = {
   astro: ['^astro:'],
   bun: ['^bun(:|$)'],
   svelteKit: [String.raw`^\$(app|env)/`, String.raw`^\$service-worker$`],
-} as const satisfies Record<string, string[]>;
+} as const satisfies Record<keyof ReturnType<typeof detectVirtualModuleProviders>, string[]>;
 
 interface ExtraneousDependenciesCheckOptions {
   /**
@@ -230,15 +234,10 @@ export default defineUnConfig<ImportEslintConfigOptions>(
 
   const pluginSettings = context.getPluginSettings('import');
 
-  const {packagesInfo} = context;
-  const isBunUsed =
-    context.meta.usedPackageManager?.name === 'bun' ||
-    packagesInfo['@types/bun'] != null ||
-    packagesInfo['bun-types'] != null;
   const noUnresolvedIgnores = [
-    ...(packagesInfo.astro ? VIRTUAL_MODULE_PATTERNS.astro : []),
-    ...(isBunUsed ? VIRTUAL_MODULE_PATTERNS.bun : []),
-    ...(packagesInfo['@sveltejs/kit'] ? VIRTUAL_MODULE_PATTERNS.svelteKit : []),
+    ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).flatMap(([provider, isUsed]) =>
+      isUsed ? VIRTUAL_MODULE_PATTERNS[provider] : [],
+    ),
     ...arrayify(optionsResolved.importPatternsToIgnoreWhenTryingToResolve),
   ];
 

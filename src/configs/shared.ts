@@ -59,6 +59,21 @@ export const resolveIgnoresOption = (
   // The implicitly ignored patterns are only known when the config is created
   maybeCall(ignores, {ignoresDefault, ignoresImplicit: []}) || ignoresDefault;
 
+/**
+ * Tells which tools that provide virtual modules are used in the project
+ */
+export const detectVirtualModuleProviders = ({
+  meta,
+  packagesInfo,
+}: Pick<UnConfigContext, 'meta' | 'packagesInfo'>) => ({
+  astro: packagesInfo.astro != null,
+  bun:
+    meta.usedPackageManager?.name === 'bun' ||
+    packagesInfo['@types/bun'] != null ||
+    packagesInfo['bun-types'] != null,
+  svelteKit: packagesInfo['@sveltejs/kit'] != null,
+});
+
 export const generateDefaultTestFiles = (
   extensions: string,
   {

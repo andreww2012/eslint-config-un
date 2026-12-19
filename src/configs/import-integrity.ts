@@ -2,6 +2,8 @@ import {withDefaultPackageRootDirectory} from '../config-un/import-integrity';
 import type {Environment} from '../config-un/shared';
 import {ERROR, OFF} from '../constants';
 import type {Prettify} from '../types';
+import {type MaybeReadonlyArray, arrayUnique, arrayify, isNonEmptyArray} from '../utils';
+import {detectVirtualModuleProviders} from './shared';
 import {
   type ExtraPluginsType,
   type GetRuleOptions,
@@ -150,6 +152,24 @@ export interface ImportIntegrityEslintConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
 > extends UnFlatConfigEntryBase<ExtraPlugins, 'import-integrity'> {
   /**
+   * Providers of the built-in modules that can be imported.
+   * A provider is `node` for the modules of Node.js, with or without the `node:` prefix, `bun` for
+   * `bun` and `bun:*`, and otherwise what the module name has before the colon, like `cloudflare`
+   * for `cloudflare:workers` or `virtual` for `virtual:pwa-register`.
+   *
+   * The built-in modules of all other providers, including Node.js, are reported.
+   *
+   * The providers of these tools are always allowed, if the tool is detected:
+   * - Astro (`astro` is installed): `astro`
+   * - Bun (`bun` is the package manager, or `@types/bun` or `bun-types` is installed): `bun`
+   *
+   * Affected rule:
+   * - [`import-integrity/no-builtin-modules`](https://nebrius.github.io/import-integrity-lint/rules/no-builtin-modules)
+   * @example ['cloudflare', 'node']
+   */
+  allowedBuiltinModuleProviders?: MaybeReadonlyArray<string>;
+
+  /**
    * Restricts which files can import specific first-party files, third-party packages or built-in
    * modules.
    * Not enforced by default.
@@ -174,6 +194,12 @@ export default defineUnConfig<ImportIntegrityEslintConfigOptions>(
   const optionsResolved = assignDefaults(optionsRaw, {});
 
   const {restrictImports} = optionsResolved;
+
+  const detectedProviders = detectVirtualModuleProviders(context);
+  const allowedBuiltinModuleProviders = arrayUnique([
+    ...(['astro', 'bun'] as const).filter((provider) => detectedProviders[provider]),
+    ...arrayify(optionsResolved.allowedBuiltinModuleProviders),
+  ]);
 
   const pluginSettings = context.getPluginSettings('import-integrity');
 
@@ -205,10 +231,13 @@ export default defineUnConfig<ImportIntegrityEslintConfigOptions>(
     // TODO monorepo config?
     .addRule('no-unused-package-exports', OFF) /** @since 1.0.0 */ // 🟣
     .markCategory('Boundaries')
-    .addRule(
-      'no-builtin-modules',
-      ERROR,
-    ) /** @since 1.0.0 */ /** @aka no-node-builtins (before 3.0.0) */
+    .addRule('no-builtin-modules', ERROR, [
+      {
+        ...(isNonEmptyArray(allowedBuiltinModuleProviders) && {
+          allow: allowedBuiltinModuleProviders,
+        }),
+      },
+    ]) /** @since 1.0.0 */ /** @aka no-node-builtins (before 3.0.0) */
     .addRule(
       'no-restricted-imports',
       restrictImports ? ERROR : OFF,

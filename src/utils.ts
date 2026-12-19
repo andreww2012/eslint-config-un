@@ -56,6 +56,7 @@ export {
   mapValues,
   type MaybeArray,
   type MaybeFn,
+  type MaybeReadonlyArray,
   maybeCall,
   memoize,
   Mutex,

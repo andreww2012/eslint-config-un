@@ -1,8 +1,12 @@
+import {detect as detectPackageManager} from 'package-manager-detector/detect';
 import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
 
 const FIXTURES = {
+  builtInModuleImports: 'built-in-module-imports.js',
   nodeImportWithoutNodeProtocolPrefix: 'node-import-without-node-protocol-prefix.js',
 } as const;
+
+vi.mock(import('package-manager-detector/detect'), {spy: true});
 
 describe('basic tests', () => {
   it('creates `import-integrity` eslint config and loads `import-integrity` plugin if set to `true`', async () => {
@@ -206,6 +210,117 @@ describe('options', () => {
         configResult.getConfigByUnPostfix('import-integrity')?.settings?.['import-integrity'],
       ).toStrictEqual(SETTINGS);
     });
+  });
+
+  describe('option: `allowedBuiltinModuleProviders`', () => {
+    it('does not add `allow` to `import-integrity/no-builtin-modules` rule options by default', async () => {
+      const configResult = await computeEslintConfig('importIntegrity');
+
+      expect(
+        configResult.getRuleEntry('import-integrity', 'import-integrity/no-builtin-modules'),
+      ).toMatchInlineSnapshot('[2, {}]');
+    });
+
+    it.each([
+      ['string', 'node', ['node']],
+      ['array', ['cloudflare', 'node'], ['cloudflare', 'node']],
+    ] as const)(
+      'adds `allow` to `import-integrity/no-builtin-modules` rule when provided as %s',
+      async (_type, allowedBuiltinModuleProviders, allow) => {
+        const configResult = await computeEslintConfig({
+          importIntegrity: {allowedBuiltinModuleProviders},
+        });
+
+        expect(
+          configResult.getRuleEntryOptions(
+            'import-integrity',
+            'import-integrity/no-builtin-modules',
+          ),
+        ).toStrictEqual([{allow}]);
+      },
+    );
+
+    it('does not add `allow` to `import-integrity/no-builtin-modules` rule when provided as an empty array', async () => {
+      const configResult = await computeEslintConfig({
+        importIntegrity: {allowedBuiltinModuleProviders: []},
+      });
+
+      expect(
+        configResult.getRuleEntryOptions('import-integrity', 'import-integrity/no-builtin-modules'),
+      ).toStrictEqual([{}]);
+    });
+
+    it.each([
+      ['astro', 'astro'],
+      ['@types/bun', 'bun'],
+      ['bun-types', 'bun'],
+    ] as const)(
+      'allows the modules of the detected tool in `import-integrity/no-builtin-modules` rule when `%s` is installed',
+      async (packageName, provider) => {
+        addInstalledPackages({[packageName]: '1.0.0'});
+
+        const configResult = await computeEslintConfig('importIntegrity');
+
+        expect(
+          configResult.getRuleEntryOptions(
+            'import-integrity',
+            'import-integrity/no-builtin-modules',
+          ),
+        ).toStrictEqual([{allow: [provider]}]);
+      },
+    );
+
+    it('allows the modules of Bun in `import-integrity/no-builtin-modules` rule when `bun` is the package manager', async () => {
+      vi.mocked(detectPackageManager).mockResolvedValueOnce({name: 'bun', agent: 'bun'});
+
+      const configResult = await computeEslintConfig('importIntegrity');
+
+      expect(
+        configResult.getRuleEntryOptions('import-integrity', 'import-integrity/no-builtin-modules'),
+      ).toStrictEqual([{allow: ['bun']}]);
+    });
+
+    it('merges the detected providers with the user-provided ones without duplicates', async () => {
+      addInstalledPackages({'@types/bun': '1.2.0', astro: '5.0.0'});
+
+      const configResult = await computeEslintConfig({
+        importIntegrity: {allowedBuiltinModuleProviders: ['bun', 'node']},
+      });
+
+      expect(
+        configResult.getRuleEntryOptions('import-integrity', 'import-integrity/no-builtin-modules'),
+      ).toStrictEqual([{allow: ['astro', 'bun', 'node']}]);
+    });
+
+    it.each([
+      ['every built-in module', 'option is not set', undefined, [1, 2, 3, 4]],
+      ['the modules of other providers', 'some providers are allowed', ['bun', 'node'], [2, 4]],
+    ] as const)(
+      '`import-integrity/no-builtin-modules` rule fires on %s when %s',
+      async (_modules, _condition, allowedBuiltinModuleProviders, lines) => {
+        const results = await testEslintConfig(
+          {
+            importIntegrity: {
+              ...(allowedBuiltinModuleProviders && {allowedBuiltinModuleProviders}),
+            },
+          },
+          FIXTURES.builtInModuleImports,
+          {
+            searchFixturesRelativeToPath: import.meta.dirname,
+            un: {plugins: {'import-integrity': {settings: {packageRootDir: import.meta.dirname}}}},
+          },
+        );
+
+        expect(
+          findLintMessageFromLintResults(
+            results,
+            FIXTURES.builtInModuleImports,
+            'import-integrity/no-builtin-modules',
+            {all: true},
+          ).map(({line}) => line),
+        ).toStrictEqual(lines);
+      },
+    );
   });
 
   describe('option: `restrictImports`', () => {
