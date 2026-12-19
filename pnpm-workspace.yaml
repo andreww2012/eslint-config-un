@@ -17,6 +17,8 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-jsdoc@65.8.8
   - eslint-plugin-awscdk@4.4.7
   - eslint-plugin-jest-dom@5.12.4
+  - globster@1.0.2
+  - knip@6.57.0
   - eslint-plugin-import-x@4.20.4
 minimumReleaseAgeExcludePrune: true
 

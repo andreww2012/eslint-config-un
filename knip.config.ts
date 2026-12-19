@@ -21,8 +21,6 @@ const config: KnipConfig = {
     'lychee-config-nick2bad4u',
     // The `format/dprint` rule loads it by name, which tests pass in its options
     '@dprint/markdown',
-    // The parser of `typescript-eslint` loads it by name for its experimental `tsrs` backend
-    'tsrs',
   ],
   vitest: {
     config: ['vitest.config.ts', 'vitest.e2e.config.ts'],
