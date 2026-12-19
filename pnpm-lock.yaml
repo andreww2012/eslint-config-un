@@ -442,8 +442,8 @@ importers:
         version: 2.9.1
     devDependencies:
       '@11ty/gray-matter':
-        specifier: 3.0.0
-        version: 3.0.0
+        specifier: 3.1.1
+        version: 3.1.1
       '@2captcha/captcha-solver':
         specifier: 1.4.0
         version: 1.4.0
@@ -1053,8 +1053,8 @@ importers:
 
 packages:
 
-  '@11ty/gray-matter@3.0.0':
-    resolution: {integrity: sha512-mi6KB36DZCpCfCb9XP3NtDDNXe1N0jKtuFj9mTCZNy5H7vTabODyMgFmmOiGIGJKt+i8mJqEb/REtK+JTEzlpQ==}
+  '@11ty/gray-matter@3.1.1':
+    resolution: {integrity: sha512-hDPZfjU1x6jOf3hJ8f02sP+oRRS64lp6gMgODzJrchYiFwIRQBiu0HoRZ28b5RAnWJBl70SfRIHHu7CYY4/DBA==}
     engines: {node: '>=11'}
 
   '@2captcha/captcha-solver@1.4.0':
@@ -13959,7 +13959,7 @@ packages:
 
 snapshots:
 
-  '@11ty/gray-matter@3.0.0':
+  '@11ty/gray-matter@3.1.1':
     dependencies:
       js-yaml: 5.6.0
       section-matter: 1.0.0
