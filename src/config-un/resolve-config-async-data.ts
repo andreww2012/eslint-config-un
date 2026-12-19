@@ -256,11 +256,9 @@ export const resolveConfigAsyncData = async (
   const typescriptNativeBackend = (() => {
     const {backend, runExternalCode} =
       (typeof typeInfoRules === 'object' && typeInfoRules.experimental) || {};
-    if (!backend) {
-      return null;
-    }
-
-    return createTypescriptNativeBackend({backend, runExternalCode, debug, logger: context.logger});
+    return backend
+      ? createTypescriptNativeBackend({backend, runExternalCode, debug, logger: context.logger})
+      : null;
   })();
 
   const {usedPluginPrefixes, usedParserPrefixes, usedPackagesPrefixes} =

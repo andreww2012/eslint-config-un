@@ -180,9 +180,11 @@ const watchMissingMembers = <Sample extends object>(
 };
 
 // Copied to not load the compiler just for them
+/* oxlint-disable typescript/no-unsafe-enum-assignment -- Nothing is assigned to an enum, the values are only checked */
 const IDENTIFIER_SYNTAX_KIND = 80 satisfies ts.SyntaxKind.Identifier;
 const CLASS_OR_INTERFACE_OBJECT_FLAGS = 3 satisfies ts.ObjectFlags.ClassOrInterface;
 const MAPPED_OBJECT_FLAG = 32 satisfies ts.ObjectFlags.Mapped;
+/* oxlint-enable typescript/no-unsafe-enum-assignment */
 
 const watchProgram = (
   program: ts.Program,
@@ -238,6 +240,12 @@ const FILE_NOT_IN_PROJECT_ERROR_MESSAGE = ' was not found by the project service
 // file itself: https://github.com/typescript-eslint/typescript-eslint/issues/13375
 const FILE_EXTENSIONS_SUPPORTED_BY_NATIVE_BACKENDS_REGEX = /\.[cm]?[jt]sx?$/i;
 
+const isTypeAwareParser = (
+  parser: object,
+): parser is {
+  parseForESLint: typeof parseForESLint;
+} => 'parseForESLint' in parser && typeof parser.parseForESLint === 'function';
+
 /**
  * Lets the files with type information be parsed and type checked by a native implementation of
  * the TypeScript compiler, where it is possible, through an experimental backend of
@@ -279,12 +287,6 @@ export const createTypescriptNativeBackend = ({
         }
       : null;
   };
-
-  const isTypeAwareParser = (
-    parser: object,
-  ): parser is {
-    parseForESLint: typeof parseForESLint;
-  } => 'parseForESLint' in parser && typeof parser.parseForESLint === 'function';
 
   const wrapParser = <Parser extends object>(parser: Parser): Parser => {
     if (!isTypeAwareParser(parser)) {

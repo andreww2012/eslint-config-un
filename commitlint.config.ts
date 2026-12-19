@@ -1,6 +1,6 @@
 import {commitlintConfig} from '@andreww2012/commitlint-config';
 
-export default commitlintConfig({
+const config: ReturnType<typeof commitlintConfig> = commitlintConfig({
   spelling: {
     ignoreWords: [
       'subdependencies', // cspell:disable-line
@@ -10,4 +10,6 @@ export default commitlintConfig({
   coAuthors: {
     deny: ['ai'],
   },
-}) satisfies ReturnType<typeof commitlintConfig> as ReturnType<typeof commitlintConfig>;
+});
+
+export default config;
