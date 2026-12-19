@@ -110,13 +110,7 @@ export default definePluginMetadata('ts', {
     'prefer-includes': {stylistic: true},
     'prefer-literal-enum-member': {disableInCodeBlocks: 'typeStrictness'},
     'prefer-nullish-coalescing': {stylistic: true},
-    'prefer-optional-chain': {
-      stylistic: true,
-      disableInOxlint: [
-        true,
-        "the rule oxlint runs in its place also reports comparisons and assignments an optional chain can't replace, and its fix removes them",
-      ],
-    },
+    'prefer-optional-chain': {stylistic: true},
     'prefer-readonly': {stylistic: true},
     'prefer-regexp-exec': {stylistic: true},
     'prefer-string-starts-ends-with': {stylistic: true},

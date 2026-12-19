@@ -244,13 +244,6 @@ interface ItemProps {
 export const Item = (props: ItemProps) => <li {...props} key="item" />;
 `,
 
-  // The rule of oxlint also reports an assignment, which an optional chain can't be the target of
-  'optional-chain.ts': `
-declare const account: {balance: number} | undefined;
-
-account && (account.balance = 1);
-`,
-
   // The parts missing here are `null` in the syntax tree of oxlint, and `undefined` in the one of
   // `typescript-eslint`
   'null-in-ast.ts': `

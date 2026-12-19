@@ -6,6 +6,23 @@ import {
 } from '../../src/config-un/oxlint/plugins';
 import type {EslintConfigUnOptions} from '../../src/config-un/shared';
 
+// The mock factory runs before the imports, so the constants it reads must be hoisted too
+const {RULE_DISABLED_IN_OXLINT} = vi.hoisted(
+  () => ({RULE_DISABLED_IN_OXLINT: 'no-mixed-enums'}) as const,
+);
+
+// No rule oxlint runs as its own is disabled there at the moment
+vi.mock(import('../../src/plugins.gen'), async (importOriginal) => {
+  const original = await importOriginal();
+  return {
+    ...original,
+    RULES_TO_DISABLE_IN_OXLINT: {
+      ...original.RULES_TO_DISABLE_IN_OXLINT,
+      ts: {...original.RULES_TO_DISABLE_IN_OXLINT['ts'], [RULE_DISABLED_IN_OXLINT]: true as const},
+    },
+  };
+});
+
 // The files the Svelte parser parses by default
 const SVELTE_FILES: readonly string[] = ['**/*.svelte', '**/*.svelte.{js,ts}'];
 
@@ -177,8 +194,8 @@ describe('rules requiring type information', () => {
   it('leaves out the ones whose version in oxlint is disabled', async () => {
     const {getRuleEntries} = await resolveOxlintConfig({configs: {ts: true}});
 
-    expect(getRuleEntries('typescript/prefer-optional-chain')).toStrictEqual([]);
-    expect(getRuleEntries('ts/prefer-optional-chain')).toStrictEqual([]);
+    expect(getRuleEntries(`typescript/${RULE_DISABLED_IN_OXLINT}`)).toStrictEqual([]);
+    expect(getRuleEntries(`ts/${RULE_DISABLED_IN_OXLINT}`)).toStrictEqual([]);
   });
 
   it('leaves them out with `typeInfoRules: disabled`, like ESLint', async () => {
