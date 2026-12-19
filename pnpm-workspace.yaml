@@ -19,7 +19,9 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-jest-dom@5.12.4
   - globster@1.0.2
   - knip@6.57.0
+  - rolldown-plugin-dts@0.31.3
   - svelte@5.62.0
+  - tsdown@0.23.11
   - eslint-plugin-import-x@4.20.4
 minimumReleaseAgeExcludePrune: true
 
