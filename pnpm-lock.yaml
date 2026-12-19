@@ -595,8 +595,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       '@ts-safeql/eslint-plugin':
-        specifier: 5.4.6
-        version: 5.4.6(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(libpg-query@18.3.0)
+        specifier: 6.0.0
+        version: 6.0.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       '@tsrx/eslint-parser':
         specifier: 0.7.28
         version: 0.7.28(@typescript-eslint/types@8.76.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -5047,9 +5047,6 @@ packages:
   '@pgsql/types@17.6.2':
     resolution: {integrity: sha512-1UtbELdbqNdyOShhrVfSz3a1gDi0s9XXiQemx+6QqtsrXe62a6zOGU+vjb2GRfG5jeEokI1zBBcfD42enRv0Rw==}
 
-  '@pgsql/types@18.0.0':
-    resolution: {integrity: sha512-jtAY4JU7jdVYZ/Vv3zlZqVP+FRWZokyCLKPPCnAApiaJAElpyyiMC3HRiquBu29kSrVs+rkqZD50SUIb/zyEGw==}
-
   '@phenomnomnominal/tsquery@6.2.0':
     resolution: {integrity: sha512-Vo9nkhfZxDB/sBiqIY3pjDC4mOSyure+AFlEW5hcy/tRE82MqCXjRN4InnVNMldinRt0dLYqg4HAU2XPq5e1LA==}
     peerDependencies:
@@ -5948,15 +5945,16 @@ packages:
   '@thepassle/axobject-query@4.0.0':
     resolution: {integrity: sha512-/LHo+2jOdxs2WtbGocr3/lDSzsnjgCV6DSoBf4Y1Q0D24Hu67NPWuneoJimfHu5auqqSWi1fAvtln2013VxVqg==}
 
-  '@ts-safeql/eslint-plugin@5.4.6':
-    resolution: {integrity: sha512-rJeY6GE6RG2DmiQjy5z4d9mQiMqtAxolQuBE1WPtQIyZumca4AyKDZJpKAwJbkCXQSINFBJbXsIvJOlFS7jVnQ==}
+  '@ts-safeql/eslint-plugin@6.0.0':
+    resolution: {integrity: sha512-qDDKSiegeSVuqKvgswXy2zYV5o6eWM5V89Dzh7P1M9WlIaALTPCWVRfXGAFihLino72BUXagLCxdM+pspmllpA==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
       '@typescript-eslint/utils': '>=8.0.0'
       eslint: ^9.0.0 || ^10.0.0
-      libpg-query: '>=13.2.5'
 
-  '@ts-safeql/plugin-utils@5.3.1':
-    resolution: {integrity: sha512-YQdapipUX0BWMnhgfNQ+vIQq96SxqsS/do/3fMzXptzEuOOwTO4N2spXs+w2lLs0VQ1Hl/DSgXdYu6BTUEF5uQ==}
+  '@ts-safeql/plugin-utils@6.0.0':
+    resolution: {integrity: sha512-d+5GCGEYRxxA59YsyHyzEVoUSQ07CIvhbxIg6KyN++8Yrb+0EEV/nqYXUfzhWtmrBV2HPp4xpbOfBv6YPotVEw==}
+    engines: {node: '>=22.12.0'}
     peerDependencies:
       '@typescript-eslint/utils': ^8.0.0
       typescript: ^5.0.0 || ^6.0.0
@@ -9657,9 +9655,6 @@ packages:
     resolution: {integrity: sha512-buewHzMvYL29jdeQTVILecSaZKnt/RJWjoZCF5OW60Z67/GmSLBkOFM7qh1PI3zFNtJbaZL5eQu1vLfazOwj4g==}
     engines: {node: '>=12.20.0'}
 
-  fp-ts@2.16.11:
-    resolution: {integrity: sha512-LaI+KaX2NFkfn1ZGHoKCmcfv7yrZsC3b8NtWsTVQeHkq4F27vI5igUuO53sxqDEa2gNQMHFPmpojDw/1zmUK7w==}
-
   fraction.js@5.3.4:
     resolution: {integrity: sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==}
 
@@ -10698,9 +10693,6 @@ packages:
   levn@0.4.1:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
-
-  libpg-query@18.3.0:
-    resolution: {integrity: sha512-JHoTTsuDC85VBQj74iUo61+k74dNU/ef/s3nTPnld7wX+jPUq8oNrAPi1g+CNtj0TK8YoRTQn9ROPGN4/RGVsQ==}
 
   libphonenumber-js@1.13.18:
     resolution: {integrity: sha512-2Llz3WJHYERXg0S23G9oSK2FX2eVDwjJlNiCaujI7CPedP44tFfChBv6f63hzuHQJnkIXoMOxQZ0M+XmEKjc3Q==}
@@ -11876,9 +11868,6 @@ packages:
 
   perfect-debounce@2.1.0:
     resolution: {integrity: sha512-LjgdTytVFXeUgtHZr9WYViYSM/g8MkcTPYDlPa3cDqMirHjKiSZPYd6DoL7pK8AJQr+uWkQvCjHNdiMqsrJs+g==}
-
-  pg-connection-string@2.14.1:
-    resolution: {integrity: sha512-qR3kGNPBLpCNtz0evbKA0Y/MRFXwSSdT+pTJvYp/bXTcReZbvX1kzF0IyTc1QnxqF7AZbOeBhNL8R5mYQZV/MA==}
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -18361,8 +18350,6 @@ snapshots:
 
   '@pgsql/types@17.6.2': {}
 
-  '@pgsql/types@18.0.0': {}
-
   '@phenomnomnominal/tsquery@6.2.0(@typescript/typescript6@6.0.2)':
     dependencies:
       '@types/esquery': 1.5.4
@@ -18969,30 +18956,30 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  '@ts-safeql/eslint-plugin@5.4.6(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(libpg-query@18.3.0)':
+  '@ts-safeql/eslint-plugin@6.0.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)':
     dependencies:
-      '@ts-safeql/plugin-utils': 5.3.1(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)
+      '@ts-safeql/plugin-utils': 6.0.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)
       '@typescript-eslint/utils': 8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
-      chokidar: 6.0.1
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
-      fp-ts: 2.16.11
-      libpg-query: 18.3.0
-      pg-connection-string: 2.14.1
       postgres: 3.4.11
-      synckit: 0.12.3
-      ts-pattern: 5.9.2
       tsx: 4.23.16
       zod: 4.6.7
     transitivePeerDependencies:
+      - supports-color
+      - tsrs
       - typescript
 
-  '@ts-safeql/plugin-utils@5.3.1(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)':
+  '@ts-safeql/plugin-utils@6.0.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)':
     dependencies:
+      '@typescript-eslint/typescript-estree': 8.76.0(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)
       postgres: 3.4.11
       tsx: 4.23.16
     optionalDependencies:
       '@typescript-eslint/utils': 8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       typescript: '@typescript/typescript6@6.0.2'
+    transitivePeerDependencies:
+      - supports-color
+      - tsrs
 
   '@tsrs/darwin-arm64@7.1.0':
     optional: true
@@ -23195,8 +23182,6 @@ snapshots:
     dependencies:
       fetch-blob: 3.2.0
 
-  fp-ts@2.16.11: {}
-
   fraction.js@5.3.4: {}
 
   fresh@2.0.0: {}
@@ -24323,10 +24308,6 @@ snapshots:
     dependencies:
       prelude-ls: 1.2.1
       type-check: 0.4.0
-
-  libpg-query@18.3.0:
-    dependencies:
-      '@pgsql/types': 18.0.0
 
   libphonenumber-js@1.13.18: {}
 
@@ -26317,8 +26298,6 @@ snapshots:
   pegjs@0.10.0: {}
 
   perfect-debounce@2.1.0: {}
-
-  pg-connection-string@2.14.1: {}
 
   picocolors@1.1.1: {}
 
