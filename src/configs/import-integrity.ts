@@ -199,12 +199,16 @@ export default defineUnConfig<ImportIntegrityEslintConfigOptions>(
     ])
     .markCategory('Correctness')
     .addRule('no-cycle', ERROR) /** @since 1.0.0 */ // 🟢
+    .addRule('no-unlisted-dependencies', ERROR) /** @since 3.0.0 */ // 🟢
     .addRule('no-unresolved-imports', ERROR) /** @since 1.0.0 */ // 🟢
     .addRule('no-unused-exports', ERROR) /** @since 1.0.0 */ // 🟢
     // TODO monorepo config?
     .addRule('no-unused-package-exports', OFF) /** @since 1.0.0 */ // 🟣
     .markCategory('Boundaries')
-    .addRule('no-node-builtins', ERROR) /** @since 1.0.0 */
+    .addRule(
+      'no-builtin-modules',
+      ERROR,
+    ) /** @since 1.0.0 */ /** @aka no-node-builtins (before 3.0.0) */
     .addRule(
       'no-restricted-imports',
       restrictImports ? ERROR : OFF,

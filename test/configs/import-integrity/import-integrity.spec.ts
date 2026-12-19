@@ -222,7 +222,7 @@ describe('options', () => {
 
     it('enables `import-integrity/no-restricted-imports` rule when `restrictImports` is provided', async () => {
       const OPTIONS: Readonly<GetRuleOptions<'import-integrity', 'no-restricted-imports'>> = {
-        rules: [{type: 'built-in', moduleSpecifier: 'fs', denied: ['*']}],
+        rules: [{type: 'third-party', moduleSpecifier: 'fs', denied: ['*']}],
       };
 
       const configResult = await computeEslintConfig({
