@@ -38,7 +38,7 @@ import {
 } from '../loaders';
 import type {ObjectValues} from '../types';
 import {
-  type MaybeArray,
+  type MaybeReadonlyArray,
   arrayIsSubset,
   arrayUnion,
   arrayUnique,
@@ -475,7 +475,7 @@ interface ParsingEntry<Key extends ParsingLanguages = ParsingLanguages> {
 }
 
 export type ParsingOptions = {
-  [Key in ParsingLanguages]?: boolean | MaybeArray<ParsingEntry<Key>>;
+  [Key in ParsingLanguages]?: boolean | MaybeReadonlyArray<ParsingEntry<Key>>;
 };
 
 export interface ParsingRequest {

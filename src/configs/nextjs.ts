@@ -1,4 +1,5 @@
 import {ERROR, GLOB_JS_TS_X, WARNING} from '../constants';
+import type {MaybeReadonlyArray} from '../utils';
 import {
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
@@ -17,7 +18,7 @@ export interface NextJsPluginSettings {
    * (such as a monorepo), you can tell the plugin where to find your Next.js application.
    * Path can be relative or absolute, or a glob (i.e. packages/*\/)
    */
-  rootDir?: string | readonly string[];
+  rootDir?: MaybeReadonlyArray<string>;
 }
 
 /**

@@ -1,7 +1,7 @@
 import path from 'node:path';
 import ourPackageJson from '../../package.json' with {type: 'json'};
 import type {OmitStrict} from '../types';
-import {type MaybeArray, cloneDeep, interopDefault} from '../utils';
+import {type MaybeReadonlyArray, cloneDeep, interopDefault} from '../utils';
 import {type EslintProcessor, generateInferredModuleLoader} from './shared';
 
 const loadCivetProcessor = (outputExtension: '.jsx' | '.tsx') =>
@@ -142,7 +142,7 @@ export interface PackageToLoadInfo<
   Packages extends LoadablePackagePrefix = LoadablePackagePrefix,
   ValueTransformFnContext = unknown,
 > {
-  package: MaybeArray<Packages>;
+  package: MaybeReadonlyArray<Packages>;
   property: string;
   valueTransformFn?: {
     fn: (
@@ -162,7 +162,7 @@ export const generatePackageToLoadProperty = <
   ValueTransformFnContext,
 >(
   property: string,
-  packageIds: MaybeArray<Packages>,
+  packageIds: MaybeReadonlyArray<Packages>,
   options: OmitStrict<
     PackageToLoadInfo<Packages, ValueTransformFnContext>,
     'package' | 'property'

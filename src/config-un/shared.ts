@@ -46,8 +46,8 @@ import type {
   SetRequired,
 } from '../types';
 import {
-  type MaybeArray,
   type MaybeFn,
+  type MaybeReadonlyArray,
   allUnionMembers,
   arrayify,
   callAll,
@@ -205,7 +205,7 @@ type UnFlagConfigEntry<ExtraPlugins extends ExtraPluginsType = never> = Prettify
 
 type ValueOrEslintConfigWithValue<Value> =
   | Value
-  | MaybeArray<
+  | MaybeReadonlyArray<
       Prettify<
         UnFilesAndIgnoresPatterns & {
           /**
@@ -998,6 +998,8 @@ export interface EslintConfigUnInternalOptions {
   keepRuleMetaLanguages?: boolean;
 }
 
+export type ConfigTestMessage = string | {message: string; severity: 'error' | 'warn'};
+
 export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPluginsType> {
   rootOptions: EslintConfigUnOptionsResolved<ExtraPlugins>;
   internalOptions: EslintConfigUnInternalOptions;
@@ -1162,7 +1164,7 @@ export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPl
   debug: Debugger;
   isTestMode: boolean;
   tests: MaybeFn<
-    MaybeArray<string | {message: string; severity: 'error' | 'warn'}> | null,
+    MaybeReadonlyArray<ConfigTestMessage> | null,
     readonly [
       data: {
         plugins: Partial<Record<PluginPrefix, EslintPlugin>>;

@@ -1,6 +1,6 @@
 import {ERROR} from '../constants';
 import type {NonEmptyTuple} from '../types';
-import type {MaybeArray} from '../utils';
+import {type MaybeReadonlyArray, isArray} from '../utils';
 import {
   type ExtraPluginsType,
   type GetRuleOptions,
@@ -41,7 +41,7 @@ export interface HeaderEslintConfigOptions<
         /**
          * The expected header, either verbatim or as a pattern with a template to autofix to
          */
-        comment: MaybeArray<
+        comment: MaybeReadonlyArray<
           | string
           | {
               /**
@@ -96,7 +96,7 @@ export default defineUnConfig<HeaderEslintConfigOptions>(
             ? [options.pathToFileWithComment]
             : [
                 options.commentStyle || 'block',
-                options.comment,
+                isArray(options.comment) ? [...options.comment] : options.comment,
                 ...(options.numberOfNewlinesAfterHeader == null && options.lineEndings == null
                   ? ([] satisfies readonly [])
                   : ([

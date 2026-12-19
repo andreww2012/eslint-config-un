@@ -1,6 +1,6 @@
 import type {UnConfigs} from '../../src/configs';
 import type {Prettify, ReturnTypeAwaited} from '../../src/types';
-import {arrayify} from '../../src/utils';
+import {type MaybeReadonlyArray, arrayify} from '../../src/utils';
 import {computeEslintConfig} from './test-eslint-config';
 
 type ConfigResultType = ReturnTypeAwaited<typeof computeEslintConfig>;
@@ -37,7 +37,7 @@ const CONFIG_MODE_OPTIONS: Readonly<Record<ConfigMode, ComputeOptions>> = {
  */
 export const expectConfigState = async (
   configs: Parameters<typeof computeEslintConfig>[0],
-  postfixOrPostfixes: string | readonly string[],
+  postfixOrPostfixes: MaybeReadonlyArray<string>,
   state: boolean | readonly [configName: keyof UnConfigs, action: boolean],
   modeOrComputeOptions?: ConfigMode | Prettify<ComputeOptions & {mode?: ConfigMode}>,
 ): Promise<ConfigResultType> => {

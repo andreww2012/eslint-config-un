@@ -1,5 +1,5 @@
 import {ERROR} from '../constants';
-import type {MaybeArray} from '../utils';
+import type {MaybeReadonlyArray} from '../utils';
 import {
   type ExtraPluginsType,
   type GetRuleOptions,
@@ -27,7 +27,7 @@ export interface CssInJsPluginSettings {
    * @see https://ota-meshi.github.io/eslint-plugin-css/settings#target-definefunctions
    * @example {'@emotion/react': [['css'], ['default', 'css']]}
    */
-  defineFunctions?: Record<string, readonly MaybeArray<string>[]>;
+  defineFunctions?: Record<string, readonly MaybeReadonlyArray<string>[]>;
 }
 
 /**

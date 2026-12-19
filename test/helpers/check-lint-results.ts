@@ -1,6 +1,6 @@
 import type {ESLint, Linter} from 'eslint';
 import pathe from 'pathe';
-import {substringAfterLast} from '../../src/utils';
+import {type MaybeReadonlyArray, substringAfterLast} from '../../src/utils';
 
 export function findLintMessageFromLintResults(
   lintResult: readonly ESLint.LintResult[],
@@ -19,7 +19,7 @@ export function findLintMessageFromLintResults(
   filePath: string,
   ruleId: string,
   options?: {all?: boolean},
-): Linter.LintMessage | readonly Linter.LintMessage[] | undefined {
+): MaybeReadonlyArray<Linter.LintMessage> | undefined {
   const fileName = substringAfterLast(filePath, '/');
   const fileResult = lintResult.find(
     (result) => fileName && substringAfterLast(pathe.normalize(result.filePath), '/') === fileName,

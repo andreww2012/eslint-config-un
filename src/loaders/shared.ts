@@ -3,6 +3,7 @@ import type {UnConfigContext} from '../config-un/shared';
 import {OPTIONAL_PEER_DEPENDENCIES} from '../constants';
 import type {MaybePromise} from '../types';
 import {
+  type MaybeReadonlyArray,
   Mutex,
   arrayify,
   interopDefault,
@@ -53,7 +54,7 @@ function createModuleLoader<Module, PackageName extends string>(
   property: string,
   packageName: PackageName,
   module: (context: ModuleLoaderContext) => MaybePromise<Module | {default: Module}>,
-  ignoredErrors?: string | readonly string[],
+  ignoredErrors?: MaybeReadonlyArray<string>,
 ): ModuleLoader<Module, PackageName> {
   const result: ModuleLoader<Module, PackageName> = async (context, options) => {
     const isPluginOptionalPeerDependency = packageName in OPTIONAL_PEER_DEPENDENCIES;
@@ -129,7 +130,7 @@ type ResolvesToNull<PackageName extends string, IgnoredErrors> = IgnoredErrors e
 type ModuleLoaderFactory<EraseModuleType extends boolean> = <
   Module,
   PackageName extends string,
-  IgnoredErrors extends string | readonly string[] | undefined = undefined,
+  IgnoredErrors extends MaybeReadonlyArray<string> | undefined = undefined,
 >(
   property: string,
   packageName: PackageName,

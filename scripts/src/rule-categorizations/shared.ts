@@ -1,4 +1,4 @@
-import type {MaybeArray, MaybePromise} from 'utilery';
+import type {MaybePromise, MaybeReadonlyArray} from 'utilery';
 import type {EslintPlugin, EslintRuleMetaWithLanguages} from '../../../src/eslint/eslint-types';
 
 /**
@@ -15,7 +15,7 @@ export type CategorizeRule<CategoryId extends string> = (ruleToCategorize: {
   errors: readonly string[];
 };
 
-export type PluginRuleCategorizations = MaybeArray<RuleCategorization<string>>;
+export type PluginRuleCategorizations = MaybeReadonlyArray<RuleCategorization<string>>;
 
 export interface RuleCategorization<CategoryId extends string> {
   /**

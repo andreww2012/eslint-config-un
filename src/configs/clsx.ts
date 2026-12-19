@@ -1,5 +1,5 @@
 import {ERROR, OFF, WARNING} from '../constants';
-import type {MaybeArray} from '../utils';
+import type {MaybeReadonlyArray} from '../utils';
 import {
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
@@ -19,7 +19,7 @@ import {
  * @default {clsx: ['default', 'clsx'], classnames: 'default'}
  */
 export type ClsxPluginSettings = Partial<
-  Record<'clsx' | 'classnames' | (string & {}), MaybeArray<string>>
+  Record<'clsx' | 'classnames' | (string & {}), MaybeReadonlyArray<string>>
 >;
 
 /**

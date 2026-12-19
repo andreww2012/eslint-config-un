@@ -26,7 +26,7 @@ import {generateFlatConfigEntryName} from '../eslint/eslint-utils';
 import {PLUGIN_PREFIXES_LIST, type PluginPrefix, pluginsLoaders} from '../loaders';
 import type {Falsy, MaybePromise, OmitStrict, PartialDeep} from '../types';
 import {
-  type MaybeArray,
+  type MaybeReadonlyArray,
   arrayIncludes,
   arrayUnique,
   arrayWithoutFalsy,
@@ -574,7 +574,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
   ];
   debug(`Globally ignored files: ${JSON.stringify(globalIgnores)}`);
 
-  type ConfigUnresolved = MaybeArray<
+  type ConfigUnresolved = MaybeReadonlyArray<
     EslintFlatConfigEntry | ConfigEntryBuilder<ExtraPlugins> | Falsy
   >;
 

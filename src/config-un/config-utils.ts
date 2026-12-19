@@ -15,7 +15,7 @@ import {
 } from '../loaders';
 import type {NonEmptyTuple, Prettify} from '../types';
 import {
-  type MaybeArray,
+  type MaybeReadonlyArray,
   arrayify,
   mapGetOrInsert,
   parseNpmPackageSpecifier,
@@ -207,7 +207,7 @@ export function recordPackageRequester(
   this: UnConfigContext,
   moduleKind: ModuleKind,
   modulePrefix: string,
-  requesters: MaybeArray<PackageRequester> | undefined = this.packageRequester,
+  requesters: MaybeReadonlyArray<PackageRequester> | undefined = this.packageRequester,
 ) {
   const packageName = MODULE_LOADERS[moduleKind][modulePrefix]?.packageName;
   const requestersResolved = arrayify(requesters);
@@ -236,7 +236,7 @@ export function getPluginSettings<Plugin extends keyof PluginSettingsMap>(
 export function registerUsedPlugin(
   this: UnConfigContext,
   pluginPrefix: PluginPrefix | (string & {}),
-  requesters?: MaybeArray<PackageRequester>,
+  requesters?: MaybeReadonlyArray<PackageRequester>,
 ) {
   this.usedPlugins.add(pluginPrefix);
   this.recordPackageRequester('plugin', pluginPrefix, requesters);
@@ -248,7 +248,7 @@ export function registerUsedPlugin(
 export const savePackagesToLoadFromConfig = (
   context: UnConfigContext,
   config: EslintFlatConfigEntry,
-  requesters?: MaybeArray<PackageRequester>,
+  requesters?: MaybeReadonlyArray<PackageRequester>,
 ) => {
   traverseForEach(
     config,

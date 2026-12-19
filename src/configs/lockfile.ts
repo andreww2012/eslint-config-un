@@ -2,7 +2,7 @@ import type {ParsingLanguagesWithDialects} from '../config-un/parsing';
 import {ERROR, GLOB_PACKAGE_JSON, OFF} from '../constants';
 import type {OmitStrict, Prettify} from '../types';
 import {
-  type MaybeArray,
+  type MaybeReadonlyArray,
   allUnionMembers,
   arrayify,
   getKeysOfTruthyValues,
@@ -112,7 +112,7 @@ export interface LockfileEslintConfigOptions<
    * Affected rule:
    * - [`lockfile/tracked`](https://github.com/ljharb/lockfile-tools/blob/HEAD/packages/eslint-plugin/docs/rules/tracked.md)
    */
-  packageManager?: MaybeArray<SupportedPackageManagers>;
+  packageManager?: MaybeReadonlyArray<SupportedPackageManagers>;
 
   /**
    * Valid [`npm-package-arg` registry specifiers](https://npmx.dev/npm-package-arg) to ignore

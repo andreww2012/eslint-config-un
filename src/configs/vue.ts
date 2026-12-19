@@ -14,7 +14,7 @@ import type {EslintSeverity} from '../eslint/eslint-types';
 import {generatePackageToLoadProperty} from '../loaders';
 import type {OmitStrict, PickKeysStartingWith} from '../types';
 import {
-  type MaybeArray,
+  type MaybeReadonlyArray,
   allUnionMembers,
   arrayUnique,
   getKeysOfTruthyValues,
@@ -78,7 +78,7 @@ export interface VueI18nPluginSettings {
    *
    * Source: plugin docs
    */
-  localeDir?: MaybeArray<
+  localeDir?: MaybeReadonlyArray<
     | string
     | ((
         | {
@@ -537,7 +537,7 @@ export interface VueEslintConfigOptions<
    * Affected rule:
    * - [`vue/multi-word-component-names`](https://eslint.vuejs.org/rules/multi-word-component-names.html)
    */
-  doNotRequireComponentNamesToBeMultiWordForPatterns?: string | readonly string[];
+  doNotRequireComponentNamesToBeMultiWordForPatterns?: MaybeReadonlyArray<string>;
 
   /**
    * By default, all deprecated or non-standard HTML tags are disallowed.

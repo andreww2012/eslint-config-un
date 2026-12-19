@@ -3,7 +3,7 @@ import {generateFlatConfigEntryName, isUnFlatConfigEntry} from '../eslint/eslint
 import {LOADABLE_PLUGIN_PREFIXES_LIST} from '../loaders';
 import type {Prettify} from '../types';
 import {
-  type MaybeArray,
+  type MaybeReadonlyArray,
   arrayFindDuplicates,
   arrayUnique,
   arrayWithoutFalsy,
@@ -30,7 +30,7 @@ import type {
 const PLUGINS_CONFIG_NAME = generateFlatConfigEntryName('plugins', {isGlobalSetup: true});
 
 interface TestError {
-  message: MaybeArray<string>;
+  message: MaybeReadonlyArray<string>;
   severity: 'error' | 'warn';
 }
 

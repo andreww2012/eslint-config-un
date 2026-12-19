@@ -10,7 +10,7 @@ import {
 } from '../constants';
 import type {EslintFlatConfigEntry} from '../eslint/eslint-types';
 import type {OmitStrict, Prettify} from '../types';
-import {allUnionMembers, isVersionAtLeast} from '../utils';
+import {type MaybeReadonlyArray, allUnionMembers, isVersionAtLeast} from '../utils';
 import {
   JSX_FILE_EXTENSIONS,
   NEXT_EXPORTS,
@@ -124,7 +124,7 @@ export interface ReactPluginSettings {
         /**
          * The prop that plays the role of the `action` attribute
          */
-        formAttribute: string | readonly string[];
+        formAttribute: MaybeReadonlyArray<string>;
       }
   )[];
 
@@ -142,7 +142,7 @@ export interface ReactPluginSettings {
         /**
          * The prop that plays the role of the `href` attribute
          */
-        linkAttribute: string | readonly string[];
+        linkAttribute: MaybeReadonlyArray<string>;
       }
   )[];
 }

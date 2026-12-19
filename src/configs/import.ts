@@ -4,8 +4,8 @@ import type {PluginSettings as ImportPluginSettingsWithPrefixes} from 'eslint-pl
 import {ERROR, GLOB_CONFIG_FILES, GLOB_JS_TS_X_EXTENSION, OFF, WARNING} from '../constants';
 import {generatePackageToLoadProperty} from '../loaders';
 import {
-  type MaybeArray,
   type MaybeFn,
+  type MaybeReadonlyArray,
   arrayify,
   isNonEmptyArray,
   maybeCall,
@@ -54,7 +54,7 @@ interface ExtraneousDependenciesCheckOptions {
    * Setting this option replaces that lookup: the dependencies of all the listed `package.json`
    * files are merged and applied to every linted file
    */
-  packageDir?: MaybeArray<string>;
+  packageDir?: MaybeReadonlyArray<string>;
 
   /**
    * Package names that are never reported.
@@ -173,7 +173,7 @@ export interface ImportEslintConfigOptions<
    * Affected rule:
    * - [`import/no-unresolved`](https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/no-unresolved.md)
    */
-  importPatternsToIgnoreWhenTryingToResolve?: string | readonly string[];
+  importPatternsToIgnoreWhenTryingToResolve?: MaybeReadonlyArray<string>;
 
   /**
    * - `false` - never require extensions

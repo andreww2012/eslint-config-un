@@ -1276,7 +1276,7 @@ interface RootOptions {
 
 type ValueOrEslintConfigWithValue<Value> =
   | Value
-  | MaybeArray<{
+  | MaybeReadonlyArray<{
       ignores?: string[] | undefined;
       files?: string[] | undefined;
       value?: Value | undefined;

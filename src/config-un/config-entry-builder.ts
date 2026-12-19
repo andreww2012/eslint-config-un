@@ -59,6 +59,7 @@ import {
 } from './parsing';
 import {shouldDropOptionsSetByConfigs} from './rule-replacements';
 import {
+  type ConfigTestMessage,
   type ExtraPluginsType,
   type UnConfigContext,
   intersectParentConfigFilesWithProvidedFiles,
@@ -706,11 +707,7 @@ export class ConfigEntryBuilder<
               (rules) => new Set(rules.map(([ruleName]) => ruleName)),
             );
 
-            const errorMessages: Exclude<
-              (typeof this.context.tests)[number],
-              (...arguments_: readonly unknown[]) => unknown
-            > &
-              readonly unknown[] = [];
+            const errorMessages: ConfigTestMessage[] = [];
 
             if (includeDeprecated === false) {
               const includedDeprecatedRules = addedRulesForPlugin.filter(([addedRuleName]) =>

@@ -1,5 +1,5 @@
 import {ERROR, OFF, WARNING} from '../constants';
-import type {MaybeArray} from '../utils';
+import type {MaybeReadonlyArray} from '../utils';
 import {
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
@@ -19,7 +19,7 @@ export interface RegexpPluginSettings {
    * @default 'alphanumeric'
    * @see https://ota-meshi.github.io/eslint-plugin-regexp/settings#allowedcharacterranges
    */
-  allowedCharacterRanges?: MaybeArray<'alphanumeric' | 'all' | `${string}-${string}`>;
+  allowedCharacterRanges?: MaybeReadonlyArray<'alphanumeric' | 'all' | `${string}-${string}`>;
 }
 
 /**

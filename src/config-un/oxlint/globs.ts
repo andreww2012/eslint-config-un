@@ -1,4 +1,4 @@
-import {arrayUnique, cartesianProduct} from '../../utils';
+import {type MaybeReadonlyArray, arrayUnique, cartesianProduct} from '../../utils';
 import type {ParsingLanguages} from '../parsing';
 
 /**
@@ -134,7 +134,7 @@ const mayPatternMatchLintedFile = (pattern: string) =>
  * Returns the patterns of the files oxlint lints on its own, while ESLint does not, as no `files`
  * pattern of the flat config entries names a file with their extension
  */
-export const getPatternsOfFilesEslintSkips = (files: readonly (string | readonly string[])[]) => {
+export const getPatternsOfFilesEslintSkips = (files: readonly MaybeReadonlyArray<string>[]) => {
   const extensions = new Set(
     files
       .flat()
@@ -273,8 +273,8 @@ const intersectAlternatives = (lefts: readonly string[], rights: readonly string
  * The patterns that can't match a file oxlint lints are left out.
  * `unsupported` lists the patterns that have no oxlint counterpart
  */
-export const convertFilesPatterns = (files: readonly (string | readonly string[])[]) => {
-  const unsupported: (string | readonly string[])[] = [];
+export const convertFilesPatterns = (files: readonly MaybeReadonlyArray<string>[]) => {
+  const unsupported: MaybeReadonlyArray<string>[] = [];
   const patterns = files.flatMap((filesItem) => {
     const partsRaw = typeof filesItem === 'string' ? [filesItem] : filesItem;
     const parts = partsRaw.map((part) => convertExtglobs(part));
