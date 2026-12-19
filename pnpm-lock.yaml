@@ -574,8 +574,8 @@ importers:
         specifier: 2.7.0
         version: 2.7.0(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@react-native/eslint-plugin':
-        specifier: 0.89.0
-        version: 0.89.0
+        specifier: 0.89.1
+        version: 0.89.1
       '@remotion/eslint-plugin':
         specifier: 4.0.550
         version: 4.0.550(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
@@ -5119,8 +5119,8 @@ packages:
   '@quansync/fs@1.1.0':
     resolution: {integrity: sha512-qAPG/t3HqML1TlN7sY/pTbEjzFVAKsMjNNMGheyDosro+kT4iw2KCUoHcVdmliwWjorm4elZbgNQyU2eD97eDg==}
 
-  '@react-native/eslint-plugin@0.89.0':
-    resolution: {integrity: sha512-Bf4iN200f6ERjHEDbAYNQ3A2qJlTQPMzGVYIaCeHEzrO+NBf9Gz4hJo7tz5M/l7l2TrDZlmSdRQJuBXiQnMR5g==}
+  '@react-native/eslint-plugin@0.89.1':
+    resolution: {integrity: sha512-vw4xZZ6KqLiQFvFySznHlwKndhDDnjGpXQu28uc3nYAy9IoF/cY1dgE59ecROunslI/khuTUmGT6y08h0iP2bQ==}
     engines: {node: ^22.13.0 || ^24.3.0 || >= 26.0.0}
 
   '@redis/bloom@6.4.0':
@@ -18421,7 +18421,7 @@ snapshots:
     dependencies:
       quansync: 1.0.0
 
-  '@react-native/eslint-plugin@0.89.0': {}
+  '@react-native/eslint-plugin@0.89.1': {}
 
   '@redis/bloom@6.4.0(@redis/client@6.4.0(@opentelemetry/api@1.9.1))':
     dependencies:
