@@ -81,6 +81,7 @@ export default cspellConfig({
       'pglite', // `@electric-sql/pglite`
       'antebudimir', // `@antebudimir/eslint-plugin-vanilla-extract`
       'tsgolint', // `oxlint-tsgolint`
+      'tarjan', // Tarjan's algorithm
     ],
     terms: [
       'arrayify',

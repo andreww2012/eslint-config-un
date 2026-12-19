@@ -833,6 +833,28 @@ export interface EslintConfigUnOptions<
            * @default false
            */
           runExternalCode?: boolean;
+
+          /**
+           * Makes the cache of ESLint ([`--cache`](https://eslint.org/docs/latest/use/command-line-interface#--cache))
+           * safe to use with the rules that require type information.
+           * ESLint reuses the cached result of a file if the file and its config have not changed,
+           * while a report of such a rule may also depend on other files, so the cache goes stale.
+           *
+           * With this option, the cached result of a file with type information is only reused if
+           * none of these have changed either:
+           * - the files it imports, directly or not;
+           * - the files of the same project with global declarations or module augmentations;
+           * - the files of the installed packages that the project gets types from;
+           * - the TypeScript configs.
+           *
+           * The files in other languages, like Vue or Svelte ones, are linted again after a change
+           * in any file of their project.
+           *
+           * This patches the internals of ESLint, so an ESLint update may turn it off, which is
+           * reported with a warning
+           * @default false
+           */
+          typeAwareCache?: boolean;
         };
       };
 

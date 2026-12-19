@@ -15,6 +15,7 @@ import {
   removeRuleLanguagesFromPlugin,
   resolvePluginPrefix,
 } from '../eslint/eslint-utils';
+import {enableTypeAwareCache} from '../eslint/type-aware-cache';
 import {createTypescriptNativeBackend} from '../eslint/typescript-native-backend';
 import {
   type LoadablePackagePrefix,
@@ -34,6 +35,7 @@ import {
   callAll,
   capitalize,
   getByPath,
+  interopDefault,
   isEmptyValue,
   isKeyIn,
   isNodeError,
@@ -260,6 +262,14 @@ export const resolveConfigAsyncData = async (
       ? createTypescriptNativeBackend({backend, runExternalCode, debug, logger: context.logger})
       : null;
   })();
+
+  if (typeof typeInfoRules === 'object' && typeInfoRules.experimental?.typeAwareCache) {
+    try {
+      enableTypeAwareCache({debug, typescript: await interopDefault(import('typescript'))});
+    } catch (error) {
+      context.logger.warn('The cache is not aware of type dependencies:', error);
+    }
+  }
 
   const {usedPluginPrefixes, usedParserPrefixes, usedPackagesPrefixes} =
     'cachedData' in options

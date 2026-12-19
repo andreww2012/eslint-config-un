@@ -1399,7 +1399,7 @@ The plugin's settings are set through [`plugins.import-integrity.settings`][plug
 
 ### `typeInfoRules`
 
-**Type**: `'standalone' | 'splitOnly' | 'asIs' | 'disabled' | { mode?, ignores?: string[], experimental?: { backend?: 'tsgo' | 'tsrs', runExternalCode?: boolean } } & ({ allowDefaultProject?: string[] } | { parserOptions? })`
+**Type**: `'standalone' | 'splitOnly' | 'asIs' | 'disabled' | { mode?, ignores?: string[], experimental?: { backend?: 'tsgo' | 'tsrs', runExternalCode?: boolean, typeAwareCache?: boolean } } & ({ allowDefaultProject?: string[] } | { parserOptions? })`
 
 Controls how the rules that we know require type information are handled.
 By default, every such rule that *throws* without type information is *automatically **moved*** into a separate ESLint config limited to the files that have it: TypeScript files, plus the Astro, Svelte and Vue files the `ts` config sets up type information for.
@@ -1456,6 +1456,11 @@ The object notation additionally accepts:
     With it, JavaScript and TypeScript files get the types of the files in other languages that they import.
     Those files themselves, like Vue ones, are still linted with the classic backend, which has no content mappers.
     `typescript-eslint` [can't lint them with the `backend` yet](https://github.com/typescript-eslint/typescript-eslint/issues/13375).
+
+  - `typeAwareCache`: set it to `true` to make the cache of ESLint ([`--cache`](https://eslint.org/docs/latest/use/command-line-interface#--cache)) safe to use with the rules that require type information.
+    ESLint reuses the cached result of a file if the file and its config have not changed, while a report of such a rule may also depend on other files, so the cache [goes stale](https://github.com/typescript-eslint/typescript-eslint/issues/11677).
+    With this option, the cached result of a file with type information is only reused if none of these have changed either: the files it imports (directly or not), the files of the same project with global declarations or module augmentations, the files of the installed packages that the project gets types from, and the TypeScript configs.
+    It patches the internals of ESLint, so an ESLint update may turn it off, which is reported with a warning.
 
 See the JSDoc of this option for more details.
 
