@@ -24,6 +24,29 @@ const ALL_ZOD_OBJECT_SCHEMA_TYPES = allUnionMembers<ZodObjectSchemaType, {readon
 
 type ZodSchemaCompiler = 'zodCompilerPackage' | 'zodCompileBuiltIn';
 
+/**
+ * [Shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
+ * of [`eslint-plugin-zod`](https://npmx.dev/eslint-plugin-zod),
+ * [`eslint-plugin-zod-mini`](https://npmx.dev/eslint-plugin-zod-mini) and
+ * [`eslint-plugin-zod-core`](https://npmx.dev/eslint-plugin-zod-core) plugins that will be assigned
+ * to the `zod`, `zod-mini` and `zod-core` properties of the `settings` flat config option
+ * respectively
+ */
+export interface ZodPluginSettings {
+  /**
+   * Modules the rules treat as Zod, in addition to its own ones:
+   * - module name: the module re-exports everything Zod exports;
+   * - object: the module exports the Zod namespace under the name specified in `export`
+   * (`'default'` for the default export).
+   *
+   * Matched against the import path as written, so prefer path aliases to relative paths.
+   * Listing a module twice or one of Zod's own modules is a fatal error
+   * @see https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/README.md#importsources
+   * @example ['~/lib/zod', {source: '@hono/zod-openapi', export: 'z'}]
+   */
+  importSources?: readonly (string | {source: string; export?: string})[];
+}
+
 interface MiniSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends UnFlatConfigEntryBase<
   ExtraPlugins,
   'zod-mini'
@@ -301,7 +324,14 @@ export default defineUnConfig<ZodEslintConfigOptions>('zod', {
   // 🎨 - in `stylistic`
 
   configBuilder
-    ?.addConfig('zod')
+    ?.addConfig([
+      'zod',
+      {
+        settings: {
+          zod: context.getPluginSettings('zod'),
+        },
+      },
+    ])
     .addRule(
       'array-style',
       arrayStyle ? ERROR : OFF,
@@ -400,6 +430,9 @@ export default defineUnConfig<ZodEslintConfigOptions>('zod', {
       'zod/mini',
       {
         inheritFilesAndIgnoresFrom: optionsResolved,
+        settings: {
+          'zod-mini': context.getPluginSettings('zod-mini'),
+        },
       },
     ])
     .addRule(
@@ -469,6 +502,9 @@ export default defineUnConfig<ZodEslintConfigOptions>('zod', {
       'zod/core',
       {
         inheritFilesAndIgnoresFrom: optionsResolved,
+        settings: {
+          'zod-core': context.getPluginSettings('zod-core'),
+        },
       },
     ])
     .addRule(

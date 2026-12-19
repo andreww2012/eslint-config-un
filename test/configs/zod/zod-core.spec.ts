@@ -174,6 +174,30 @@ describe('zod: sub config `core`', () => {
   });
 
   describe('options', () => {
+    describe('option: `settings`', () => {
+      it('does not set `zod-core` settings by default', async () => {
+        const configResult = await computeEslintConfig('zod');
+
+        expect(
+          configResult.getConfigByUnPostfix('zod/core')?.settings?.['zod-core'],
+        ).toBeUndefined();
+      });
+
+      it('sets `zod-core` settings when `settings` is provided', async () => {
+        const SETTINGS = {
+          importSources: ['~/lib/zod', {source: '~/schemas', export: 'z'}],
+        } as const;
+
+        const configResult = await computeEslintConfig('zod', {
+          un: {plugins: {'zod-core': {settings: SETTINGS}}},
+        });
+
+        expect(configResult.getConfigByUnPostfix('zod/core')?.settings?.['zod-core']).toStrictEqual(
+          SETTINGS,
+        );
+      });
+    });
+
     describe('option: `enforceConsistentImport`', () => {
       it('inherits parent `false` value, disabling `zod-core/consistent-import`', async () => {
         const configResult = await computeEslintConfig({zod: {enforceConsistentImport: false}});

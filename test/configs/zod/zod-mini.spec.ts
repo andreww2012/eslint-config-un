@@ -175,6 +175,30 @@ describe('zod: sub config `mini`', () => {
   });
 
   describe('options', () => {
+    describe('option: `settings`', () => {
+      it('does not set `zod-mini` settings by default', async () => {
+        const configResult = await computeEslintConfig('zod');
+
+        expect(
+          configResult.getConfigByUnPostfix('zod/mini')?.settings?.['zod-mini'],
+        ).toBeUndefined();
+      });
+
+      it('sets `zod-mini` settings when `settings` is provided', async () => {
+        const SETTINGS = {
+          importSources: ['~/lib/zod', {source: '~/schemas', export: 'z'}],
+        } as const;
+
+        const configResult = await computeEslintConfig('zod', {
+          un: {plugins: {'zod-mini': {settings: SETTINGS}}},
+        });
+
+        expect(configResult.getConfigByUnPostfix('zod/mini')?.settings?.['zod-mini']).toStrictEqual(
+          SETTINGS,
+        );
+      });
+    });
+
     describe('option: `enforceConsistentImport`', () => {
       it('inherits parent `false` value, disabling `zod-mini/consistent-import`', async () => {
         const configResult = await computeEslintConfig({zod: {enforceConsistentImport: false}});

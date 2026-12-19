@@ -47,6 +47,7 @@ import type {VitestPluginSettings} from '../configs/vitest';
 import type {VueI18nPluginSettings} from '../configs/vue';
 import type {WebComponentsPluginSettings} from '../configs/web-components';
 import type {YamlPluginSettings} from '../configs/yaml';
+import type {ZodPluginSettings} from '../configs/zod';
 
 /**
  * The [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
@@ -103,4 +104,7 @@ export interface PluginSettingsMap {
   'vue-i18n': VueI18nPluginSettings;
   wc: WebComponentsPluginSettings;
   yaml: YamlPluginSettings;
+  zod: ZodPluginSettings;
+  'zod-core': ZodPluginSettings;
+  'zod-mini': ZodPluginSettings;
 }

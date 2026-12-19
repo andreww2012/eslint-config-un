@@ -221,6 +221,24 @@ describe('un options', () => {
 });
 
 describe('options', () => {
+  describe('option: `settings`', () => {
+    it('does not set `zod` settings by default', async () => {
+      const configResult = await computeEslintConfig('zod');
+
+      expect(configResult.getConfigByUnPostfix('zod')?.settings?.['zod']).toBeUndefined();
+    });
+
+    it('sets `zod` settings when `settings` is provided', async () => {
+      const SETTINGS = {importSources: ['~/lib/zod', {source: '~/schemas', export: 'z'}]} as const;
+
+      const configResult = await computeEslintConfig('zod', {
+        un: {plugins: {zod: {settings: SETTINGS}}},
+      });
+
+      expect(configResult.getConfigByUnPostfix('zod')?.settings?.['zod']).toStrictEqual(SETTINGS);
+    });
+  });
+
   describe('option: `arrayStyle`', () => {
     it("uses `'method'` style by default", async () => {
       const configResult = await computeEslintConfig('zod');
