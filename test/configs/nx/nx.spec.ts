@@ -1,6 +1,7 @@
 import path from 'node:path';
 import pathe from 'pathe';
 import type {MockInstance} from 'vitest';
+import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
 /* eslint-disable vars-on-top -- Ambient globals are declarations rather than runtime variables */
 declare global {
@@ -15,6 +16,7 @@ const FIXTURES = {
   withoutDeps: 'without-deps/package.json',
   crossBoundaryImport: 'cross-boundary-import.ts',
   localImport: 'local-import.ts',
+  emptyGeneratorsList: 'libs/b/generators.json',
 } as const;
 
 const PROJECT_B_ROOT = pathe.relative(
@@ -230,6 +232,13 @@ describe('rules', async () => {
     );
 
     expect(error).toBeUndefined();
+  });
+
+  it.each([
+    ['nx/dependency-checks', FIXTURES.withUnusedDep],
+    ['nx/nx-plugin-checks', FIXTURES.emptyGeneratorsList],
+  ])('reports the same with `%s` if `json` config is enabled', async (ruleName, fixture) => {
+    await expectSameReportsWithJsonConfig('nx', ruleName, fixture, import.meta.dirname);
   });
 });
 

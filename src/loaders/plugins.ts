@@ -27,6 +27,18 @@ const setPluginRuleSchemas = <Plugin extends EslintPlugin>(plugin: Plugin): Plug
   ),
 });
 
+// Imported lazily, as most plugins have no rules for JSON files
+const createJsonCompatibilityHelper =
+  (helperName: 'addEslintJsonSupport' | 'addJsoncSupport') =>
+  async <Plugin extends EslintPlugin>(plugin: Plugin) => {
+    const helpers = await import('../eslint/json-parsers');
+    return helpers[helperName](plugin);
+  };
+
+const addEslintJsonSupport = createJsonCompatibilityHelper('addEslintJsonSupport');
+
+const addJsoncSupport = createJsonCompatibilityHelper('addJsoncSupport');
+
 // The `typescript-eslint` typings of a plugin fail `@eslint/core`'s, but describe the same object
 export const castTsEslintTypedPlugin = (plugin: PluginTypedByEslintCoreOrTsEslint) =>
   // eslint-disable-next-line un/no-type-assertion -- Intentional cast
@@ -66,7 +78,7 @@ export const pluginsLoaders = {
     interopDefault(import('eslint-plugin-astro')),
   ),
   ava: generateModuleLoader('ava', 'eslint-plugin-ava', () =>
-    interopDefault(import('eslint-plugin-ava')),
+    interopDefault(import('eslint-plugin-ava')).then(addJsoncSupport),
   ),
   awscdk: generateModuleLoader(
     'awscdk',
@@ -119,7 +131,7 @@ export const pluginsLoaders = {
     interopDefault(import('eslint-plugin-compat')),
   ),
   cspell: generateModuleLoader('cspell', '@cspell/eslint-plugin', () =>
-    interopDefault(import('@cspell/eslint-plugin')),
+    interopDefault(import('@cspell/eslint-plugin')).then(addEslintJsonSupport),
   ),
   css: generateModuleLoader('css', '@eslint/css', () => interopDefault(import('@eslint/css'))),
   'css-in-js': generateModuleLoader(
@@ -279,7 +291,9 @@ export const pluginsLoaders = {
   jsdoc: generateModuleLoader('jsdoc', 'eslint-plugin-jsdoc', () =>
     interopDefault(import('eslint-plugin-jsdoc')),
   ),
-  json: generateModuleLoader('json', '@eslint/json', () => interopDefault(import('@eslint/json'))),
+  json: generateModuleLoader('json', '@eslint/json', () =>
+    interopDefault(import('@eslint/json')).then(addJsoncSupport),
+  ),
   'json-schema-validator': generateModuleLoader(
     'json-schema-validator',
     'eslint-plugin-json-schema-validator',
@@ -298,7 +312,7 @@ export const pluginsLoaders = {
     interopDefault(import('eslint-plugin-lit-a11y')),
   ),
   lockfile: generateModuleLoader('lockfile', 'eslint-plugin-lockfile', () =>
-    interopDefault(import('eslint-plugin-lockfile')),
+    interopDefault(import('eslint-plugin-lockfile')).then(addEslintJsonSupport),
   ),
   markdown: generateModuleLoader('markdown', '@eslint/markdown', () =>
     interopDefault(import('@eslint/markdown')),
@@ -376,18 +390,13 @@ export const pluginsLoaders = {
   nuxt: generateModuleLoader('nuxt', '@nuxt/eslint-plugin', () =>
     interopDefault(import('@nuxt/eslint-plugin')),
   ),
-  nx: generateModuleLoader(
-    'nx',
-    '@nx/eslint-plugin',
-    () =>
-      // @ts-expect-error Types mismatch
-      interopDefault(
-        import('@nx/eslint-plugin'),
-        // @ts-expect-error Types mismatch
-      ) satisfies Promise<EslintPlugin> as Promise<EslintPlugin>,
-  ),
+  nx: generateModuleLoader('nx', '@nx/eslint-plugin', async () => {
+    // @ts-expect-error Types mismatch
+    const plugin: EslintPlugin = await interopDefault(import('@nx/eslint-plugin'));
+    return await addEslintJsonSupport(plugin);
+  }),
   'package-json': generateModuleLoader('package-json', 'eslint-plugin-package-json', () =>
-    interopDefault(import('eslint-plugin-package-json')),
+    interopDefault(import('eslint-plugin-package-json')).then(addEslintJsonSupport),
   ),
   pandacss: generateModuleLoader('pandacss', '@pandacss/eslint-plugin', async (context) => {
     const {createPandaPlugin, pluginMeta} = await import('@pandacss/eslint-plugin');
@@ -592,7 +601,7 @@ export const pluginsLoaders = {
     interopDefault(import('@unhead/eslint-plugin')),
   ),
   unicorn: generateModuleLoader('unicorn', 'eslint-plugin-unicorn', () =>
-    interopDefault(import('eslint-plugin-unicorn')),
+    interopDefault(import('eslint-plugin-unicorn')).then(addJsoncSupport),
   ),
   'unnecessary-abstractions': generateModuleLoader(
     'unnecessary-abstractions',

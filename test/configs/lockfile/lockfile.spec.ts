@@ -1,5 +1,6 @@
 import type {NonEmptyTuple} from '../../../src/types';
 import {substringAfter} from '../../../src/utils';
+import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
 const FIXTURES = {
   packageLockJson: 'npm/package-lock.json',
@@ -113,6 +114,15 @@ describe('rules', async () => {
 
     expect(error?.message).toMatchInlineSnapshot(
       '"Package "some-pkg" in lockfile "package-lock.json" uses GitHub shorthand: github:some-org/some-pkg#abcdef1234567890"',
+    );
+  });
+
+  it('reports the same with `lockfile/non-registry-specifiers` if `json` config is enabled', async () => {
+    await expectSameReportsWithJsonConfig(
+      'lockfile',
+      'lockfile/non-registry-specifiers',
+      FIXTURES.packageLockNonRegistrySpecifier,
+      import.meta.dirname,
     );
   });
 });

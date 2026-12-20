@@ -217,13 +217,17 @@ describe('fioriTools: sub config `manifestAndAnnotations`', () => {
       ).resolves.toHaveProperty(['jsonc/indent'], 0);
     });
 
-    it('keeps `nx/json` eslint config, whose rules crash on it, off the manifest of the app', async () => {
-      const configResult = await computeEslintConfig({fioriTools: true, nx: true});
+    it('does not crash on the manifest of the app if `nx` config, whose rules lint JSON files, is enabled', async () => {
+      const results = await testEslintConfig(
+        // `nx/nx-plugin-checks` needs a real Nx workspace
+        {fioriTools: true, nx: {overrides: {'nx/nx-plugin-checks': 0}}},
+        FIXTURES.appWithFlexibilityDisabledManifest,
+        import.meta.dirname,
+      );
 
-      const ruleSeverities = await configResult.getRuleSeveritiesForFile('webapp/manifest.json');
-
-      expect(ruleSeverities).toContainKey('fiori-tools/sap-flex-enabled');
-      expect(ruleSeverities).not.toContainKey('nx/dependency-checks');
+      expect(results.flatMap((result) => result.messages).filter(({fatal}) => fatal)).toStrictEqual(
+        [],
+      );
     });
 
     it.each([FIXTURES.xmlView, FIXTURES.i18nBundle])(

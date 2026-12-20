@@ -1,0 +1,13 @@
+/* one */
+/* two */
+// eslint-disable-next-line json/no-duplicate-keys
+/**
+ * This comment is wrapped
+ * by hand
+ */
+{
+  "Some_Key": "\u001b \u000a 10 &nbsp;  caf\u00e9  ",
+  "price": 1.0 ,"big": 9007199254740993,
+   "fileName": [1,2, { }],
+  "nested": {"err": -0.50, "whiteList": "white list"}
+}

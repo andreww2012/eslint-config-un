@@ -60,9 +60,6 @@ export default defineUnConfig<NxEslintConfigOptions>('nx', {enabledBy: {package:
       {
         filesDefault: [GLOB_JSON],
         parseWith: 'jsonc',
-        // The rules crash on JSON files that aren't parsed by `jsonc-eslint-parser`. One of them is
-        // the manifest of SAP Fiori apps, which has a language of its own
-        languagesCrashingRules: ['fiori'],
       },
     ])
     .addRule('dependency-checks', ERROR) /** @since 16.4.0 */

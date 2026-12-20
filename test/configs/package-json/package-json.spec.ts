@@ -1,5 +1,6 @@
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
 import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
+import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
 const FIXTURES = {
   distTagDependency: 'dist-tag-dependency/package.json',
@@ -104,6 +105,15 @@ describe('rules', async () => {
 
     expect(error?.message).toMatchInlineSnapshot(
       `"Explicitly declaring "README.md" in "files" is unnecessary; it's included by default."`,
+    );
+  });
+
+  it('reports the same with `package-json/no-redundant-files` if `json` config is enabled', async () => {
+    await expectSameReportsWithJsonConfig(
+      'packageJson',
+      'package-json/no-redundant-files',
+      FIXTURES.redundantFiles,
+      import.meta.dirname,
     );
   });
 });

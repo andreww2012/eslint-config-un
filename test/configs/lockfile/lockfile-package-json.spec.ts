@@ -1,4 +1,5 @@
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
+import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
 const FIXTURES = {
   publishedPackageJson: 'published-package/package.json',
@@ -89,6 +90,15 @@ describe('lockfile: sub config `package.json`', () => {
           'lockfile/tracked',
         ),
       ).toBeUndefined();
+    });
+
+    it('reports the same with `lockfile/tracked` if `json` config is enabled', async () => {
+      await expectSameReportsWithJsonConfig(
+        'lockfile',
+        'lockfile/tracked',
+        FIXTURES.publishedPackageJson,
+        import.meta.dirname,
+      );
     });
   });
 

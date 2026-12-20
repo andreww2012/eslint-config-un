@@ -78,6 +78,21 @@ describe('rules', async () => {
 
     expect(error?.message).toMatchInlineSnapshot('"Duplicate key "key" found."');
   });
+
+  it('`json/no-duplicate-keys` rule fires on a file parsed by `jsonc` config', async () => {
+    const results = await testEslintConfig({json: true, jsonc: true}, FIXTURES.dupKeysJson, {
+      searchFixturesRelativeToPath: import.meta.dirname,
+      un: {parsing: {json: {files: ['**/another.json']}}},
+    });
+
+    const error = findLintMessageFromLintResults(
+      results,
+      FIXTURES.dupKeysJson,
+      'json/no-duplicate-keys',
+    );
+
+    expect(error?.message).toMatchInlineSnapshot('"Duplicate key "key" found."');
+  });
 });
 
 describe('un options', () => {

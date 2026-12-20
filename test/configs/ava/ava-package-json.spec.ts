@@ -61,6 +61,23 @@ describe('ava: sub config `packageJson`', () => {
         '"`ava` should be in `devDependencies` instead of `dependencies`."',
       );
     });
+
+    it('`ava/no-ava-in-dependencies` rule fires on a `package.json` parsed by `jsonc` config', async () => {
+      const results = await testEslintConfig({ava: true, jsonc: true}, FIXTURES.avaInDependencies, {
+        searchFixturesRelativeToPath: import.meta.dirname,
+        un: {parsing: {json: {files: ['**/another.json']}}},
+      });
+
+      const error = findLintMessageFromLintResults(
+        results,
+        FIXTURES.avaInDependencies,
+        'ava/no-ava-in-dependencies',
+      );
+
+      expect(error?.message).toMatchInlineSnapshot(
+        '"`ava` should be in `devDependencies` instead of `dependencies`."',
+      );
+    });
   });
 
   describe('un options', () => {

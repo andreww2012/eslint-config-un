@@ -31,6 +31,7 @@ export default cspellConfig({
       'defu',
       'turborepo',
       'marko',
+      'momoa',
       'intlify',
       'csstree',
       'smarttools',

@@ -1,5 +1,8 @@
+import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
+
 const FIXTURES = {
   withMisspelling: 'with-misspelling.js',
+  withMisspellingJson: 'with-misspelling.json',
 } as const;
 
 describe('basic tests', () => {
@@ -80,6 +83,15 @@ describe('rules', async () => {
     );
 
     expect(error?.message).toMatchInlineSnapshot('"Misspelled word: "reccomend" (recommend)"');
+  });
+
+  it('reports the same with `cspell/spellchecker` if `json` config is enabled', async () => {
+    await expectSameReportsWithJsonConfig(
+      'cspell',
+      'cspell/spellchecker',
+      FIXTURES.withMisspellingJson,
+      import.meta.dirname,
+    );
   });
 });
 

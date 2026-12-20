@@ -2,6 +2,8 @@ import {GLOB_JSON, GLOB_JSON5, GLOB_JSONC} from '../../../src/constants';
 
 const FIXTURES = {
   objectWithTodoComment: 'object-with-todo-comment.jsonc',
+  unformattedObjectWithComments: 'unformatted-object-with-comments.jsonc',
+  objectWithBigint: 'object-with-bigint.json',
 } as const;
 
 describe('unicorn: sub config `json`', () => {
@@ -69,6 +71,40 @@ describe('unicorn: sub config `json`', () => {
       );
 
       expect(error?.message).toMatchInlineSnapshot(`"Unexpected 'todo': 'TODO: rename me'."`);
+    });
+
+    it('reports the same with every rule no matter which config, `json` or `jsonc`, parses the file', async () => {
+      const [messagesWithJson, messagesWithJsonc] = await Promise.all(
+        [{json: {configJsonc: true}}, {jsonc: true}].map(async (configs) => {
+          const results = await testEslintConfig(
+            {unicorn: {configJson: {forceSeverity: 'error'}}, ...configs},
+            FIXTURES.unformattedObjectWithComments,
+            import.meta.dirname,
+          );
+          return results
+            .flatMap(({messages}) => messages)
+            .filter(({ruleId}) => ruleId?.startsWith('unicorn/'));
+        }),
+      );
+
+      expect(
+        [...new Set(messagesWithJsonc?.map(({ruleId}) => ruleId))].sort(),
+      ).toMatchInlineSnapshot(
+        '["unicorn/comma-spacing", "unicorn/empty-brace-spaces", "unicorn/escape-case", "unicorn/indent", "unicorn/key-name-casing", "unicorn/no-adjacent-block-comments", "unicorn/no-asterisk-prefix-in-documentation-comments", "unicorn/no-loss-of-precision", "unicorn/no-manually-wrapped-comments", "unicorn/no-zero-fractions", "unicorn/prefer-escaped-irregular-whitespace", "unicorn/prefer-short-escape-sequences", "unicorn/single-line-block-comment-style"]',
+      );
+      expect(messagesWithJsonc).toStrictEqual(messagesWithJson);
+    });
+
+    it('does not crash on a JSON file with syntax only `jsonc` config supports', async () => {
+      const results = await testEslintConfig(
+        {unicorn: true, jsonc: true},
+        FIXTURES.objectWithBigint,
+        import.meta.dirname,
+      );
+
+      expect(results.flatMap(({messages}) => messages).map(({ruleId}) => ruleId)).toStrictEqual([
+        'jsonc/no-bigint-literals',
+      ]);
     });
 
     it('does not apply the JS-only `unicorn` rules to JSON files', async () => {

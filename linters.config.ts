@@ -192,7 +192,11 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
         },
       },
       vitest: {
-        additionalAssertions: ['expectConfigState', 'expectExtraction'],
+        additionalAssertions: [
+          'expectConfigState',
+          'expectExtraction',
+          'expectSameReportsWithJsonConfig',
+        ],
         useGlobalApis: 'always',
       },
     },
