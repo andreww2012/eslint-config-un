@@ -111,7 +111,7 @@ export default defineUnConfig<CssInJsEslintConfigOptions>(
   const preferNamedColors =
     typeof preferNamedColorsRaw === 'object'
       ? preferNamedColorsRaw
-      : {flag: preferNamedColorsRaw ?? false};
+      : {flag: preferNamedColorsRaw || false};
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'css-in-js');
 

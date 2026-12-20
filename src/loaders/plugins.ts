@@ -21,7 +21,7 @@ const setPluginRuleSchemas = <Plugin extends EslintPlugin>(plugin: Plugin): Plug
       meta: {
         ...rule.meta,
         // `false` means "you can pass anything", `undefined` means "you cannot pass anything"
-        schema: rule.meta?.schema ?? false,
+        schema: rule.meta?.schema || false,
       },
     }),
   ),

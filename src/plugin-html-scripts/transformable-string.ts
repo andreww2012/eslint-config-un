@@ -22,14 +22,14 @@ export const indexToLocation = (index: number, lineStarts: readonly number[]) =>
   let high = lineStarts.length - 1;
   while (low < high) {
     const middle = Math.ceil((low + high) / 2);
-    if ((lineStarts[middle] ?? 0) <= index) {
+    if ((lineStarts[middle] || 0) <= index) {
       low = middle;
     } else {
       high = middle - 1;
     }
   }
 
-  return {line: low + 1, column: index - (lineStarts[low] ?? 0) + 1};
+  return {line: low + 1, column: index - (lineStarts[low] || 0) + 1};
 };
 
 /** A text with some of its ranges removed, mapping its indexes back to the original text */
@@ -76,7 +76,7 @@ export class TransformableString {
     }
 
     const index = this.#removedRanges.findIndex((other) => other.end > start);
-    if ((this.#removedRanges[index]?.start ?? 0) < end) {
+    if ((this.#removedRanges[index]?.start || 0) < end) {
       throw new Error('Overlapping ranges');
     }
 
@@ -110,7 +110,7 @@ export class TransformableString {
   }
 
   originalLocation({line, column}: Location, originalLineStarts: readonly number[]) {
-    const index = (this.#compute().lineStarts[line - 1] ?? 0) + column - 1;
+    const index = (this.#compute().lineStarts[line - 1] || 0) + column - 1;
     return indexToLocation(this.originalIndex(index), originalLineStarts);
   }
 }

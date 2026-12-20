@@ -189,6 +189,17 @@ export const needsLeadingSemicolon = (
   );
 };
 
+// Whether `(` added before the node would continue the previous statement
+export const needsSemicolonBefore = (
+  sourceCode: Eslint.SourceCode,
+  node: Eslint.Rule.Node,
+): boolean =>
+  node.type === 'ExpressionStatement'
+    ? needsLeadingSemicolon(sourceCode, node)
+    : node.parent != null &&
+      sourceCode.getRange(node.parent)[0] === sourceCode.getRange(node)[0] &&
+      needsSemicolonBefore(sourceCode, node.parent);
+
 // Whether the name refers to the global, like `Array`, rather than to a declaration that shadows it
 export const isGlobalReference = (
   sourceCode: Eslint.SourceCode,

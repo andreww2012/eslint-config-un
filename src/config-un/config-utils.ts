@@ -85,7 +85,7 @@ function getIsConfigEnabled(
   }
 
   if (defaultConfigsStatus === 'all-disabled') {
-    enabledBySystem ??= false;
+    enabledBySystem ||= false;
     reason ??= '`defaultConfigsStatus` is set to `all-disabled`';
   }
 
@@ -119,7 +119,7 @@ function getIsConfigEnabled(
     reason = `${reason} and the following condition was${enabledBySystem ? '' : styleText('redBright', ' not')} met: ${preCondition[1]}`;
   }
 
-  enabledBySystem ??= false;
+  enabledBySystem ||= false;
 
   if (
     typeof enabledByUser === 'boolean' &&

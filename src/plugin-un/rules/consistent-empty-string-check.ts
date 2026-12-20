@@ -10,7 +10,7 @@ import {
   TYPE_ONLY_WRAPPER_TYPES,
   getTypeInformation,
   isIndexSignatureRead,
-  needsLeadingSemicolon,
+  needsSemicolonBefore,
 } from '../rule-utils';
 
 type Style = 'empty-string' | 'length';
@@ -141,14 +141,6 @@ const rule: Eslint.JSRuleDefinition<{
         : canBeEmpty(constraint);
     };
 
-    // Whether `(` added before the node would continue the previous statement
-    const needsSemicolonBefore = (node: Eslint.Rule.Node): boolean =>
-      node.type === 'ExpressionStatement'
-        ? needsLeadingSemicolon(sourceCode, node)
-        : node.parent != null &&
-          sourceCode.getRange(node.parent)[0] === sourceCode.getRange(node)[0] &&
-          needsSemicolonBefore(node.parent);
-
     const getParenthesizedLastToken = (node: ESTree.Node) =>
       (isParenthesized(node, sourceCode) ? sourceCode.getTokenAfter(node) : null) ||
       sourceCode.getLastToken(node);
@@ -194,7 +186,7 @@ const rule: Eslint.JSRuleDefinition<{
                 fixer.insertTextBefore(
                   operand,
                   // The left operand starts where the comparison does
-                  !isLiteralOnLeft && needsSemicolonBefore(node) ? ';(' : '(',
+                  !isLiteralOnLeft && needsSemicolonBefore(sourceCode, node) ? ';(' : '(',
                 ),
               ]
             : []),

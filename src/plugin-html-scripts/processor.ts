@@ -113,7 +113,7 @@ const omitDirectiveCommentMessages = (
           return true;
         }
 
-        const index = (htmlLineStarts[message.line - 1] ?? 0) + message.column - 1;
+        const index = (htmlLineStarts[message.line - 1] || 0) + message.column - 1;
         return directiveComments.every(({start, end}) => index < start || index >= end);
       });
 
