@@ -311,18 +311,22 @@ export const convertFilesPatterns = (files: readonly MaybeReadonlyArray<string>[
  * Converts the `ignores` patterns of a flat config entry into oxlint's `excludeFiles` patterns.
  * The patterns that can't match a file oxlint lints are left out, and so are the ones ending with a
  * slash, which only match directories there.
- * `unsupported` lists the patterns that have no oxlint counterpart, like the negated ones
+ * `unsupported` lists the patterns that have no oxlint counterpart, like the negated ones.
+ * A negated pattern that comes before all the others left has nothing to undo, so it's left out too
  */
 export const convertEslintConfigEntryIgnoresPatterns = (ignores: readonly string[]) => {
   const unsupported: string[] = [];
+  let hasPatternToUndo = false;
   const patterns = ignores.flatMap((pattern) => {
     const isNegated = pattern.startsWith(NEGATED_PATTERN_PREFIX);
     if (
       pattern.endsWith('/') ||
-      !mayPatternMatchLintedFile(isNegated ? pattern.slice(1) : pattern)
+      !mayPatternMatchLintedFile(isNegated ? pattern.slice(1) : pattern) ||
+      (isNegated && !hasPatternToUndo)
     ) {
       return [];
     }
+    hasPatternToUndo = true;
     const converted = isNegated ? null : convertExtglobs(pattern);
     if (converted == null) {
       unsupported.push(pattern);

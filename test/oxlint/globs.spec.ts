@@ -170,10 +170,16 @@ describe('convertEslintConfigEntryIgnoresPatterns', () => {
   });
 
   it('reports the negated patterns', () => {
-    expect(convertEslintConfigEntryIgnoresPatterns(['!**/keep.ts'])).toStrictEqual({
-      patterns: [],
+    expect(convertEslintConfigEntryIgnoresPatterns(['**/*.ts', '!**/keep.ts'])).toStrictEqual({
+      patterns: ['**/*.ts'],
       unsupported: ['!**/keep.ts'],
     });
+  });
+
+  it('leaves out the negated patterns that have nothing to undo', () => {
+    expect(
+      convertEslintConfigEntryIgnoresPatterns(['**/*.xml', '!**/keep/**', '**/*.ts']),
+    ).toStrictEqual({patterns: ['**/*.ts'], unsupported: []});
   });
 });
 
