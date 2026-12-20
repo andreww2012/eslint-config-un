@@ -6,6 +6,7 @@ import {
   GLOB_CIVET,
   GLOB_CSS,
   GLOB_EMBER_GLIMMER,
+  GLOB_FIORI,
   GLOB_GRAPHQL,
   GLOB_HTM_HTML,
   GLOB_JSON,
@@ -13,6 +14,7 @@ import {
   GLOB_JSONC,
   GLOB_MARKDOWN,
   GLOB_MDX,
+  GLOB_MD_X_CODE_BLOCKS,
   GLOB_MERMAID,
   GLOB_RIPPLE,
   GLOB_SCSS,
@@ -97,10 +99,15 @@ interface ParsingLanguageDefinition {
   dialectDefault: string;
 
   /**
-   * Other Configs lint the language's files too, as rules written for JS work on them.
-   * Otherwise, only the Configs written for the language lint its files: the rest ignore them
+   * Which other Configs lint the files of the language too:
+   * - `true`: all of them, as rules written for JS work on the files;
+   * - a list of languages (not a language with its dialect): only the Configs written for any of
+   *   them, as their rules work on the files too.
+   *   The rest ignore the files, but only while the language parses them.
+   *   The language doesn't parse the files that the Config written for it ignores;
+   * - not set: none of them, so they always ignore the files
    */
-  lintedByOtherConfigs?: true;
+  lintedByOtherConfigs?: true | readonly ParsingLanguages[];
 }
 
 // Checks that every default dialect is one of the language's own
@@ -109,7 +116,7 @@ const defineParsingLanguages = <
     [Key in keyof Languages]: {
       dialects: Record<string, ParsingDialectDefinition>;
       dialectDefault: keyof Languages[Key]['dialects'];
-      lintedByOtherConfigs?: true;
+      lintedByOtherConfigs?: true | readonly (keyof Languages)[];
     };
   },
 >(
@@ -236,6 +243,21 @@ export const PARSING_LANGUAGES = defineParsingLanguages({
       },
     },
     dialectDefault: 'postgresql',
+  },
+
+  // Goes after the JSON languages, as the last language matching a file is the one that parses it,
+  // and the manifest of the app is a JSON file
+  fiori: {
+    dialects: {
+      fiori: {
+        mechanism: {language: ['fiori-tools', 'fiori']},
+        filesDefault: [GLOB_FIORI],
+      },
+    },
+    dialectDefault: 'fiori',
+    // The Configs linting JSON files can lint the manifest of the app too, because this language
+    // parses it the same way as `@eslint/json`, which the rules of both JSON plugins support
+    lintedByOtherConfigs: ['json', 'jsonc'],
   },
 
   markdown: {
@@ -408,6 +430,30 @@ export const GLOBS_IGNORED_UNLESS_PARSED: readonly string[] = arrayUnique(
     return lintedByOtherConfigs ? [] : getLanguageFiles(language);
   }),
 );
+
+/**
+ * Returns the languages whose files a Config has to ignore, but only while these languages parse
+ * them.
+ * `languagesOfConfig` are the languages the rules of the Config work with
+ */
+export const getLanguagesIgnoredWhileParsed = (languagesOfConfig: ReadonlySet<ParsingLanguages>) =>
+  objectKeysUnsafe(PARSING_LANGUAGES).filter((language) => {
+    const {lintedByOtherConfigs}: ParsingLanguageDefinition = PARSING_LANGUAGES[language];
+    return (
+      typeof lintedByOtherConfigs === 'object' &&
+      [language, ...lintedByOtherConfigs].every(
+        (languageLinted) => !languagesOfConfig.has(languageLinted),
+      )
+    );
+  });
+
+/**
+ * Returns the text that stands in the `ignores` of a Config for the files the language parses,
+ * until their globs are known
+ */
+export const getParsedFilesPlaceholder = (language: ParsingLanguages) =>
+  // The globs depend on the options of other Configs, which may not be created yet
+  `<files parsed as ${language}>`;
 
 /**
  * A Config declares which language its rules are written for, optionally pinning a dialect.
@@ -724,8 +770,39 @@ const configNameCollator = new Intl.Collator('en');
 
 const EXTENSION_GLOB_REGEX = /^\*\*\/\*\.([^./{}]+|\{[^./{}]+\})$/u;
 
+/**
+ * Returns the `ignores` patterns that make a Config skip the files a language parses.
+ * `configsOfLanguage` are the ESLint configs that assign the language to files
+ */
+const getIgnoresOfParsedFiles = (configsOfLanguage: readonly EslintFlatConfigEntry[]) => {
+  // `files` can also have nested lists, whose globs all have to match. `ignores` have nothing like
+  // that, so the nested lists are skipped
+  const globsParsed = configsOfLanguage.flatMap(({files = []}) =>
+    files.filter((glob) => typeof glob === 'string'),
+  );
+  if (globsParsed.length === 0) {
+    return [];
+  }
+
+  // A Config must not skip the files the language itself ignores, so `!` patterns bring them back.
+  // Only the `ignores` that all configs of the language have, and have after their last `!`
+  // pattern, are sure to never match a file the language parses
+  const [ignoresOfFirstEntry = [], ...ignoresOfOtherEntries] = configsOfLanguage.map(
+    ({ignores = []}) => ignores.slice(ignores.findLastIndex((glob) => glob.startsWith('!')) + 1),
+  );
+  return [
+    ...globsParsed,
+    ...ignoresOfFirstEntry
+      .filter((glob) => ignoresOfOtherEntries.every((ignores) => ignores.includes(glob)))
+      .map((glob) => `!${glob}`),
+  ];
+};
+
 // This must be the only place a language, a parser or a processor is ever assigned
-export const resolveParsingConfigs = (context: UnConfigContext) => {
+export const resolveParsingConfigs = (
+  context: UnConfigContext,
+  configEntries: readonly EslintFlatConfigEntry[],
+) => {
   const parsingOptions = context.rootOptions.parsing || {};
   const resultConfigs: EslintFlatConfigEntry[] = [];
   const occurrences = new Map<string, number>();
@@ -734,7 +811,9 @@ export const resolveParsingConfigs = (context: UnConfigContext) => {
     language: ParsingLanguages;
     requests: readonly ParsingRequest[];
     entries: readonly ResolvedParsingEntry[];
+    configsOfLanguage: readonly EslintFlatConfigEntry[];
   }[] = [];
+  const configsKeptOffCodeBlocks = new Set<EslintFlatConfigEntry>();
 
   objectKeysUnsafe(PARSING_LANGUAGES).forEach((language) => {
     // Configs resolve concurrently, so request order differs between runs
@@ -742,7 +821,15 @@ export const resolveParsingConfigs = (context: UnConfigContext) => {
       ({config: configA}, {config: configB}) =>
         configNameCollator.compare(configA?.name || '', configB?.name || ''),
     );
+    const {lintedByOtherConfigs}: ParsingLanguageDefinition = PARSING_LANGUAGES[language];
+    // The files ignored by the Config written for such a language are left to the other Configs, so
+    // the language must not parse them
+    const ignoresOfConfig =
+      typeof lintedByOtherConfigs === 'object'
+        ? requests.flatMap(({config, kind}) => (kind === 'writtenFor' && config?.ignores) || [])
+        : [];
     const entries = resolveEntriesForLanguage(language, parsingOptions[language], requests);
+    const configsOfLanguage: EslintFlatConfigEntry[] = [];
 
     entries.forEach((entry) => {
       if (entry.isDisabled) {
@@ -779,13 +866,14 @@ export const resolveParsingConfigs = (context: UnConfigContext) => {
       occurrences.set(occurrenceKey, occurrence + 1);
 
       const hasSingleDialect = Object.keys(PARSING_LANGUAGES[language].dialects).length === 1;
+      const ignores = [...ignoresOfConfig, ...(entry.ignores || [])];
 
       const config: EslintFlatConfigEntry = {
         name: generateFlatConfigEntryName(
           `parsing/${language}${hasSingleDialect ? '' : `/${entry.dialect}`}${occurrence > 0 ? `#${occurrence}` : ''}`,
         ),
         files: entryFiles,
-        ...(entry.ignores?.length && {ignores: entry.ignores}),
+        ...(ignores.length > 0 && {ignores}),
         ...('language' in mechanism && {
           language: `${resolvePluginPrefix(context, mechanism.language[0])}/${mechanism.language[1]}`,
         }),
@@ -809,6 +897,10 @@ export const resolveParsingConfigs = (context: UnConfigContext) => {
       savePackagesToLoadFromConfig(context, config, requesters);
 
       resultConfigs.push(config);
+      configsOfLanguage.push(config);
+      if (ignoresOfConfig.includes(GLOB_MD_X_CODE_BLOCKS)) {
+        configsKeptOffCodeBlocks.add(config);
+      }
 
       entry.layers?.forEach((layer) => {
         const layerIgnores = arrayUnion(entry.ignores || [], layer.ignores || []);
@@ -845,17 +937,21 @@ export const resolveParsingConfigs = (context: UnConfigContext) => {
       });
     });
 
-    resolved.push({language, requests, entries});
+    resolved.push({language, requests, entries, configsOfLanguage});
   });
 
   const filesParsedByAnyLanguage = new Set(resultConfigs.flatMap(({files = []}) => files));
 
   // A code block is a virtual file named after its language, so only an extension glob matches it
   const extensionsParsed = arrayUnique(
-    [...filesParsedByAnyLanguage].flatMap((glob) => {
-      const extension = typeof glob === 'string' ? EXTENSION_GLOB_REGEX.exec(glob)?.[1] : undefined;
-      return extension?.startsWith('{') ? extension.slice(1, -1).split(',') : extension || [];
-    }),
+    resultConfigs
+      .filter((config) => !configsKeptOffCodeBlocks.has(config))
+      .flatMap(({files = []}) => files)
+      .flatMap((glob) => {
+        const extension =
+          typeof glob === 'string' ? EXTENSION_GLOB_REGEX.exec(glob)?.[1] : undefined;
+        return extension?.startsWith('{') ? extension.slice(1, -1).split(',') : extension || [];
+      }),
   );
   if (extensionsParsed.length > 0) {
     const extensionsGlob =
@@ -884,6 +980,31 @@ export const resolveParsingConfigs = (context: UnConfigContext) => {
       // A `setUpOnly` request has no config to keep off anything
       if (config && ignores.length > 0) {
         config.ignores = [...(config.ignores || []), ...ignores];
+      }
+    });
+  });
+
+  // It's known now which files every language parses, so the placeholders in `ignores` are replaced
+  // with their globs. This changes the ESLint configs of all Configs, not only the ones created
+  // here
+  resolved.forEach(({language, configsOfLanguage}) => {
+    const placeholder = getParsedFilesPlaceholder(language);
+    const ignoresOfParsedFiles = getIgnoresOfParsedFiles(configsOfLanguage);
+    [...configEntries, ...resultConfigs].forEach((entry) => {
+      if (!entry.ignores?.includes(placeholder)) {
+        return;
+      }
+
+      const ignores = [
+        // Go first, as they may have patterns starting with `!`, which bring back the files ignored
+        // by any pattern before them
+        ...ignoresOfParsedFiles,
+        ...entry.ignores.filter((glob) => glob !== placeholder),
+      ];
+      if (ignores.length > 0) {
+        entry.ignores = ignores;
+      } else {
+        delete entry.ignores;
       }
     });
   });

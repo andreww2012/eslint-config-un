@@ -82,6 +82,9 @@ export default cspellConfig({
       'antebudimir', // `@antebudimir/eslint-plugin-vanilla-extract`
       'tsgolint', // `oxlint-tsgolint`
       'tarjan', // Tarjan's algorithm
+      'fiori', // SAP Fiori
+      'sapui', // SAPUI5
+      'hana', // SAP S/4HANA
     ],
     terms: [
       'arrayify',
@@ -136,6 +139,10 @@ export default cspellConfig({
       'viewbox',
       'lychee',
       'smol',
+      'sessionstorage',
+      'jquerysap', // `jQuery.sap` namespace of SAPUI5
+      'basemastercontroller',
+      'autowait', // `autoWait` option of OPA5, the SAPUI5 test framework
     ],
     englishLike: [
       'uncategorized',

@@ -106,6 +106,12 @@ declare module '@react-native/eslint-plugin' {
   export = value;
 }
 
+declare module '@sap-ux/eslint-plugin-fiori-tools' {
+  import type {Plugin as EslintPlugin} from '@eslint/core';
+  const value: EslintPlugin;
+  export default value;
+}
+
 declare module 'eslint-plugin-civet' {
   import type {
     Plugin as EslintPlugin,

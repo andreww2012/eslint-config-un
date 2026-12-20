@@ -1,0 +1,12 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "fiori.app",
+    "type": "application",
+    "applicationVersion": {"version": "0.0.1"}
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {"minUI5Version": "1.120.0", "libs": {"sap.m": {}}}
+  }
+}

@@ -1430,7 +1430,7 @@
   "@sancherie/eslint-plugin-i18n": {"status": "fetched"},
   "@sanity-labs/eslint-plugin": {"status": "accepted", "priority": 3},
   "@sanity/eslint-plugin": {"status": "fetched"},
-  "@sap-ux/eslint-plugin-fiori-tools": {"status": "fetched"},
+  "@sap-ux/eslint-plugin-fiori-tools": {"status": "added"},
   "@sap/eslint-plugin-cds": {"status": "accepted", "priority": 3},
   "@sap/eslint-plugin-ui5-jsdocs": {"status": "fetched"},
   "@sapphire/eslint-plugin-result": {"status": "fetched"},

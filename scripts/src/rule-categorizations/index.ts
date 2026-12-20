@@ -1,5 +1,6 @@
 import {createDocsCategoryCategorization} from './docs-category';
 import {e18eRuleCategorization} from './e18e';
+import {fioriToolsRuleCategorization} from './fiori-tools';
 import {pnpmRuleCategorization} from './pnpm';
 import type {PluginRuleCategorizations} from './shared';
 import {typeAwareRuleCategorization} from './type-aware';
@@ -23,6 +24,7 @@ export const RULE_CATEGORIZATIONS: Readonly<Record<string, PluginRuleCategorizat
     typeAwareRuleCategorization,
   ],
   'expect-type': typeAwareRuleCategorization,
+  'fiori-tools': fioriToolsRuleCategorization,
   jest: typeAwareRuleCategorization,
   ngrx: typeAwareRuleCategorization,
   pnpm: pnpmRuleCategorization,

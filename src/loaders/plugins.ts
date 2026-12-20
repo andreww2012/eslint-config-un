@@ -205,6 +205,9 @@ export const pluginsLoaders = {
   'file-progress': generateModuleLoader('file-progress', 'eslint-plugin-file-progress', () =>
     interopDefault(import('eslint-plugin-file-progress')),
   ),
+  'fiori-tools': generateModuleLoader('fiori-tools', '@sap-ux/eslint-plugin-fiori-tools', () =>
+    interopDefault(import('@sap-ux/eslint-plugin-fiori-tools')),
+  ),
   format: generateModuleLoader('format', '', () => interopDefault(import('../plugin-format'))),
   formatjs: generateModuleLoader('formatjs', 'eslint-plugin-formatjs', () =>
     interopDefault(import('eslint-plugin-formatjs')),

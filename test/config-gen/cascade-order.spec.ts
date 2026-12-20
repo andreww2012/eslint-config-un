@@ -67,6 +67,9 @@ describe('cascade order', () => {
       eslint-config-un/expect-type/@type-information
       eslint-config-un/expo
       eslint-config-un/file-progress
+      eslint-config-un/fiori-tools
+      eslint-config-un/fiori-tools/tests
+      eslint-config-un/fiori-tools/manifest-and-annotations
       eslint-config-un/format/prettier
       eslint-config-un/format/prettier/fenced-code-blocks
       eslint-config-un/functional
@@ -329,6 +332,7 @@ describe('cascade order', () => {
       eslint-config-un/parsing/soml
       eslint-config-un/parsing/mermaid
       eslint-config-un/parsing/sql
+      eslint-config-un/parsing/fiori
       eslint-config-un/parsing/markdown/commonmark
       eslint-config-un/parsing/markdown/gfm
       eslint-config-un/parsing/html

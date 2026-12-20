@@ -56,6 +56,8 @@ import {
   type ParsingLanguages,
   type ParsingLanguagesWithDialects,
   getLanguageFiles,
+  getLanguagesIgnoredWhileParsed,
+  getParsedFilesPlaceholder,
 } from './parsing';
 import {shouldDropOptionsSetByConfigs} from './rule-replacements';
 import {
@@ -317,6 +319,13 @@ export class ConfigEntryBuilder<
             ignoresInternalAlwaysApplied?: boolean;
 
             /**
+             * Languages that make the rules of this config crash.
+             * The files they parse are ignored even if the other options, or a function the user
+             * passes as `ignores`, say otherwise
+             */
+            languagesCrashingRules?: readonly ParsingLanguages[];
+
+            /**
              * The language this config's rules expect the target files to be written for.
              *
              * Setting this option contributes to the final list of files that will be parsed
@@ -396,6 +405,14 @@ export class ConfigEntryBuilder<
         : undefined;
       const ignoresFromUser = typeof ignoresOption === 'function' ? undefined : ignoresOption;
       const {ignoresInternal: ignoresInternalOption} = internalOptions;
+      const languagesLintedToo = [
+        ...(parsingIgnoresInheritedFrom || []),
+        ...(typeof ignoresInternalOption === 'object'
+          ? objectEntriesUnsafe(ignoresInternalOption).flatMap(([language, isIgnored]) =>
+              isIgnored === false ? language : [],
+            )
+          : []),
+      ];
       const filesNotIgnoredInternally = new Set([
         ...(parseWithInfo == null
           ? []
@@ -403,18 +420,19 @@ export class ConfigEntryBuilder<
               parseWithInfo.language,
               parseWithInfo.dialect || PARSING_LANGUAGES[parseWithInfo.language].dialectDefault,
             )),
-        ...(parsingIgnoresInheritedFrom?.flatMap((language) => getLanguageFiles(language)) || []),
-        ...(typeof ignoresInternalOption === 'object'
-          ? objectEntriesUnsafe(ignoresInternalOption).flatMap(([language, isIgnored]) =>
-              isIgnored === false ? getLanguageFiles(language) : [],
-            )
-          : []),
+        ...languagesLintedToo.flatMap((language) => getLanguageFiles(language)),
       ]);
       const ignoresInternal =
         ignoresInternalOption === false
           ? []
           : GLOBS_IGNORED_UNLESS_PARSED.filter(
               (glob) => ignoresInternalOption === true || !filesNotIgnoredInternally.has(glob),
+            );
+      const languagesIgnoredWhileParsed =
+        ignoresInternalOption === false
+          ? []
+          : getLanguagesIgnoredWhileParsed(
+              new Set([...(parseWithInfo ? [parseWithInfo.language] : []), ...languagesLintedToo]),
             );
       const ignoresDefault = internalOptions.ignoresDefault || [];
       const ignoresBeforeUserFn = [
@@ -430,13 +448,28 @@ export class ConfigEntryBuilder<
           ? ignoresOption({ignoresDefault: [...ignoresDefault], ignoresImplicit: ignoresInternal})
           : undefined;
 
-      return [
-        filesWhenFn || filesWhenArrayResolved,
-        ignoresWhenFn
+      // A function the user passes as `ignores` may drop the internal ignores. It's never given the
+      // placeholders, as users must not see them, so they're dropped if it returned none of the
+      // internal ignores it was given
+      const areInternalIgnoresKept =
+        !ignoresWhenFn ||
+        internalOptions.ignoresInternalAlwaysApplied ||
+        ignoresWhenFn.some((glob) => ignoresInternal.includes(glob));
+      const ignoresFinal = [
+        ...[
+          ...(internalOptions.languagesCrashingRules || []),
+          ...(areInternalIgnoresKept ? languagesIgnoredWhileParsed : []),
+        ].map((language) => getParsedFilesPlaceholder(language)),
+        ...(ignoresWhenFn
           ? internalOptions.ignoresInternalAlwaysApplied
             ? arrayUnique([...ignoresInternal, ...ignoresWhenFn])
             : ignoresWhenFn
-          : ignoresBeforeUserFn,
+          : ignoresBeforeUserFn),
+      ];
+
+      return [
+        filesWhenFn || filesWhenArrayResolved,
+        ignoresFinal,
         filesWhenFn?.length === 0,
       ] as const;
     })();

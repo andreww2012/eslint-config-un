@@ -48,6 +48,9 @@ export default defineUnConfig<EslintCommentsEslintConfigOptions>(
         // (https://eslint.org/docs/latest/extend/languages#:~:text=getDisableDirectives%28%29):
         // https://github.com/eslint-community/eslint-plugin-eslint-comments/blob/fab0d83f7308ea3921479f95401ec2a406a3b909/lib/internal/get-all-directive-comments.js#L146
         ignoresInternal: false,
+        // The rules look for comments in the linted file. The language of SAP Fiori can't list the
+        // comments of most of its files, which makes the rules crash
+        languagesCrashingRules: ['fiori'],
       },
     ])
     .markCategory('Best Practices')

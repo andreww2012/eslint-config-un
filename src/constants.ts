@@ -120,6 +120,16 @@ export const GLOB_SOML = '**/*.soml' as const;
 
 export const GLOB_MERMAID = '**/*.{mmd,mermaid}' as const;
 
+/**
+ * The files of SAP Fiori apps that aren't code, except for the manifest:
+ * - OData annotations, which tell the UI how to show the data of a service (`.cds` and `.xml`);
+ * - flexibility changes, which adapt the UI without changing the code (`.change`);
+ * - translations (`.properties`)
+ */
+export const GLOB_FIORI = '**/*.{cds,change,properties,xml}' as const;
+/** The manifest of SAP Fiori apps, also called the app descriptor */
+export const GLOB_FIORI_MANIFEST = '**/webapp/manifest.json' as const;
+
 export const GLOB_SQL = '**/*.sql' as const;
 
 export const GLOB_VUE = '**/*.vue' as const;
@@ -343,6 +353,7 @@ export const PACKAGES_TO_GET_INFO_FOR = [
   'soml-lang',
   'mermaid',
   '@pandacss/dev',
+  '@sap/ux-ui5-tooling',
 
   // Used in various configs to determine the default values of their options
   '@changesets/cli',

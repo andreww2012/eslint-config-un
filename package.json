@@ -225,6 +225,7 @@
     "@react-native/eslint-plugin": "0.89.1",
     "@remotion/eslint-plugin": "4.0.550",
     "@rx-angular/eslint-plugin": "3.1.1",
+    "@sap-ux/eslint-plugin-fiori-tools": "10.18.8",
     "@smarttools/eslint-plugin-rxjs": "1.0.22",
     "@tanstack/eslint-plugin-query": "5.108.9",
     "@tanstack/eslint-plugin-router": "1.163.0",
@@ -408,6 +409,7 @@
     "@react-native/eslint-plugin": "^0.89.1",
     "@remotion/eslint-plugin": "^4.0.550",
     "@rx-angular/eslint-plugin": "^3.1.1",
+    "@sap-ux/eslint-plugin-fiori-tools": "^10.18.8",
     "@smarttools/eslint-plugin-rxjs": "^1.0.22",
     "@tanstack/eslint-plugin-query": "^5.108.9",
     "@tanstack/eslint-plugin-router": "^1.163.0",
@@ -584,6 +586,9 @@
       "optional": true
     },
     "@rx-angular/eslint-plugin": {
+      "optional": true
+    },
+    "@sap-ux/eslint-plugin-fiori-tools": {
       "optional": true
     },
     "@smarttools/eslint-plugin-rxjs": {

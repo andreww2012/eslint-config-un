@@ -312,7 +312,8 @@ export const convertFilesPatterns = (files: readonly MaybeReadonlyArray<string>[
  * The patterns that can't match a file oxlint lints are left out, and so are the ones ending with a
  * slash, which only match directories there.
  * `unsupported` lists the patterns that have no oxlint counterpart, like the negated ones.
- * A negated pattern that comes before all the others left has nothing to undo, so it's left out too
+ * A negated pattern only brings back the files ignored by the patterns before it, so it's left out
+ * too if all of those are
  */
 export const convertEslintConfigEntryIgnoresPatterns = (ignores: readonly string[]) => {
   const unsupported: string[] = [];

@@ -739,8 +739,10 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
             .flat(2),
         ),
       )
-      .flatMap((configs, cascadeIndex) =>
-        configsOrderResolved[cascadeIndex] === 'parsing' ? resolveParsingConfigs(context) : configs,
+      .flatMap((configs, cascadeIndex, configsPerCascadeEntry) =>
+        configsOrderResolved[cascadeIndex] === 'parsing'
+          ? resolveParsingConfigs(context, configsPerCascadeEntry.flat())
+          : configs,
       );
 
   if (offlineMode) {

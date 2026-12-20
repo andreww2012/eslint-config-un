@@ -18,6 +18,7 @@ const PLUGINS_PUBLISHED_FROM_MONOREPO_WITH_PACKAGES_UNRELATED_TO_ESLINT = new Se
   '@react-native/eslint-plugin',
   '@remotion/eslint-plugin',
   '@rx-angular/eslint-plugin',
+  '@sap-ux/eslint-plugin-fiori-tools',
   '@tanstack/eslint-plugin-query',
   '@tanstack/eslint-plugin-router',
   '@tanstack/eslint-plugin-start',
@@ -116,7 +117,12 @@ export default ncuConfig({
     '@effect/platform-node': 'greatest',
     effect: 'greatest',
   },
-  blockedVersions: {},
+  blockedVersions: {
+    // TODO remove once https://github.com/SAP/open-ux-tools/issues/5523 is fixed.
+    // These versions can't be imported, as they were published without bundling the packages they
+    // import
+    '@sap-ux/eslint-plugin-fiori-tools': '10.18.9 || 10.18.10',
+  },
 
   filterResults: (packageName, {currentVersion, upgradedVersion}) => {
     const [currentVersionSemver, upgradedVersionSemver] = [currentVersion, upgradedVersion].map(
