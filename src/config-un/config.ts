@@ -48,6 +48,7 @@ import {
   styleText,
 } from '../utils';
 import {fetchProjectPackagesInfo} from '../utils/package-detection';
+import {getEslintConfigFileHash} from './cache';
 import {
   ConfigEntryBuilder,
   type ConfigEntryBuilderOptions,
@@ -256,6 +257,9 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
       (environment === 'editor' || Boolean(process.env['ESLINT_CONFIG_UN_CACHE_CONFIGS'])),
   };
 
+  // Must go before anything asynchronous, as the file may change in the meantime
+  const eslintConfigFileHash = optionsResolved.cacheConfigs ? getEslintConfigFileHash() : null;
+
   const {isNuxtConfigDisabled, nuxtBuildDirectoryOption} = (() => {
     const vueConfigOptions = optionsResolved.configs?.vue;
     const nuxtConfigOptions =
@@ -346,6 +350,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
     },
     nuxtAutoImports,
     gitignore,
+    eslintConfigFileHash,
     logger,
     debug,
     isTestMode,

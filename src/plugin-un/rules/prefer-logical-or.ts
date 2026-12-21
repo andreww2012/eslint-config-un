@@ -85,6 +85,7 @@ const rule: Eslint.Rule.RuleModule = {
         if (typeof value === 'number' && checker.isTypeAssignableTo(numberType, type)) {
           return getNonNullishFalsyValues(numberType);
         }
+
         return value ? [] : [value];
       }
 

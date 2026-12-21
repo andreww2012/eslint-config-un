@@ -1,3 +1,4 @@
+import {rmSync, statSync, utimesSync, writeFileSync} from 'node:fs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -16,6 +17,8 @@ const PROJECT_FILES: Readonly<Record<string, string>> = {
 };
 
 const CRASH_MARK = '// crash';
+
+const CLOCK_MARGIN_MS = 50;
 
 const projectDirectories: string[] = [];
 
@@ -42,10 +45,15 @@ const createProject = async ({
   );
 
   const lintedFileNames: string[] = [];
+  let onFirstFileLinted: (() => void) | undefined;
   const recordRule: Rule.RuleModule = {
     create: (context) => {
       if (context.sourceCode.text.includes(CRASH_MARK)) {
         throw new Error('Crashed');
+      }
+
+      if (lintedFileNames.length === 0) {
+        onFirstFileLinted?.();
       }
 
       lintedFileNames.push(path.basename(context.filename));
@@ -71,8 +79,9 @@ const createProject = async ({
     },
   ];
 
-  const lint = async () => {
+  const lint = async (options: {onFirstFileLinted?: () => void} = {}) => {
     lintedFileNames.length = 0;
+    ({onFirstFileLinted} = options);
     const eslint = new ESLint({
       cache: true,
       cacheLocation: path.join(directory, '.eslintcache'),
@@ -86,7 +95,7 @@ const createProject = async ({
     return lintedFileNames.toSorted();
   };
 
-  return {lint, writeFile};
+  return {directory, lint, writeFile};
 };
 
 describe('type-aware cache', () => {
@@ -349,6 +358,61 @@ describe('type-aware cache', () => {
     await project.writeFile('leaf.ts', "export const leaf = 'changed';");
 
     await expect(project.lint()).resolves.toStrictEqual(TYPED_FILE_NAMES);
+  });
+
+  it.each<{
+    description: string;
+    change: (directory: string) => void;
+    expectedFileNames: readonly string[];
+  }>([
+    {
+      description: 'that import a file changed during the run',
+      change: (directory) => {
+        writeFileSync(path.join(directory, 'leaf.ts'), "export const leaf = 'changed';");
+      },
+      expectedFileNames: ['entry.ts', 'leaf.ts', 'middle.ts'],
+    },
+    {
+      description: 'that import a file replaced during the run with one modified earlier',
+      change: (directory) => {
+        const filePath = path.join(directory, 'leaf.ts');
+        const {atime, mtime} = statSync(filePath);
+        writeFileSync(filePath, "export const leaf = 'changed';");
+        utimesSync(filePath, atime, mtime);
+      },
+      expectedFileNames: ['entry.ts', 'leaf.ts', 'middle.ts'],
+    },
+    {
+      description: 'that import a file deleted during the run',
+      change: (directory) => {
+        rmSync(path.join(directory, 'leaf.ts'));
+      },
+      expectedFileNames: ['entry.ts', 'middle.ts'],
+    },
+    {
+      description: 'of the project whose TypeScript config has changed during the run',
+      change: (directory) => {
+        writeFileSync(
+          path.join(directory, 'tsconfig.json'),
+          JSON.stringify({compilerOptions: {...COMPILER_OPTIONS, strict: true}}),
+        );
+      },
+      expectedFileNames: TYPED_FILE_NAMES,
+    },
+  ])('lints again the files $description', async ({change, expectedFileNames}) => {
+    // Nothing is cached yet, so the dependencies are only hashed after the first file is linted
+    const newProject = await createProject();
+    await newProject.lint({
+      onFirstFileLinted: () => {
+        // Here the files are linted right after the run begins, unlike in real runs, so this
+        // leaves room for file times that come from a slightly different clock
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, CLOCK_MARGIN_MS);
+        change(newProject.directory);
+      },
+    });
+
+    await expect(newProject.lint()).resolves.toStrictEqual(expectedFileNames);
+    await expect(newProject.lint()).resolves.toStrictEqual([]);
   });
 
   it('lints again the files in another language with type information after a change in any file of the project, and only then', async () => {

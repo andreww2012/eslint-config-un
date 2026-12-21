@@ -961,6 +961,7 @@ export interface EslintConfigUnOptions<
    * - Ignore patterns derived from every file the {@link gitignore} option respects
    * - `package.json`, lockfile contents or package manager
    * - ESLint config file contents
+   * - Options passed to this function, with functions compared by their code
    * - Node.js version
    * - Resolved {@link environment}
    * @default true // if the resolved {@link environment} is `editor`
@@ -1181,6 +1182,12 @@ export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPl
   nuxtAutoImports: NuxtAutoImportsResult | null;
 
   gitignore: ResolvedGitignore | null;
+
+  /**
+   * The hash of the ESLint config file nearest to the working directory, only there if the file
+   * exists and `cacheConfigs` is on
+   */
+  eslintConfigFileHash: string | null;
 
   logger: ConsolaInstance;
   debug: Debugger;

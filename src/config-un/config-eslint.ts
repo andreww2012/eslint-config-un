@@ -82,7 +82,7 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
       const finalConfig = configFromFsCache.configs;
 
       debug('Saving config restored from the file system cache to memory');
-      await saveCacheToMemory(context, {config: finalConfig});
+      await saveCacheToMemory(context, {config: finalConfig, date: configFromFsCache.date});
 
       return finalConfig;
     }
@@ -162,11 +162,7 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
   );
 
   if (cacheConfigs) {
-    debug('Attempting to save resolved configs to memory and file system cache');
-
-    await saveCacheToMemory(context, {
-      config: configsResolved,
-    });
+    debug('Attempting to save resolved configs to file system cache');
 
     const configsToCache = Array.from(configsResolved, (configItem) => {
       /* v8 ignore next Every generated config carries our name prefix */
@@ -209,8 +205,14 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
     });
   }
 
-  // Must be called after cache is written
+  // Must be called after the file system cache is written
   modifyConfigs();
+
+  if (cacheConfigs) {
+    debug('Saving resolved configs to memory cache');
+    // Other calls get the very same configs, so nothing may be changed in them after that
+    await saveCacheToMemory(context, {config: configsResolved});
+  }
 
   if (internalOptions.testMode) {
     /* v8 ignore next The config tester always finds something to report */

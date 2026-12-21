@@ -1,3 +1,4 @@
+import {randomUUID} from 'node:crypto';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import path from 'node:path';
@@ -228,6 +229,32 @@ export const enableTypeAwareCache = ({
   debug: (message: string) => void;
   typescript: typeof ts;
 }) => {
+  // The first run begins before this function is called, but lints nothing until then
+  let runStartedAtMs = Date.now();
+
+  /**
+   * Tells whether the file, or the directory of a missing one, has changed since the run began
+   */
+  // File times may come from a slightly different clock, like on a shared folder, which only
+  // matters for a change in the first milliseconds of a run, before any file is read
+  const hasChangedSinceRunStart = (filePath: string) => {
+    const stats =
+      fs.statSync(filePath, {throwIfNoEntry: false}) ||
+      fs.statSync(path.dirname(filePath), {throwIfNoEntry: false});
+    // Unlike `mtimeMs`, it also changes when the file is replaced with an older one.
+    // Rounded down as the start of the run is, or a file changed right before it would count too
+    return Math.floor(stats?.ctimeMs || 0) > runStartedAtMs;
+  };
+
+  /**
+   * Returns the hash of the file contents, or a value that never repeats if the file has changed
+   * since the run began
+   */
+  // The files depending on a changed file may have been linted before the change, and, with
+  // `--concurrency`, nothing is hashed until every file is linted
+  const hashFile = (filePath: string, content: string | undefined) =>
+    hasChangedSinceRunStart(filePath) ? randomUUID() : hashContent(content);
+
   const createProject = ({
     compilerOptions,
     configFileHashes,
@@ -296,7 +323,14 @@ export const enableTypeAwareCache = ({
           if (resolvedModule) {
             fileDependencies.push(resolvedModule.resolvedFileName);
           } else {
-            missingDependencies.push(`?${importedName}`);
+            missingDependencies.push(
+              `?${importedName}`,
+              // The file may have been deleted or renamed during the run
+              ...(importedName.startsWith('.') &&
+              hasChangedSinceRunStart(path.resolve(path.dirname(filePath), importedName))
+                ? [randomUUID()]
+                : []),
+            );
           }
         });
         referencedFiles.forEach(({fileName}) => {
@@ -350,7 +384,7 @@ export const enableTypeAwareCache = ({
       dependencies.set(filePath, fileDependencies);
       digests.set(
         filePath,
-        sha256([filePath, hashContent(content), ...missingDependencies].join('\n')),
+        sha256([filePath, hashFile(filePath, content), ...missingDependencies].join('\n')),
       );
       return fileDependencies;
     };
@@ -433,7 +467,7 @@ export const enableTypeAwareCache = ({
             onUnRecoverableConfigFileDiagnostic: noop,
             readFile: (filePath) => {
               const content = typescript.sys.readFile(filePath);
-              configFileHashes.push(`${filePath}:${hashContent(content)}`);
+              configFileHashes.push(`${filePath}:${hashFile(filePath, content)}`);
               return content;
             },
           },
@@ -580,6 +614,7 @@ export const enableTypeAwareCache = ({
       } satisfies Partial<LintResultCache> & {[PATCH_MARK]: true});
     });
 
+  let activeRunsCount = 0;
   eslintModulesExports
     .map((moduleExports) =>
       getPrototype(
@@ -593,9 +628,15 @@ export const enableTypeAwareCache = ({
       Object.assign(prototype, {
         [PATCH_MARK]: true,
         async lintFiles(this: unknown, ...parameters: unknown[]) {
+          if (activeRunsCount === 0) {
+            runStartedAtMs = Date.now();
+          }
+
+          activeRunsCount += 1;
           try {
             return await lintFiles.apply(this, parameters);
           } finally {
+            activeRunsCount -= 1;
             // A failed run doesn't get to `reconcile`
             forgetFiles();
           }

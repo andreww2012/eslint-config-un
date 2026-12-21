@@ -1,3 +1,5 @@
+import {randomUUID} from 'node:crypto';
+import {readFileSync} from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import * as findUp from 'empathic/find';
@@ -10,10 +12,14 @@ import type {LoadablePackagePrefix, PackageToLoadInfo, ParserPrefix} from '../lo
 import type {Ms, Prettify, SetFieldType} from '../types';
 import {
   arrayWithoutFalsy,
+  attempt,
   exec,
+  inspect,
+  isArray,
   isObject,
   isPlainObject,
   mapMapValues,
+  mapValues,
   omit,
   readAndParseJson,
   readFileSafe,
@@ -39,6 +45,51 @@ const ESLINT_FLAT_CONFIG_FILE_NAMES = [
   'eslint.config.cts',
 ] as const;
 
+/**
+ * Returns the hash of the contents the ESLint config file has at the moment of the call
+ */
+// Reading it asynchronously could give the contents that are newer than the options
+export const getEslintConfigFileHash = () => {
+  const eslintConfigPath = findUp.any([...ESLINT_FLAT_CONFIG_FILE_NAMES]);
+  const [, contents] = attempt(() => (eslintConfigPath ? readFileSync(eslintConfigPath) : null));
+  return contents ? sha256(contents) : null;
+};
+
+/**
+ * Serializes the options together with the values JSON can't hold, like functions
+ */
+const serializeOptions = (options: object) => {
+  const seenObjectIndexes = new Map<object, number>();
+  return JSON.stringify(options, (_key, value: unknown) => {
+    if (typeof value === 'function' || typeof value === 'bigint') {
+      return String(value);
+    }
+
+    if (typeof value !== 'object' || value == null) {
+      return value;
+    }
+
+    const index = seenObjectIndexes.get(value);
+    if (index != null) {
+      return `#${index}`;
+    }
+
+    seenObjectIndexes.set(value, seenObjectIndexes.size);
+    if (isArray(value)) {
+      return value;
+    }
+
+    return isPlainObject(value)
+      ? // Leaves the getters out without calling them, as they may load the rules of a plugin
+        mapValues(Object.getOwnPropertyDescriptors(value), (property) => property.value as unknown)
+      : inspect(value, {
+          depth: Number.POSITIVE_INFINITY,
+          maxArrayLength: Number.POSITIVE_INFINITY,
+          maxStringLength: Number.POSITIVE_INFINITY,
+        });
+  });
+};
+
 // TODO more logging
 const computeCacheKey = async (context: UnConfigContext) => {
   const cacheKey: string[] = [
@@ -47,11 +98,24 @@ const computeCacheKey = async (context: UnConfigContext) => {
     context.meta.environment,
   ];
 
+  const [serializationError, serializedOptions] = attempt(() =>
+    serializeOptions(context.rootOptions),
+  );
+  if (serializationError != null) {
+    context.logger.warn(
+      'The config will not be reused from the cache, as the options cannot be serialized:',
+      serializationError,
+    );
+  }
+
   const packageManagerInfo = context.meta.usedPackageManager;
   cacheKey.push(
     JSON.stringify(packageManagerInfo),
     context.nuxtAutoImports?.cacheKey || '',
     context.gitignore?.cacheKey || '',
+    context.eslintConfigFileHash || '',
+    // Never repeats, so that nothing is reused
+    serializationError == null ? sha256(serializedOptions || '') : randomUUID(),
   );
 
   const packageJsonPath = packageUtils.up();
@@ -65,10 +129,6 @@ const computeCacheKey = async (context: UnConfigContext) => {
       : []
   ).map((lockfileName) => findUp.file(lockfileName));
 
-  const eslintConfigPaths = ESLINT_FLAT_CONFIG_FILE_NAMES.map((eslintConfigFileName) =>
-    findUp.file(eslintConfigFileName),
-  );
-
   const [gitHeadHashResult, ...filesToHash] = await Promise.all([
     exec('git', ['rev-parse', 'HEAD'], {throwOnNonZeroExitCode: false}).catch((error: unknown) => {
       context.logger.warn('Error getting git HEAD hash:', error);
@@ -78,12 +138,6 @@ const computeCacheKey = async (context: UnConfigContext) => {
     Promise.all(
       // eslint-disable-next-line ts/await-thenable -- Fine: some values are promises
       lockfilePaths.map((lockfilePath) => (lockfilePath ? readFileSafe(lockfilePath, true) : null)),
-    ).then((files) => files.find((file) => file != null)),
-    Promise.all(
-      // eslint-disable-next-line ts/await-thenable -- Fine: some values are promises
-      eslintConfigPaths.map((eslintConfigPath) =>
-        eslintConfigPath ? readFileSafe(eslintConfigPath, true) : null,
-      ),
     ).then((files) => files.find((file) => file != null)),
   ]);
 
@@ -254,7 +308,7 @@ export const saveCacheToFs = async (
 
 export const restoreCacheFromFs = async (
   context: UnConfigContext,
-): Promise<CacheDataInFs | null> => {
+): Promise<CacheDataStoredInFs | null> => {
   const cachePath = resolveCacheFilePath(context);
   if (!cachePath) {
     context.logger.warn('Could not determine cache path');
@@ -278,23 +332,30 @@ export const restoreCacheFromFs = async (
 
 interface CacheDataInMemory {
   config: EslintFlatConfigEntry[];
+
+  /**
+   * When the config was computed
+   * @default new Date().toISOString()
+   */
+  date?: string;
 }
 
-interface CacheDataStoredInMemory extends CacheDataInMemory, CacheMetadata {}
+interface CacheDataStoredInMemory extends CacheDataInMemory, CacheMetadata {
+  date: string;
+}
 
 // eslint-disable-next-line no-shadow-restricted-names, sonar/no-globals-shadowing -- Safe extension
 declare const globalThis: typeof global & {
   eslintConfigUnResolvedConfig?: CacheDataStoredInMemory;
 };
 
-export const saveCacheToMemory = async (context: UnConfigContext, data: CacheDataInMemory) => {
+export const saveCacheToMemory = async (
+  context: UnConfigContext,
+  {config, date = new Date().toISOString()}: CacheDataInMemory,
+) => {
   const cacheKey = await getCacheKey(context);
 
-  globalThis.eslintConfigUnResolvedConfig = {
-    ...data,
-    key: cacheKey.hash,
-    date: new Date().toISOString(),
-  };
+  globalThis.eslintConfigUnResolvedConfig = {config, date, key: cacheKey.hash};
 };
 
 export const restoreCacheFromMemory = async (context: UnConfigContext) => {

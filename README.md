@@ -1548,6 +1548,7 @@ Either way, the cache is considered fresh for one hour, unless one of these chan
 - the current git revision (`git rev-parse HEAD`), or the ignore patterns coming from your `.gitignore` files;
 - the contents of `package.json` or of the lockfile, or the package manager itself;
 - the contents of the ESLint config file;
+- the options passed to `eslintConfig()`, with functions compared by their code;
 - the Node.js version;
 - the resolved [`environment`][environment option] or [`offlineMode`];
 - the Nuxt auto-imports data, if your project has any.

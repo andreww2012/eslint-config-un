@@ -35,6 +35,8 @@ const CACHE_FILE_PATH = path.join(CACHE_ROOT_DIRECTORY, 'eslint-config-un', 'con
 
 const GITIGNORE_ROOT_DIRECTORY = path.join(os.tmpdir(), 'eslint-config-un-cache-spec-gitignore');
 
+const PROJECT_DIRECTORY = path.join(os.tmpdir(), 'eslint-config-un-cache-spec-project');
+
 const MEMORY_CACHE_GLOBAL_NAME = 'eslintConfigUnResolvedConfig';
 
 const MAX_CACHE_VALID_MS = 3_600_000;
@@ -106,6 +108,7 @@ afterAll(async () => {
 
   await fs.rm(CACHE_ROOT_DIRECTORY, {recursive: true, force: true});
   await fs.rm(GITIGNORE_ROOT_DIRECTORY, {recursive: true, force: true});
+  await fs.rm(PROJECT_DIRECTORY, {recursive: true, force: true});
 });
 
 const computeConfigWithDefaultCaching = (environment: Environment) => {
@@ -173,6 +176,19 @@ describe('option: `cacheConfigs`', () => {
       const second = await computeCachedConfig({});
 
       expect(second.config).not.toBe(first.config);
+    });
+
+    it('only holds the configs that already have their parsers', async () => {
+      let parserOfConcurrentConfig: unknown;
+      vi.mocked(fs.writeFile).mockImplementationOnce(async () => {
+        const concurrent = await computeCachedConfig(CONFIGS_USING_PACKAGES);
+        parserOfConcurrentConfig =
+          concurrent.getConfigByUnPostfix('parsing/svelte')?.languageOptions?.['parser'];
+      });
+
+      await computeCachedConfig(CONFIGS_USING_PACKAGES);
+
+      expect(parserOfConcurrentConfig).toBeDefined();
     });
   });
 
@@ -273,6 +289,24 @@ describe('option: `cacheConfigs`', () => {
       expect(configResult.getConfigByUnPostfix(MARKER_CONFIG_POSTFIX)).toBeUndefined();
     });
 
+    it('does not make the stored configs fresh for longer by restoring them', async () => {
+      await computeCachedConfig('unicorn');
+      await markStoredConfigs();
+
+      vi.useFakeTimers({toFake: ['Date']});
+      vi.setSystemTime(Date.now() + MAX_CACHE_VALID_MS / 2);
+
+      const restored = await computeCachedConfig('unicorn');
+
+      expect(restored.getConfigByUnPostfix(MARKER_CONFIG_POSTFIX)).toBeDefined();
+
+      vi.setSystemTime(Date.now() + MAX_CACHE_VALID_MS / 2 + 1);
+
+      const recomputed = await computeCachedConfig('unicorn');
+
+      expect(recomputed.getConfigByUnPostfix(MARKER_CONFIG_POSTFIX)).toBeUndefined();
+    });
+
     it('reports a failure to write the cache file', async () => {
       const processOutput = spyOnProcessOutput();
       vi.mocked(fs.writeFile).mockRejectedValueOnce(new Error('EACCES: permission denied'));
@@ -285,6 +319,90 @@ describe('option: `cacheConfigs`', () => {
   });
 
   describe('cache key', () => {
+    type ConfigParameters = Parameters<typeof computeCachedConfig>;
+
+    it.each<{difference: string; first: ConfigParameters; second: ConfigParameters}>([
+      {difference: 'a value', first: [{js: true}], second: [{js: false}]},
+      {
+        difference: 'the code of a function',
+        first: [{js: {files: () => ['a.js']}}],
+        second: [{js: {files: () => ['b.js']}}],
+      },
+      {
+        difference: 'a regular expression',
+        first: [{}, {extraConfigs: [{name: 'extra', settings: {pattern: /a/}}]}],
+        second: [{}, {extraConfigs: [{name: 'extra', settings: {pattern: /b/}}]}],
+      },
+      {
+        difference: 'a value deep inside a class instance',
+        first: [
+          {},
+          {extraConfigs: [{name: 'extra', settings: {map: new Map([['key', {a: {b: {c: 1}}}]])}}]},
+        ],
+        second: [
+          {},
+          {extraConfigs: [{name: 'extra', settings: {map: new Map([['key', {a: {b: {c: 2}}}]])}}]},
+        ],
+      },
+    ])('differs when the options differ in $difference', async ({first, second}) => {
+      // Some of these configs can't be stored in the file system, which is reported
+      spyOnProcessOutput();
+      const firstResult = await computeCachedConfig(...first);
+      const secondResult = await computeCachedConfig(...second);
+
+      expect(secondResult.config).not.toBe(firstResult.config);
+      await expect(computeCachedConfig(...second)).resolves.toHaveProperty(
+        'config',
+        secondResult.config,
+      );
+    });
+
+    it('never repeats when the options cannot be serialized', async () => {
+      const processOutput = spyOnProcessOutput();
+      const value = {
+        toJSON: () => {
+          throw new Error('Not serializable');
+        },
+      };
+      const options: ConfigParameters = [{}, {extraConfigs: [{name: 'extra', settings: {value}}]}];
+
+      const first = await computeCachedConfig(...options);
+      const second = await computeCachedConfig(...options);
+
+      expect(second.config).not.toBe(first.config);
+      expect(processOutput.getStderrOutput()).toContain('the options cannot be serialized');
+    });
+
+    it('is computed without loading the rules of the plugins in the options', async () => {
+      const loadRule = vi.fn<() => undefined>();
+      const rules = Object.defineProperty({}, 'rule', {enumerable: true, get: loadRule});
+
+      await computeCachedConfig({}, {plugins: {unicorn: {plugin: {rules}}}});
+
+      expect(loadRule).not.toHaveBeenCalled();
+    });
+
+    it('uses the ESLint config file as it was when the call began', async () => {
+      const eslintConfigPath = path.join(PROJECT_DIRECTORY, 'eslint.config.js');
+      await fs.mkdir(PROJECT_DIRECTORY, {recursive: true});
+      await fs.writeFile(eslintConfigPath, '// Before');
+      const cwd = vi.spyOn(process, 'cwd').mockReturnValue(PROJECT_DIRECTORY);
+      onTestFinished(() => cwd.mockRestore());
+
+      // Called after the options are passed, but before the cache key is computed
+      vi.mocked(detectPackageManager)
+        .mockImplementationOnce(async () => {
+          await fs.writeFile(eslintConfigPath, '// After');
+          return null;
+        })
+        .mockResolvedValueOnce(null);
+
+      const first = await computeCachedConfig({});
+      const second = await computeCachedConfig({});
+
+      expect(second.config).not.toBe(first.config);
+    });
+
     it.each([
       {reason: 'the package manager cannot be detected', packageManager: null},
       {

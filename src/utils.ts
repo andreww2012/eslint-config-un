@@ -88,6 +88,8 @@ export const isInEditor = () => isInEditorOriginal({mode: 'strict'});
 
 export {isCI as isInCi} from 'ci-info';
 
+export {inspect} from 'node:util';
+
 /**
  * Like the function from `node:util`, but checks stderr instead of stdout by default to decide
  * whether to use colors: the logger's warnings and errors and the debug output are printed there.
