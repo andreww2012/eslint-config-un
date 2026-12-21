@@ -1,7 +1,7 @@
 name: CI matrix tests
 on:
   workflow_call:
-    inputs:
+    inputs: &inputs
       os:
         required: true
         type: string
@@ -12,6 +12,8 @@ on:
         required: false
         type: boolean
         default: false
+  workflow_dispatch:
+    inputs: *inputs
 
 jobs:
   test-config:
