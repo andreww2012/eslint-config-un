@@ -11,6 +11,10 @@ const PLUGIN_METADATA_GROUP_ORDER: readonly string[] = [
   ...RULE_METADATA_KEY_ORDER,
 ];
 
+const FILES_WITH_SLOW_TYPES: readonly string[] = [
+  'test/root-options/plugins-replacements.test-d.ts',
+];
+
 const noRestrictedSyntaxPlugin = createNoRestrictedSyntaxRule('local-rules', {
   name: 'no-catch-parameter-type-annotation',
   selector: 'CatchClause > .param[typeAnnotation]',
@@ -41,6 +45,7 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
       ].filter((value) => value != null),
     },
     typeInfoRules: {
+      ignores: FILES_WITH_SLOW_TYPES,
       experimental: {
         // With the native backend, some parts of the TypeScript API are missing, and the rules
         // that need them are skipped. To ensure every rule runs there, CI uses the classic backend.

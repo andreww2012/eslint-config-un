@@ -6,6 +6,7 @@
   "scripts": {
     "generate": "node --import tsx/esm scripts/generate.ts",
     "astro": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro",
+    "prep": "pnpm run generate && pnpm run astro sync",
     "dev": "pnpm run generate && pnpm run astro dev",
     "build": "pnpm run generate && pnpm run astro build",
     "preview": "pnpm run astro preview",

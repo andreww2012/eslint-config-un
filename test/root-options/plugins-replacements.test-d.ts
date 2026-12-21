@@ -255,9 +255,7 @@ describe('option: `plugins.<pluginName>.replacements` (type level)', () => {
               'no-for-loop': (
                 // @ts-expect-error The parameter is not typed from the context
                 original,
-              ) =>
-                // eslint-disable-next-line ts/no-unsafe-return -- The parameter is untyped on purpose
-                ({...original}),
+              ) => ({...original}),
             },
           },
         },
