@@ -28,6 +28,7 @@ export default cspellConfig({
       'opensearchservice',
       'commonmark',
       'shiki',
+      'shikijs',
       'defu',
       'turborepo',
       'marko',
