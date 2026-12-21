@@ -255,6 +255,7 @@ Configs mentioning `misc-enabled` in the second column are disabled by default a
 | `jsdoc/typescript`                                  | ✅ (`ts` config is enabled)                 | -                                                                                                                        | Config for enabling and disabling certain rules for TypeScript files                               |
 | `tsdoc`                                             | ❌                                          | [`eslint-plugin-tsdoc`](https://npmx.dev/eslint-plugin-tsdoc) (`tsdoc`)                                                  | -                                                                                                  |
 | `stylistic`                                         | ✅                                          | [`@stylistic/eslint-plugin`](https://npmx.dev/@stylistic/eslint-plugin) (`stylistic`)                                    | Since v1.0.0<br>Only a small number of rules are enabled by default                                |
+| `stylistic/spacedComment`                           | ✅                                          | ^                                                                                                                        | Enforces spaces at the start and the end of comments                                               |
 
 ### Web frameworks & related
 

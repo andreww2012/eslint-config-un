@@ -80,7 +80,6 @@ describe('cascade order', () => {
       eslint-config-un/js
       eslint-config-un/js/disable-in-ts-files
       eslint-config-un/js/commonjs
-      eslint-config-un/js/stylistic_spaced-comment
       eslint-config-un/html-scripts
       eslint-config-un/html-scripts/all
       eslint-config-un/html-scripts/classic

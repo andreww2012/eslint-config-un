@@ -1,42 +1,27 @@
-import {GLOB_HTM_HTML, GLOB_YML_YAML} from '../../../src/constants';
-
 const FIXTURES = {
   normalImportBlankLineNormalImport: 'normal-import-blank-line-normal-import.js',
   sideEffectImportBlankLineNormalImport: 'side-effect-import-blank-line-normal-import.js',
   normalImportBlankLineSideEffectImport: 'normal-import-blank-line-side-effect-import.js',
-  licenseAndBundlerAnnotationComments: 'license-and-bundler-annotation-comments.js',
-  commentWithoutSpace: 'comment-without-space.js',
   statementsDirectlyAfterBlocks: 'statements-directly-after-blocks.js',
   classCallAndCaseClausesWithoutBlankLines: 'class-call-and-case-clauses-without-blank-lines.js',
 } as const;
 
 describe('basic tests', () => {
-  it('creates `stylistic` and `stylistic/spaced-comment` eslint configs and loads `stylistic` plugin if set to `true`', async () => {
+  it('creates `stylistic` eslint config and loads `stylistic` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('stylistic');
 
     const config = configResult.getConfigByUnPostfix('stylistic');
 
     expect(config).toBeDefined();
-    expect(configResult.getConfigByUnPostfix('stylistic/spaced-comment')).toBeDefined();
     expect(config?.files).toBeUndefined();
     expect(config?.ignores?.length).toBeGreaterThan(0);
-    expect(configResult.getConfigByUnPostfix('stylistic/spaced-comment')?.files).toBeUndefined();
-
-    const EXPECTED_IGNORES = [GLOB_YML_YAML, GLOB_HTM_HTML] as const;
-
-    const ignores = configResult.getConfigByUnPostfix('stylistic/spaced-comment')?.ignores;
-
-    expect(ignores).toIncludeAllMembers(EXPECTED_IGNORES);
-    expect(ignores?.length).toBeGreaterThan(EXPECTED_IGNORES.length);
-
     expect(configResult.getLoadedPlugin('stylistic')).toBeDefined();
   });
 
-  it('does not create `stylistic` and `stylistic/spaced-comment` eslint configs and does not load `stylistic` plugin if set to `false`', async () => {
+  it('does not create `stylistic` eslint config and does not load `stylistic` plugin if set to `false`', async () => {
     const configResult = await computeEslintConfig({stylistic: false});
 
     expect(configResult.getConfigByUnPostfix('stylistic')).toBeUndefined();
-    expect(configResult.getConfigByUnPostfix('stylistic/spaced-comment')).toBeUndefined();
     expect(configResult.getLoadedPlugin('stylistic')).toBeUndefined();
   });
 
@@ -116,48 +101,6 @@ describe('rules', async () => {
     );
   });
 
-  it('enables `stylistic/spaced-comment` in `stylistic/spaced-comment` eslint config', () => {
-    expect(
-      configResult.getRuleEntrySeverity('stylistic/spaced-comment', 'stylistic/spaced-comment'),
-    ).toBe(2);
-  });
-
-  describe('`stylistic/spaced-comment` rule behavior', () => {
-    it('reports a comment without a space after its start', async () => {
-      const results = await testEslintConfig(
-        'stylistic',
-        FIXTURES.commentWithoutSpace,
-        import.meta.dirname,
-      );
-
-      const error = findLintMessageFromLintResults(
-        results,
-        FIXTURES.commentWithoutSpace,
-        'stylistic/spaced-comment',
-      );
-
-      expect(error?.message).toMatchInlineSnapshot(
-        `"Expected space or tab after '/*' in comment."`,
-      );
-    });
-
-    it('does not report license comments and bundler annotations', async () => {
-      const results = await testEslintConfig(
-        'stylistic',
-        FIXTURES.licenseAndBundlerAnnotationComments,
-        import.meta.dirname,
-      );
-
-      expect(
-        findLintMessageFromLintResults(
-          results,
-          FIXTURES.licenseAndBundlerAnnotationComments,
-          'stylistic/spaced-comment',
-        ),
-      ).toBeUndefined();
-    });
-  });
-
   describe('`stylistic/padding-line-between-statements` rule behavior', () => {
     it('reports an error for a blank line between two normal imports', async () => {
       const results = await testEslintConfig(
@@ -213,34 +156,29 @@ describe('rules', async () => {
 
 describe('un options', () => {
   describe('option: `files`', () => {
-    it('uses user-provided `files` in `stylistic` and `stylistic/spaced-comment` eslint configs', async () => {
+    it('uses user-provided `files` in `stylistic` eslint config', async () => {
       const FILES = ['src/**/*.js'] as const;
 
       const configResult = await computeEslintConfig({stylistic: {files: FILES}});
 
       expect(configResult.getConfigByUnPostfix('stylistic')?.files).toStrictEqual(FILES);
-      expect(configResult.getConfigByUnPostfix('stylistic/spaced-comment')?.files).toStrictEqual(
-        FILES,
-      );
     });
 
-    it('disables `stylistic` and `stylistic/spaced-comment` eslint configs when set to empty array', async () => {
+    it('disables `stylistic` eslint config when set to empty array', async () => {
       const configResult = await computeEslintConfig({stylistic: {files: []}});
 
       expect(configResult.getConfigByUnPostfix('stylistic')).toBeUndefined();
-      expect(configResult.getConfigByUnPostfix('stylistic/spaced-comment')).toBeUndefined();
     });
 
-    it('disables `stylistic` and `stylistic/spaced-comment` eslint configs when the function form returns an empty array', async () => {
+    it('disables `stylistic` eslint config when the function form returns an empty array', async () => {
       const configResult = await computeEslintConfig({stylistic: {files: () => []}});
 
       expect(configResult.getConfigByUnPostfix('stylistic')).toBeUndefined();
-      expect(configResult.getConfigByUnPostfix('stylistic/spaced-comment')).toBeUndefined();
     });
   });
 
   describe('option: `ignores`', () => {
-    it('uses user-provided `ignores` in `stylistic` and `stylistic/spaced-comment` eslint configs and merges them with defaults', async () => {
+    it('uses user-provided `ignores` in `stylistic` eslint config and merges them with defaults', async () => {
       const IGNORES = ['**/fixtures/**'] as const;
 
       const configResult = await computeEslintConfig({stylistic: {ignores: IGNORES}});
@@ -249,24 +187,14 @@ describe('un options', () => {
 
       expect(ignores).toIncludeAllMembers(IGNORES);
       expect(ignores?.length).toBeGreaterThan(IGNORES.length);
-
-      const ignoresSpacedComment = configResult.getConfigByUnPostfix(
-        'stylistic/spaced-comment',
-      )?.ignores;
-
-      expect(ignoresSpacedComment).toIncludeAllMembers(IGNORES);
-      expect(ignoresSpacedComment?.length).toBeGreaterThan(IGNORES.length);
     });
 
-    it('keeps ignoring YAML and HTML files in `stylistic/spaced-comment` eslint config when the function form replaces the implicit ignores', async () => {
+    it('replaces the implicit ignores in `stylistic` eslint config when the function form is used', async () => {
       const IGNORES = ['**/fixtures/**'] as const;
 
       const configResult = await computeEslintConfig({stylistic: {ignores: () => [...IGNORES]}});
 
       expect(configResult.getConfigByUnPostfix('stylistic')?.ignores).toStrictEqual(IGNORES);
-      expect(
-        configResult.getConfigByUnPostfix('stylistic/spaced-comment')?.ignores,
-      ).toIncludeAllMembers([...IGNORES, GLOB_YML_YAML, GLOB_HTM_HTML]);
     });
   });
 

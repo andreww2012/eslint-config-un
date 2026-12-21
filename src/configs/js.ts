@@ -357,22 +357,6 @@ export default defineUnConfig<JsEslintConfigOptions, readonly [], JsConfigResult
     })
     .addRule('strict', OFF);
 
-  // TODO possible to do anything with this?
-  // Note: do not exclude YAML or HTML files from ignore-list. This rule is triggered
-  // on all YAML comments because they all are considered Block for whatever reason:
-  // https://github.com/ota-meshi/yaml-eslint-parser/blob/498dc41fbed52abd4e508bc903d98e3d1d62d555/src/convert.ts#L1581
-  // and it might crash on HTML files (if receives a comment node with `CommentContent` type)
-  configBuilder
-    ?.addConfig(['js/stylistic_spaced-comment', {ignoresInternalAlwaysApplied: true}])
-    .addAnyRule('stylistic', 'spaced-comment', ERROR, [
-      'always',
-      {
-        block: {
-          balanced: true,
-        },
-      },
-    ]);
-
   return {
     finalFlatConfigRules: config?.config.rules || {},
   };

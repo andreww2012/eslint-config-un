@@ -1,6 +1,6 @@
 import path from 'node:path';
 import {up as findUpPackageJson} from 'empathic/package';
-import {GLOB_HTM_HTML, GLOB_TS_X, GLOB_YML_YAML} from '../../../src/constants';
+import {GLOB_TS_X} from '../../../src/constants';
 
 const FIXTURES = {
   commonjsPackageJson: 'commonjs-package/package.json',
@@ -26,13 +26,12 @@ const mockCommonjsPackage = () => {
 };
 
 describe('basic tests', () => {
-  it('creates `js`, `js/stylistic_spaced-comment`, `js/disable-in-ts-files` and `js/commonjs` eslint configs if set to `true`', async () => {
+  it('creates `js`, `js/disable-in-ts-files` and `js/commonjs` eslint configs if set to `true`', async () => {
     const configResult = await computeEslintConfig('js');
 
     const config = configResult.getConfigByUnPostfix('js');
 
     expect(config).toBeDefined();
-    expect(configResult.getConfigByUnPostfix('js/stylistic_spaced-comment')).toBeDefined();
     expect(config?.files).toBeUndefined();
     expect(
       configResult.getConfigByUnPostfix('js/disable-in-ts-files')?.files,
@@ -41,20 +40,13 @@ describe('basic tests', () => {
       '["**/*.c[jt]s?(x)"]',
     );
 
-    const ignores = config?.ignores;
-
-    expect(ignores?.length).toBeGreaterThan(0);
-
-    expect(
-      configResult.getConfigByUnPostfix('js/stylistic_spaced-comment')?.ignores,
-    ).toIncludeAllMembers([...(ignores || []), GLOB_YML_YAML, GLOB_HTM_HTML]);
+    expect(config?.ignores?.length).toBeGreaterThan(0);
   });
 
-  it('does not create `js`, `js/stylistic_spaced-comment`, `js/disable-in-ts-files` and `js/commonjs` eslint configs if set to `false`', async () => {
+  it('does not create `js`, `js/disable-in-ts-files` and `js/commonjs` eslint configs if set to `false`', async () => {
     const configResult = await computeEslintConfig({js: false});
 
     expect(configResult.getConfigByUnPostfix('js')).toBeUndefined();
-    expect(configResult.getConfigByUnPostfix('js/stylistic_spaced-comment')).toBeUndefined();
     expect(configResult.getConfigByUnPostfix('js/disable-in-ts-files')).toBeUndefined();
     expect(configResult.getConfigByUnPostfix('js/commonjs')).toBeUndefined();
   });
@@ -206,15 +198,12 @@ describe('rules', async () => {
 
 describe('un options', () => {
   describe('option: `files`', () => {
-    it('uses user-provided `files` in `js` and `js/stylistic_spaced-comment` eslint configs', async () => {
+    it('uses user-provided `files` in `js` eslint config', async () => {
       const FILES = ['src/**/*.js'] as const;
 
       const configResult = await computeEslintConfig({js: {files: FILES}});
 
       expect(configResult.getConfigByUnPostfix('js')?.files).toStrictEqual(FILES);
-      expect(configResult.getConfigByUnPostfix('js/stylistic_spaced-comment')?.files).toStrictEqual(
-        FILES,
-      );
     });
 
     it('disables `js` eslint config when set to empty array', async () => {
@@ -223,11 +212,10 @@ describe('un options', () => {
       expect(configResult.getConfigByUnPostfix('js')).toBeUndefined();
     });
 
-    it('disables `js` and `js/stylistic_spaced-comment` eslint configs when the function form returns an empty array', async () => {
+    it('disables `js` eslint config when the function form returns an empty array', async () => {
       const configResult = await computeEslintConfig({js: {files: () => []}});
 
       expect(configResult.getConfigByUnPostfix('js')).toBeUndefined();
-      expect(configResult.getConfigByUnPostfix('js/stylistic_spaced-comment')).toBeUndefined();
     });
   });
 
@@ -245,33 +233,23 @@ describe('un options', () => {
   });
 
   describe('option: `ignores`', () => {
-    it('uses user-provided `ignores` in `js` and `js/stylistic_spaced-comment` eslint configs and merges them with defaults', async () => {
+    it('uses user-provided `ignores` in `js` eslint config and merges them with defaults', async () => {
       const IGNORES = ['**/fixtures/**'] as const;
 
       const configResult = await computeEslintConfig({js: {ignores: IGNORES}});
 
-      const ignoresFromJs = configResult.getConfigByUnPostfix('js')?.ignores;
+      const ignores = configResult.getConfigByUnPostfix('js')?.ignores;
 
-      expect(ignoresFromJs).toIncludeAllMembers(IGNORES);
-      expect(ignoresFromJs?.length).toBeGreaterThan(IGNORES.length);
-
-      const ignoresFromStylisticNoSpacedComment = configResult.getConfigByUnPostfix(
-        'js/stylistic_spaced-comment',
-      )?.ignores;
-
-      expect(ignoresFromStylisticNoSpacedComment).toIncludeAllMembers(IGNORES);
-      expect(ignoresFromStylisticNoSpacedComment?.length).toBeGreaterThan(IGNORES.length);
+      expect(ignores).toIncludeAllMembers(IGNORES);
+      expect(ignores?.length).toBeGreaterThan(IGNORES.length);
     });
 
-    it('keeps ignoring YAML and HTML files in `js/stylistic_spaced-comment` eslint config when the function form replaces the implicit ignores', async () => {
+    it('replaces the implicit ignores in `js` eslint config when the function form is used', async () => {
       const IGNORES = ['**/fixtures/**'] as const;
 
       const configResult = await computeEslintConfig({js: {ignores: () => [...IGNORES]}});
 
       expect(configResult.getConfigByUnPostfix('js')?.ignores).toStrictEqual(IGNORES);
-      expect(
-        configResult.getConfigByUnPostfix('js/stylistic_spaced-comment')?.ignores,
-      ).toIncludeAllMembers([...IGNORES, GLOB_YML_YAML, GLOB_HTM_HTML]);
     });
   });
 

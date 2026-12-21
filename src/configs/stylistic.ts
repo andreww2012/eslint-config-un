@@ -10,6 +10,7 @@ import {
   type GetRuleNamesInPlugin,
   type GetRuleOptions,
   type UnFlatConfigEntryBase,
+  type UnRulesConfigPartial,
   assignDefaults,
   defineUnConfig,
 } from './index';
@@ -23,6 +24,24 @@ import {
 export interface StylisticEslintConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
 > extends UnFlatConfigEntryBase<ExtraPlugins, 'stylistic'> {
+  /**
+   * Enforces a space after the start of comments and before the end of block comments.
+   * Block comments starting with `!` (license comments) and with bundler annotations, such as
+   * `#__PURE__`, are allowed to have no space after the start.
+   *
+   * 📁 Default `files` and `ignores`: inherited from the parent config
+   *
+   * Affected rule:
+   * - [`stylistic/spaced-comment`](https://eslint.style/rules/spaced-comment)
+   * @default true
+   */
+  configSpacedComment?:
+    | boolean
+    | UnFlatConfigEntryBase<
+        ExtraPlugins,
+        Pick<UnRulesConfigPartial<'stylistic'>, 'stylistic/spaced-comment'>
+      >;
+
   /**
    * Customization function directly coming from
    * [the plugin](https://eslint.style/guide/config-presets#configuration-factory).
@@ -66,10 +85,11 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
   true,
 )(async (context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {
+    configSpacedComment: true,
     enforceBlankLineAfterBlocks: false,
   });
 
-  const {customizeOptions, enforceBlankLineAfterBlocks} = optionsResolved;
+  const {configSpacedComment, customizeOptions, enforceBlankLineAfterBlocks} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'stylistic');
 
@@ -223,7 +243,7 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
     .addRule(...setupRule('space-in-parens', OFF)) /** @since 0.0.4 */ // 🟢
     .addRule(...setupRule('space-infix-ops', OFF)) /** @since 0.0.4 */ // 🟢
     .addRule(...setupRule('space-unary-ops', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('spaced-comment', OFF)) /** @since 0.0.4 */ // 🟢
+    .addRule('spaced-comment', OFF) /** @since 0.0.4 */ // 🟢
     .addRule(...setupRule('switch-colon-spacing', OFF)) /** @since 0.0.4 */
     .addRule(...setupRule('template-curly-spacing', OFF)) /** @since 0.0.4 */ // 🟢
     .addRule(...setupRule('template-tag-spacing', OFF)) /** @since 0.0.4 */ // 🟢
@@ -241,8 +261,15 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
   // on all YAML comments because they all are considered Block for whatever reason:
   // https://github.com/ota-meshi/yaml-eslint-parser/blob/498dc41fbed52abd4e508bc903d98e3d1d62d555/src/convert.ts#L1581
   // Might crash on HTML files (if receives a comment node with `CommentContent` type)
-  configBuilder
-    ?.addConfig(['stylistic/spaced-comment', {ignoresInternalAlwaysApplied: true}])
+  context
+    .createConfigBuilder(configSpacedComment, 'stylistic')
+    ?.addConfig([
+      'stylistic/spaced-comment',
+      {
+        inheritFilesAndIgnoresFrom: optionsResolved,
+        ignoresInternalAlwaysApplied: true,
+      },
+    ])
     .addRule(
       ...setupRule('spaced-comment', ERROR, [
         'always',
@@ -260,5 +287,6 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
           },
         },
       ]),
-    );
+    )
+    .addOverrides();
 });

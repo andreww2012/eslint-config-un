@@ -362,9 +362,6 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
       {
         files: ['lychee.toml'],
         rules: {
-          // Reports TOML `#` comments as malformed `/* */` blocks, and its autofix
-          // corrupts them by inserting padding before the last character
-          'stylistic/spaced-comment': 0,
           // The `#:schema` directive must not have a space after `#`
           'toml/spaced-comment': 0,
         },
