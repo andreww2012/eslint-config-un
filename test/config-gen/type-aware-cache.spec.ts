@@ -2,6 +2,7 @@ import {rmSync, statSync, utimesSync, writeFileSync} from 'node:fs';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import {setTimeout} from 'node:timers/promises';
 import {ESLint, type Linter, type Rule} from 'eslint';
 
 const COMPILER_OPTIONS = {module: 'esnext', moduleResolution: 'bundler'} as const;
@@ -18,6 +19,7 @@ const PROJECT_FILES: Readonly<Record<string, string>> = {
 
 const CRASH_MARK = '// crash';
 
+// File times may come from a slightly different clock, like on Windows
 const CLOCK_MARGIN_MS = 50;
 
 const projectDirectories: string[] = [];
@@ -82,6 +84,8 @@ const createProject = async ({
   const lint = async (options: {onFirstFileLinted?: () => void} = {}) => {
     lintedFileNames.length = 0;
     ({onFirstFileLinted} = options);
+    // Otherwise the files written right before the run may count as changed during it
+    await setTimeout(CLOCK_MARGIN_MS);
     const eslint = new ESLint({
       cache: true,
       cacheLocation: path.join(directory, '.eslintcache'),
@@ -404,8 +408,8 @@ describe('type-aware cache', () => {
     const newProject = await createProject();
     await newProject.lint({
       onFirstFileLinted: () => {
-        // Here the files are linted right after the run begins, unlike in real runs, so this
-        // leaves room for file times that come from a slightly different clock
+        // Here the files are linted right after the run begins, unlike in real runs, so the
+        // change may count as made before it
         Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, CLOCK_MARGIN_MS);
         change(newProject.directory);
       },

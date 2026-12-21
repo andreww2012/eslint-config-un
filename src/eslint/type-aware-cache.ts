@@ -235,8 +235,9 @@ export const enableTypeAwareCache = ({
   /**
    * Tells whether the file, or the directory of a missing one, has changed since the run began
    */
-  // File times may come from a slightly different clock, like on a shared folder, which only
-  // matters for a change in the first milliseconds of a run, before any file is read
+  // File times may come from a slightly different clock, like on Windows or a shared folder.
+  // This only matters for a change in the first milliseconds of a run, before any file is read,
+  // or right before the run, which makes the next run lint some files again for nothing
   const hasChangedSinceRunStart = (filePath: string) => {
     const stats =
       fs.statSync(filePath, {throwIfNoEntry: false}) ||
