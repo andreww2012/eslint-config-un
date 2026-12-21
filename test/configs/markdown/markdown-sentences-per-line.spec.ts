@@ -109,7 +109,6 @@ describe('markdown: sub config `sentencesPerLine`', () => {
     });
 
     describe('option: `ignores`', () => {
-      const IGNORES = ['**/fixtures/**'] as const;
       const PARENT_IGNORES = ['CHANGELOG.md'] as const;
 
       it('inherits the parent config `ignores` and merges them with defaults by default', async () => {
@@ -121,6 +120,8 @@ describe('markdown: sub config `sentencesPerLine`', () => {
           configResult.getConfigByUnPostfix('markdown/sentences-per-line')?.ignores,
         ).toIncludeAllMembers(['LICENSE.md', ...PARENT_IGNORES]);
       });
+
+      const IGNORES = ['**/fixtures/**'] as const;
 
       it('uses user-provided `ignores` in `markdown/sentences-per-line` eslint config and merges them with defaults', async () => {
         const configResult = await computeEslintConfig({
@@ -185,10 +186,6 @@ describe('markdown: sub config `sentencesPerLine`', () => {
 
   describe('options', () => {
     describe('option: `options`', () => {
-      const OPTIONS: Readonly<GetRuleOptions<'sentences-per-line', 'one'>> = {
-        additionalAbbreviations: ['Mme.'],
-      };
-
       it('does not pass options to `sentences-per-line/one` rule by default', async () => {
         const configResult = await computeEslintConfig({markdown: {configSentencesPerLine: true}});
 
@@ -196,6 +193,10 @@ describe('markdown: sub config `sentencesPerLine`', () => {
           configResult.getRuleEntryOptions('markdown/sentences-per-line', 'sentences-per-line/one'),
         ).toStrictEqual([]);
       });
+
+      const OPTIONS: Readonly<GetRuleOptions<'sentences-per-line', 'one'>> = {
+        additionalAbbreviations: ['Mme.'],
+      };
 
       it('passes custom `options` to `sentences-per-line/one` rule when provided', async () => {
         const configResult = await computeEslintConfig({

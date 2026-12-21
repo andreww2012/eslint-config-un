@@ -25,12 +25,11 @@ export const fioriToolsRuleCategorization = {
       );
     }
 
-    // The preset has its own prefix in the rule names, like `@sap-ux/fiori-tools/sap-flex-enabled`
-    const presetRulePrefix = `${plugin.meta?.namespace || ''}/`;
-
     /** What an entry of the preset lints, `appCode` being the code of the app without its tests */
     type FioriToolsRuleTarget = FioriToolsRuleCategory | 'appCode';
 
+    // The preset has its own prefix in the rule names, like `@sap-ux/fiori-tools/sap-flex-enabled`
+    const presetRulePrefix = `${plugin.meta?.namespace || ''}/`;
     const targetsPerRule = new Map<string, Set<FioriToolsRuleTarget>>();
     preset.forEach((configEntry) => {
       const target: FioriToolsRuleTarget = configEntry.language

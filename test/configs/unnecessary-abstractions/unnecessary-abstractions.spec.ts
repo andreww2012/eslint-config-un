@@ -1,8 +1,3 @@
-const FIXTURES = {
-  ternaryOfParameters: 'ternary-of-parameters.js',
-  ternaryOfParametersInsideHtml: 'ternary-of-parameters-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `unnecessary-abstractions` eslint config and loads `unnecessary-abstractions` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('unnecessaryAbstractions');
@@ -91,6 +86,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  ternaryOfParameters: 'ternary-of-parameters.js',
+  ternaryOfParametersInsideHtml: 'ternary-of-parameters-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('unnecessaryAbstractions');

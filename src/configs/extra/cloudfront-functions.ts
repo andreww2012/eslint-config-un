@@ -66,14 +66,13 @@ export default defineUnConfig<CloudfrontFunctionsEslintConfigOptions>('cloudfron
       [1, optionsResolved.configV1 || {}],
       [2, optionsResolved],
     ] satisfies readonly (readonly [1 | 2, UnFlatConfigEntryBase])[]
-  ).forEach(([runtimeVersion, options]) => {
-    const isV2 = runtimeVersion === 2;
-
-    const {files, ignores} = options;
+  ).forEach(([runtimeVersion, runtimeOptions]) => {
+    const {files, ignores} = runtimeOptions;
     if (!files?.length && !ignores?.length) {
       return;
     }
 
+    const isV2 = runtimeVersion === 2;
     buildEsConfigs(context, undefined, {
       prefix: `cloudfront-functions/v${runtimeVersion}/es-features`,
       options: {
@@ -178,7 +177,7 @@ export default defineUnConfig<CloudfrontFunctionsEslintConfigOptions>('cloudfron
 
     const allowedImports = getAllowedImports(isV2);
 
-    const configBuilder = context.createConfigBuilder(options, '');
+    const configBuilder = context.createConfigBuilder(runtimeOptions, '');
 
     configBuilder
       ?.addConfig(`cloudfront-functions/v${runtimeVersion}`, {

@@ -26,7 +26,7 @@ type RuleNameInPlugin<Name extends EslintFullRuleName, Prefix extends string> =
 export type ImportPluginReplaceableRules = RuleNameInPlugin<BuiltinReplacedRules, 'import'>;
 
 /**
- * Returns the rule replacements `useImportIntegrity` asks for, keyed by the plugin prefix: every
+ * Returns the rule replacements `useImportIntegrity` enables, keyed by the plugin prefix: every
  * built-in replacement of an `import` rule, except the ones `replaceRules` turns off
  */
 export const getImportIntegrityRuleReplacements = (

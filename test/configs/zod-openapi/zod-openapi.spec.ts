@@ -1,7 +1,3 @@
-const FIXTURES = {
-  zodSchemaWithMetaDefault: 'zod-schema-with-meta-default.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'zod-openapi': '5.4.1'});
 });
@@ -93,6 +89,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  zodSchemaWithMetaDefault: 'zod-schema-with-meta-default.ts',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

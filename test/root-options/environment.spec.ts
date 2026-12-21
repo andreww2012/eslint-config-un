@@ -1,9 +1,26 @@
 import type {Environment, EslintConfigUnOptions} from '../../src/config-un/shared';
 import * as utils from '../../src/utils';
 
-const ENV_VAR_NAME = 'ESLINT_CONFIG_UN_ENVIRONMENT';
-
 const IMPORT_INTEGRITY_SETTINGS = {packageRootDir: expect.any(String) as unknown} as const;
+
+// The progress is also hidden when it can't be drawn in place in a terminal
+beforeEach(() => {
+  process.stderr.isTTY = true;
+  process.stdout.isTTY = true;
+  vi.stubEnv('CI', undefined);
+  vi.stubEnv('TERM', 'xterm-256color');
+});
+
+const isStderrTty = process.stderr.isTTY;
+const isStdoutTty = process.stdout.isTTY;
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  process.stderr.isTTY = isStderrTty;
+  process.stdout.isTTY = isStdoutTty;
+});
+
+const ENV_VAR_NAME = 'ESLINT_CONFIG_UN_ENVIRONMENT';
 
 // `fileProgress` and `importIntegrity` are the only configs affected by the resolved environment,
 // and between them their settings tell all three environments apart
@@ -32,23 +49,6 @@ const mockDetectedEnvironment = ({isInCi, isInEditor}: {isInCi: boolean; isInEdi
   vi.spyOn(utils, 'isInCi', 'get').mockReturnValue(isInCi);
   vi.spyOn(utils, 'isInEditor').mockReturnValue(isInEditor);
 };
-
-const isStderrTty = process.stderr.isTTY;
-const isStdoutTty = process.stdout.isTTY;
-
-// The progress is also hidden when it can't be drawn in place in a terminal
-beforeEach(() => {
-  process.stderr.isTTY = true;
-  process.stdout.isTTY = true;
-  vi.stubEnv('CI', undefined);
-  vi.stubEnv('TERM', 'xterm-256color');
-});
-
-afterEach(() => {
-  vi.unstubAllEnvs();
-  process.stderr.isTTY = isStderrTty;
-  process.stdout.isTTY = isStdoutTty;
-});
 
 describe('option: `environment`', () => {
   it.each(['default', 'ci', 'editor'] as const)(

@@ -1,7 +1,7 @@
 /* eslint-disable unicorn/no-incorrect-template-string-interpolation -- The fixtures are TSX sources, so `{...}` in them is JSX, not an interpolation */
 
 /** Sources the runtime probe lints to make rules reach their type-aware branches */
-// A rule only asks the type checker a question when it meets the syntax it is about, so the wider
+// A rule only uses the type checker when it meets the syntax it is about, so the wider
 // these are, the fewer rules the probe misses
 export const FIXTURE_FILES: Readonly<Record<string, string>> = {
   'tsconfig.json': JSON.stringify(

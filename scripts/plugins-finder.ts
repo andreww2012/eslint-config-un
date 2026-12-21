@@ -16,8 +16,6 @@ import {
 } from './plugins/plugins-db';
 import {isLikelyEslintPlugin} from './plugins/shared';
 
-const logger = consola.create({});
-
 const argv = cli({
   strictFlags: true,
   flags: {
@@ -32,6 +30,8 @@ const argv = cli({
   },
 });
 const cliFlags = argv.flags;
+
+const logger = consola.create({});
 
 const {startPage} = cliFlags;
 
@@ -87,6 +87,7 @@ const normalizeUserAgent = Effect.tryPromise(async () => {
   });
   const userAgent = await browser.userAgent();
   let normalized = userAgent.replace('Headless', '');
+
   normalized = normalized.replace('Chromium', 'Chrome');
   await browser.close();
   return normalized;
@@ -126,13 +127,17 @@ const solveCaptchaAsync = (browserPage: Page) =>
         ) => {
           try {
             logger.info('Solving the captcha...');
+
             const solution = await captchaSolver.cloudflareTurnstile(params);
+
             logger.info(`Solved the captcha ${solution.id}`);
+
             await browserPage.evaluate((token) => {
               // @ts-expect-error Executed on the actual page
               // eslint-disable-next-line ts/no-unsafe-call -- Call of global variable
               cfCallback(token);
             }, solution.data);
+
             resolve(true);
           } catch (error) {
             // eslint-disable-next-line ts/prefer-promise-reject-errors -- Preserve the original error, which type is not known
@@ -178,30 +183,30 @@ const fetchPage = (browserPage: Page, page: number, eslintPluginsDbRef: Ref.Ref<
 
     const url = `https://socket.dev/api/ecosystems/search?e=npm&q=eslint-plugin&page=${page}&page_size=100`;
 
-    const response = yield* Effect.tryPromise({
+    const pageResponse = yield* Effect.tryPromise({
       try: () => browserPage.goto(url),
       catch: (error) => new PageNavigationError({cause: error}),
     });
 
-    if (!response) {
+    if (!pageResponse) {
       logger.error('Got null response');
       return false;
     }
 
-    const dataRaw = yield* Effect.promise(() => response.text());
+    const dataRaw = yield* Effect.promise(() => pageResponse.text());
 
     yield* solveCaptcha(browserPage, dataRaw);
 
-    const data = ResponseSchemaZod.parse(yield* Effect.promise(() => response.json()));
+    const searchResults = ResponseSchemaZod.parse(yield* Effect.promise(() => pageResponse.json()));
 
-    if (data.packages.length === 0) {
+    if (searchResults.packages.length === 0) {
       logger.info('Done!');
       return false;
     }
 
     const eslintPluginsDb = yield* Ref.get(eslintPluginsDbRef);
 
-    const newEslintPlugins = data.packages
+    const newEslintPlugins = searchResults.packages
       .map((packageInfo) => {
         const {displayName, name: packageName} = packageInfo;
         if (!checkNpmPackageNameValidity(displayName).validForNewPackages) {

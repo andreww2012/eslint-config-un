@@ -78,7 +78,7 @@ export default defineUnConfig<JsEslintConfigOptions, readonly [], JsConfigResult
   // Legend:
   // 🟢 - in recommended
 
-  const config = configBuilder
+  const mainConfig = configBuilder
     ?.addConfig('js')
     .markCategory('Possible Problems')
     .addRule('array-callback-return', ERROR, [{checkForEach: true}]) /** @since 2.0.0-alpha-1 */
@@ -358,6 +358,6 @@ export default defineUnConfig<JsEslintConfigOptions, readonly [], JsConfigResult
     .addRule('strict', OFF);
 
   return {
-    finalFlatConfigRules: config?.config.rules || {},
+    finalFlatConfigRules: mainConfig?.config.rules || {},
   };
 });

@@ -10,14 +10,6 @@ import type {PluginPrefix} from '../../src/loaders';
 import type {NonEmptyTuple, OmitStrict, Prettify} from '../../src/types';
 import {arrayify, isObject, mapValues, substringAfter} from '../../src/utils';
 
-const UN_ESLINT_CONFIGS_PREFIX = 'eslint-config-un/';
-
-const DEFAULT_INTERNAL_OPTIONS: Readonly<OmitStrict<EslintConfigUnInternalOptions, 'testMode'>> = {
-  skipTypeInfoSplit: true,
-};
-
-const DEFAULT_FIXTURES_ROOT_PATH = path.join(import.meta.dirname, '..');
-
 /**
  * Lets specs pass read-only arrays (CONSTANT_CASE constants) as `files` and `ignores`, including
  * those of Sub-configs and of the root `linterOptions*` options
@@ -38,13 +30,19 @@ type AcceptReadonlyFilesAndIgnores<Value> = Value extends (...arguments_: never[
         }
       : Value;
 
+const DEFAULT_INTERNAL_OPTIONS: Readonly<OmitStrict<EslintConfigUnInternalOptions, 'testMode'>> = {
+  skipTypeInfoSplit: true,
+};
+
+type UnOption = AcceptReadonlyFilesAndIgnores<OmitStrict<EslintConfigUnOptions, 'configs'>>;
+
 type ConfigsOption = {
   [Key in keyof (EslintConfigUnOptions['configs'] & {})]?: AcceptReadonlyFilesAndIgnores<
     (EslintConfigUnOptions['configs'] & {})[Key]
   >;
 };
 
-type UnOption = AcceptReadonlyFilesAndIgnores<OmitStrict<EslintConfigUnOptions, 'configs'>>;
+const UN_ESLINT_CONFIGS_PREFIX = 'eslint-config-un/';
 
 // The generator never mutates `files` and `ignores`, so read-only arrays are fine at runtime
 const asEslintConfigUnOptions = (options: Prettify<UnOption & {configs: ConfigsOption}>) =>
@@ -105,6 +103,24 @@ export const computeEslintConfig = async (
   const getConfigByUnPostfix = (eslintConfigNamePostfix: string) =>
     eslintConfigsByName[eslintConfigNamePostfix];
 
+  const getRuleSeverities = (configName: string) =>
+    mapValues(getConfigByUnPostfix(configName)?.rules || {}, (ruleEntry) =>
+      getRuleSeverityFromEslintRuleEntry(ruleEntry),
+    );
+
+  const getRuleEntry = (configName: string, ruleName: string) =>
+    getConfigByUnPostfix(configName)?.rules?.[ruleName];
+
+  const getRuleEntrySeverity = (configName: string, ruleName: string) => {
+    const ruleEntry = getRuleEntry(configName, ruleName);
+    return getRuleSeverityFromEslintRuleEntry(ruleEntry);
+  };
+
+  const getRuleEntryOptions = (configName: string, ruleName: string) => {
+    const ruleEntry = getRuleEntry(configName, ruleName);
+    return arrayify(ruleEntry).slice(1);
+  };
+
   const getConfigsByUnPostfix = (
     predicateOrList: ((postfix: string) => boolean) | readonly string[],
   ) =>
@@ -129,24 +145,6 @@ export const computeEslintConfig = async (
         };
       })
       .filter((value) => value != null);
-
-  const getRuleEntry = (configName: string, ruleName: string) =>
-    getConfigByUnPostfix(configName)?.rules?.[ruleName];
-
-  const getRuleEntrySeverity = (configName: string, ruleName: string) => {
-    const ruleEntry = getRuleEntry(configName, ruleName);
-    return getRuleSeverityFromEslintRuleEntry(ruleEntry);
-  };
-
-  const getRuleSeverities = (configName: string) =>
-    mapValues(getConfigByUnPostfix(configName)?.rules || {}, (ruleEntry) =>
-      getRuleSeverityFromEslintRuleEntry(ruleEntry),
-    );
-
-  const getRuleEntryOptions = (configName: string, ruleName: string) => {
-    const ruleEntry = getRuleEntry(configName, ruleName);
-    return arrayify(ruleEntry).slice(1);
-  };
 
   const getRuleEntryParsed = (configName: string, ruleName: string) => ({
     severity: getRuleEntrySeverity(configName, ruleName),
@@ -188,6 +186,8 @@ export const computeEslintConfig = async (
       ],
   };
 };
+
+const DEFAULT_FIXTURES_ROOT_PATH = path.join(import.meta.dirname, '..');
 
 export const testEslintConfig = async <const FixturePaths extends string | NonEmptyTuple<string>>(
   configsOrSingleConfigName: ConfigsOption | keyof (EslintConfigUnOptions['configs'] & {}),

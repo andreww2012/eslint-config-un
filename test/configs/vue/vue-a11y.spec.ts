@@ -132,7 +132,6 @@ describe('vue: sub config `a11y`', () => {
     });
 
     describe('option: `ignores`', () => {
-      const IGNORES = ['**/fixtures/**'] as const;
       const PARENT_IGNORES = ['**/legacy/**'] as const;
 
       it('inherits the parent config `ignores` by default', async () => {
@@ -142,6 +141,8 @@ describe('vue: sub config `a11y`', () => {
           PARENT_IGNORES,
         );
       });
+
+      const IGNORES = ['**/fixtures/**'] as const;
 
       it('uses user-provided `ignores` in `vue/a11y` eslint config instead of the parent config ones', async () => {
         const configResult = await computeEslintConfig({

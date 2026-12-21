@@ -17,7 +17,7 @@ export interface PandacssPluginSettings {
    * `include` globs and so on.
    * If not specified, the plugin looks for it on its own, starting from `cwd`.
    * If the file is not found, the plugin throws when it is loaded.
-   * It is skipped instead when nothing but `loadPluginsOnDemand: false` asks to load it
+   * It is skipped instead when nothing but `loadPluginsOnDemand: false` requires loading it
    */
   configPath?: string;
 

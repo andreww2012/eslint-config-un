@@ -130,8 +130,6 @@ export default defineUnConfig<GraphqlEslintConfigOptions>('graphql', {
   enabledBy: {package: 'graphql@>=16'},
   phase: 'late',
 })(async (context, optionsRaw) => {
-  const isRelayInstalled = context.packagesInfo['relay-runtime'] != null;
-
   const hasGraphqlConfig =
     (typeof optionsRaw === 'object' && optionsRaw.graphqlConfig != null) ||
     findUp.any([...GRAPHQL_CONFIG_FILE_NAMES]) != null ||
@@ -150,10 +148,6 @@ export default defineUnConfig<GraphqlEslintConfigOptions>('graphql', {
     disableRulesRequiringOperations,
     disableRulesRequiringSchema,
   } = optionsResolved;
-
-  const doNotRequireSeparateFilesFor = objectKeysUnsafe(
-    pick(requireSeparateFilesFor, (value) => value === false),
-  );
 
   const configBuilderProcessor = context.createConfigBuilder(configJsProcessor, null);
   configBuilderProcessor?.addConfig(
@@ -179,6 +173,11 @@ export default defineUnConfig<GraphqlEslintConfigOptions>('graphql', {
   );
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'graphql');
+
+  const isRelayInstalled = context.packagesInfo['relay-runtime'] != null;
+  const doNotRequireSeparateFilesFor = objectKeysUnsafe(
+    pick(requireSeparateFilesFor, (value) => value === false),
+  );
 
   const getRelaySeverity = (severity: RuleSeverity) => (isRelayInstalled ? severity : OFF);
   const getRuleRequiresOperationsSeverity = (severity: RuleSeverity) =>

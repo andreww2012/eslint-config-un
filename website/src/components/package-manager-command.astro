@@ -10,7 +10,7 @@ interface Props {
   command: string;
 }
 
-const PLACEHOLDER_REGEXP = /\{(add|dlx|exec)\}/g;
+const PLACEHOLDER_REGEX = /\{(add|dlx|exec)\}/g;
 
 const PACKAGE_MANAGERS = [
   {name: 'pnpm', add: 'pnpm add -D', exec: 'pnpm exec', dlx: 'pnpm dlx'},
@@ -27,7 +27,7 @@ const {command} = Astro.props;
     <TabItem label={packageManager.name}>
       <Code
         code={command.replaceAll(
-          PLACEHOLDER_REGEXP,
+          PLACEHOLDER_REGEX,
           (_, placeholder: 'add' | 'dlx' | 'exec') => packageManager[placeholder],
         )}
         lang="sh"

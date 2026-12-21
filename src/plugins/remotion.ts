@@ -1,6 +1,6 @@
 import {definePluginMetadata} from './shared';
 
-const DOCS_URL = 'https://www.remotion.dev/docs';
+const DOCS_URL = 'https://remotion.dev/docs';
 
 // The rules have no docs pages of their own, so these are the pages their messages link to
 const RULE_DOCS_PATHS: Readonly<Partial<Record<string, string>>> = {

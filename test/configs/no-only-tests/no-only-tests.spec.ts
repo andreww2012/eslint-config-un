@@ -1,7 +1,3 @@
-const FIXTURES = {
-  testWithOnlyModifier: 'only-modifier.spec.ts',
-} as const;
-
 describe('basic tests', () => {
   it('creates `no-only-tests` eslint config and loads `no-only-tests` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('noOnlyTests');
@@ -72,6 +68,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  testWithOnlyModifier: 'only-modifier.spec.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('noOnlyTests');

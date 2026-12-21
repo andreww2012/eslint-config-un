@@ -1,7 +1,7 @@
 import {ERROR, GLOB_HTML, GLOB_JS_TS_X, OFF, type RuleSeverity, WARNING} from '../constants';
 import {generatePackageToLoadProperty, pluginsLoaders} from '../loaders';
 import type {NonEmptyTuple, Prettify} from '../types';
-import {allUnionMembers, arrayIncludes, arrayLast} from '../utils';
+import {allKeyed, allUnionMembers, arrayIncludes, arrayLast} from '../utils';
 import type {fetchPackageInfo} from '../utils/package-detection';
 import {generateUseBaselineRuleOptions, resolveFilesOption, resolveIgnoresOption} from './shared';
 import {
@@ -16,11 +16,6 @@ import {
 type PartialObjectsOnly<Value> = Value extends readonly unknown[] ? Value : Partial<Value>;
 
 type SupportedAngularVersion = 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22;
-// Please keep ascending order
-const SUPPORTED_ANGULAR_VERSIONS = allUnionMembers<SupportedAngularVersion, {readonly: true}>()([
-  13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
-]);
-const LATEST_SUPPORTED_ANGULAR_VERSION = arrayLast(SUPPORTED_ANGULAR_VERSIONS);
 
 interface ConfigTemplateSubConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
@@ -258,6 +253,12 @@ export interface AngularEslintConfigOptions<
   preferStandaloneComponents?: boolean;
 }
 
+// Please keep ascending order
+const SUPPORTED_ANGULAR_VERSIONS = allUnionMembers<SupportedAngularVersion, {readonly: true}>()([
+  13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+]);
+const LATEST_SUPPORTED_ANGULAR_VERSION = arrayLast(SUPPORTED_ANGULAR_VERSIONS);
+
 export default defineUnConfig<AngularEslintConfigOptions>('angular', {
   enabledBy: {package: '@angular/core'},
   phase: 'late',
@@ -285,28 +286,7 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
         : LATEST_SUPPORTED_ANGULAR_VERSION;
     })();
 
-  const {
-    configTemplate,
-    processInlineTemplates,
-    componentClassSuffixes,
-    componentSelector,
-    componentStylesStyle,
-    directiveClassSuffixes,
-    directiveSelector,
-    disallowedInputPrefixes,
-    disallowAttributeDecorator,
-    disallowForwardRef,
-    pipePrefixes,
-  } = optionsResolved;
   optionsResolved.preferStandaloneComponents ??= angularVersion >= 19;
-  const {preferStandaloneComponents} = optionsResolved;
-
-  const forbiddenMetadataProperties: typeof optionsResolved.forbiddenMetadataProperties = {
-    inputs: true,
-    outputs: true,
-    queries: true,
-    ...optionsResolved.forbiddenMetadataProperties,
-  };
 
   const configBuilderGeneral = context.createConfigBuilder(optionsResolved, 'angular');
 
@@ -318,10 +298,12 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
   // eslint-disable-next-line no-secrets/no-secrets -- False positive
   // Check rule usage: https://github.com/search?q=%22%40angular-eslint%2Fno-input-prefix%22+path%3A%2F.*eslint%5B%5E%5C%2F%5D*%24%2F&type=code&p=1
 
-  const [angularEslintPlugin, angularTemplateEslintPlugin] = await Promise.all([
-    pluginsLoaders.angular(context).then(({module}) => module),
-    pluginsLoaders['angular-template'](context).then(({module}) => module),
-  ]);
+  const {angularEslintPlugin, angularTemplateEslintPlugin} = await allKeyed({
+    angularEslintPlugin: pluginsLoaders.angular(context).then(({module}) => module),
+    angularTemplateEslintPlugin: pluginsLoaders['angular-template'](context).then(
+      ({module}) => module,
+    ),
+  });
 
   (
     [
@@ -346,6 +328,27 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
     angularEslintPlugin?.rules || {},
     /* v8 ignore stop */
   );
+
+  const {
+    configTemplate,
+    processInlineTemplates,
+    componentClassSuffixes,
+    componentSelector,
+    componentStylesStyle,
+    directiveClassSuffixes,
+    directiveSelector,
+    disallowedInputPrefixes,
+    disallowAttributeDecorator,
+    disallowForwardRef,
+    pipePrefixes,
+    preferStandaloneComponents,
+  } = optionsResolved;
+  const forbiddenMetadataProperties: typeof optionsResolved.forbiddenMetadataProperties = {
+    inputs: true,
+    outputs: true,
+    queries: true,
+    ...optionsResolved.forbiddenMetadataProperties,
+  };
 
   const getPluginRuleSeverity = <
     RuleName extends GetRuleNamesInPlugin<'angular'>, // prettier-ignore
@@ -554,12 +557,21 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
 
   // TEMPLATE CONFIG
 
-  // Same as above
+  // `start` and `stop` are needed to ignore the inline branches
   const angularTemplateEslintPluginRules = Object.keys(
     /* v8 ignore start The plugin always loads */
     angularTemplateEslintPlugin?.rules || {},
     /* v8 ignore stop */
   );
+
+  const configTemplateOptions = assignDefaults(configTemplate, {
+    // The plugin requires `@angular-eslint/template-parser` v18+
+    configHtml: angularVersion >= 18,
+    a11yRules: true,
+    preferControlFlow: angularVersion >= 19,
+    preferNgSrc: false,
+    requireLoopIndexes: false,
+  });
 
   const getTemplatePluginRuleSeverity = <RuleName extends GetRuleNamesInPlugin<'angular-template'>>(
     ruleName: RuleName,
@@ -571,18 +583,8 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
         ? OFF
         : severity,
     ] satisfies NonEmptyTuple;
-
-  const configTemplateOptions = assignDefaults(configTemplate, {
-    // The plugin requires `@angular-eslint/template-parser` v18+
-    configHtml: angularVersion >= 18,
-    a11yRules: true,
-    preferControlFlow: angularVersion >= 19,
-    preferNgSrc: false,
-    requireLoopIndexes: false,
-  });
   const {configHtml, a11yRules, preferControlFlow, preferNgSrc, requireLoopIndexes} =
     configTemplateOptions;
-
   const a11yRulesSeverity = a11yRules === true ? ERROR : a11yRules === 'warn' ? WARNING : OFF;
 
   const configBuilderTemplate = context.createConfigBuilder(configTemplate, 'angular-template');

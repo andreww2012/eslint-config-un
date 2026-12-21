@@ -14,48 +14,8 @@ import {CONFIGS_SIDEBAR_ITEMS, CONFIGS_TOPIC_LINK} from './src/data/configs-side
 import {NEW_TAB_LINK_ATTRIBUTES, isExternalUrl} from './src/data/external-links';
 import {REPOSITORY_URL} from './src/data/repository';
 
-const TOOL_COMMENT_REGEXP = /^<!-- *(?:cspell:|eslint-)/;
-const HEADING_TAG_REGEXP = /^h[1-6]$/;
+const HEADING_TAG_REGEX = /^h[1-6]$/;
 const CATALOG_ITEM_CLASS = 'catalog-item';
-
-/**
- * Marks the page once the reader has clicked or pressed a key on it, which the smooth scrolling in
- * the styles waits for
- */
-const INTERACTION_MARKER_SCRIPT = `for (const type of ['pointerdown', 'keydown']) {
-  addEventListener(type, () => document.documentElement.setAttribute('data-interacted', ''), {
-    once: true,
-  });
-}`;
-
-/**
- * Drops the HTML comments meant for linters, like `<!-- eslint-skip -->`, from the pages
- */
-const toolCommentsRemover = defineHastPlugin({
-  name: 'tool-comments-remover',
-  raw: (node, ctx) => {
-    if (TOOL_COMMENT_REGEXP.test(node.value.trim())) {
-      ctx.removeNode(node);
-    }
-  },
-});
-
-/**
- * Makes the links to other sites open in a new tab
- */
-const externalLinksOpener = defineHastPlugin({
-  name: 'external-links-opener',
-  element: {
-    filter: ['a'],
-    visit: (node, ctx) => {
-      if (isExternalUrl(node.properties.href)) {
-        Object.entries(NEW_TAB_LINK_ATTRIBUTES).forEach(([name, value]) => {
-          ctx.setProperty(node, name, value);
-        });
-      }
-    },
-  },
-});
 
 const hasClass = (node: Readonly<HastNode>, className: string) => {
   if (node.type === 'element') {
@@ -86,7 +46,7 @@ const isInPlaceWithIcons = (node: Readonly<HastNode>, ctx: HastVisitorContext): 
   }
 
   const isPlaceWithIcons =
-    (parent.type === 'element' && HEADING_TAG_REGEXP.test(parent.tagName)) ||
+    (parent.type === 'element' && HEADING_TAG_REGEX.test(parent.tagName)) ||
     hasClass(parent, CATALOG_ITEM_CLASS);
   return isPlaceWithIcons || isInPlaceWithIcons(parent, ctx);
 };
@@ -145,6 +105,47 @@ const configLinkIcons = defineHastPlugin({
  * The directories with the modules this config and the config of the code blocks are built from
  */
 const CONFIG_SOURCE_DIRECTORIES = ['./src/data/', './src/expressive-code/'];
+
+/**
+ * Marks the page once the reader has clicked or pressed a key on it, which the smooth scrolling in
+ * the styles waits for
+ */
+const INTERACTION_MARKER_SCRIPT = `for (const type of ['pointerdown', 'keydown']) {
+  addEventListener(type, () => document.documentElement.setAttribute('data-interacted', ''), {
+    once: true,
+  });
+}`;
+
+const TOOL_COMMENT_REGEX = /^<!-- *(?:cspell:|eslint-)/;
+
+/**
+ * Drops the HTML comments meant for linters, like `<!-- eslint-skip -->`, from the pages
+ */
+const toolCommentsRemover = defineHastPlugin({
+  name: 'tool-comments-remover',
+  raw: (node, ctx) => {
+    if (TOOL_COMMENT_REGEX.test(node.value.trim())) {
+      ctx.removeNode(node);
+    }
+  },
+});
+
+/**
+ * Makes the links to other sites open in a new tab
+ */
+const externalLinksOpener = defineHastPlugin({
+  name: 'external-links-opener',
+  element: {
+    filter: ['a'],
+    visit: (node, ctx) => {
+      if (isExternalUrl(node.properties.href)) {
+        Object.entries(NEW_TAB_LINK_ATTRIBUTES).forEach(([name, value]) => {
+          ctx.setProperty(node, name, value);
+        });
+      }
+    },
+  },
+});
 
 /**
  * Restarts the dev server when one of those modules changes, as it does for this file.

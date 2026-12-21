@@ -1,7 +1,3 @@
-const FIXTURES = {
-  useClientAsyncComponent: 'use-client-async-component.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@tanstack/react-start': '1.0.0'});
 });
@@ -108,6 +104,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  useClientAsyncComponent: 'use-client-async-component.ts',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

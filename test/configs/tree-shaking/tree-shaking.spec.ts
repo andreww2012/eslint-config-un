@@ -1,9 +1,5 @@
 import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
 
-const FIXTURES = {
-  sideEffects: 'side-effects/side-effects.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `tree-shaking` eslint config and loads `tree-shaking` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('treeShaking');
@@ -72,6 +68,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  sideEffects: 'side-effects/side-effects.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('treeShaking');

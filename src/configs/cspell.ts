@@ -28,7 +28,7 @@ export default defineUnConfig<CspellEslintConfigOptions>(
 )((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
 
-  const {options} = optionsResolved;
+  const {options: ruleOptions} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'cspell');
 
@@ -40,7 +40,7 @@ export default defineUnConfig<CspellEslintConfigOptions>(
     .addRule(
       'spellchecker',
       ERROR,
-      options ? [options] : [],
+      ruleOptions ? [ruleOptions] : [],
     ) /** @since 5.18.5 */ /** @aka cspell */ // 🟢
     .enableConfigTesterForPlugin('cspell')
     .addOverrides();

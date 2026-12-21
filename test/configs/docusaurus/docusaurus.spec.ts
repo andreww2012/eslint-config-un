@@ -1,7 +1,3 @@
-const FIXTURES = {
-  jsxWithAnchorTag: 'jsx-with-anchor-tag.tsx',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@docusaurus/core': '3.0.0'});
 });
@@ -87,6 +83,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  jsxWithAnchorTag: 'jsx-with-anchor-tag.tsx',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('docusaurus');

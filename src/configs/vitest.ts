@@ -21,13 +21,6 @@ import {
   defineUnConfig,
 } from './index';
 
-type ConsistentEachForRuleOptions = GetRuleOptions<'vitest', 'consistent-each-for'>;
-type EachOrFor = 'each' | 'for';
-const FUNCTIONS_WITH_EACH_OR_FOR = allUnionMembers<
-  keyof ConsistentEachForRuleOptions,
-  {readonly: true}
->()(['describe', 'it', 'suite', 'test']);
-
 /**
  * [`@vitest/eslint-plugin`](https://npmx.dev/@vitest/eslint-plugin) plugin
  * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
@@ -56,6 +49,9 @@ export interface VitestPluginSettings {
    */
   vitestImports?: readonly (string | RegExp)[];
 }
+
+type ConsistentEachForRuleOptions = GetRuleOptions<'vitest', 'consistent-each-for'>;
+type EachOrFor = 'each' | 'for';
 
 /**
  * [Vitest](https://vitest.dev) specific rules.
@@ -280,12 +276,17 @@ export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
   useGlobalApis?: 'always' | 'never' | 'optional';
 }
 
+const VITEST_RULES_REQUIRING_TYPE_INFORMATION = RULE_CATEGORIES_PER_PLUGIN.vitest.typeAware;
+
+const FUNCTIONS_WITH_EACH_OR_FOR = allUnionMembers<
+  keyof ConsistentEachForRuleOptions,
+  {readonly: true}
+>()(['describe', 'it', 'suite', 'test']);
+
 // Mirrors `defaultOptions` of `vitest/expect-expect`. The `typecheck`-conditional
 // `expectTypeOf`/`assertType` are appended by the rule itself based on settings.
 // Source: https://github.com/vitest-dev/eslint-plugin-vitest/blob/9cca3c31e355d41e615964dcf7ffd7a9df338ab6/src/rules/expect-expect.ts
 const EXPECT_EXPECT_DEFAULT_ASSERT_FUNCTION_NAMES = ['expect', 'assert'] as const;
-
-const VITEST_RULES_REQUIRING_TYPE_INFORMATION = RULE_CATEGORIES_PER_PLUGIN.vitest.typeAware;
 
 const VITEST_RULES_REQUIRING_TYPE_INFORMATION_SET: ReadonlySet<string> = new Set(
   VITEST_RULES_REQUIRING_TYPE_INFORMATION,
@@ -334,12 +335,14 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
     useGlobalApis,
     paddingAround,
   } = optionsResolved;
+
+  const pluginSettings = context.getPluginSettings('vitest');
+  const defaultVitestFiles = generateDefaultTestFiles(GLOB_JS_TS_X_EXTENSION, {
+    includeVitestBenchmarkFiles: true,
+  });
   const enforceEachOrFor = enforceEachOrForRaw === true ? 'each' : enforceEachOrForRaw;
   const enforceToBeCalledStyle =
     enforceToBeCalledStyleRaw === true ? 'once' : enforceToBeCalledStyleRaw;
-
-  const pluginSettings = context.getPluginSettings('vitest');
-
   const vitestMajorVersion = context.packagesInfo.vitest?.versions.major;
 
   const defaultVitestEslintConfig: FlatConfigEntryForBuilder = {
@@ -348,13 +351,6 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
       globals: eslintPluginVitest.environments.env.globals,
     },
   };
-
-  const defaultVitestFiles = generateDefaultTestFiles(GLOB_JS_TS_X_EXTENSION, {
-    includeVitestBenchmarkFiles: true,
-  });
-  const defaultVitestTypescriptFiles = generateDefaultTestFiles(GLOB_TS_X_EXTENSION, {
-    includeVitestBenchmarkFiles: true,
-  });
 
   const hasRestrictedMethods = !isEmptyValue(restrictedMethods);
   const hasRestrictedMatchers = !isEmptyValue(restrictedMatchers);
@@ -584,6 +580,9 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
     })
     .addOverrides();
 
+  const defaultVitestTypescriptFiles = generateDefaultTestFiles(GLOB_TS_X_EXTENSION, {
+    includeVitestBenchmarkFiles: true,
+  });
   const configBuilderTypescript = context.createConfigBuilder(configTypescript, 'vitest');
   configBuilderTypescript
     ?.addConfig(

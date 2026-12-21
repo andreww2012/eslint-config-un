@@ -6,16 +6,17 @@ import type {
 import type {PluginTwoslashOptions} from 'expressive-code-twoslash';
 import {addHiddenCode, findSampleFiles, splitSampleFiles} from './samples.ts';
 
-type EnvironmentMap = Extract<
-  NonNullable<PluginTwoslashOptions['twoslashOptions']>['cache'],
-  Map<string, unknown>
->;
-type Environment = EnvironmentMap extends Map<string, infer Value> ? Value : never;
 type Logger = ExpressiveCodeHookContext['config']['logger'];
 
 const REPORT_DELAY_MS = 1000;
 const MAX_REPORTED_SAMPLES = 3;
 const WEBSITE_DIRECTORY = path.join(import.meta.dirname, '../..');
+
+type EnvironmentMap = Extract<
+  NonNullable<PluginTwoslashOptions['twoslashOptions']>['cache'],
+  Map<string, unknown>
+>;
+type Environment = EnvironmentMap extends Map<string, infer Value> ? Value : never;
 
 interface SharedEnvironmentsOptions {
   root: string;
@@ -54,8 +55,11 @@ class SharedEnvironments extends Map<string, Environment> {
 
     environment.createFile = skipNoOpWrites(environment.createFile);
     environment.updateFile = skipNoOpWrites(environment.updateFile);
+
     const {getSourceFile} = environment;
+
     environment.getSourceFile = (fileName) => measure(() => getSourceFile(fileName));
+
     environment.languageService = new Proxy(environment.languageService, {
       get: (target, property) => {
         const value: unknown = Reflect.get(target, property);
@@ -64,6 +68,7 @@ class SharedEnvironments extends Map<string, Environment> {
           : value;
       },
     });
+
     getFiles().forEach((text, fileName) => {
       environment.createFile(`${root}/${fileName}`, text);
     });
@@ -115,9 +120,12 @@ export class SampleProgram {
    */
   async prepare(codeBlock: ExpressiveCodeBlock) {
     const firstLine = codeBlock.getLine(0)?.text || '';
+
     addHiddenCode(codeBlock);
     await (this.#filesPromise ||= this.#findFiles());
+
     const sampleFiles = splitSampleFiles(codeBlock);
+
     if (sampleFiles.every(([fileName, text]) => this.#files.get(fileName) === text)) {
       return;
     }

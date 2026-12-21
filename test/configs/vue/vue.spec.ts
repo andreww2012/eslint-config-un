@@ -690,13 +690,6 @@ describe('options', () => {
     const DEPRECATED_RULE_NAME = 'vue/no-deprecated-html-elements';
     const RESTRICTED_RULE_NAME = 'vue/no-restricted-html-elements';
 
-    const lintForDisallowedTags = async (fixture: string) => {
-      const results = await testEslintConfig('vue', fixture, import.meta.dirname);
-      return [DEPRECATED_RULE_NAME, RESTRICTED_RULE_NAME].flatMap((ruleName) =>
-        findLintMessageFromLintResults(results, fixture, ruleName, {all: true}),
-      );
-    };
-
     it('splits default html tags except `image` between `vue/no-deprecated-html-elements` and `vue/no-restricted-html-elements` rules by default', async () => {
       const configResult = await computeEslintConfig('vue');
 
@@ -705,6 +698,13 @@ describe('options', () => {
         '[2, "content", "shadow", "command", "element"]',
       );
     });
+
+    const lintForDisallowedTags = async (fixture: string) => {
+      const results = await testEslintConfig('vue', fixture, import.meta.dirname);
+      return [DEPRECATED_RULE_NAME, RESTRICTED_RULE_NAME].flatMap((ruleName) =>
+        findLintMessageFromLintResults(results, fixture, ruleName, {all: true}),
+      );
+    };
 
     it('reports every tag disallowed by default exactly once', async () => {
       const messages = await lintForDisallowedTags(FIXTURES.allTagsDisallowedByDefault);

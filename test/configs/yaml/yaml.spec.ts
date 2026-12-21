@@ -3,11 +3,6 @@ import {GLOB_YAML, GLOB_YML, GLOB_YML_YAML} from '../../../src/constants';
 
 vi.mock(import('package-manager-detector/detect'));
 
-const FIXTURES = {
-  emptyMappingYaml: 'empty-mapping.yaml',
-  emptyMappingYml: 'empty-mapping.yml',
-} as const;
-
 describe('basic tests', () => {
   it('creates `yaml` eslint config and loads `yaml` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('yaml');
@@ -102,6 +97,11 @@ describe('`yaml/pnpm-workspace.yaml` eslint config', () => {
     expect(configResult.getConfigByUnPostfix('yaml/pnpm-workspace.yaml')).toBeUndefined();
   });
 });
+
+const FIXTURES = {
+  emptyMappingYaml: 'empty-mapping.yaml',
+  emptyMappingYml: 'empty-mapping.yml',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('yaml');

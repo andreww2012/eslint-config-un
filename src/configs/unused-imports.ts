@@ -57,8 +57,6 @@ export default defineUnConfig<UnusedImportsEslintConfigOptions>('unusedImports',
     configNoUnusedVars: false,
   });
 
-  const {configNoUnusedVars} = optionsResolved;
-
   const configBuilderNoUnusedImports = context.createConfigBuilder(
     optionsResolved,
     'unused-imports',
@@ -74,6 +72,7 @@ export default defineUnConfig<UnusedImportsEslintConfigOptions>('unusedImports',
     })
     .addOverrides();
 
+  const {configNoUnusedVars} = optionsResolved;
   const configBuilderNoUnusedVars = context.createConfigBuilder(
     configNoUnusedVars,
     'unused-imports',

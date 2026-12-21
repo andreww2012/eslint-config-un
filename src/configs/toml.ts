@@ -8,8 +8,6 @@ import {
   defineUnConfig,
 } from './index';
 
-const CONFIG_DEFAULT_IGNORES = ['**/Cargo.lock'] as const;
-
 /**
  * TOML specific rules.
  *
@@ -62,6 +60,8 @@ export interface TomlEslintConfigOptions<
    */
   maxIntegerPrecisionBits?: number;
 }
+
+const CONFIG_DEFAULT_IGNORES = ['**/Cargo.lock'] as const;
 
 export default defineUnConfig<TomlEslintConfigOptions>('toml', {enabledBy: {group: 'misc'}})((
   context,

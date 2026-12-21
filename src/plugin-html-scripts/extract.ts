@@ -9,38 +9,11 @@ import {
   indexToLocation,
 } from './transformable-string';
 
-type IgnoreState = 'none' | 'nextScript' | 'untilEnabled';
-
-const DIRECTIVE_COMMENTS: ReadonlyMap<string, IgnoreState> = new Map([
-  ['eslint-disable', 'untilEnabled'],
-  ['eslint-enable', 'none'],
-  ['eslint-disable-next-script', 'nextScript'],
-]);
-
-// Not U+2028 and U+2029, which ESLint counts as line breaks too: they can be in strings
-const LINE_REGEXP = /(\r\n|\n|\r)([\t ]*)(.*)/g;
-const BLANK_LINE_START_REGEXP = /^[\t ]*(?:\r\n|\n|\r)/;
-export const INDENTATION_OR_EMPTY_REGEXP = /^[\t ]*$/;
-const FIRST_LINE_INDENTATION_REGEXP = /[\n\r]+([\t ]*)/;
-
-const CDATA_START_LENGTH = '<![CDATA['.length;
-
-const SPACE_CHARACTERS: ReadonlySet<string | undefined> = new Set([' ', '\t']);
+export const INDENTATION_OR_EMPTY_REGEX = /^[\t ]*$/;
 
 export interface IndentDescriptor {
   isRelative: boolean;
   spaces: string;
-}
-
-interface ScriptMatcher {
-  match: (node: TagNode) => boolean;
-  isModule: boolean;
-}
-
-interface ExtractOptions {
-  isXml: boolean;
-  indent: IndentDescriptor | undefined;
-  scriptMatchers: readonly ScriptMatcher[];
 }
 
 export interface ExtractedScript {
@@ -52,6 +25,27 @@ export interface ExtractedScript {
 
   /** Start of the line giving its indentation to a script starting on its tag line */
   baseLineStart: number | undefined;
+}
+
+interface ScriptMatcher {
+  match: (node: TagNode) => boolean;
+  isModule: boolean;
+}
+
+type IgnoreState = 'none' | 'nextScript' | 'untilEnabled';
+
+const DIRECTIVE_COMMENTS: ReadonlyMap<string, IgnoreState> = new Map([
+  ['eslint-disable', 'untilEnabled'],
+  ['eslint-enable', 'none'],
+  ['eslint-disable-next-script', 'nextScript'],
+]);
+
+const CDATA_START_LENGTH = '<![CDATA['.length;
+
+interface ExtractOptions {
+  isXml: boolean;
+  indent: IndentDescriptor | undefined;
+  scriptMatchers: readonly ScriptMatcher[];
 }
 
 interface HtmlChunk extends Range {
@@ -70,8 +64,6 @@ const parseHtml = (
   html: string,
   {isXml, scriptMatchers}: Pick<ExtractOptions, 'isXml' | 'scriptMatchers'>,
 ) => {
-  // Ranges of the HTML comments this plugin reacts to
-  const directiveComments: Range[] = [];
   // Each chunk ends where the next one starts, and the last one at the end of the text
   const createHtmlChunk = (start: number): HtmlChunk => ({
     type: 'html',
@@ -80,6 +72,9 @@ const parseHtml = (
     ignore: 'none',
   });
   const chunks: (HtmlChunk | ScriptChunk)[] = [createHtmlChunk(0)];
+  // Ranges of the HTML comments this plugin reacts to
+  const directiveComments: Range[] = [];
+
   const getCurrentChunk = () =>
     // eslint-disable-next-line ts/no-non-null-assertion -- There is always a chunk
     chunks.at(-1)!;
@@ -173,13 +168,15 @@ const parseHtml = (
   return {chunks, directiveComments};
 };
 
+const FIRST_LINE_INDENTATION_REGEX = /[\n\r]+([\t ]*)/;
+
 const computeIndent = (
   descriptor: IndentDescriptor | undefined,
   previousHtml: string,
   slice: string,
 ) => {
   if (!descriptor) {
-    return FIRST_LINE_INDENTATION_REGEXP.exec(slice)?.[1] || '';
+    return FIRST_LINE_INDENTATION_REGEX.exec(slice)?.[1] || '';
   }
 
   if (descriptor.isRelative) {
@@ -194,6 +191,8 @@ const computeIndent = (
   return descriptor.spaces;
 };
 
+const SPACE_CHARACTERS: ReadonlySet<string | undefined> = new Set([' ', '\t']);
+
 const getTrailingSpacesLength = (text: string) => {
   let index = text.length;
   while (index > 0 && SPACE_CHARACTERS.has(text[index - 1])) {
@@ -203,14 +202,19 @@ const getTrailingSpacesLength = (text: string) => {
   return text.length - index;
 };
 
+const BLANK_LINE_START_REGEX = /^[\t ]*(?:\r\n|\n|\r)/;
+
 /** Where the content of the tag line starts (after a CDATA start in XML) when it's blank */
 const getBlankTagLineStart = (slice: string, chunk: ScriptChunk) => {
   const cdataStart = chunk.cdataRanges.find((cdata) =>
-    INDENTATION_OR_EMPTY_REGEXP.test(slice.slice(0, cdata.start - chunk.start)),
+    INDENTATION_OR_EMPTY_REGEX.test(slice.slice(0, cdata.start - chunk.start)),
   );
   const start = cdataStart ? cdataStart.end - chunk.start : 0;
-  return BLANK_LINE_START_REGEXP.test(slice.slice(start)) ? start : undefined;
+  return BLANK_LINE_START_REGEX.test(slice.slice(start)) ? start : undefined;
 };
+
+// Not U+2028 and U+2029, which ESLint counts as line breaks too: they can be in strings
+const LINE_REGEX = /(\r\n|\n|\r)([\t ]*)(.*)/g;
 
 const dedent = (indent: string, slice: string, blankTagLineStart: number | undefined) => {
   type DedentAction =
@@ -222,7 +226,7 @@ const dedent = (indent: string, slice: string, blankTagLineStart: number | undef
   let hasNonEmptyLine = false;
   let lastIndex = 0;
 
-  slice.matchAll(LINE_REGEXP).forEach((match, matchIndex) => {
+  slice.matchAll(LINE_REGEX).forEach((match, matchIndex) => {
     const [, lineBreak = '', lineIndent = '', lineText] = match;
     const lineStart = match.index + lineBreak.length;
 
@@ -231,7 +235,6 @@ const dedent = (indent: string, slice: string, blankTagLineStart: number | undef
       matchIndex === 0 && blankTagLineStart != null
         ? {start: blankTagLineStart, end: lineStart}
         : undefined;
-
     const isEmptyLine = !lineText;
     const isFirstNonEmptyLine = !isEmptyLine && !hasNonEmptyLine;
     // Be stricter on the first line
@@ -287,12 +290,14 @@ export const extract = (html: string, options: ExtractOptions) => {
 
     const code = new TransformableString(html);
     let indentSlice = slice;
+
     chunk.cdataRanges.forEach((cdata) => {
       code.remove(cdata.start, cdata.end);
       if (cdata.end === end) {
         indentSlice = html.slice(start, cdata.start);
       }
     });
+
     code.remove(0, start);
     code.remove(end, html.length);
 

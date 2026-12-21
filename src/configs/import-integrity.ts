@@ -207,7 +207,7 @@ export default defineUnConfig<ImportIntegrityEslintConfigOptions>(
 )((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
 
-  const {restrictImports} = optionsResolved;
+  const {environment} = context.meta;
 
   const allowedBuiltinModuleProviders = arrayUnique([
     ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).flatMap(([tool, isUsed]) =>
@@ -217,8 +217,7 @@ export default defineUnConfig<ImportIntegrityEslintConfigOptions>(
   ]);
 
   const pluginSettings = context.getPluginSettings('import-integrity');
-
-  const {environment} = context.meta;
+  const {restrictImports} = optionsResolved;
   const modeFromEnvironment = environment !== 'default' && MODE_PER_ENVIRONMENT[environment];
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'import-integrity');

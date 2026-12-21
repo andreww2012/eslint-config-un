@@ -1,10 +1,5 @@
 import {GLOB_CIVET_COMPILED} from '../../../src/constants';
 
-const FIXTURES = {
-  debuggerAfterFunction: 'debugger-after-function.civet',
-  ifElseWithImplicitReturns: 'if-else-with-implicit-returns.civet',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@danielx/civet': '0.11.16'});
 });
@@ -97,6 +92,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  debuggerAfterFunction: 'debugger-after-function.civet',
+  ifElseWithImplicitReturns: 'if-else-with-implicit-returns.civet',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

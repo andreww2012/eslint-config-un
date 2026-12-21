@@ -39,14 +39,6 @@ interface RuleLike {
 // Also covers a function with no parameters, which only loads the rule
 type RuleFunction = (original: RuleDefinition) => MaybePromise<RuleLike>;
 
-// Accepts the same functions, but a union of two different signatures gives no type to a
-// parameter that has none. A function written in place stops the replacements from being
-// inferred, and the options of the other replaced rules would then silently keep their default
-// types: this way its untyped parameter is reported instead
-type RuleFunctionTypedByHand =
-  | RuleFunction
-  | ((original: RuleDefinition, _unused?: never) => MaybePromise<RuleLike>);
-
 type RuleSource<RuleName extends string, FunctionType> = RuleName | RuleLike | FunctionType;
 
 /**
@@ -191,6 +183,14 @@ export type ReplacedRuleEntriesOfPlugins<Replacements> =
             : Pair['name']
         ]: EntryOfValue<Pair['name'], Pair['value']>;
       };
+
+// Accepts the same functions, but a union of two different signatures gives no type to a
+// parameter that has none. A function written in place stops the replacements from being
+// inferred, and the options of the other replaced rules would then silently keep their default
+// types: this way its untyped parameter is reported instead
+type RuleFunctionTypedByHand =
+  | RuleFunction
+  | ((original: RuleDefinition, _unused?: never) => MaybePromise<RuleLike>);
 
 type AnyRuleReplacementValue<ExtraPlugins extends ExtraPluginsType> = RuleReplacement<
   UnAllRuleNames | UnExtraPluginsRules<ExtraPlugins>,

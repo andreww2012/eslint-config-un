@@ -12,6 +12,11 @@ import {
   generateModuleLoader,
 } from './shared';
 
+// The `typescript-eslint` typings of a plugin fail `@eslint/core`'s, but describe the same object
+export const castTsEslintTypedPlugin = (plugin: PluginTypedByEslintCoreOrTsEslint) =>
+  // eslint-disable-next-line un/no-type-assertion -- Intentional cast
+  plugin as EslintPlugin;
+
 const setPluginRuleSchemas = <Plugin extends EslintPlugin>(plugin: Plugin): Plugin => ({
   ...plugin,
   rules: mapValues(
@@ -28,29 +33,18 @@ const setPluginRuleSchemas = <Plugin extends EslintPlugin>(plugin: Plugin): Plug
 });
 
 // Imported lazily, as most plugins have no rules for JSON files
-const createJsonCompatibilityHelper =
-  (helperName: 'addEslintJsonSupport' | 'addJsoncSupport') =>
-  async <Plugin extends EslintPlugin>(plugin: Plugin) => {
-    const helpers = await import('../eslint/json-parsers');
-    return helpers[helperName](plugin);
-  };
+const addEslintJsonSupport = <Plugin extends EslintPlugin>(plugin: Plugin) =>
+  import('../eslint/json-parsers').then((module) => module.addEslintJsonSupport(plugin));
 
-const addEslintJsonSupport = createJsonCompatibilityHelper('addEslintJsonSupport');
-
-const addJsoncSupport = createJsonCompatibilityHelper('addJsoncSupport');
-
-// The `typescript-eslint` typings of a plugin fail `@eslint/core`'s, but describe the same object
-export const castTsEslintTypedPlugin = (plugin: PluginTypedByEslintCoreOrTsEslint) =>
-  // eslint-disable-next-line un/no-type-assertion -- Intentional cast
-  plugin as EslintPlugin;
+const addJsoncSupport = <Plugin extends EslintPlugin>(plugin: Plugin) =>
+  import('../eslint/json-parsers').then((module) => module.addJsoncSupport(plugin));
 
 /* v8 ignore next The preset always contains the requested plugin */
 const loadEslintReactPlugin = (pluginName: string) =>
   import('@eslint-react/eslint-plugin').then(
-    (module) =>
+    ({default: plugin}) =>
       // eslint-disable-next-line un/no-type-assertion -- The preset declares the plugins it uses
-      (module.default.configs.all as {plugins: Record<string, EslintPlugin>}).plugins[pluginName] ||
-      null,
+      (plugin.configs.all as {plugins: Record<string, EslintPlugin>}).plugins[pluginName] || null,
   );
 
 export const pluginsLoaders = {

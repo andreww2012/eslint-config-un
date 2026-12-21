@@ -6,10 +6,6 @@ import {noArraySplice} from '../../../src/plugin-un/rules/no-array-splice';
 
 const RULE_NAME = 'no-array-splice';
 
-const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
-
-const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
-
 const withFix = (code: string, output: string) => ({
   code,
   output,
@@ -19,12 +15,6 @@ const withFix = (code: string, output: string) => ({
 const withInPlaceSuggestion = (code: string, output: string) => ({
   code,
   errors: [{messageId: 'preferInPlace', suggestions: [{messageId: 'switchToInPlace', output}]}],
-});
-
-const withCopySuggestion = (code: string, output: string) => ({
-  code,
-  options: [{unneededCopies: 'require'}],
-  errors: [{messageId: 'preferCopy', suggestions: [{messageId: 'assignCopy', output}]}],
 });
 
 const ruleTester = new RuleTester();
@@ -78,6 +68,12 @@ ruleTester.run(`${RULE_NAME} (unneededCopies: allow)`, noArraySplice, {
   invalid: [],
 });
 
+const withCopySuggestion = (code: string, output: string) => ({
+  code,
+  options: [{unneededCopies: 'require'}],
+  errors: [{messageId: 'preferCopy', suggestions: [{messageId: 'assignCopy', output}]}],
+});
+
 ruleTester.run(`${RULE_NAME} (unneededCopies: require)`, noArraySplice, {
   valid: [
     'let items = [1, 2, 3]; items = items.toSpliced(1, 1);',
@@ -126,6 +122,10 @@ typescriptRuleTester.run(`${RULE_NAME} (TypeScript)`, noArraySplice, {
     ),
   ],
 });
+
+const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
+
+const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
 
 const typeAwareRuleTester = new RuleTester({
   languageOptions: {

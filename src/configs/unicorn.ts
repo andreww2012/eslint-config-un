@@ -576,10 +576,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     preferNamedCharacterReferences,
   } = optionsResolved;
 
-  const numberProperties =
-    optionsResolved.numberProperties === true
-      ? DEFAULT_NUMBER_PROPERTIES
-      : optionsResolved.numberProperties || null;
+  const configBuilder = context.createConfigBuilder(optionsResolved, 'unicorn');
 
   const consistentBooleanNameOptions = ((): ConsistentBooleanNameRawOptions => {
     if (!enforcePrefixForBooleanNames) {
@@ -635,27 +632,6 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
           .map(([prefix]) => prefix)
     : null;
 
-  const textEncodingSeverity = enforceTextEncodingCaseAndNotation ? ERROR : OFF;
-  const textEncodingOptions: GetRuleOptions<'unicorn', 'text-encoding-identifier-case', 'all'> =
-    enforceTextEncodingCaseAndNotation
-      ? [{withDash: enforceTextEncodingCaseAndNotation === 'dash'}]
-      : [];
-
-  const namedReferencesSeverity = preferNamedCharacterReferences ? ERROR : OFF;
-  const namedReferencesOptions: GetRuleOptions<
-    'unicorn',
-    'prefer-named-character-references',
-    'all'
-  > = preferNamedCharacterReferences
-    ? [
-        {
-          checkStrings: true,
-          ...(preferNamedCharacterReferences !== true && preferNamedCharacterReferences),
-        },
-      ]
-    : [];
-
-  const compoundWordsSeverity = compoundWordsSuggestedReplacements ? ERROR : OFF;
   const compoundWordsOptions: ConsistentCompoundWordsOptions = Array.isArray(
     compoundWordsSuggestedReplacements,
   )
@@ -680,8 +656,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
           ];
         })()
       : [];
-
-  const configBuilder = context.createConfigBuilder(optionsResolved, 'unicorn');
+  const compoundWordsSeverity = compoundWordsSuggestedReplacements ? ERROR : OFF;
 
   // Legend:
   // 🔴 - NOT in recommended & unopinionated
@@ -961,6 +936,33 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     ]) /** @since 23.0.0 */
     .addRule('operator-assignment', OFF); /** @since 67.0.0 */ // 🟣
 
+  const numberProperties =
+    optionsResolved.numberProperties === true
+      ? DEFAULT_NUMBER_PROPERTIES
+      : optionsResolved.numberProperties || null;
+
+  const textEncodingSeverity = enforceTextEncodingCaseAndNotation ? ERROR : OFF;
+
+  const textEncodingOptions: GetRuleOptions<'unicorn', 'text-encoding-identifier-case', 'all'> =
+    enforceTextEncodingCaseAndNotation
+      ? [{withDash: enforceTextEncodingCaseAndNotation === 'dash'}]
+      : [];
+
+  const namedReferencesSeverity = preferNamedCharacterReferences ? ERROR : OFF;
+
+  const namedReferencesOptions: GetRuleOptions<
+    'unicorn',
+    'prefer-named-character-references',
+    'all'
+  > = preferNamedCharacterReferences
+    ? [
+        {
+          checkStrings: true,
+          ...(preferNamedCharacterReferences !== true && preferNamedCharacterReferences),
+        },
+      ]
+    : [];
+
   mainConfig
     ?.addRule('prefer-abort-signal-any', ERROR) /** @since 70.0.0 */ // 🟣
     .addRule('prefer-abort-signal-timeout', ERROR) /** @since 69.0.0 */ // 🟣
@@ -1036,7 +1038,6 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
         : [],
     ) /** @since 65.0.0 */
     .addRule('prefer-iterable-in-constructor', ERROR) /** @since 66.0.0 */
-    // Reason for disabling: https://github.com/sindresorhus/eslint-plugin-unicorn/issues/2565
     .addRule('prefer-iterator-concat', OFF) /** @since 65.0.0 */ // 🔴
     .addRule('prefer-iterator-helpers', ERROR) /** @since 70.0.0 */
     // TODO consider enabling by default once `Iterator#toArray` is Baseline widely available:

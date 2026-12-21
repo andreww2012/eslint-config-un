@@ -1,9 +1,5 @@
 import {ERROR, OFF, type RuleSeverity, WARNING} from '../../../src/constants';
 
-const FIXTURES = {
-  jsxWithInnerHtmlProp: 'jsx-with-inner-html-prop.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'solid-js': '1.8.0'});
 });
@@ -85,6 +81,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  jsxWithInnerHtmlProp: 'jsx-with-inner-html-prop.js',
+} as const;
 
 const someSolid2OnlyRuleEntries = (severity: RuleSeverity = ERROR) => ({
   'solid/no-single-arg-create-effect': severity,

@@ -66,18 +66,12 @@ export default defineUnConfig<MdxEslintConfigOptions>('mdx', {phase: 'last'})((
     configCodeBlocks: true,
   });
 
-  const {configCodeBlocks} = optionsResolved;
-
-  const pluginSettings = context.getPluginSettings('mdx');
-
   const configBuilder = context.createConfigBuilder(optionsResolved, 'mdx');
 
+  const {configCodeBlocks} = optionsResolved;
   const configBuilderCodeBlocks = context.createConfigBuilder(configCodeBlocks, null);
 
-  const {ignoredLanguages: codeBlocksIgnoredLanguages, impliedStrictMode} = assignDefaults(
-    configCodeBlocks,
-    {impliedStrictMode: true},
-  );
+  const pluginSettings = context.getPluginSettings('mdx');
 
   // Legend:
   // 🟢 - in recommended
@@ -188,6 +182,11 @@ export default defineUnConfig<MdxEslintConfigOptions>('mdx', {phase: 'last'})((
         },
       }),
     },
+  );
+
+  const {ignoredLanguages: codeBlocksIgnoredLanguages, impliedStrictMode} = assignDefaults(
+    configCodeBlocks,
+    {impliedStrictMode: true},
   );
 
   const configCodeBlocksEntry = configBuilderCodeBlocks

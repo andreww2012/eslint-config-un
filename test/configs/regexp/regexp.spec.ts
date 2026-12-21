@@ -1,8 +1,3 @@
-const FIXTURES = {
-  duplicateDisjunctions: 'duplicate-disjunctions.js',
-  duplicateDisjunctionsInsideHtml: 'duplicate-disjunctions-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `regexp` eslint config and loads `regexp` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('regexp');
@@ -64,6 +59,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  duplicateDisjunctions: 'duplicate-disjunctions.js',
+  duplicateDisjunctionsInsideHtml: 'duplicate-disjunctions-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('regexp');

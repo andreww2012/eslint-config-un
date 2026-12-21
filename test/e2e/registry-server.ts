@@ -4,8 +4,6 @@ import https from 'node:https';
 import {pipeline} from 'node:stream/promises';
 import {invariant, omit} from '../../src/utils';
 
-const UPSTREAM_REGISTRY_URL = 'https://registry.npmjs.org';
-
 // Package managers wait much longer before retrying a stalled download
 const UPSTREAM_IDLE_TIMEOUT_MS = 30_000;
 
@@ -19,6 +17,8 @@ const HOP_BY_HOP_HEADERS: ReadonlySet<string> = new Set([
   'keep-alive',
   'transfer-encoding',
 ]);
+
+const UPSTREAM_REGISTRY_URL = 'https://registry.npmjs.org';
 
 const omitHopByHopHeaders = (headers: http.IncomingHttpHeaders) =>
   omit(headers, (_, name) => HOP_BY_HOP_HEADERS.has(name));

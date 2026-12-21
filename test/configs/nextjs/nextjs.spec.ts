@@ -1,10 +1,6 @@
 /* eslint-disable case-police/string-check -- Preserve the public option name throughout these tests */
 import pathe from 'pathe';
 
-const FIXTURES = {
-  jsxWithImgTag: 'jsx-with-img-tag/jsx-with-img-tag.tsx',
-} as const;
-
 describe('basic tests', () => {
   it('creates `nextjs` eslint config and loads `nextjs` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('nextJs');
@@ -85,6 +81,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  jsxWithImgTag: 'jsx-with-img-tag/jsx-with-img-tag.tsx',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('nextJs');

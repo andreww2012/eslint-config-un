@@ -1,4 +1,4 @@
-#:schema https://www.schemastore.org/lychee.json
+#:schema https://schemastore.org/lychee.json
 #
 # Repo-specific overrides layered on top of `lychee-config-nick2bad4u`, which is
 # always passed first (see the CI workflows).
@@ -31,8 +31,6 @@ remap = [
   # One-offs:
   # Link with a redirect inside an inline snapshot
   '^https://github\.com/es-tooling(/module-replacements(?:/.*)?)$ https://github.com/e18e$1',
-  # Link without `www` inside an inline snapshot
-  '^https://remotion\.dev(/.*)$ https://www.remotion.dev$1',
   # The site redirects links with anchors, despite them being valid
   '^(https://v2\.remix\.run/[^#]*?)/?#[^/]* $1/',
   # New GitHub repo issue page redirects crawlers (non-auth users)
@@ -51,11 +49,13 @@ remap = [
   '^(https://(?:eslint-community|ota-meshi|future-architect|mmd-toolkit)\.github\.io/[^#]*\.html(?:#[^/]*)?)$ $1',
   '^(https://(?:eslint-community|ota-meshi|future-architect|mmd-toolkit)\.github\.io/[^#]*?)/*(#[^/]*)?$ $1/$2',
   # Extra trailing slash
-  '^https://(dprint\.dev|typescript-eslint\.io|eslint-plugin-package-json\.dev|ota-meshi\.github\.io/eslint-plugin-\w+|sveltejs\.github\.io|github\.github\.com/gfm|nebrius\.github\.io/import-integrity-lint/rules|formatjs\.github\.io|e18e\.dev|qwik\.dev|tsdoc\.org|docs\.npmjs\.com|eslint\.org|testing-library\.com|alexop\.dev|www\.w3\.org/TR|effector\.dev|baseballyama\.github\.io/eslint-plugin-postgresql|shopify\.github\.io/flash-list|valibot\.dev|devblogs\.microsoft\.com|www\.typescriptlang\.org/tsconfig)(/[^#/?][^#?]*?)?/*(\?[^#]*)?(#[^/]*)?$ https://$1$2/$3$4',
+  '^https://(dprint\.dev|typescript-eslint\.io|eslint-plugin-package-json\.dev|ota-meshi\.github\.io/eslint-plugin-\w+|sveltejs\.github\.io|github\.github\.com/gfm|nebrius\.github\.io/import-integrity-lint/rules|formatjs\.github\.io|e18e\.dev|qwik\.dev|tsdoc\.org|docs\.npmjs\.com|eslint\.org|testing-library\.com|alexop\.dev|effector\.dev|baseballyama\.github\.io/eslint-plugin-postgresql|shopify\.github\.io/flash-list|valibot\.dev|devblogs\.microsoft\.com)(/[^#/?][^#?]*?)?/*(\?[^#]*)?(#[^/]*)?$ https://$1$2/$3$4',
   # Extra trailing slash, but only on the list of rules: the rule pages redirect the other way
   '^(https://eslint\.vuejs\.org/rules)/?(#[^/]*)?$ $1/$2',
   # Extra trailing slash + www
-  '^https://jsboundaries\.dev/(.*)/?(#[^/]*)?$ https://www.jsboundaries.dev/$1/$2',
+  '^https://(jsboundaries\.dev|typescriptlang\.org/tsconfig|w3\.org/TR)(/[^#/?][^#?]*?)?/*(\?[^#]*)?(#[^/]*)?$ https://www.$1$2/$3$4',
+  # Extra www
+  '^https://((?:cypress\.io|i18next\.com|postgresql\.org|react\.doctor|remotion\.dev|rx-angular\.io|sap\.com|schemastore\.org|solidjs\.com|sonarsource\.com|totaltypescript\.com|typescriptlang\.org|w3\.org)(?:/.*)?)$ https://www.$1',
 ]
 # Root-relative links (`/configs/vue`) are the pages of the docs site, which its build already
 # checks. They are resolved against this directory, which does not exist, and excluded below

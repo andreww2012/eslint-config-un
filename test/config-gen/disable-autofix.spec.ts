@@ -1,20 +1,3 @@
-const GENERATED_MODULE_PATH = '../../src/eslint-types-fixable-only.gen';
-
-const FIXTURES = {
-  zeroFractionNumber: 'zero-fraction-number.js',
-} as const;
-
-const getDisableAutofixPluginRuleNames = async (
-  ...arguments_: Parameters<typeof computeEslintConfig>
-) => {
-  const configResult = await computeEslintConfig(...arguments_);
-
-  return Object.keys(
-    configResult.getConfigByUnPostfix('global-setup/plugins')?.plugins?.['disable-autofix']
-      ?.rules || {},
-  );
-};
-
 describe('`disable-autofix` counterpart rule is added only for fixable rules', () => {
   describe('rule disabled via `addRule`', () => {
     it('adds the disabled counterpart for a fixable rule', async () => {
@@ -79,6 +62,21 @@ describe('`disable-autofix` counterpart rule is added only for fixable rules', (
   });
 });
 
+const FIXTURES = {
+  zeroFractionNumber: 'zero-fraction-number.js',
+} as const;
+
+const getDisableAutofixPluginRuleNames = async (
+  ...arguments_: Parameters<typeof computeEslintConfig>
+) => {
+  const configResult = await computeEslintConfig(...arguments_);
+
+  return Object.keys(
+    configResult.getConfigByUnPostfix('global-setup/plugins')?.plugins?.['disable-autofix']
+      ?.rules || {},
+  );
+};
+
 describe('`disable-autofix` plugin only holds the rules with an enabled counterpart', () => {
   it('registers no rules when a config merely enables a fixable rule in bulk', async () => {
     await expect(getDisableAutofixPluginRuleNames('cli')).resolves.toStrictEqual([]);
@@ -114,6 +112,8 @@ describe('`disable-autofix` plugin only holds the rules with an enabled counterp
     ).toMatchInlineSnapshot(`"Don't use a zero fraction in the number."`);
   });
 });
+
+const GENERATED_MODULE_PATH = '../../src/eslint-types-fixable-only.gen';
 
 it('skips the `disable-autofix` counterpart when the fixable-rules data fails to load', async () => {
   vi.resetModules();

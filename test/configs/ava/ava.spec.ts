@@ -1,7 +1,3 @@
-const FIXTURES = {
-  testWithSkipModifier: 'skip-modifier/test.spec.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({ava: '6.2.0'});
 });
@@ -104,6 +100,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  testWithSkipModifier: 'skip-modifier/test.spec.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('ava');

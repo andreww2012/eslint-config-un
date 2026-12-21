@@ -10,23 +10,6 @@ import {
   defineUnConfig,
 } from './index';
 
-type RuleSubConfig<
-  ExtraPlugins extends ExtraPluginsType,
-  RuleName extends keyof UnRuleOptionsByPlugin['perfectionist'],
-> =
-  | boolean
-  | Prettify<
-      UnFlatConfigEntryBase<
-        ExtraPlugins,
-        Pick<UnRulesConfigPartial<'perfectionist'>, `perfectionist/${RuleName}`>
-      > & {
-        /**
-         * Options of the rule this sub-config enables
-         */
-        options?: GetRuleOptions<'perfectionist', RuleName>;
-      }
-    >;
-
 /**
  * [`eslint-plugin-perfectionist`](https://npmx.dev/eslint-plugin-perfectionist) plugin
  * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
@@ -44,6 +27,23 @@ export type PerfectionistPluginSettings = Prettify<
     > &
     Pick<GetRuleOptions<'perfectionist', 'sort-imports'>, 'tsconfig'>
 >;
+
+type RuleSubConfig<
+  ExtraPlugins extends ExtraPluginsType,
+  RuleName extends keyof UnRuleOptionsByPlugin['perfectionist'],
+> =
+  | boolean
+  | Prettify<
+      UnFlatConfigEntryBase<
+        ExtraPlugins,
+        Pick<UnRulesConfigPartial<'perfectionist'>, `perfectionist/${RuleName}`>
+      > & {
+        /**
+         * Options of the rule this sub-config enables
+         */
+        options?: GetRuleOptions<'perfectionist', RuleName>;
+      }
+    >;
 
 /**
  * An ESLint plugin that provides rules for sorting various data, such as objects, imports,
@@ -370,33 +370,6 @@ export default defineUnConfig<PerfectionistEslintConfigOptions>(
     Extract<keyof PerfectionistEslintConfigOptions, `configSort${string}`>
   >);
 
-  const {
-    configSortArrayIncludes,
-    configSortArrays,
-    configSortClasses,
-    configSortConstructorParameters,
-    configSortDecorators,
-    configSortEnums,
-    configSortExportAttributes,
-    configSortExports,
-    configSortHeritageClauses,
-    configSortImports,
-    configSortImportAttributes,
-    configSortInterfaces,
-    configSortIntersectionTypes,
-    configSortJsxProps,
-    configSortMaps,
-    configSortModules,
-    configSortNamedExports,
-    configSortNamedImports,
-    configSortObjectTypes,
-    configSortObjects,
-    configSortSets,
-    configSortSwitchCase,
-    configSortUnionTypes,
-    configSortVariableDeclarations,
-  } = optionsResolved;
-
   const pluginSettings = context.getPluginSettings('perfectionist');
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'perfectionist');
@@ -436,6 +409,33 @@ export default defineUnConfig<PerfectionistEslintConfigOptions>(
     .addRule('sort-variable-declarations', OFF) /** @since 3.0.0 */
     .enableConfigTesterForPlugin('perfectionist')
     .addOverrides();
+
+  const {
+    configSortArrayIncludes,
+    configSortArrays,
+    configSortClasses,
+    configSortConstructorParameters,
+    configSortDecorators,
+    configSortEnums,
+    configSortExportAttributes,
+    configSortExports,
+    configSortHeritageClauses,
+    configSortImports,
+    configSortImportAttributes,
+    configSortInterfaces,
+    configSortIntersectionTypes,
+    configSortJsxProps,
+    configSortMaps,
+    configSortModules,
+    configSortNamedExports,
+    configSortNamedImports,
+    configSortObjectTypes,
+    configSortObjects,
+    configSortSets,
+    configSortSwitchCase,
+    configSortUnionTypes,
+    configSortVariableDeclarations,
+  } = optionsResolved;
 
   (
     [

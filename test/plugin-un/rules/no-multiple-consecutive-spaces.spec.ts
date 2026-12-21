@@ -4,16 +4,17 @@
 import {RuleTester} from 'eslint';
 import {noMultipleConsecutiveSpaces} from '../../../src/plugin-un/rules/no-multiple-consecutive-spaces';
 
+const errorWithSuggestion = (output: string, messageId = 'noMultipleConsecutiveSpaces') => ({
+  messageId,
+  suggestions: [{messageId: 'replaceMultipleSpacesWithSingle', output}],
+});
+
 const RULE_NAME = 'no-multiple-consecutive-spaces';
 
 const NO_BREAK_SPACE = '\u{A0}';
 
 const ruleTester = new RuleTester();
 
-const errorWithSuggestion = (output: string, messageId = 'noMultipleConsecutiveSpaces') => ({
-  messageId,
-  suggestions: [{messageId: 'replaceMultipleSpacesWithSingle', output}],
-});
 const mixedErrorWithSuggestion = (output: string) => errorWithSuggestion(output, 'noMixedSpaces');
 
 ruleTester.run(RULE_NAME, noMultipleConsecutiveSpaces, {

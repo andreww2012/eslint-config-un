@@ -7,27 +7,8 @@ import type {
   NuxtLayerDirectories,
   resolveNuxtAutoImports,
 } from '../../../src/config-un/nuxt';
-import {writeJsonFile} from '../../../src/utils';
+import {allKeyed, writeJsonFile} from '../../../src/utils';
 import {SHARED_STORE_PACKAGE_JSON_PATH} from '../../helpers/shared-store';
-
-const FIXTURES = {
-  nuxtProject: 'nuxt-auto-imports-project',
-  brokenNuxtProject: 'nuxt-broken-config-project',
-  nuxtCustomDirsProject: 'nuxt-custom-dirs-project',
-} as const;
-
-const NUXT_BUILD_DIRECTORY = 'nuxt-build';
-const NUXT_PROJECT_DIRECTORY = path.join(import.meta.dirname, 'fixtures', FIXTURES.nuxtProject);
-const BROKEN_NUXT_PROJECT_DIRECTORY = path.join(
-  import.meta.dirname,
-  'fixtures',
-  FIXTURES.brokenNuxtProject,
-);
-const NUXT_CUSTOM_DIRS_PROJECT_DIRECTORY = path.join(
-  import.meta.dirname,
-  'fixtures',
-  FIXTURES.nuxtCustomDirsProject,
-);
 
 const {autoImports, resolveNuxtAutoImportsMock} = vi.hoisted(() => {
   // Read on every call, because each test assigns what the resolver should return after this runs
@@ -44,40 +25,6 @@ vi.mock(import('../../../src/config-un/nuxt'), async (importOriginal) => ({
   ...(await importOriginal()),
   resolveNuxtAutoImports: resolveNuxtAutoImportsMock,
 }));
-
-const importActualNuxt = async () =>
-  await vi.importActual<typeof import('../../../src/config-un/nuxt')>(
-    '../../../src/config-un/nuxt',
-  );
-
-/** Narrows away the failure branch, which the successful cases never produce */
-const resolveFromFixture = async (options?: {cwd?: string; buildDir?: string}) => {
-  const {resolveNuxtAutoImports} = await importActualNuxt();
-  const result = await resolveNuxtAutoImports({cwd: NUXT_PROJECT_DIRECTORY, ...options});
-  return result && 'globals' in result ? result : null;
-};
-
-// Outside the repository, so its own `nuxt` isn't reachable from there
-const createNuxtProject = async (nuxtKitSource?: string) => {
-  const projectDirectory = await fs.mkdtemp(path.join(os.tmpdir(), 'un-nuxt-project-'));
-  onTestFinished(() => fs.rm(projectDirectory, {recursive: true, force: true}));
-
-  await fs.writeFile(path.join(projectDirectory, 'nuxt.config.ts'), 'export default {};\n');
-  if (nuxtKitSource != null) {
-    const nuxtDirectory = path.join(projectDirectory, 'node_modules', 'nuxt');
-    await fs.mkdir(nuxtDirectory, {recursive: true});
-    await Promise.all([
-      writeJsonFile(path.join(nuxtDirectory, 'package.json'), {
-        name: 'nuxt',
-        type: 'module',
-        exports: {'./kit': './kit.js'},
-      }),
-      fs.writeFile(path.join(nuxtDirectory, 'kit.js'), nuxtKitSource),
-    ]);
-  }
-
-  return projectDirectory;
-};
 
 const createLayerDirectories = (
   overrides?: Partial<NuxtLayerDirectories>,
@@ -515,6 +462,61 @@ describe('vue: sub config `nuxt` auto-imports', () => {
   });
 });
 
+const importActualNuxt = async () =>
+  await vi.importActual<typeof import('../../../src/config-un/nuxt')>(
+    '../../../src/config-un/nuxt',
+  );
+
+const FIXTURES = {
+  nuxtProject: 'nuxt-auto-imports-project',
+  brokenNuxtProject: 'nuxt-broken-config-project',
+  nuxtCustomDirsProject: 'nuxt-custom-dirs-project',
+} as const;
+
+const BROKEN_NUXT_PROJECT_DIRECTORY = path.join(
+  import.meta.dirname,
+  'fixtures',
+  FIXTURES.brokenNuxtProject,
+);
+const NUXT_CUSTOM_DIRS_PROJECT_DIRECTORY = path.join(
+  import.meta.dirname,
+  'fixtures',
+  FIXTURES.nuxtCustomDirsProject,
+);
+
+const NUXT_PROJECT_DIRECTORY = path.join(import.meta.dirname, 'fixtures', FIXTURES.nuxtProject);
+
+const NUXT_BUILD_DIRECTORY = 'nuxt-build';
+
+/** Narrows away the failure branch, which the successful cases never produce */
+const resolveFromFixture = async (options?: {cwd?: string; buildDir?: string}) => {
+  const {resolveNuxtAutoImports} = await importActualNuxt();
+  const result = await resolveNuxtAutoImports({cwd: NUXT_PROJECT_DIRECTORY, ...options});
+  return result && 'globals' in result ? result : null;
+};
+
+// Outside the repository, so its own `nuxt` isn't reachable from there
+const createNuxtProject = async (nuxtKitSource?: string) => {
+  const projectDirectory = await fs.mkdtemp(path.join(os.tmpdir(), 'un-nuxt-project-'));
+  onTestFinished(() => fs.rm(projectDirectory, {recursive: true, force: true}));
+
+  await fs.writeFile(path.join(projectDirectory, 'nuxt.config.ts'), 'export default {};\n');
+  if (nuxtKitSource != null) {
+    const nuxtDirectory = path.join(projectDirectory, 'node_modules', 'nuxt');
+    await fs.mkdir(nuxtDirectory, {recursive: true});
+    await Promise.all([
+      writeJsonFile(path.join(nuxtDirectory, 'package.json'), {
+        name: 'nuxt',
+        type: 'module',
+        exports: {'./kit': './kit.js'},
+      }),
+      fs.writeFile(path.join(nuxtDirectory, 'kit.js'), nuxtKitSource),
+    ]);
+  }
+
+  return projectDirectory;
+};
+
 describe('vue: `resolveNuxtAutoImports`', () => {
   it('returns `null` when no Nuxt config can be found', async () => {
     const {resolveNuxtAutoImports} = await importActualNuxt();
@@ -738,12 +740,15 @@ describe('vue: `resolveNuxtAutoImports`', () => {
     // Our own location may be in a store shared between projects, where it reaches another
     // project's Nuxt or none at all
     it("uses the project's own Nuxt", async () => {
-      const [{resolveNuxtAutoImports}, projectDirectory] = await Promise.all([
-        importActualNuxt(),
-        createNuxtProject(
+      const {
+        nuxt: {resolveNuxtAutoImports},
+        projectDirectory,
+      } = await allKeyed({
+        nuxt: importActualNuxt(),
+        projectDirectory: createNuxtProject(
           "export const loadNuxtConfig = async ({cwd}) => ({buildDir: 'own-nuxt-build', rootDir: cwd, srcDir: cwd, _layers: []});\n",
         ),
-      ]);
+      });
 
       const result = await resolveNuxtAutoImports({cwd: projectDirectory});
 
@@ -754,12 +759,15 @@ describe('vue: `resolveNuxtAutoImports`', () => {
 
     // What `loadNuxtConfig` makes up when it finds no layer at all
     it('assumes the default directories of a layer its config says nothing about', async () => {
-      const [{resolveNuxtAutoImports}, projectDirectory] = await Promise.all([
-        importActualNuxt(),
-        createNuxtProject(
+      const {
+        nuxt: {resolveNuxtAutoImports},
+        projectDirectory,
+      } = await allKeyed({
+        nuxt: importActualNuxt(),
+        projectDirectory: createNuxtProject(
           "export const loadNuxtConfig = async ({cwd}) => ({buildDir: '.nuxt', rootDir: cwd, srcDir: cwd, alias: {}, _layers: [{cwd, config: {rootDir: cwd, srcDir: cwd}}]});\nexport const resolveAlias = (path) => path;\n",
         ),
-      ]);
+      });
 
       const result = await resolveNuxtAutoImports({cwd: projectDirectory});
 
@@ -770,10 +778,13 @@ describe('vue: `resolveNuxtAutoImports`', () => {
 
     // Like under Yarn PnP, where there is no `node_modules` to resolve from
     it('falls back to the Nuxt reachable from its own location when the project has none to resolve', async () => {
-      const [{resolveNuxtAutoImports}, projectDirectory] = await Promise.all([
-        importActualNuxt(),
-        createNuxtProject(),
-      ]);
+      const {
+        nuxt: {resolveNuxtAutoImports},
+        projectDirectory,
+      } = await allKeyed({
+        nuxt: importActualNuxt(),
+        projectDirectory: createNuxtProject(),
+      });
 
       const result = await resolveNuxtAutoImports({cwd: projectDirectory});
 
@@ -791,10 +802,14 @@ describe('vue: `resolveNuxtAutoImports`', () => {
         ...(await importOriginal()),
         up: () => SHARED_STORE_PACKAGE_JSON_PATH,
       }));
-      const [{resolveNuxtAutoImports}, projectDirectory] = await Promise.all([
-        importActualNuxt(),
-        createNuxtProject(),
-      ]);
+
+      const {
+        nuxt: {resolveNuxtAutoImports},
+        projectDirectory,
+      } = await allKeyed({
+        nuxt: importActualNuxt(),
+        projectDirectory: createNuxtProject(),
+      });
 
       await expect(resolveNuxtAutoImports({cwd: projectDirectory})).resolves.toMatchObject({
         error: "Cannot find package 'nuxt'",

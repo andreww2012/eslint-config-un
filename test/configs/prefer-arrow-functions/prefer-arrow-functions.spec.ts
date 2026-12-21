@@ -1,8 +1,3 @@
-const FIXTURES = {
-  plainFunction: 'plain-function.js',
-  plainFunctionInsideHtml: 'plain-function-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `prefer-arrow-functions` eslint config and loads `prefer-arrow-functions` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('preferArrowFunctions');
@@ -79,6 +74,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  plainFunction: 'plain-function.js',
+  plainFunctionInsideHtml: 'plain-function-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('preferArrowFunctions');

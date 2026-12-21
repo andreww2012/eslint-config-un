@@ -17,8 +17,6 @@ import type {
 type EslintPluginRules = NonNullable<EslintPlugin['rules']>;
 export type EslintPluginRule = EslintPluginRules[string];
 
-const isDefinedAsGetter = (descriptor: PropertyDescriptor) => 'get' in descriptor;
-
 export function disableRuleAutofix(rule: Eslint.Rule.RuleModule): Eslint.Rule.RuleModule {
   return {
     ...rule,
@@ -48,18 +46,18 @@ const ESLINT_TO_UN_SEVERITY: Readonly<Record<EslintSeverity, RuleSeverity>> = {
 };
 
 export const getRuleUnSeverityAndOptionsFromEntry = <Options extends unknown[]>(
-  entry: Eslint.Linter.RuleEntry<Options>,
+  ruleEntry: Eslint.Linter.RuleEntry<Options>,
   severityOrOptionsOverride?: readonly [RuleSeverity?, Options?],
 ): readonly [severity: RuleSeverity, options: Options | []] => {
-  const severityRaw = Array.isArray(entry) ? entry[0] : entry;
+  const severityRaw = Array.isArray(ruleEntry) ? ruleEntry[0] : ruleEntry;
   const severity = severityOrOptionsOverride?.[0] ?? ESLINT_TO_UN_SEVERITY[severityRaw];
   return [
     severity,
     severityOrOptionsOverride?.[1] ||
-      (Array.isArray(entry)
+      (Array.isArray(ruleEntry)
         ? structuredClone(
             // eslint-disable-next-line un/no-type-assertion -- ESLint types the options as partial, as they may be omitted
-            entry.slice(1) as Options,
+            ruleEntry.slice(1) as Options,
           )
         : []),
   ];
@@ -85,6 +83,16 @@ export const findPluginPrefixOfRuleName = <Prefix extends string>(
   return '';
 };
 
+export const resolvePluginPrefix = (
+  context: Pick<UnConfigContext, 'rootOptions'>,
+  pluginPrefix: PluginPrefix | (string & {}),
+) => {
+  const {plugins} = context.rootOptions;
+  return (
+    (plugins && isKeyIn(pluginPrefix, plugins) && plugins[pluginPrefix]?.prefix) || pluginPrefix
+  );
+};
+
 const getPluginPrefixByFullRuleName = <ExtraPlugins extends ExtraPluginsType>(
   context: Pick<UnConfigContext<ExtraPlugins>, 'rootOptions'>,
   ruleName: string,
@@ -97,16 +105,6 @@ const getPluginPrefixByFullRuleName = <ExtraPlugins extends ExtraPluginsType>(
         (context.rootOptions.extraPlugins != null &&
           candidate in context.rootOptions.extraPlugins)),
   );
-
-export const resolvePluginPrefix = (
-  context: Pick<UnConfigContext, 'rootOptions'>,
-  pluginPrefix: PluginPrefix | (string & {}),
-) => {
-  const {plugins} = context.rootOptions;
-  return (
-    (plugins && isKeyIn(pluginPrefix, plugins) && plugins[pluginPrefix]?.prefix) || pluginPrefix
-  );
-};
 
 export const getRuleNameAndPluginPrefixByFullName = (
   context: Pick<UnConfigContext, 'rootOptions'>,
@@ -153,6 +151,8 @@ export const generateFlatConfigEntryName = (name: string, {isGlobalSetup = false
 /* v8 ignore next Every generated config is named */
 export const isUnFlatConfigEntry = (flatConfigEntry: EslintFlatConfigEntry) =>
   (flatConfigEntry.name || '').startsWith(FLAT_CONFIG_UN_NAME_PREFIX);
+
+const isDefinedAsGetter = (descriptor: PropertyDescriptor) => 'get' in descriptor;
 
 /**
  * Copies the rules, replacing the given ones with what `mapRule` returns for them.

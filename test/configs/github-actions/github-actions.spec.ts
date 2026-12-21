@@ -1,11 +1,5 @@
 import {dir as findUpDirectory, file as findUpFile} from 'empathic/find';
 
-const FIXTURES = {
-  githubWorkflowEmptyMapping: 'github-workflow-empty-mapping.yml',
-  workflowMissingName: 'workflow-missing-name.yml',
-  workflowWithSelfRepositoryAction: 'workflow-with-self-repository-action.yml',
-} as const;
-
 const ACTIONS_LOCKFILE_PATH = vi.hoisted(() => '.github/workflows/actions.lock');
 
 vi.mock(import('empathic/find'), async (importOriginal) => {
@@ -118,6 +112,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  githubWorkflowEmptyMapping: 'github-workflow-empty-mapping.yml',
+  workflowMissingName: 'workflow-missing-name.yml',
+  workflowWithSelfRepositoryAction: 'workflow-with-self-repository-action.yml',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('githubActions');

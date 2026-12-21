@@ -1,9 +1,5 @@
 import {objectFromKeys} from '../../../src/utils';
 
-const FIXTURES = {
-  importFromInternal: 'import-from-internal.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({rxjs: '7.8.2'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  importFromInternal: 'import-from-internal.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('rxjs');

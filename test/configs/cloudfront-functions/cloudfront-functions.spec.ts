@@ -1,10 +1,3 @@
-const FIXTURES = {
-  kvsLookup: 'kvs-lookup.js',
-  runtimeV2Features: 'runtime-v2-features.js',
-  setTimeout: 'set-timeout.js',
-  unsupportedApis: 'unsupported-apis.js',
-} as const;
-
 const V2_FILES = ['**/cloudfront-v2/**/*.js'] as const;
 
 describe('basic tests', () => {
@@ -94,6 +87,13 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  kvsLookup: 'kvs-lookup.js',
+  runtimeV2Features: 'runtime-v2-features.js',
+  setTimeout: 'set-timeout.js',
+  unsupportedApis: 'unsupported-apis.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig({

@@ -1,9 +1,5 @@
 import type {FormatjsPluginSettings} from '../../../src/configs/formatjs';
 
-const FIXTURES = {
-  withEmoji: 'with-emoji.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@formatjs/icu-messageformat-parser': '6.0.0'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  withEmoji: 'with-emoji.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('formatJs');

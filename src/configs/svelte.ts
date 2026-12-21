@@ -173,14 +173,14 @@ export interface SvelteEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
   reportUnusedDisableDirectives?: EslintSeverity;
 }
 
+export interface SvelteConfigResult {
+  optionsResolved: SvelteEslintConfigOptions;
+}
+
 const LATEST_SVELTE_MAJOR_VERSION = 5;
 const DEFAULT_SVELTE_FILES = [GLOB_SVELTE] as const;
 
 const SVELTE_SYSTEM_RULES = RULE_CATEGORIES_PER_PLUGIN.svelte.system;
-
-export interface SvelteConfigResult {
-  optionsResolved: SvelteEslintConfigOptions;
-}
 
 // The style languages `svelte-preprocess` and `vitePreprocess` compile
 const STYLE_LANGS = [
@@ -216,10 +216,12 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
       context.configsMeta.html.enabled && context.packagesInfo['@sveltejs/kit'] != null,
     isPrettierPluginSvelteUsed: isPrettierPluginSvelteInstalled,
   });
+  // The option must be read before the default files are assigned to it below
   const svelteRulesFiles = resolveFilesOption(optionsResolved.files, [
     ...DEFAULT_SVELTE_FILES,
     GLOB_SVELTE_SCRIPT,
   ]);
+
   // Must be assigned to options for `ts` config
   optionsResolved.files = resolveFilesOption(optionsResolved.files, DEFAULT_SVELTE_FILES);
   if (optionsResolved.configEnforceTypescriptInScriptSection === true) {
@@ -228,19 +230,6 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
       ignores: optionsResolved.ignores,
     };
   }
-
-  const {
-    configEnforceTypescriptInScriptSection,
-    configHtml,
-    configKitAppTemplate,
-    svelteKitConfig,
-    isPrettierPluginSvelteUsed,
-    reportUnusedDisableDirectives,
-  } = optionsResolved;
-  const svelteVersion =
-    optionsResolved.svelteVersion ??
-    context.packagesInfo.svelte?.versions.majorAndMinor ??
-    LATEST_SVELTE_MAJOR_VERSION;
 
   if (
     !isPrettierPluginSvelteInstalled &&
@@ -252,7 +241,14 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     );
   }
 
-  const pluginSettings = context.getPluginSettings('svelte');
+  const {
+    configEnforceTypescriptInScriptSection,
+    configHtml,
+    configKitAppTemplate,
+    svelteKitConfig,
+    isPrettierPluginSvelteUsed,
+    reportUnusedDisableDirectives,
+  } = optionsResolved;
 
   context.requestParsing('svelte', {
     kind: 'setUpOnly',
@@ -269,6 +265,7 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     entryProperties: generatePackageToLoadProperty('processor', 'svelteProcessor'),
   });
 
+  const pluginSettings = context.getPluginSettings('svelte');
   const configBuilderSystem = context.createConfigBuilder({}, 'svelte');
 
   const commentDirective = resolveUnusedDisableDirectivesReporting(
@@ -301,6 +298,11 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => !arrayIncludes(SVELTE_SYSTEM_RULES, ruleName),
     });
+
+  const svelteVersion =
+    optionsResolved.svelteVersion ??
+    context.packagesInfo.svelte?.versions.majorAndMinor ??
+    LATEST_SVELTE_MAJOR_VERSION;
 
   const configBuilder = context.createConfigBuilder(
     {...optionsResolved, files: svelteRulesFiles},

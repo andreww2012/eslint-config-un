@@ -1,9 +1,5 @@
 import type {NonEmptyTuple} from '../../../src/types';
 
-const FIXTURES = {
-  emptyLifecycleMethod: 'empty-lifecycle-method.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@angular/core': '19.0.0'});
 });
@@ -125,6 +121,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  emptyLifecycleMethod: 'empty-lifecycle-method.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('angular');

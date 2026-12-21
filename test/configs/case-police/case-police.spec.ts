@@ -1,7 +1,3 @@
-const FIXTURES = {
-  incorrectCasing: 'incorrect-casing.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `case-police` eslint config and loads `case-police` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('casePolice');
@@ -65,6 +61,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  incorrectCasing: 'incorrect-casing.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('casePolice');

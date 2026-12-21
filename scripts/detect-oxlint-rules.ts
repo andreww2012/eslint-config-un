@@ -7,7 +7,7 @@ import {cli} from 'cleye';
 import consola from 'consola';
 import {Linter} from 'eslint';
 import pathe from 'pathe';
-import {mapGetOrInsertComputed} from 'utilery';
+import {allKeyed, mapGetOrInsertComputed} from 'utilery';
 import {exec} from 'utilery/server';
 import {COMPONENT_FILES, COMPONENT_LANGUAGES} from '../src/config-un/oxlint/globs';
 import {
@@ -46,34 +46,6 @@ import {
   resolveProbeConfig,
 } from './src/oxlint/probe';
 
-const logger = consola.withTag('oxlint-rules');
-
-const REPORT_STYLE_OPTIONS: Readonly<StyleTextOptions> = {stream: process.stdout};
-
-const PROBE_MODULE_URL = import.meta.resolve('./src/oxlint/probe.ts');
-
-const SCRIPT_FILE_REGEX = /\.[cm]?[jt]sx?$/;
-const TYPESCRIPT_FILE_REGEX = /\.[cm]?tsx?$/;
-const TSCONFIG_FILE_NAME = 'tsconfig.json';
-// oxlint refuses the options of a rule, or the rule itself when its `meta` does not fit together
-const REFUSED_RULE_REGEX =
-  /for rule '(?<ruleWithRefusedOptions>[^']+)'|Rule (?<ruleWithRefusedMeta>\S+):\n/;
-
-const MAX_DIFFERENCES_SHOWN_PER_DECLARED_RULE = 3;
-
-const CAVEAT =
-  'Every line above is a candidate, not a verdict: the fixtures only reach some code paths of each rule, and a difference in what is reported may come from how the two tools parse the code. Read the rule source before changing the metadata.';
-
-interface Report {
-  ruleId: string;
-  fileName: string;
-  line: number;
-  column: number;
-  message: string;
-}
-
-const LOADER_CONTEXT: Readonly<ModuleLoaderContext> = {rootOptions: {}, missingPackages: new Map()};
-
 // The parsers of the frameworks, with the files they parse by default, as in the generated config
 const frameworkParsers = COMPONENT_LANGUAGES.flatMap((language) => {
   const {
@@ -86,6 +58,8 @@ const frameworkParsers = COMPONENT_LANGUAGES.flatMap((language) => {
     ? {language, parserPrefix: dialect.mechanism.parser, files: dialect.filesDefault}
     : [];
 });
+
+const LOADER_CONTEXT: Readonly<ModuleLoaderContext> = {rootOptions: {}, missingPackages: new Map()};
 
 const findFrameworkParser = (fileName: string) =>
   frameworkParsers.find(({files}) => files.some((pattern) => path.matchesGlob(fileName, pattern)));
@@ -108,14 +82,13 @@ const loadFixtureParser = async (fileName: string): Promise<Linter.LanguageOptio
   };
 };
 
-const ALL_FIXTURE_FILES: Readonly<Record<string, string>> = {
-  ...OXLINT_FIXTURE_FILES,
-  ...FIXTURE_FILES_FOR_RULES_DISABLED_IN_OXLINT,
-};
-
-const FIXTURE_FILE_NAMES: readonly string[] = Object.keys(ALL_FIXTURE_FILES).filter(
-  (fileName) => SCRIPT_FILE_REGEX.test(fileName) || findFrameworkParser(fileName) != null,
-);
+interface Report {
+  ruleId: string;
+  fileName: string;
+  line: number;
+  column: number;
+  message: string;
+}
 
 /**
  * Leaves out the reports in the fixtures only the rules declared with `disableInOxlint` are
@@ -126,41 +99,24 @@ const inGeneralFixtures = (reports: readonly Report[]) =>
     ({fileName}) => !Object.hasOwn(FIXTURE_FILES_FOR_RULES_DISABLED_IN_OXLINT, fileName),
   );
 
-// The fixtures ESLint lints with type information
-const TYPED_FIXTURE_FILE_NAMES: readonly string[] = FIXTURE_FILE_NAMES.filter(
-  (fileName) => TYPESCRIPT_FILE_REGEX.test(fileName) && findFrameworkParser(fileName) == null,
+const ALL_FIXTURE_FILES: Readonly<Record<string, string>> = {
+  ...OXLINT_FIXTURE_FILES,
+  ...FIXTURE_FILES_FOR_RULES_DISABLED_IN_OXLINT,
+};
+
+// oxlint refuses the options of a rule, or the rule itself when its `meta` does not fit together
+const REFUSED_RULE_REGEX =
+  /for rule '(?<ruleWithRefusedOptions>[^']+)'|Rule (?<ruleWithRefusedMeta>\S+):\n/;
+
+const SCRIPT_FILE_REGEX = /\.[cm]?[jt]sx?$/;
+
+const logger = consola.withTag('oxlint-rules');
+
+const PROBE_MODULE_URL = import.meta.resolve('./src/oxlint/probe.ts');
+
+const FIXTURE_FILE_NAMES: readonly string[] = Object.keys(ALL_FIXTURE_FILES).filter(
+  (fileName) => SCRIPT_FILE_REGEX.test(fileName) || findFrameworkParser(fileName) != null,
 );
-
-type DeclaredValue = NonNullable<RuleTraitValues['disableInOxlint']>;
-
-/**
- * The values of `disableInOxlint` in the metadata, keyed by the names the rules have in oxlint
- */
-const DECLARED_RULES: ReadonlyMap<string, DeclaredValue> = new Map(
-  Object.entries(RULES_TO_DISABLE_IN_OXLINT).flatMap(([pluginPrefix, rules = {}]) =>
-    Object.entries(rules).flatMap(([ruleName, value]) =>
-      value == null ? [] : [[`${getOxlintPluginName(pluginPrefix)}/${ruleName}`, value] as const],
-    ),
-  ),
-);
-
-// The rules oxlint would run as its own rules only work with type information
-const RULE_IDS_NEEDING_TYPE_INFORMATION: ReadonlySet<string> = new Set(
-  NATIVE_RULES_LEFT_OUT.map(({ruleId}) => ruleId),
-);
-
-// ESLint only runs the rules these stand for with type information
-const NATIVE_RULE_IDS_LEFT_OUT: ReadonlySet<string> = new Set(
-  NATIVE_RULES_LEFT_OUT.map(({nativeRuleId}) => nativeRuleId),
-);
-
-// What they report in oxlint is compared with what ESLint reports with type information
-const RULE_IDS_COMPARED_WITH_TYPE_INFORMATION: ReadonlySet<string> = new Set([
-  ...RULE_IDS_NEEDING_TYPE_INFORMATION,
-  ...Array.from(DECLARED_RULES, ([ruleId, declared]) =>
-    declared === 'typedFiles' ? ruleId : [],
-  ).flat(),
-]);
 
 /**
  * Lints the fixtures with oxlint, leaving out every rule that oxlint refuses to register.
@@ -173,10 +129,12 @@ const runOxlint = async (
   rulesRefused = new Map<string, string>(),
 ): Promise<{reports: Report[]; rulesRefused: Map<string, string>}> => {
   const configPath = pathe.join(directory, `oxlint-${mode}.config.mts`);
+
   await fs.writeFile(
     configPath,
     `import {createProbeConfig} from ${JSON.stringify(PROBE_MODULE_URL)};\n\nexport default createProbeConfig(${JSON.stringify(mode)}, ${JSON.stringify([...rulesRefused.keys()])});\n`,
   );
+
   const {stdout, stderr, exitCode} = await exec(
     process.execPath,
     [OXLINT_BIN_PATH, '--config', configPath, '--format', 'json', ...FIXTURE_FILE_NAMES],
@@ -185,8 +143,10 @@ const runOxlint = async (
       throwOnNonZeroExitCode: false,
     },
   );
+
   const output = parseOxlintJsonOutput(stdout);
   const diagnostics = typeof output === 'string' ? undefined : output.diagnostics;
+
   if (!diagnostics) {
     const failure = stderr || stdout;
     const refusedRuleMatch = REFUSED_RULE_REGEX.exec(failure);
@@ -226,28 +186,61 @@ const runOxlint = async (
   return {reports, rulesRefused};
 };
 
+type DeclaredValue = NonNullable<RuleTraitValues['disableInOxlint']>;
+
+/**
+ * The values of `disableInOxlint` in the metadata, keyed by the names the rules have in oxlint
+ */
+const DECLARED_RULES: ReadonlyMap<string, DeclaredValue> = new Map(
+  Object.entries(RULES_TO_DISABLE_IN_OXLINT).flatMap(([pluginPrefix, rules = {}]) =>
+    Object.entries(rules).flatMap(([ruleName, value]) =>
+      value == null ? [] : [[`${getOxlintPluginName(pluginPrefix)}/${ruleName}`, value] as const],
+    ),
+  ),
+);
+
+// The rules oxlint would run as its own rules only work with type information
+const RULE_IDS_NEEDING_TYPE_INFORMATION: ReadonlySet<string> = new Set(
+  NATIVE_RULES_LEFT_OUT.map(({ruleId}) => ruleId),
+);
+
+const TSCONFIG_FILE_NAME = 'tsconfig.json';
+
+const TYPESCRIPT_FILE_REGEX = /\.[cm]?tsx?$/;
+
+// The fixtures ESLint lints with type information
+const TYPED_FIXTURE_FILE_NAMES: readonly string[] = FIXTURE_FILE_NAMES.filter(
+  (fileName) => TYPESCRIPT_FILE_REGEX.test(fileName) && findFrameworkParser(fileName) == null,
+);
+
+// What they report in oxlint is compared with what ESLint reports with type information
+const RULE_IDS_COMPARED_WITH_TYPE_INFORMATION: ReadonlySet<string> = new Set([
+  ...RULE_IDS_NEEDING_TYPE_INFORMATION,
+  ...Array.from(DECLARED_RULES, ([ruleId, declared]) =>
+    declared === 'typedFiles' ? ruleId : [],
+  ).flat(),
+]);
+
 const runEslint = async (directory: string, ruleIdsToSkip: readonly string[]) => {
-  const {config, plugins, settings} = await resolveProbeConfig(
-    'everyRule',
-    ruleIdsToSkip,
-    'eslint',
-  );
-  const rules = Object.entries(config.overrides.at(-1)?.rules || {});
-  const rulesWithoutTypeInformation = Object.fromEntries(
-    rules.filter(([ruleId]) => !RULE_IDS_NEEDING_TYPE_INFORMATION.has(ruleId)),
-  );
-  const rulesWithTypeInformation = Object.fromEntries(
-    rules.filter(([ruleId]) => RULE_IDS_COMPARED_WITH_TYPE_INFORMATION.has(ruleId)),
-  );
-  const linter = new Linter({cwd: directory});
+  const {
+    config: oxlintConfig,
+    plugins,
+    settings,
+  } = await resolveProbeConfig('everyRule', ruleIdsToSkip, 'eslint');
+
+  const rules = Object.entries(oxlintConfig.overrides.at(-1)?.rules || {});
+
   const fixtureParsers = await Promise.all(
     FIXTURE_FILE_NAMES.map(
       async (fileName) => [fileName, await loadFixtureParser(fileName)] as const,
     ),
   );
+
+  const linter = new Linter({cwd: directory});
+
   // The same globals as in oxlint, and the parser of `typescript-eslint` where they say so. The
   // components get their parsers from the entry after these
-  const globalsEntries = config.overrides.flatMap(({files, excludeFiles, globals}) =>
+  const globalsEntries = oxlintConfig.overrides.flatMap(({files, excludeFiles, globals}) =>
     globals
       ? {
           files,
@@ -259,6 +252,14 @@ const runEslint = async (directory: string, ruleIdsToSkip: readonly string[]) =>
         }
       : [],
   );
+
+  const rulesWithoutTypeInformation = Object.fromEntries(
+    rules.filter(([ruleId]) => !RULE_IDS_NEEDING_TYPE_INFORMATION.has(ruleId)),
+  );
+  const rulesWithTypeInformation = Object.fromEntries(
+    rules.filter(([ruleId]) => RULE_IDS_COMPARED_WITH_TYPE_INFORMATION.has(ruleId)),
+  );
+
   const lint = (
     fileName: string,
     languageOptions: Linter.LanguageOptions,
@@ -274,7 +275,7 @@ const runEslint = async (directory: string, ruleIdsToSkip: readonly string[]) =>
             languageOptions: {...languageOptions, sourceType: 'module'},
             linterOptions: {reportUnusedDisableDirectives: 'off'},
             plugins: Object.fromEntries(plugins),
-            settings: settings || config.settings,
+            settings: settings || oxlintConfig.settings,
             rules: rulesToRun,
           },
         ],
@@ -287,6 +288,7 @@ const runEslint = async (directory: string, ruleIdsToSkip: readonly string[]) =>
 
         return ruleId == null ? [] : {ruleId, fileName, line, column, message};
       });
+
   return {
     reports: fixtureParsers.flatMap(([fileName, languageOptions]) =>
       lint(fileName, languageOptions, rulesWithoutTypeInformation),
@@ -317,6 +319,8 @@ const isFileOfDeclaredKind = (declared: DeclaredValue | undefined, fileName: str
   declared === true ||
   (declared === 'frameworkFiles' && findFrameworkParser(fileName) != null) ||
   (declared === 'componentFiles' && path.matchesGlob(fileName, COMPONENT_FILES));
+
+const REPORT_STYLE_OPTIONS: Readonly<StyleTextOptions> = {stream: process.stdout};
 
 const describeRule = (ruleId: string) => {
   const declared = DECLARED_RULES.get(ruleId);
@@ -378,6 +382,11 @@ const getThrowingRules = (reports: readonly Report[]) =>
 
 type ThrowsByRule = ReadonlyMap<string, ReadonlyMap<string, string>>;
 
+// ESLint only runs the rules these stand for with type information
+const NATIVE_RULE_IDS_LEFT_OUT: ReadonlySet<string> = new Set(
+  NATIVE_RULES_LEFT_OUT.map(({nativeRuleId}) => nativeRuleId),
+);
+
 /**
  * Returns the files each rule throws on in the first lint, but not in the other one
  */
@@ -391,6 +400,11 @@ const getThrowsMissingIn = (throws: ThrowsByRule, otherThrows: ThrowsByRule) =>
     }),
   );
 
+const MAX_DIFFERENCES_SHOWN_PER_DECLARED_RULE = 3;
+
+const CAVEAT =
+  'Every line above is a candidate, not a verdict: the fixtures only reach some code paths of each rule, and a difference in what is reported may come from how the two tools parse the code. Read the rule source before changing the metadata.';
+
 /**
  * Compares what the rules do in oxlint with what they do in ESLint, both without type information
  */
@@ -399,6 +413,7 @@ const compareLinters = (oxlintReports: readonly Report[], eslintReports: readonl
   const throwingInEslint = getThrowingRules(eslintReports);
   const oxlintReportsByRule = groupByRule(oxlintReports);
   const eslintReportsByRule = groupByRule(eslintReports);
+
   const rulesReportingDifferently = [
     ...new Set([...oxlintReportsByRule.keys(), ...eslintReportsByRule.keys()]),
   ]
@@ -420,6 +435,7 @@ const compareLinters = (oxlintReports: readonly Report[], eslintReports: readonl
         ? []
         : {ruleId, onlyInOxlint, onlyInEslint};
     });
+
   return {
     throwingInEslint,
     throwingOnlyInOxlint: getThrowsMissingIn(throwingInOxlint, throwingInEslint),
@@ -480,7 +496,6 @@ const main = async () => {
       inGeneralFixtures(oxlintReports),
       inGeneralFixtures(eslintReports),
     );
-    const comparisonInAllFixtures = compareLinters(oxlintReports, eslintReports);
 
     // Unlike the other differences, a rule throwing on the same file in ESLint is not a matter of
     // oxlint
@@ -525,10 +540,11 @@ const main = async () => {
       ),
     );
 
-    const [pluginsMetadata, oxlintNativeRules] = await Promise.all([
-      readPluginMetadata(),
-      readOxlintNativeRules(),
-    ]);
+    const {pluginsMetadata, oxlintNativeRules} = await allKeyed({
+      pluginsMetadata: readPluginMetadata(),
+      oxlintNativeRules: readOxlintNativeRules(),
+    });
+
     const nativeRulesNow = describeNativeRules(
       resolveOxlintNativeTypeAwareRules(
         pluginsMetadata,
@@ -542,8 +558,10 @@ const main = async () => {
         oxlintNativeRules,
       ),
     );
+
     // Generated from the rules oxlint listed when the metadata was generated last
     const nativeRulesGenerated = describeNativeRules(RULES_WITH_OXLINT_TYPE_AWARE_VERSION);
+
     const staleNativeRules = [
       ...Array.from(nativeRulesNow.difference(nativeRulesGenerated), (rule) => `+ ${rule}`),
       ...Array.from(nativeRulesGenerated.difference(nativeRulesNow), (rule) => `- ${rule}`),
@@ -551,6 +569,7 @@ const main = async () => {
         (nativeRuleName) => `? ${nativeRuleName}, in a plugin of oxlint no plugin metadata names`,
       ),
     ];
+
     printSection(
       'Rules requiring type information that oxlint runs as its own rules, not as generated',
       staleNativeRules,
@@ -580,6 +599,7 @@ const main = async () => {
       ),
     );
 
+    const comparisonInAllFixtures = compareLinters(oxlintReports, eslintReports);
     const eslintReportsWithTypeInformationByRule = groupByRule(eslintReportsWithTypeInformation);
 
     /**

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  testWithOnlyModifier: 'only-modifier/test.spec.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({jest: '29.0.0'});
 });
@@ -15,10 +11,10 @@ describe('basic tests', () => {
     expect(config).toBeDefined();
     expect(configResult.getConfigByUnPostfix('jest/ts')).toBeUndefined();
 
-    const eslintPluginJest = await import('eslint-plugin-jest');
+    const {default: eslintPluginJest} = await import('eslint-plugin-jest');
 
     expect(config?.languageOptions?.['globals']).toStrictEqual(
-      eslintPluginJest.default.environments.globals.globals,
+      eslintPluginJest.environments.globals.globals,
     );
     expect(config?.files).toMatchInlineSnapshot(
       '["**/*[._-]spec.?([cm])[jt]s?(x)", "**/*.test.?([cm])[jt]s?(x)", "**/__test?(s)__/**/*.?([cm])[jt]s?(x)"]',
@@ -91,6 +87,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  testWithOnlyModifier: 'only-modifier/test.spec.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('jest');

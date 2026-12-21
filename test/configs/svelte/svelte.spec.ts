@@ -1,12 +1,6 @@
 import type {SveltePluginSettings} from '../../../src/configs/svelte';
 import {GLOB_SVELTE} from '../../../src/constants';
 
-const FIXTURES = {
-  browserGlobals: 'browser-globals.svelte',
-  counterRunesModule: 'counter.svelte.js',
-  stringLiteralInSvelteExpression: 'string-literal-in-svelte-expression.svelte',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({svelte: '5.34.3'});
 });
@@ -89,6 +83,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  browserGlobals: 'browser-globals.svelte',
+  counterRunesModule: 'counter.svelte.js',
+  stringLiteralInSvelteExpression: 'string-literal-in-svelte-expression.svelte',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('svelte');
@@ -307,11 +307,11 @@ describe('options', () => {
     });
 
     describe('`oxfmt` warning', () => {
-      const WARNING = "[svelte] `oxfmt` is installed, but its config can't be read";
-
       beforeEach(() => {
         addInstalledPackages({oxfmt: '0.72.0'});
       });
+
+      const WARNING = "[svelte] `oxfmt` is installed, but its config can't be read";
 
       it('prints a warning when `oxfmt` is installed and option is not set', async () => {
         using stderrSpy = vi.spyOn(process.stderr, 'write').mockReturnValue(true);

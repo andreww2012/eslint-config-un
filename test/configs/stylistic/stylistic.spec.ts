@@ -1,11 +1,3 @@
-const FIXTURES = {
-  normalImportBlankLineNormalImport: 'normal-import-blank-line-normal-import.js',
-  sideEffectImportBlankLineNormalImport: 'side-effect-import-blank-line-normal-import.js',
-  normalImportBlankLineSideEffectImport: 'normal-import-blank-line-side-effect-import.js',
-  statementsDirectlyAfterBlocks: 'statements-directly-after-blocks.js',
-  classCallAndCaseClausesWithoutBlankLines: 'class-call-and-case-clauses-without-blank-lines.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `stylistic` eslint config and loads `stylistic` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('stylistic');
@@ -82,6 +74,14 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  normalImportBlankLineNormalImport: 'normal-import-blank-line-normal-import.js',
+  sideEffectImportBlankLineNormalImport: 'side-effect-import-blank-line-normal-import.js',
+  normalImportBlankLineSideEffectImport: 'normal-import-blank-line-side-effect-import.js',
+  statementsDirectlyAfterBlocks: 'statements-directly-after-blocks.js',
+  classCallAndCaseClausesWithoutBlankLines: 'class-call-and-case-clauses-without-blank-lines.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('stylistic');

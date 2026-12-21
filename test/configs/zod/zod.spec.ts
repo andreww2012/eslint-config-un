@@ -1,7 +1,3 @@
-const FIXTURES = {
-  zodSchemaWithoutSpecificSuffix: 'zod-schema-without-specific-suffix.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({zod: '4.3.5'});
 });
@@ -100,6 +96,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  zodSchemaWithoutSpecificSuffix: 'zod-schema-without-specific-suffix.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('zod');

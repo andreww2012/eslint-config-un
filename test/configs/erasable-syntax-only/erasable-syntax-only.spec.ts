@@ -1,7 +1,3 @@
-const FIXTURES = {
-  enum: 'enum.ts',
-} as const;
-
 describe('basic tests', () => {
   it('creates `erasable-syntax-only` eslint config and loads `erasable-syntax-only` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('erasableSyntaxOnly');
@@ -75,6 +71,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  enum: 'enum.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('erasableSyntaxOnly');

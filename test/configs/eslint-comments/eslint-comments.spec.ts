@@ -1,8 +1,3 @@
-const FIXTURES = {
-  describedEslintDisableComment: 'described-eslint-disable-comment.js',
-  unlimitedEslintDisableComment: 'unlimited-eslint-disable-comment.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `eslint-comments` eslint config and loads `eslint-comments` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('eslintComments');
@@ -71,6 +66,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  describedEslintDisableComment: 'described-eslint-disable-comment.js',
+  unlimitedEslintDisableComment: 'unlimited-eslint-disable-comment.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('eslintComments');

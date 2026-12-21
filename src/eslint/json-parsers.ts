@@ -14,11 +14,32 @@ import {isObject, mapValues} from '../utils';
 import type {EslintPlugin} from './eslint-types';
 import type {EslintPluginRule} from './eslint-utils';
 
+/**
+ * Makes the rules written for the AST of `jsonc-eslint-parser` also work on the files parsed by
+ * `@eslint/json`
+ */
+export const addEslintJsonSupport = <Plugin extends EslintPlugin>(plugin: Plugin) => ({
+  ...plugin,
+  rules: mapValues(
+    /* v8 ignore next Every plugin passed here has rules */ plugin.rules || {},
+    (rule) => toCompatRule(rule),
+  ),
+});
+
+// Doesn't look at the parser services, as reading the ones that are missing has a meaning in oxlint
+const isParsedByJsoncParser = (sourceCode: object): sourceCode is TextSourceCode => {
+  const ast: unknown = 'ast' in sourceCode ? sourceCode.ast : null;
+  const body: readonly unknown[] =
+    isObject(ast) && 'body' in ast && Array.isArray(ast.body) ? ast.body : [];
+  const [node] = body;
+  return isObject(node) && 'type' in node && node.type === 'JSONExpressionStatement';
+};
+
 interface TokenSearchOptions {
   includeComments?: boolean;
 }
 
-const LINE_ENDING_REGEXP = /\r\n|[\n\r]/u;
+const LINE_ENDING_REGEX = /\r\n|[\n\r]/u;
 
 const isComment = ({type}: Token) => type === 'LineComment' || type === 'BlockComment';
 
@@ -42,7 +63,7 @@ class EslintJsonSourceCode extends TextSourceCodeBase<{
     const {text} = sourceCodeOriginal;
     // JSON5 includes the syntax of JSON and JSONC
     const ast = parse(text, {mode: 'json5', ranges: true, tokens: true});
-    super({ast, text, lineEndingPattern: LINE_ENDING_REGEXP});
+    super({ast, text, lineEndingPattern: LINE_ENDING_REGEX});
 
     this.#sourceCodeOriginal = sourceCodeOriginal;
     this.#tokens = ast.tokens || [];
@@ -97,15 +118,6 @@ class EslintJsonSourceCode extends TextSourceCodeBase<{
   }
 }
 
-// Doesn't look at the parser services, as reading the ones that are missing has a meaning in oxlint
-const isParsedByJsoncParser = (sourceCode: object): sourceCode is TextSourceCode => {
-  const ast: unknown = 'ast' in sourceCode ? sourceCode.ast : null;
-  const body: readonly unknown[] =
-    isObject(ast) && 'body' in ast && Array.isArray(ast.body) ? ast.body : [];
-  const [node] = body;
-  return isObject(node) && 'type' in node && node.type === 'JSONExpressionStatement';
-};
-
 const eslintJsonSourceCodes = new WeakMap<TextSourceCode, EslintJsonSourceCode | null>();
 
 /**
@@ -122,15 +134,16 @@ const getEslintJsonSourceCode = (sourceCode: object) => {
     return sourceCodeCached;
   }
 
-  const result = (() => {
+  const eslintJsonSourceCode = (() => {
     try {
       return new EslintJsonSourceCode(sourceCode);
     } catch {
       return null;
     }
   })();
-  eslintJsonSourceCodes.set(sourceCode, result);
-  return result;
+
+  eslintJsonSourceCodes.set(sourceCode, eslintJsonSourceCode);
+  return eslintJsonSourceCode;
 };
 
 // `@eslint/json` counts columns from 1, and `jsonc-eslint-parser` from 0
@@ -148,7 +161,8 @@ const supportJsoncInRule = (rule: EslintPluginRule): EslintPluginRule => ({
     }
 
     const changedContext = Object.create(context, {
-      // Configurable, as a rule may wrap the context in a proxy returning something else for them
+      // The properties are configurable, as a rule may wrap the context in a proxy returning
+      // something else for them
       sourceCode: {configurable: true, enumerable: true, value: sourceCode},
       report: {
         configurable: true,
@@ -180,18 +194,6 @@ const supportJsoncInRule = (rule: EslintPluginRule): EslintPluginRule => ({
       },
     };
   },
-});
-
-/**
- * Makes the rules written for the AST of `jsonc-eslint-parser` also work on the files parsed by
- * `@eslint/json`
- */
-export const addEslintJsonSupport = <Plugin extends EslintPlugin>(plugin: Plugin) => ({
-  ...plugin,
-  rules: mapValues(
-    /* v8 ignore next Every plugin passed here has rules */ plugin.rules || {},
-    (rule) => toCompatRule(rule),
-  ),
 });
 
 /**

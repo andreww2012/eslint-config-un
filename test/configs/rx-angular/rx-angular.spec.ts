@@ -1,7 +1,3 @@
-const FIXTURES = {
-  manualChangeDetection: 'manual-change-detection.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@rx-angular/state': '21.0.0'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  manualChangeDetection: 'manual-change-detection.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

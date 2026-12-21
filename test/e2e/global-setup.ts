@@ -52,8 +52,11 @@ export const setup = async (project: TestProject) => {
   const version = `${packageJson.version}${packageJson.version.includes('-') ? '.' : '-'}e2e.${Date.now()}`;
   const manifestPath = path.join(temporaryDirectory, 'package', 'package.json');
   const packedManifest = await readAndParseJson(manifestPath);
+
   invariant(isPlainObject(packedManifest), `${manifestPath} does not contain an object`);
+
   const manifest = {...packedManifest, version};
+
   await writeJsonFile(manifestPath, manifest);
 
   const tarballPath = path.join(temporaryDirectory, 'repacked.tgz');

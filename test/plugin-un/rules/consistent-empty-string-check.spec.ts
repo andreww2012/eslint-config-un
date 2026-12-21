@@ -5,34 +5,24 @@ import {Linter, RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
 import {consistentEmptyStringCheck} from '../../../src/plugin-un/rules/consistent-empty-string-check';
 
-const RULE_NAME = 'consistent-empty-string-check';
-
 const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
 
 const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
-
-const STRING_DECLARATION = 'declare const value: string;';
-
-const EMPTY_STRING_STYLE = 'empty-string';
 
 const withTypedFile = <TestCase extends {code: string}>(testCase: TestCase) => ({
   ...testCase,
   filename: TYPED_FILE_PATH,
 });
 
+const RULE_NAME = 'consistent-empty-string-check';
+
+const STRING_DECLARATION = 'declare const value: string;';
+
 const withLengthFix = (code: string, output: string, errorCount = 1) =>
   withTypedFile({
     code,
     output,
     errors: Array.from({length: errorCount}, () => ({messageId: 'preferLength'})),
-  });
-
-const withEmptyStringFix = (code: string, output: string, errorCount = 1) =>
-  withTypedFile({
-    code,
-    output,
-    options: [EMPTY_STRING_STYLE],
-    errors: Array.from({length: errorCount}, () => ({messageId: 'preferEmptyString'})),
   });
 
 const typeAwareRuleTester = new RuleTester({
@@ -210,6 +200,16 @@ typeAwareRuleTester.run(RULE_NAME, consistentEmptyStringCheck, {
     ),
   ],
 });
+
+const EMPTY_STRING_STYLE = 'empty-string';
+
+const withEmptyStringFix = (code: string, output: string, errorCount = 1) =>
+  withTypedFile({
+    code,
+    output,
+    options: [EMPTY_STRING_STYLE],
+    errors: Array.from({length: errorCount}, () => ({messageId: 'preferEmptyString'})),
+  });
 
 typeAwareRuleTester.run(`${RULE_NAME} (style: \`empty-string\`)`, consistentEmptyStringCheck, {
   valid: [

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  localStorageWrite: 'webapp/local-storage-write.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@sap/ux-ui5-tooling': '1.20.0'});
 });
@@ -96,6 +92,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  localStorageWrite: 'webapp/local-storage-write.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

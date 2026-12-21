@@ -11,24 +11,7 @@ import {
   LoggerTag,
 } from './shared';
 
-const STATS_THROTTLE_INTERVAL_MS = 3000;
-
 let lastStatsFetchTimeMs = 0;
-
-const statsSemaphore = Semaphore.makeUnsafe(1);
-
-const throttleStats = Effect.gen(function* () {
-  const now = Date.now();
-  const timeSinceLastFetchMs = now - lastStatsFetchTimeMs;
-  const waitTimeMs = STATS_THROTTLE_INTERVAL_MS - timeSinceLastFetchMs;
-
-  if (waitTimeMs > 0) {
-    yield* Effect.sleep(Duration.millis(waitTimeMs));
-  }
-
-  // eslint-disable-next-line require-atomic-updates -- The semaphore serializes access to this timestamp
-  lastStatsFetchTimeMs = Date.now();
-});
 
 export class PackageMissingError extends Data.TaggedError('PackageMissingError')<{
   packageName: string;
@@ -56,7 +39,7 @@ export const fetchPackageMetadata = (packageName: string) =>
 
     logger.verbose(`Fetching package metadata: ${styledName}`);
 
-    const result = yield* Effect.tryPromise({
+    const packageMetadata = yield* Effect.tryPromise({
       try: () => packageFetcher.default(packageName, {fullMetadata: true}),
       catch: (error): PackageFetchError => {
         if (
@@ -80,8 +63,25 @@ export const fetchPackageMetadata = (packageName: string) =>
 
     logger.verbose(`✅ Package metadata fetched: ${styledName}`);
 
-    return result;
+    return packageMetadata;
   });
+
+const statsSemaphore = Semaphore.makeUnsafe(1);
+
+const STATS_THROTTLE_INTERVAL_MS = 3000;
+
+const throttleStats = Effect.gen(function* () {
+  const now = Date.now();
+  const timeSinceLastFetchMs = now - lastStatsFetchTimeMs;
+  const waitTimeMs = STATS_THROTTLE_INTERVAL_MS - timeSinceLastFetchMs;
+
+  if (waitTimeMs > 0) {
+    yield* Effect.sleep(Duration.millis(waitTimeMs));
+  }
+
+  // eslint-disable-next-line require-atomic-updates -- The semaphore serializes access to this timestamp
+  lastStatsFetchTimeMs = Date.now();
+});
 
 class PackageStatsFetchError extends Data.TaggedError('PackageStatsFetchError')<{
   packageName: string;
@@ -132,9 +132,9 @@ export const fetchPackageStats = (packageName: string) =>
         catch: (error) => new PackageStatsParseError({packageName, cause: error}),
       });
 
-      const result = parseResult[packageName] || {};
+      const packageStats = parseResult[packageName] || {};
 
-      if (isEmptyValue(result)) {
+      if (isEmptyValue(packageStats)) {
         logger.warn(
           `Package ${styledName} stats are empty, request URL was ${statsUrl}, response was:`,
           responseJson,
@@ -143,7 +143,7 @@ export const fetchPackageStats = (packageName: string) =>
 
       logger.verbose(`✅ Package stats fetched: ${styledName}`);
 
-      return result;
+      return packageStats;
     }),
   );
 
@@ -169,7 +169,7 @@ export const executePackageAsEslintPlugin = (packageName: string) =>
         new Promise<ExecuteAnyEslintPluginWorkerOutput>((resolve, reject) => {
           const workerPath = new URL('./execute-any-eslint-plugin.worker.ts', import.meta.url);
           const worker = new Worker(
-            `import('tsx/esm/api').then((tsx) => {tsx.register(); return import('${workerPath.href}')});`,
+            `import('tsx/esm/api').then(({register}) => {register(); return import('${workerPath.href}')});`,
             {
               eval: true,
               workerData: {packageName} satisfies ExecuteAnyEslintPluginWorkerInitialData,

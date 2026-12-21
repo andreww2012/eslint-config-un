@@ -9,33 +9,6 @@ import {pluginsLoaders} from '../src/loaders/plugins';
 import {getRuleDocsUrl, readPluginMetadata} from './shared/plugin-metadata';
 
 const ROOT_DIRECTORY = pathe.join(import.meta.dirname, '..');
-const LOCKFILE = 'pnpm-lock.yaml';
-
-// Changing any of these may change the docs URL of every rule
-const FILES_AFFECTING_ALL_URLS: ReadonlySet<string> = new Set([
-  'scripts/list-rule-docs-urls.ts',
-  'scripts/shared/plugin-metadata.ts',
-  'src/plugins/shared.ts',
-]);
-
-const RULE_NAMES_PER_PLUGIN: Readonly<Record<string, readonly string[]>> = ALL_RULES_PER_PLUGIN;
-const PLUGIN_LOADERS: Readonly<Partial<Record<string, {packageName: string}>>> = pluginsLoaders;
-
-const ALL_PLUGIN_PREFIXES: ReadonlySet<string> = new Set(Object.keys(RULE_NAMES_PER_PLUGIN));
-
-// The suffix lists the resolved peers, so it changes for every plugin whenever ESLint is updated
-const PEER_SUFFIX_REGEX = /\(.*/;
-
-const LockfileDependenciesZod = z.record(z.string(), z.object({version: z.string()}));
-const LockfileZod = z.object({
-  importers: z.object({
-    '.': z.object({
-      dependencies: LockfileDependenciesZod.optional(),
-      devDependencies: LockfileDependenciesZod.optional(),
-      optionalDependencies: LockfileDependenciesZod.optional(),
-    }),
-  }),
-});
 
 const git = (...arguments_: readonly string[]) =>
   execFileSync(
@@ -58,6 +31,21 @@ const isCommit = (ref: string) => {
     return false;
   }
 };
+
+const LockfileDependenciesZod = z.record(z.string(), z.object({version: z.string()}));
+
+// The suffix lists the resolved peers, so it changes for every plugin whenever ESLint is updated
+const PEER_SUFFIX_REGEX = /\(.*/;
+
+const LockfileZod = z.object({
+  importers: z.object({
+    '.': z.object({
+      dependencies: LockfileDependenciesZod.optional(),
+      devDependencies: LockfileDependenciesZod.optional(),
+      optionalDependencies: LockfileDependenciesZod.optional(),
+    }),
+  }),
+});
 
 const readDependencyVersions = (lockfileText: string) =>
   new Map(
@@ -87,6 +75,21 @@ const argv = cli({
     },
   },
 });
+
+const PLUGIN_LOADERS: Readonly<Partial<Record<string, {packageName: string}>>> = pluginsLoaders;
+
+const RULE_NAMES_PER_PLUGIN: Readonly<Record<string, readonly string[]>> = ALL_RULES_PER_PLUGIN;
+
+const LOCKFILE = 'pnpm-lock.yaml';
+
+// Changing any of these may change the docs URL of every rule
+const FILES_AFFECTING_ALL_URLS: ReadonlySet<string> = new Set([
+  'scripts/list-rule-docs-urls.ts',
+  'scripts/shared/plugin-metadata.ts',
+  'src/plugins/shared.ts',
+]);
+
+const ALL_PLUGIN_PREFIXES: ReadonlySet<string> = new Set(Object.keys(RULE_NAMES_PER_PLUGIN));
 
 const plugins = await readPluginMetadata();
 

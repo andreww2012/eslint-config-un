@@ -1,8 +1,3 @@
-const FIXTURES = {
-  promiseRejectParameterNamedDone: 'promise-reject-parameter-named-done.js',
-  promiseRejectParameterNamedDoneInsideHtml: 'promise-reject-parameter-named-done-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `promise` eslint config and loads `promise` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('promise');
@@ -64,6 +59,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  promiseRejectParameterNamedDone: 'promise-reject-parameter-named-done.js',
+  promiseRejectParameterNamedDoneInsideHtml: 'promise-reject-parameter-named-done-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('promise');

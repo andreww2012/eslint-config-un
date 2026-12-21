@@ -267,8 +267,6 @@ describe('css: sub config `unicorn`', () => {
     });
 
     describe('option: `customProperties`', () => {
-      const CUSTOM_PROPERTIES = {'--brand-color': '#6750a4'} as const;
-
       it('disables `cssicorn/consistent-custom-property-fallbacks` and `cssicorn/prefer-existing-custom-properties` rules by default', async () => {
         const configResult = await computeEslintConfig('css');
 
@@ -288,6 +286,8 @@ describe('css: sub config `unicorn`', () => {
           'cssicorn/prefer-existing-custom-properties': 0,
         });
       });
+
+      const CUSTOM_PROPERTIES = {'--brand-color': '#6750a4'} as const;
 
       it('enables `cssicorn/prefer-existing-custom-properties` rule as a warning with the custom properties when option is set', async () => {
         const configResult = await computeEslintConfig({

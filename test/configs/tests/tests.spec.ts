@@ -1,26 +1,5 @@
 import {objectFromKeys} from '../../../src/utils';
 
-const FIXTURES = {
-  emptyFunctionInTestFile: 'empty-function.spec.js',
-  emptyFunction: 'empty-function.js',
-} as const;
-
-/** Every rule the config turns off in test files */
-const DISABLED_RULES = [
-  'no-empty-function',
-  'e18e/no-delete-property',
-  'e18e/prefer-static-collator',
-  'e18e/prefer-static-regex',
-  'sonar/no-hardcoded-ip',
-  'sonar/no-hardcoded-passwords',
-  'sonar/no-hardcoded-secrets',
-  'sonar/no-clear-text-protocols',
-  'ts/no-extraneous-class',
-  'ts/no-empty-function',
-  'unicorn/template-indent',
-  'disable-autofix/unicorn/template-indent',
-] as const;
-
 describe('basic tests', () => {
   it('creates `tests` eslint config if set to `true`', async () => {
     const configResult = await computeEslintConfig('tests');
@@ -78,6 +57,27 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  emptyFunctionInTestFile: 'empty-function.spec.js',
+  emptyFunction: 'empty-function.js',
+} as const;
+
+/** Every rule the config turns off in test files */
+const DISABLED_RULES = [
+  'no-empty-function',
+  'e18e/no-delete-property',
+  'e18e/prefer-static-collator',
+  'e18e/prefer-static-regex',
+  'sonar/no-hardcoded-ip',
+  'sonar/no-hardcoded-passwords',
+  'sonar/no-hardcoded-secrets',
+  'sonar/no-clear-text-protocols',
+  'ts/no-extraneous-class',
+  'ts/no-empty-function',
+  'unicorn/template-indent',
+  'disable-autofix/unicorn/template-indent',
+] as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('tests');

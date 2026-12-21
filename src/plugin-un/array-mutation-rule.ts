@@ -15,129 +15,6 @@ import {
   unwrapTypeOnlyWrappers,
 } from './rule-utils';
 
-const RULE_OPTIONS_SCHEMA = {
-  type: 'object',
-  properties: {
-    unneededCopies: {
-      description:
-        "Copies of new arrays that nothing else uses, like the result of `Array#filter()`: `'report'` (default) reports them, `'allow'` allows them, and `'require'` asks for them, like the rule of the same name in `eslint-plugin-unicorn`",
-      enum: ['report', 'allow', 'require'],
-    },
-  },
-  additionalProperties: false,
-} as const satisfies JSONSchema4;
-
-type RuleOptions = InferJsonSchemaType<typeof RULE_OPTIONS_SCHEMA>;
-
-type MutatingMethod = 'reverse' | 'sort' | 'splice';
-
-type MessageId =
-  | 'assignCopy'
-  | 'preferCopy'
-  | 'preferInPlace'
-  | 'switchToCopy'
-  | 'switchToCopyOfSpread'
-  | 'switchToInPlace';
-
-interface MethodInfo {
-  copyingMethod: string;
-  /** The method returns the array it changes, so a copy can take the place of its result */
-  returnsArray: boolean;
-  isSupportedCall: (callArguments: ESTree.CallExpression['arguments']) => boolean;
-}
-
-// What the methods returning a new array are methods of
-type NewArrayMethodOwner = 'Array' | 'Iterator' | 'String';
-
-interface NewArrayCheck {
-  areHolesAllowed: boolean;
-  /** Whether the method of the object, named like one returning a new array, returns one */
-  isNewArrayMethodCall: (object: ESTree.Node, methodName: string) => boolean;
-}
-
-// An argument like these can't be a compare function, so the method is likely not of an array
-const NON_FUNCTION_TYPES: ReadonlySet<string> = new Set([
-  'ArrayExpression',
-  'BinaryExpression',
-  'Literal',
-  'ObjectExpression',
-  'TemplateLiteral',
-  'UnaryExpression',
-  'UpdateExpression',
-]);
-
-const METHODS: Readonly<Record<MutatingMethod, MethodInfo>> = {
-  reverse: {
-    copyingMethod: 'toReversed',
-    returnsArray: true,
-    isSupportedCall: (callArguments) => callArguments.length === 0,
-  },
-  sort: {
-    copyingMethod: 'toSorted',
-    returnsArray: true,
-    isSupportedCall: ([compareFunction, ...otherArguments]) =>
-      otherArguments.length === 0 &&
-      (compareFunction == null || !NON_FUNCTION_TYPES.has(compareFunction.type)),
-  },
-  splice: {
-    copyingMethod: 'toSpliced',
-    returnsArray: false,
-    isSupportedCall: () => true,
-  },
-};
-
-const NEW_ARRAY_METHOD_OWNERS: ReadonlyMap<string, NewArrayMethodOwner> = new Map([
-  ['concat', 'Array'],
-  ['filter', 'Array'],
-  ['flat', 'Array'],
-  ['flatMap', 'Array'],
-  ['map', 'Array'],
-  ['match', 'String'],
-  ['slice', 'Array'],
-  ['splice', 'Array'],
-  ['split', 'String'],
-  ['toArray', 'Iterator'],
-]);
-
-// They always return a new value
-const COPYING_METHODS: ReadonlySet<string> = new Set([
-  'toReversed',
-  'toSorted',
-  'toSpliced',
-  'with',
-]);
-
-const NEW_ARRAY_FUNCTIONS: ReadonlySet<string> = new Set([
-  'Array.from',
-  'Array.of',
-  'JSON.parse',
-  'Object.entries',
-  'Object.getOwnPropertyNames',
-  'Object.getOwnPropertySymbols',
-  'Object.keys',
-  'Object.values',
-  'Reflect.ownKeys',
-  'structuredClone',
-]);
-
-const NEW_ARRAY_ASYNC_FUNCTIONS: ReadonlySet<string> = new Set([
-  'Array.fromAsync',
-  'Promise.all',
-  'Promise.allSettled',
-]);
-
-// They return the array they are called on
-const RECEIVER_RETURNING_METHODS: ReadonlySet<string> = new Set([
-  'copyWithin',
-  'fill',
-  'reverse',
-  'sort',
-  'valueOf',
-]);
-
-// The iterators they return see the later changes of the array
-const ITERATOR_METHODS: ReadonlySet<string> = new Set(['entries', 'keys', 'values']);
-
 // Typed arrays are left out: `Buffer#slice()`, for example, returns a view of the same memory
 const isArrayType = (checker: ts.TypeChecker, type: ts.Type): boolean => {
   const constraint = checker.getBaseConstraintOfType(type) || type;
@@ -201,6 +78,64 @@ const getGlobalCalleeName = (
     : undefined;
 };
 
+interface NewArrayCheck {
+  areHolesAllowed: boolean;
+  /** Whether the method of the object, named like one returning a new array, returns one */
+  isNewArrayMethodCall: (object: ESTree.Node, methodName: string) => boolean;
+}
+
+// What the methods returning a new array are methods of
+type NewArrayMethodOwner = 'Array' | 'Iterator' | 'String';
+
+const NEW_ARRAY_METHOD_OWNERS: ReadonlyMap<string, NewArrayMethodOwner> = new Map([
+  ['concat', 'Array'],
+  ['filter', 'Array'],
+  ['flat', 'Array'],
+  ['flatMap', 'Array'],
+  ['map', 'Array'],
+  ['match', 'String'],
+  ['slice', 'Array'],
+  ['splice', 'Array'],
+  ['split', 'String'],
+  ['toArray', 'Iterator'],
+]);
+
+// These methods always return a new value
+const COPYING_METHODS: ReadonlySet<string> = new Set([
+  'toReversed',
+  'toSorted',
+  'toSpliced',
+  'with',
+]);
+
+const NEW_ARRAY_FUNCTIONS: ReadonlySet<string> = new Set([
+  'Array.from',
+  'Array.of',
+  'JSON.parse',
+  'Object.entries',
+  'Object.getOwnPropertyNames',
+  'Object.getOwnPropertySymbols',
+  'Object.keys',
+  'Object.values',
+  'Reflect.ownKeys',
+  'structuredClone',
+]);
+
+const NEW_ARRAY_ASYNC_FUNCTIONS: ReadonlySet<string> = new Set([
+  'Array.fromAsync',
+  'Promise.all',
+  'Promise.allSettled',
+]);
+
+// These methods return the array they are called on
+const RECEIVER_RETURNING_METHODS: ReadonlySet<string> = new Set([
+  'copyWithin',
+  'fill',
+  'reverse',
+  'sort',
+  'valueOf',
+]);
+
 const isGlobalCallOf = (
   sourceCode: Eslint.SourceCode,
   node: ESTree.CallExpression | ESTree.NewExpression,
@@ -241,7 +176,6 @@ const isNewArray = (
         return check.areHolesAllowed || expression.arguments.length !== 1;
       }
 
-      const {callee} = expression;
       if (expression.type === 'NewExpression') {
         return false;
       }
@@ -250,6 +184,7 @@ const isNewArray = (
         return true;
       }
 
+      const {callee} = expression;
       if (
         callee.type !== 'MemberExpression' ||
         callee.computed ||
@@ -405,6 +340,9 @@ const getDeclaringFunctionReference = (local: LocalArray, identifier: ESTree.Ide
   return reference != null && isInDeclaringFunction(local, reference) ? reference : undefined;
 };
 
+// The iterators they return see the later changes of the array
+const ITERATOR_METHODS: ReadonlySet<string> = new Set(['entries', 'keys', 'values']);
+
 // A call that returns the array itself or an iterator that sees its later changes. Callbacks get
 // the array too, as their last argument, but keeping it from there is rare enough to ignore
 const isLeakingCall = (
@@ -481,6 +419,7 @@ const isPrivateUse = (
   );
   const parent = ancestors[parentIndex];
   const child = ancestors[parentIndex + 1] || identifier;
+
   switch (parent?.type) {
     case 'AssignmentExpression': {
       return (
@@ -512,6 +451,68 @@ const isPrivateUse = (
       return false;
     }
   }
+};
+
+interface MethodInfo {
+  copyingMethod: string;
+  /** The method returns the array it changes, so a copy can take the place of its result */
+  returnsArray: boolean;
+  isSupportedCall: (callArguments: ESTree.CallExpression['arguments']) => boolean;
+}
+
+// An argument like these can't be a compare function, so the method is likely not of an array
+const NON_FUNCTION_TYPES: ReadonlySet<string> = new Set([
+  'ArrayExpression',
+  'BinaryExpression',
+  'Literal',
+  'ObjectExpression',
+  'TemplateLiteral',
+  'UnaryExpression',
+  'UpdateExpression',
+]);
+
+type MessageId =
+  | 'assignCopy'
+  | 'preferCopy'
+  | 'preferInPlace'
+  | 'switchToCopy'
+  | 'switchToCopyOfSpread'
+  | 'switchToInPlace';
+
+type MutatingMethod = 'reverse' | 'sort' | 'splice';
+
+const RULE_OPTIONS_SCHEMA = {
+  type: 'object',
+  properties: {
+    unneededCopies: {
+      description:
+        "Copies of new arrays that nothing else uses, like the result of `Array#filter()`: `'report'` (default) reports them, `'allow'` allows them, and `'require'` enforces them, like the rule of the same name in `eslint-plugin-unicorn`",
+      enum: ['report', 'allow', 'require'],
+    },
+  },
+  additionalProperties: false,
+} as const satisfies JSONSchema4;
+
+type RuleOptions = InferJsonSchemaType<typeof RULE_OPTIONS_SCHEMA>;
+
+const METHODS: Readonly<Record<MutatingMethod, MethodInfo>> = {
+  reverse: {
+    copyingMethod: 'toReversed',
+    returnsArray: true,
+    isSupportedCall: (callArguments) => callArguments.length === 0,
+  },
+  sort: {
+    copyingMethod: 'toSorted',
+    returnsArray: true,
+    isSupportedCall: ([compareFunction, ...otherArguments]) =>
+      otherArguments.length === 0 &&
+      (compareFunction == null || !NON_FUNCTION_TYPES.has(compareFunction.type)),
+  },
+  splice: {
+    copyingMethod: 'toSpliced',
+    returnsArray: false,
+    isSupportedCall: () => true,
+  },
 };
 
 // After this use, the variable is never used again and nothing else references its array
@@ -606,87 +607,7 @@ export const createArrayMutationRule = (
 
     create: (context) => {
       const {sourceCode} = context;
-      const unneededCopies = context.options[0]?.unneededCopies || 'report';
       const typeInformation = getTypeInformation(sourceCode);
-
-      const checker = typeInformation?.checker;
-
-      // Without type information, or for `any`, the type tells nothing
-      const getType = (node: ESTree.Node) => {
-        const nullableType = typeInformation?.getType(node);
-        const type = nullableType && checker?.getNonNullableType(nullableType);
-        return type?.flags === checker?.getAnyType().flags ? undefined : type;
-      };
-
-      // Without type information, any value may have the method
-      const mayHaveMethod = (node: ESTree.Node, methodName: string) => {
-        const type = getType(node);
-        return type == null || checker?.getPropertyOfType(type, methodName) != null;
-      };
-
-      // `undefined` if it is not known, which takes type information
-      const isKnownNewArrayMethodCall = (object: ESTree.Node, methodName: string) => {
-        const type = getType(object);
-        const owner = NEW_ARRAY_METHOD_OWNERS.get(methodName);
-        return checker == null || type == null || owner === 'Iterator'
-          ? undefined
-          : owner === 'String'
-            ? checker.isTypeAssignableTo(type, checker.getStringType())
-            : isArrayType(checker, type);
-      };
-
-      const isLikelyNewArrayMethodCall = (object: ESTree.Node, methodName: string) =>
-        isKnownNewArrayMethodCall(object, methodName) ?? true;
-
-      // An array with holes is fine as long as nothing is fixed
-      const newArrayCheck: NewArrayCheck = {
-        areHolesAllowed: true,
-        isNewArrayMethodCall: isLikelyNewArrayMethodCall,
-      };
-      // Unlike `toSorted()`, `sort()` keeps the holes
-      const denseArrayCheck: NewArrayCheck = {
-        areHolesAllowed: false,
-        isNewArrayMethodCall: isLikelyNewArrayMethodCall,
-      };
-      const knownDenseArrayCheck: NewArrayCheck = {
-        areHolesAllowed: false,
-        isNewArrayMethodCall: (object, methodName) =>
-          isKnownNewArrayMethodCall(object, methodName) || false,
-      };
-
-      // Nothing else references the receiver after the call
-      const analyzeReceiver = (receiver: ESTree.Node, check: NewArrayCheck) => {
-        const expression = unwrapTypeOnlyWrappers(receiver);
-        if (expression.type !== 'Identifier') {
-          return {isUnshared: isNewArray(sourceCode, expression, check), local: undefined};
-        }
-
-        const local = getLocalArray(sourceCode, expression, check);
-        return {
-          isUnshared: local != null && isLastUse(sourceCode, local, expression, check),
-          local,
-        };
-      };
-
-      // A variable holding the only reference to its array, so nothing can tell an in-place change
-      // from replacing the array with a changed copy
-      const getChangeableArray = (
-        identifier: ESTree.Identifier,
-        change: ESTree.Node,
-        check: NewArrayCheck,
-      ) => {
-        const local = getLocalArray(sourceCode, identifier, check);
-        return local != null &&
-          // A function may run in the middle of a loop over the array
-          getDeclaringFunctionReference(local, identifier) != null &&
-          local.variable.references.every((reference) =>
-            isPrivateUse(sourceCode, local, reference, check),
-          ) &&
-          !isInLoopOver(sourceCode, local, change) &&
-          isTypedAsPlainArray(sourceCode, identifier, local)
-          ? local
-          : undefined;
-      };
 
       const reportInPlace = (
         property: ESTree.Node,
@@ -732,6 +653,76 @@ export const createArrayMutationRule = (
               : [{messageId: 'switchToCopy', fix: switchToCopy}],
         });
       };
+
+      // A variable holding the only reference to its array, so nothing can tell an in-place change
+      // from replacing the array with a changed copy
+      const getChangeableArray = (
+        identifier: ESTree.Identifier,
+        change: ESTree.Node,
+        check: NewArrayCheck,
+      ) => {
+        const local = getLocalArray(sourceCode, identifier, check);
+        return local != null &&
+          // A function may run in the middle of a loop over the array
+          getDeclaringFunctionReference(local, identifier) != null &&
+          local.variable.references.every((reference) =>
+            isPrivateUse(sourceCode, local, reference, check),
+          ) &&
+          !isInLoopOver(sourceCode, local, change) &&
+          isTypedAsPlainArray(sourceCode, identifier, local)
+          ? local
+          : undefined;
+      };
+
+      // Nothing else references the receiver after the call
+      const analyzeReceiver = (receiver: ESTree.Node, check: NewArrayCheck) => {
+        const expression = unwrapTypeOnlyWrappers(receiver);
+        if (expression.type !== 'Identifier') {
+          return {isUnshared: isNewArray(sourceCode, expression, check), local: undefined};
+        }
+
+        const local = getLocalArray(sourceCode, expression, check);
+        return {
+          isUnshared: local != null && isLastUse(sourceCode, local, expression, check),
+          local,
+        };
+      };
+
+      const checker = typeInformation?.checker;
+
+      // Without type information, or for `any`, the type tells nothing
+      const getType = (node: ESTree.Node) => {
+        const nullableType = typeInformation?.getType(node);
+        const type = nullableType && checker?.getNonNullableType(nullableType);
+        return type?.flags === checker?.getAnyType().flags ? undefined : type;
+      };
+
+      // `undefined` if it is not known, which takes type information
+      const isKnownNewArrayMethodCall = (object: ESTree.Node, methodName: string) => {
+        const type = getType(object);
+        const owner = NEW_ARRAY_METHOD_OWNERS.get(methodName);
+        return checker == null || type == null || owner === 'Iterator'
+          ? undefined
+          : owner === 'String'
+            ? checker.isTypeAssignableTo(type, checker.getStringType())
+            : isArrayType(checker, type);
+      };
+
+      const isLikelyNewArrayMethodCall = (object: ESTree.Node, methodName: string) =>
+        isKnownNewArrayMethodCall(object, methodName) ?? true;
+
+      // Without type information, any value may have the method
+      const mayHaveMethod = (node: ESTree.Node, methodName: string) => {
+        const type = getType(node);
+        return type == null || checker?.getPropertyOfType(type, methodName) != null;
+      };
+
+      // An array with holes is fine as long as nothing is fixed
+      const newArrayCheck: NewArrayCheck = {
+        areHolesAllowed: true,
+        isNewArrayMethodCall: isLikelyNewArrayMethodCall,
+      };
+      const unneededCopies = context.options[0]?.unneededCopies || 'report';
 
       // `array.splice()` -> `array = array.toSpliced()`
       const reportAssignedCopy = (
@@ -799,6 +790,17 @@ export const createArrayMutationRule = (
         }
       };
 
+      // Unlike `toSorted()`, `sort()` keeps the holes
+      const denseArrayCheck: NewArrayCheck = {
+        areHolesAllowed: false,
+        isNewArrayMethodCall: isLikelyNewArrayMethodCall,
+      };
+      const knownDenseArrayCheck: NewArrayCheck = {
+        areHolesAllowed: false,
+        isNewArrayMethodCall: (object, methodName) =>
+          isKnownNewArrayMethodCall(object, methodName) || false,
+      };
+
       const checkCopyingCall = (
         node: ESTree.CallExpression & Eslint.Rule.NodeParentExtension,
         {object: receiver, property}: ESTree.MemberExpression,
@@ -820,8 +822,8 @@ export const createArrayMutationRule = (
             getChangeableArray(receiver, node, denseArrayCheck) != null &&
             mayHaveMethod(receiver, method)
           ) {
-            const [assignmentStart] = sourceCode.getRange(assignment);
             const [receiverStart] = sourceCode.getRange(receiver);
+            const [assignmentStart] = sourceCode.getRange(assignment);
             // No parenthesis may start the statement, which may continue the previous line, and the
             // removed part must have no comments
             const isFixable =

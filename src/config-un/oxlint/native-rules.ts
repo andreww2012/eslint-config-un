@@ -4,7 +4,7 @@ import path from 'node:path';
 import url from 'node:url';
 import * as findUp from 'empathic/find';
 import type {JSONSchema4} from 'json-schema';
-import {readAndParseJson} from '../../utils';
+import {allKeyed, readAndParseJson} from '../../utils';
 import {resolvePackageJsonPath} from '../../utils/package-detection';
 import {createEslintRuleOptionsResolver, describeEslintOptionsError} from './eslint-rule-options';
 
@@ -18,10 +18,6 @@ const TYPE_AWARE_LINTER_FILE_NAMES: readonly string[] = ['tsrs-lint', 'tsgolint'
 
 // oxlint runs the type-aware linter at this path instead of looking for one in the project
 const TYPE_AWARE_LINTER_PATH_ENV_VARIABLE = 'OXLINT_TSGOLINT_PATH';
-
-const CONFIG_SCHEMA_FILE_NAME = 'configuration_schema.json';
-
-const SCHEMA_REF_PREFIX = '#/definitions/';
 
 /**
  * Whether oxlint has a type-aware linter to run its own type-aware rules with
@@ -44,6 +40,10 @@ export const isTypeAwareLinterInstalled = () =>
           fs.existsSync(path.join(directory, fileName)),
         ),
     );
+
+const SCHEMA_REF_PREFIX = '#/definitions/';
+
+const CONFIG_SCHEMA_FILE_NAME = 'configuration_schema.json';
 
 /**
  * Returns the schema of the options of the rule in the schema of the oxlint config, `null` if the
@@ -79,8 +79,8 @@ const getRuleOptionsSchema = (configSchema: JSONSchema4 | null, ruleName: string
  */
 export const createNativeRuleOptionsChecker = async () => {
   const oxlintPackageJsonPath = resolvePackageJsonPath('oxlint');
-  const [configSchema, resolveEslintRuleOptions] = await Promise.all([
-    oxlintPackageJsonPath
+  const {configSchema, resolveEslintRuleOptions} = await allKeyed({
+    configSchema: oxlintPackageJsonPath
       ? readAndParseJson<JSONSchema4>(
           new URL(
             CONFIG_SCHEMA_FILE_NAME,
@@ -91,8 +91,9 @@ export const createNativeRuleOptionsChecker = async () => {
         )
       : null,
     // ESLint checks the options against the same JSON schema oxlint does
-    createEslintRuleOptionsResolver(),
-  ]);
+    resolveEslintRuleOptions: createEslintRuleOptionsResolver(),
+  });
+
   return (ruleName: string, options: readonly unknown[]) => {
     const optionsSchema = getRuleOptionsSchema(configSchema, ruleName);
     if (!optionsSchema) {

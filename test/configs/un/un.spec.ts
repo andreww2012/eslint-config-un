@@ -1,18 +1,3 @@
-const FIXTURES = {
-  arrayReversing: 'array-reversing.js',
-  arraySorting: 'array-sorting.js',
-  arraySplicing: 'array-splicing.js',
-  consecutiveSpaces: 'consecutive-spaces.js',
-  consecutiveSpacesInsideHtml: 'consecutive-spaces-inside-html.html',
-  emptyStringComparison: 'empty-string-comparison.ts',
-  forOfLoopOverArray: 'for-of-loop-over-array.js',
-  neverConditionalTypes: 'never-conditional-types.ts',
-  nullishCoalescing: 'nullish-coalescing.ts',
-  nullishComparisons: 'nullish-comparisons.ts',
-  typeAssertions: 'type-assertions.ts',
-  typeofComparisons: 'typeof-comparisons.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `un` eslint config and loads `un` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('un');
@@ -74,6 +59,21 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  arrayReversing: 'array-reversing.js',
+  arraySorting: 'array-sorting.js',
+  arraySplicing: 'array-splicing.js',
+  consecutiveSpaces: 'consecutive-spaces.js',
+  consecutiveSpacesInsideHtml: 'consecutive-spaces-inside-html.html',
+  emptyStringComparison: 'empty-string-comparison.ts',
+  forOfLoopOverArray: 'for-of-loop-over-array.js',
+  neverConditionalTypes: 'never-conditional-types.ts',
+  nullishCoalescing: 'nullish-coalescing.ts',
+  nullishComparisons: 'nullish-comparisons.ts',
+  typeAssertions: 'type-assertions.ts',
+  typeofComparisons: 'typeof-comparisons.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('un');

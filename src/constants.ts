@@ -1,6 +1,5 @@
 // cspell:ignore nuxtjs
 import ourPackageJson from '../package.json' with {type: 'json'};
-// See https://github.com/typescript-eslint/typescript-eslint/issues/8721
 import type {Branded, OmitStrict} from './types';
 import {allUnionMembers, omit} from './utils';
 

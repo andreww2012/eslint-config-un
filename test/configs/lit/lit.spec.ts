@@ -1,9 +1,5 @@
 import type {LitPluginSettings} from '../../../src/configs/lit';
 
-const FIXTURES = {
-  htmlAttributeWithQuotedTemplateExpression: 'html-attribute-with-quoted-template-expression.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({lit: '3.0.0'});
 });
@@ -110,6 +106,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  htmlAttributeWithQuotedTemplateExpression: 'html-attribute-with-quoted-template-expression.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('lit');

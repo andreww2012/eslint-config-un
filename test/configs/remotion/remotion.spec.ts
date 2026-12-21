@@ -1,8 +1,3 @@
-const FIXTURES = {
-  mathRandomCall: 'math-random-call.js',
-  nativeImgElement: 'native-img-element.jsx',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({remotion: '4.0.550'});
 });
@@ -85,6 +80,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  mathRandomCall: 'math-random-call.js',
+  nativeImgElement: 'native-img-element.jsx',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

@@ -30,14 +30,62 @@ vi.mock(import('node:fs/promises'), async (importOriginal) => {
 });
 
 const CACHE_ROOT_DIRECTORY = path.join(os.tmpdir(), 'eslint-config-un-cache-spec');
-// The cache directory resolver appends the name the config generator asks for
+
+const MEMORY_CACHE_GLOBAL_NAME = 'eslintConfigUnResolvedConfig';
+
+beforeAll(() => {
+  process.env['CACHE_DIR'] = CACHE_ROOT_DIRECTORY;
+});
+
+const clearMemoryCache = () => {
+  Reflect.deleteProperty(globalThis, MEMORY_CACHE_GLOBAL_NAME);
+};
+
+// The cache directory resolver appends the name the config generator requests
 const CACHE_FILE_PATH = path.join(CACHE_ROOT_DIRECTORY, 'eslint-config-un', 'config.json');
+
+beforeEach(async () => {
+  clearMemoryCache();
+  await fs.rm(CACHE_FILE_PATH, {force: true});
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllEnvs();
+});
 
 const GITIGNORE_ROOT_DIRECTORY = path.join(os.tmpdir(), 'eslint-config-un-cache-spec-gitignore');
 
 const PROJECT_DIRECTORY = path.join(os.tmpdir(), 'eslint-config-un-cache-spec-project');
 
-const MEMORY_CACHE_GLOBAL_NAME = 'eslintConfigUnResolvedConfig';
+const originalCacheDirectory = process.env['CACHE_DIR'];
+
+afterAll(async () => {
+  if (originalCacheDirectory == null) {
+    Reflect.deleteProperty(process.env, 'CACHE_DIR');
+  } else {
+    process.env['CACHE_DIR'] = originalCacheDirectory;
+  }
+
+  await fs.rm(CACHE_ROOT_DIRECTORY, {recursive: true, force: true});
+  await fs.rm(GITIGNORE_ROOT_DIRECTORY, {recursive: true, force: true});
+  await fs.rm(PROJECT_DIRECTORY, {recursive: true, force: true});
+});
+
+// Nothing but a config restored from the file system can contain it
+const MARKER_CONFIG_POSTFIX = 'only-in-the-cache';
+
+const doesCacheFileExist = () => pathExists(CACHE_FILE_PATH);
+
+const computeCachedConfig = (
+  configs: Parameters<typeof computeEslintConfig>[0],
+  unOptions?: (Parameters<typeof computeEslintConfig>[1] & {})['un'],
+) => computeEslintConfig(configs, {un: {...unOptions, cacheConfigs: true}});
+
+type CacheFileContents = Prettify<CacheDataInFs & {key: string; date: string}>;
+
+const readCacheFile = async () =>
+  jsonParseSafe<CacheFileContents>(await fs.readFile(CACHE_FILE_PATH, 'utf8'));
 
 const MAX_CACHE_VALID_MS = 3_600_000;
 
@@ -48,25 +96,6 @@ const MAX_CACHE_VALID_MS = 3_600_000;
  * a scope (`import`)
  */
 const CONFIGS_USING_PACKAGES = {svelte: true, graphql: true, import: true} as const;
-
-type CacheFileContents = Prettify<CacheDataInFs & {key: string; date: string}>;
-
-const readCacheFile = async () =>
-  jsonParseSafe<CacheFileContents>(await fs.readFile(CACHE_FILE_PATH, 'utf8'));
-
-const doesCacheFileExist = () => pathExists(CACHE_FILE_PATH);
-
-const clearMemoryCache = () => {
-  Reflect.deleteProperty(globalThis, MEMORY_CACHE_GLOBAL_NAME);
-};
-
-const computeCachedConfig = (
-  configs: Parameters<typeof computeEslintConfig>[0],
-  unOptions?: (Parameters<typeof computeEslintConfig>[1] & {})['un'],
-) => computeEslintConfig(configs, {un: {...unOptions, cacheConfigs: true}});
-
-// Nothing but a config restored from the file system can contain it
-const MARKER_CONFIG_POSTFIX = 'only-in-the-cache';
 
 /**
  * Marks the stored configs as restorable-only and forgets the memory cache, so that the next run
@@ -82,34 +111,6 @@ const markStoredConfigs = async (patch?: Partial<CacheFileContents>) => {
   });
   clearMemoryCache();
 };
-
-const originalCacheDirectory = process.env['CACHE_DIR'];
-
-beforeAll(() => {
-  process.env['CACHE_DIR'] = CACHE_ROOT_DIRECTORY;
-});
-
-beforeEach(async () => {
-  clearMemoryCache();
-  await fs.rm(CACHE_FILE_PATH, {force: true});
-});
-
-afterEach(() => {
-  vi.useRealTimers();
-  vi.unstubAllEnvs();
-});
-
-afterAll(async () => {
-  if (originalCacheDirectory == null) {
-    Reflect.deleteProperty(process.env, 'CACHE_DIR');
-  } else {
-    process.env['CACHE_DIR'] = originalCacheDirectory;
-  }
-
-  await fs.rm(CACHE_ROOT_DIRECTORY, {recursive: true, force: true});
-  await fs.rm(GITIGNORE_ROOT_DIRECTORY, {recursive: true, force: true});
-  await fs.rm(PROJECT_DIRECTORY, {recursive: true, force: true});
-});
 
 const computeConfigWithDefaultCaching = (environment: Environment) => {
   vi.stubEnv('ESLINT_CONFIG_UN_CACHE_CONFIGS', '');
@@ -210,7 +211,7 @@ describe('option: `cacheConfigs`', () => {
       expect(cacheFile.configs.map(({name}) => name)).toContain('eslint-config-un/unicorn');
     });
 
-    it('stores what asked for every package that may need to be loaded', async () => {
+    it('stores what requested every package that may need to be loaded', async () => {
       await computeCachedConfig('deMorgan');
 
       await expect(readCacheFile()).resolves.toHaveProperty('packageRequesters', {

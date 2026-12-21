@@ -1,12 +1,3 @@
-const FIXTURES = {
-  doubleQuotes: 'double-quotes.js',
-  doubleQuotesNextToPrettierConfig: 'prettier-config/double-quotes.js',
-  markdownListWithAsterisk: 'markdown-list-with-asterisk.md',
-  scriptWithDoubleQuotes: 'script-with-double-quotes.html',
-  unclosedCssBlock: 'unclosed-block.css',
-  xml: 'element.xml',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({prettier: '3.9.9'});
 });
@@ -94,6 +85,15 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  doubleQuotes: 'double-quotes.js',
+  doubleQuotesNextToPrettierConfig: 'prettier-config/double-quotes.js',
+  markdownListWithAsterisk: 'markdown-list-with-asterisk.md',
+  scriptWithDoubleQuotes: 'script-with-double-quotes.html',
+  unclosedCssBlock: 'unclosed-block.css',
+  xml: 'element.xml',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

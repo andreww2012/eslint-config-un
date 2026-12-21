@@ -1,9 +1,5 @@
 import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
 
-const FIXTURES = {
-  componentWithPlainText: 'component-with-plain-text.jsx',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({i18next: '26.0.0'});
 });
@@ -95,6 +91,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  componentWithPlainText: 'component-with-plain-text.jsx',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

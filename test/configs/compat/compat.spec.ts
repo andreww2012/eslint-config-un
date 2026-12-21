@@ -1,11 +1,5 @@
 import type {CompatPluginSettings} from '../../../src/configs/compat';
 
-const FIXTURES = {
-  fetchApi: 'fetch-api.js',
-  fetchApiInsideHtml: 'fetch-api-inside-html.html',
-  consoleApi: 'console-api.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `compat` eslint config and loads `compat` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('compat');
@@ -67,6 +61,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  fetchApi: 'fetch-api.js',
+  fetchApiInsideHtml: 'fetch-api-inside-html.html',
+  consoleApi: 'console-api.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('compat');

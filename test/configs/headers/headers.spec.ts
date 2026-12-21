@@ -1,7 +1,3 @@
-const FIXTURES = {
-  missingHeader: 'missing-header.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `headers` eslint config and loads `headers` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('headers');
@@ -60,6 +56,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  missingHeader: 'missing-header.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('headers');

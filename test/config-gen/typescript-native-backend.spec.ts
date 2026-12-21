@@ -12,15 +12,6 @@ import {
 import {allUnionMembers} from '../../src/utils';
 import type {TypescriptNativeBackendLintResult} from './typescript-native-backend-linter';
 
-const BACKENDS = allUnionMembers<TypescriptNativeBackendName>()(['tsgo', 'tsrs']);
-const RULE_ID = 'plugin/rule';
-const TYPE_AWARE_OPTIONS: ParserOptions = {filePath: '/project/file.ts', projectService: true};
-
-type RuleContext = Parameters<EslintPluginRule['create']>[0];
-type DisableDirective = NonNullable<
-  ReturnType<NonNullable<RuleContext['sourceCode']['getDisableDirectives']>>
->['directives'][number];
-
 interface TypeChecker {
   getAnyType: () => object;
   getApparentType: () => {getProperty: () => undefined};
@@ -42,6 +33,8 @@ const createNativeTypeChecker = (): TypeChecker => ({
   },
 });
 
+const TYPE_AWARE_OPTIONS: ParserOptions = {filePath: '/project/file.ts', projectService: true};
+
 const createBackend = (backend: TypescriptNativeBackendName, canRunExternalCode?: boolean) => {
   const debug = vi.fn<(message: string) => void>();
   const warn = vi.fn<(message: string) => void>();
@@ -57,7 +50,7 @@ const createBackend = (backend: TypescriptNativeBackendName, canRunExternalCode?
   };
 };
 
-/** Records the options of every call and says which backend each one asked for */
+/** Records the options of every call and says which backend each one requested */
 const createParser = (getNativeError?: () => Error | undefined) => {
   const calls: ParserOptions[] = [];
   const nativeProgram = {
@@ -104,11 +97,16 @@ const createWrappedRule = (backendName: TypescriptNativeBackendName, rule: Eslin
   };
 };
 
+const createLocation = (line: number) => ({start: {line, column: 0}, end: {line, column: 1}});
+
+type RuleContext = Parameters<EslintPluginRule['create']>[0];
+type DisableDirective = NonNullable<
+  ReturnType<NonNullable<RuleContext['sourceCode']['getDisableDirectives']>>
+>['directives'][number];
+
 class TSError extends Error {
   override name = 'TSError';
 }
-
-const createLocation = (line: number) => ({start: {line, column: 0}, end: {line, column: 1}});
 
 interface RuleContextMock {
   id: string;
@@ -119,6 +117,10 @@ interface RuleContextMock {
     getLoc: (nodeOrToken: {loc: object}) => object;
   };
 }
+
+const RULE_ID = 'plugin/rule';
+
+const BACKENDS = allUnionMembers<TypescriptNativeBackendName>()(['tsgo', 'tsrs']);
 
 const createRuleContext = (
   parserServices: RuleContextMock['sourceCode']['parserServices'],
@@ -185,11 +187,9 @@ describe('`typeInfoRules.experimental`', () => {
   });
 
   describe.each(BACKENDS)('with the `%s` backend', (backend) => {
-    const unsupportedApiErrorMessage = `TypeChecker#getMergedSymbol is not available on the ${backend} API.`;
-
     describe('parser', () => {
       it.each([undefined, false, true])(
-        'asks for the backend without the options it does not support (`runExternalCode: %s`)',
+        'requests the backend without the options it does not support (`runExternalCode: %s`)',
         (runExternalCode) => {
           const {wrapParser} = createBackend(backend, runExternalCode);
           const {parser, calls, nativeProgram} = createParser();
@@ -215,7 +215,7 @@ describe('`typeInfoRules.experimental`', () => {
       );
 
       it.each<[reason: string, options: ParserOptions]>([
-        ['type information is not asked for', {filePath: '/project/file.ts'}],
+        ['type information is not requested', {filePath: '/project/file.ts'}],
         ['`project` is set', {...TYPE_AWARE_OPTIONS, project: './tsconfig.json'}],
         ['`programs` is set', {...TYPE_AWARE_OPTIONS, programs: []}],
         [
@@ -294,6 +294,8 @@ describe('`typeInfoRules.experimental`', () => {
       });
     });
 
+    const unsupportedApiErrorMessage = `TypeChecker#getMergedSymbol is not available on the ${backend} API.`;
+
     describe('rules', () => {
       it('skips a rule in the rest of a file once it uses an API missing from the backend', () => {
         const onLiteral = vi.fn<() => void>();
@@ -313,7 +315,7 @@ describe('`typeInfoRules.experimental`', () => {
           listeners?.['Literal']?.();
         });
 
-        // Once per file, before the failure
+        // The listener runs once per file, before the failure
         expect(onLiteral).toHaveBeenCalledTimes(2);
         expect(warn).toHaveBeenCalledExactlyOnceWith(
           expect.stringMatching(new RegExp(`${RULE_ID}.+\`${backend}\` backend`)),
@@ -372,6 +374,7 @@ describe('`typeInfoRules.experimental`', () => {
           const contexts = [1, 2].map(() => {
             const context = createRuleContext(nativeServices);
             const listeners = wrappedRule?.create(context);
+
             listeners?.['Literal']?.();
             listeners?.['Identifier']?.();
             listeners?.['Literal']?.();

@@ -156,7 +156,7 @@ A type-aware rule that fails with the backend, or uses a part of the TypeScript 
 
 ### Types of the files in other languages
 
-Set `runExternalCode` to `true` to let the `backend` run the external programs that a `tsconfig.json` asks for, like its `contentMappers`, which turn the files in other languages into TypeScript code.
+Set `runExternalCode` to `true` to let the `backend` run the external programs that a `tsconfig.json` specifies, like its `contentMappers`, which turn the files in other languages into TypeScript code.
 With it, JavaScript and TypeScript files get the types of the files in other languages that they import.
 Those files themselves, like Vue ones, are still linted with the classic backend, which has no content mappers.
 [`typescript-eslint`] [can't lint them with the `backend` yet](https://github.com/typescript-eslint/typescript-eslint/issues/13375).

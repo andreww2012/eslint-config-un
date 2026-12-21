@@ -13,11 +13,34 @@ import {
   needsSemicolonBefore,
 } from '../rule-utils';
 
-type Style = 'empty-string' | 'length';
+const isEmptyString = (node: ESTree.Node) =>
+  node.type === 'TemplateLiteral'
+    ? node.expressions.length === 0 &&
+      // cspell:disable-next-line
+      node.quasis[0]?.value.cooked === ''
+    : node.type === 'Literal' && node.value === '';
+
+const isZero = (node: ESTree.Node) => node.type === 'Literal' && node.value === 0;
+
+const isLengthAccess = (node: ESTree.Node): node is ESTree.MemberExpression =>
+  node.type === 'MemberExpression' &&
+  !node.computed &&
+  !node.optional &&
+  node.property.type === 'Identifier' &&
+  node.property.name === 'length';
 
 type OperatorMap = Readonly<Partial<Record<ESTree.BinaryOperator, ESTree.BinaryOperator>>>;
 
-type BinaryExpression = Prettify<ESTree.BinaryExpression & Eslint.Rule.NodeParentExtension>;
+const MIRRORED_OPERATORS: OperatorMap = {
+  '>': '<',
+  '<': '>',
+};
+
+// Turns `0 < a` into `a > 0` and back
+const mirrorIf = (shouldMirror: boolean, operator: ESTree.BinaryOperator) =>
+  (shouldMirror && MIRRORED_OPERATORS[operator]) || operator;
+
+type Style = 'empty-string' | 'length';
 
 const RULE_OPTIONS_SCHEMA: Readonly<JSONSchema4> = {
   enum: allUnionMembers<Style>()(['empty-string', 'length']),
@@ -40,30 +63,7 @@ const LENGTH_TO_EMPTY_STRING_OPERATORS: OperatorMap = {
   '>': '!==',
 };
 
-const MIRRORED_OPERATORS: OperatorMap = {
-  '>': '<',
-  '<': '>',
-};
-
-const isEmptyString = (node: ESTree.Node) =>
-  node.type === 'TemplateLiteral'
-    ? node.expressions.length === 0 &&
-      // cspell:disable-next-line
-      node.quasis[0]?.value.cooked === ''
-    : node.type === 'Literal' && node.value === '';
-
-const isZero = (node: ESTree.Node) => node.type === 'Literal' && node.value === 0;
-
-const isLengthAccess = (node: ESTree.Node): node is ESTree.MemberExpression =>
-  node.type === 'MemberExpression' &&
-  !node.computed &&
-  !node.optional &&
-  node.property.type === 'Identifier' &&
-  node.property.name === 'length';
-
-// Turns `0 < a` into `a > 0` and back
-const mirrorIf = (shouldMirror: boolean, operator: ESTree.BinaryOperator) =>
-  (shouldMirror && MIRRORED_OPERATORS[operator]) || operator;
+type BinaryExpression = Prettify<ESTree.BinaryExpression & Eslint.Rule.NodeParentExtension>;
 
 // The operand compared with the literal, and the operator as if the literal is on the right
 const splitComparison = (node: BinaryExpression, isLiteral: (operand: ESTree.Node) => boolean) => {
@@ -117,13 +117,6 @@ const rule: Eslint.JSRuleDefinition<{
     const isString = (type: ts.Type) =>
       checker.isTypeAssignableTo(type, stringType) && !checker.isTypeAssignableTo(type, numberType);
 
-    // The comparison with an empty string also narrows the type. Code may rely on that for a union
-    // or literal type, like `'' | 'auto'`, but hardly ever for `string`, which it narrows to `''`
-    const isNarrowable = (type: ts.Type) =>
-      [type, checker.getBaseConstraintOfType(type)].some(
-        (typeOrConstraint) => typeOrConstraint?.isUnion() || typeOrConstraint?.isStringLiteral(),
-      );
-
     const canBeEmpty = (type: ts.Type): boolean => {
       if (type.isUnion()) {
         return type.types.some(canBeEmpty);
@@ -140,6 +133,13 @@ const rule: Eslint.JSRuleDefinition<{
         ? checker.isTypeAssignableTo(emptyStringType, type)
         : canBeEmpty(constraint);
     };
+
+    // The comparison with an empty string also narrows the type. Code may rely on that for a union
+    // or literal type, like `'' | 'auto'`, but hardly ever for `string`, which it narrows to `''`
+    const isNarrowable = (type: ts.Type) =>
+      [type, checker.getBaseConstraintOfType(type)].some(
+        (typeOrConstraint) => typeOrConstraint?.isUnion() || typeOrConstraint?.isStringLiteral(),
+      );
 
     const getParenthesizedLastToken = (node: ESTree.Node) =>
       (isParenthesized(node, sourceCode) ? sourceCode.getTokenAfter(node) : null) ||

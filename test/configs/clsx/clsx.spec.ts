@@ -1,9 +1,5 @@
 import type {ClsxPluginSettings} from '../../../src/configs/clsx';
 
-const FIXTURES = {
-  clsxWithArrayExpression: 'clsx-with-array-expression.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({clsx: '2.1.1'});
 });
@@ -86,6 +82,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  clsxWithArrayExpression: 'clsx-with-array-expression.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('clsx');

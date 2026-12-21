@@ -42,7 +42,7 @@ describe('option: `parsing`', () => {
       expect(config?.files).toStrictEqual([GLOB_YML_YAML]);
     });
 
-    it('creates one entry per dialect the enabled configs ask for', async () => {
+    it('creates one entry per dialect the enabled configs request', async () => {
       const configResult = await computeEslintConfig({markdown: true, markdownLinks: true});
 
       expect(configResult.getConfigByUnPostfix('parsing/markdown/gfm')?.language).toBe(
@@ -86,7 +86,7 @@ describe('option: `parsing`', () => {
       expect(configResult.getConfigByUnPostfix('parsing/css')?.files).toStrictEqual(FILES);
     });
 
-    it('falls back to the default globs when the configs asking for the language name none', async () => {
+    it('falls back to the default globs when the configs requesting the language name none', async () => {
       addInstalledPackages({vue: '3.5.0'});
 
       // Only `vue/block-lang` is left on, and that Sub-config carries no `files` of its own
@@ -156,7 +156,7 @@ describe('option: `parsing`', () => {
   });
 
   describe('collapsing the dialects', () => {
-    it('follows the dialect the configs asked for when `files` is specified without one', async () => {
+    it('follows the dialect the configs requested when `files` is specified without one', async () => {
       const configResult = await computeEslintConfig('markdownLinks', {
         un: {parsing: {markdown: [{files: ['docs/**']}]}},
       });
@@ -167,7 +167,7 @@ describe('option: `parsing`', () => {
       expect(configResult.getConfigByUnPostfix('parsing/markdown/gfm')).toBeUndefined();
     });
 
-    it('falls back to the default dialect when the configs asked for several', async () => {
+    it('falls back to the default dialect when the configs requested several', async () => {
       const configResult = await computeEslintConfig(
         {markdown: true, markdownLinks: true},
         {un: {parsing: {markdown: [{files: ['docs/**']}]}}},
@@ -329,7 +329,7 @@ describe('option: `parsing`', () => {
     });
   });
 
-  describe('a config asking for a language without linting it', () => {
+  describe('a config requesting a language without linting it', () => {
     it('sets the language up over the files it parses by default', async () => {
       addInstalledPackages({'@tsrx/core': '0.1.64'});
 
@@ -343,7 +343,7 @@ describe('option: `parsing`', () => {
       expect(configResult.getConfigByUnPostfix('tsrx')?.files).toContain('**/*.?([cm])[jt]s');
     });
 
-    it('emits no entry once the config asking for it is disabled', async () => {
+    it('emits no entry once the config requesting it is disabled', async () => {
       addInstalledPackages({'@tsrx/core': '0.1.64'});
 
       const configResult = await computeEslintConfig({tsrx: false});
@@ -412,7 +412,7 @@ describe('option: `parsing`', () => {
       ]);
     });
 
-    it('reaches a config that asked for the language without linting it', async () => {
+    it('reaches a config that requested the language without linting it', async () => {
       addInstalledPackages({'@tsrx/core': '0.1.64'});
 
       const configResult = await computeEslintConfig({tsrx: true}, {un: {parsing: {tsrx: false}}});

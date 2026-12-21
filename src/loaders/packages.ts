@@ -20,7 +20,7 @@ const loadCivetProcessor = (outputExtension: '.jsx' | '.tsx') =>
 
 export const packagesLoaders = {
   _utils: generateInferredModuleLoader('_utils', '_utils', () =>
-    interopDefault(import('../utils')),
+    import('../utils').then(({maybeCall}) => ({maybeCall})),
   ),
 
   angularExtractInlineHtmlProcessor: generateInferredModuleLoader(

@@ -6,24 +6,10 @@ import {consistentNullishComparison} from '../../../src/plugin-un/rules/consiste
 
 const RULE_NAME = 'consistent-nullish-comparison';
 
-const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
-
-const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
-
 const withReport = (messageId: string, code: string, output: string | null) => ({
   code,
   output,
   errors: [{messageId}],
-});
-
-const withStrictMode = <TestCase extends object>(testCase: TestCase) => ({
-  ...testCase,
-  options: ['strict'],
-});
-
-const withTypedFile = <TestCase extends {code: string}>(testCase: TestCase) => ({
-  ...testCase,
-  filename: TYPED_FILE_PATH,
 });
 
 const ruleTester = new RuleTester();
@@ -71,6 +57,11 @@ ruleTester.run(RULE_NAME, consistentNullishComparison, {
   ],
 });
 
+const withStrictMode = <TestCase extends object>(testCase: TestCase) => ({
+  ...testCase,
+  options: ['strict'],
+});
+
 ruleTester.run(`${RULE_NAME} (strict)`, consistentNullishComparison, {
   valid: ['x === null;', 'x !== undefined;', 'x === null || x === undefined;'].map((code) =>
     withStrictMode({code}),
@@ -93,6 +84,15 @@ ruleTester.run(`${RULE_NAME} (strict)`, consistentNullishComparison, {
     withReport('splitComparison', 'f() == null;', null),
     withReport('splitComparison', 'x == /* Comment */ null;', null),
   ].map(withStrictMode),
+});
+
+const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
+
+const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
+
+const withTypedFile = <TestCase extends {code: string}>(testCase: TestCase) => ({
+  ...testCase,
+  filename: TYPED_FILE_PATH,
 });
 
 const typeAwareRuleTester = new RuleTester({

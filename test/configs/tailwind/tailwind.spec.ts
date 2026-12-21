@@ -1,11 +1,5 @@
 import path from 'node:path';
 
-const FIXTURES = {
-  contradictingClassnames: 'contradicting-classnames.jsx',
-} as const;
-
-const CSS_CONFIG_PATH = path.resolve(import.meta.dirname, 'fixtures', 'tailwind.css');
-
 describe('basic tests', () => {
   it('creates `tailwind` eslint config and loads `tailwindcss` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('tailwind');
@@ -64,6 +58,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  contradictingClassnames: 'contradicting-classnames.jsx',
+} as const;
+
+const CSS_CONFIG_PATH = path.resolve(import.meta.dirname, 'fixtures', 'tailwind.css');
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('tailwind');

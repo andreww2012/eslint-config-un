@@ -2,16 +2,6 @@ import type {NonEmptyTuple} from '../../../src/types';
 import {substringAfter} from '../../../src/utils';
 import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
-const FIXTURES = {
-  packageLockJson: 'npm/package-lock.json',
-  packageLockNonRegistrySpecifier: 'npm-non-registry/package-lock.json',
-  yarnLock: 'yarn/yarn.lock',
-  pnpmLockYaml: 'pnpm/pnpm-lock.yaml',
-  bunLock: 'bun/bun.lock',
-  bunLockb: 'bun-binary/bun.lockb',
-  vltLockJson: 'vlt/vlt-lock.json',
-} as const;
-
 const ENABLED_PARSERS: readonly string[] = ['json', 'jsonc', 'plain', 'yaml'].sort();
 
 const PARSER_CONFIG_PREFIX = 'lockfile/parser/';
@@ -88,6 +78,16 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  packageLockJson: 'npm/package-lock.json',
+  packageLockNonRegistrySpecifier: 'npm-non-registry/package-lock.json',
+  yarnLock: 'yarn/yarn.lock',
+  pnpmLockYaml: 'pnpm/pnpm-lock.yaml',
+  bunLock: 'bun/bun.lock',
+  bunLockb: 'bun-binary/bun.lockb',
+  vltLockJson: 'vlt/vlt-lock.json',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('lockfile');

@@ -5,22 +5,7 @@ export interface TagNode {
   attributes: Record<string, string>;
 }
 
-const WHITESPACE_SEPARATED_REGEXP = /\S+/g;
-
-const parseSelector = createParser({
-  syntax: {
-    tag: true,
-    ids: true,
-    classNames: true,
-    attributes: {
-      operators: ['=', '~=', '|=', '^=', '$=', '*='],
-      caseSensitivityModifiers: ['i', 's'],
-    },
-    pseudoClasses: {
-      definitions: {Selector: ['not']},
-    },
-  },
-});
+const WHITESPACE_SEPARATED_REGEX = /\S+/g;
 
 const normalizeCase = (text: string, isCaseInsensitive: boolean) =>
   isCaseInsensitive ? text.toLowerCase() : text;
@@ -52,7 +37,7 @@ const doesAttributeMatch = (
       return actualValue === expectedValue;
     }
     case '~=': {
-      return actualValue.match(WHITESPACE_SEPARATED_REGEXP)?.includes(expectedValue) === true;
+      return actualValue.match(WHITESPACE_SEPARATED_REGEX)?.includes(expectedValue) === true;
     }
     case '|=': {
       return actualValue === expectedValue || actualValue.startsWith(`${expectedValue}-`);
@@ -73,42 +58,57 @@ const doesAttributeMatch = (
   }
 };
 
+const parseSelector = createParser({
+  syntax: {
+    tag: true,
+    ids: true,
+    classNames: true,
+    attributes: {
+      operators: ['=', '~=', '|=', '^=', '$=', '*='],
+      caseSensitivityModifiers: ['i', 's'],
+    },
+    pseudoClasses: {
+      definitions: {Selector: ['not']},
+    },
+  },
+});
+
 const doesSelectorMatch = (selector: AstSelector, node: TagNode): boolean =>
   selector.rules.some((rule) =>
-    rule.items.every((item) => {
-      switch (item.type) {
+    rule.items.every((ruleItem) => {
+      switch (ruleItem.type) {
         case 'TagName': {
-          return node.tagName === item.name;
+          return node.tagName === ruleItem.name;
         }
         case 'WildcardTag': {
           return true;
         }
         case 'Id': {
-          return doesAttributeMatch(node, {name: 'id', operator: '=', value: item.name});
+          return doesAttributeMatch(node, {name: 'id', operator: '=', value: ruleItem.name});
         }
         case 'ClassName': {
-          return doesAttributeMatch(node, {name: 'class', operator: '~=', value: item.name});
+          return doesAttributeMatch(node, {name: 'class', operator: '~=', value: ruleItem.name});
         }
         case 'Attribute': {
           return doesAttributeMatch(node, {
-            name: item.name,
-            operator: item.operator,
-            value: item.value?.type === 'String' ? item.value.value : undefined,
-            isCaseInsensitive: item.caseSensitivityModifier === 'i',
+            name: ruleItem.name,
+            operator: ruleItem.operator,
+            value: ruleItem.value?.type === 'String' ? ruleItem.value.value : undefined,
+            isCaseInsensitive: ruleItem.caseSensitivityModifier === 'i',
           });
         }
         case 'PseudoClass': {
           // Only `:not()` with a selector is enabled
           /* v8 ignore next The parser rejects `:not` without a selector */
-          if (item.argument?.type !== 'Selector') {
-            throw new Error(`Unsupported pseudo-class ${item.name}`);
+          if (ruleItem.argument?.type !== 'Selector') {
+            throw new Error(`Unsupported pseudo-class ${ruleItem.name}`);
           }
 
-          return !doesSelectorMatch(item.argument, node);
+          return !doesSelectorMatch(ruleItem.argument, node);
         }
         /* v8 ignore next The parser rejects the other syntax */
         default: {
-          throw new Error(`Unsupported selector syntax ${item.type}`);
+          throw new Error(`Unsupported selector syntax ${ruleItem.type}`);
         }
       }
     }),

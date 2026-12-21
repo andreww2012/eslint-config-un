@@ -1,7 +1,3 @@
-const FIXTURES = {
-  assertEqualCall: 'assert-equal-call/test.spec.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({qunit: '2.20.0'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  assertEqualCall: 'assert-equal-call/test.spec.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('qunit');

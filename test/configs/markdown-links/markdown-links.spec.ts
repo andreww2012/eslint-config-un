@@ -1,11 +1,5 @@
 import {GLOB_MARKDOWN} from '../../../src/constants';
 
-const FIXTURES = {
-  missingPath: 'missing-path.md',
-  vitepressCustomContainerWithoutSpaceInHeader:
-    '../../markdown-preferences/fixtures/vitepress-custom-container-without-space-in-header.md',
-} as const;
-
 describe('basic tests', () => {
   it('creates `markdown-links` eslint config and loads `markdown-links` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('markdownLinks');
@@ -78,6 +72,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  missingPath: 'missing-path.md',
+  vitepressCustomContainerWithoutSpaceInHeader:
+    '../../markdown-preferences/fixtures/vitepress-custom-container-without-space-in-header.md',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('markdownLinks');

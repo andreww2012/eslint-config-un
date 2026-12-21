@@ -1,5 +1,6 @@
 import path from 'node:path';
 import {GLOB_FIORI, GLOB_FIORI_MANIFEST} from '../../../src/constants';
+import {allKeyed} from '../../../src/utils';
 
 const FIXTURES = {
   appWithFlexibilityDisabled: 'fiori-app-with-flexibility-disabled',
@@ -244,10 +245,12 @@ describe('fioriTools: sub config `manifestAndAnnotations`', () => {
     );
 
     it('makes the other configs ignore annotations, flexibility changes and i18n files only if `fiori-tools/manifest-and-annotations` eslint config is enabled', async () => {
-      const [configResult, configResultWithoutSubConfig] = await Promise.all([
-        computeEslintConfig('fioriTools'),
-        computeEslintConfig({fioriTools: {configManifestAndAnnotations: false}}),
-      ]);
+      const {configResult, configResultWithoutSubConfig} = await allKeyed({
+        configResult: computeEslintConfig('fioriTools'),
+        configResultWithoutSubConfig: computeEslintConfig({
+          fioriTools: {configManifestAndAnnotations: false},
+        }),
+      });
 
       expect(configResult.getConfigByUnPostfix('fiori-tools')?.ignores).toContain(GLOB_FIORI);
       expect(
@@ -346,10 +349,10 @@ describe('fioriTools: sub config `manifestAndAnnotations`', () => {
     it('does not lint `cds` and `xml` code blocks inside an `.md` file', async () => {
       const CONFIGS = {eslintComments: true, fioriTools: true, markdown: true} as const;
 
-      const [configResult, results] = await Promise.all([
-        computeEslintConfig(CONFIGS),
-        testEslintConfig(CONFIGS, FIXTURES.codeBlocksMd, import.meta.dirname),
-      ]);
+      const {configResult, results} = await allKeyed({
+        configResult: computeEslintConfig(CONFIGS),
+        results: testEslintConfig(CONFIGS, FIXTURES.codeBlocksMd, import.meta.dirname),
+      });
 
       await expect(
         Promise.all(

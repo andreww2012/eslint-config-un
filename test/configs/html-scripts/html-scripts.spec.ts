@@ -14,8 +14,6 @@ const FIXTURES = {
   htmlCodeBlockWithImport: 'html-code-block-with-import.md',
 } as const;
 
-const FILES = ['src/**/*.html'] as const;
-
 describe('basic tests', () => {
   it('creates `html-scripts`, `html-scripts/all`, `html-scripts/classic` and `html-scripts/inside-markdown` eslint configs and loads `html-scripts` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('htmlScripts');
@@ -94,6 +92,8 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FILES = ['src/**/*.html'] as const;
 
 describe('linting the markup', () => {
   it('creates `parsing/html/html-scripts` eslint config passing the whole file on to the `html` config when it is enabled', async () => {
@@ -331,8 +331,6 @@ describe('un options', () => {
 });
 
 describe('options', () => {
-  const BAD_INDENTATION_RULE_ID = '(html-scripts)';
-
   describe('option: `languageOptions`', () => {
     it('includes browser globals when option is not set', async () => {
       const configResult = await computeEslintConfig('htmlScripts');
@@ -403,6 +401,8 @@ describe('options', () => {
       ).toBe(PARSER);
     });
   });
+
+  const BAD_INDENTATION_RULE_ID = '(html-scripts)';
 
   describe('option: `reportBadIndent`', () => {
     it('does not report the lines less indented than the script when option is not set', async () => {

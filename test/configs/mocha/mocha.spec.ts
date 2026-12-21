@@ -1,11 +1,5 @@
 import type {MochaPluginSettings} from '../../../src/configs/mocha';
 
-const FIXTURES = {
-  arrowFunctions: 'arrow-functions/test.spec.js',
-  functionCallbacks: 'test/function-callbacks.js',
-  testInTestDirectory: 'test/app.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({mocha: '10.0.0'});
 });
@@ -22,9 +16,9 @@ describe('basic tests', () => {
     );
     expect(config?.ignores?.length).toBeGreaterThan(0);
 
-    const globalsPackage = await import('globals');
+    const {default: globals} = await import('globals');
 
-    expect(config?.languageOptions?.['globals']).toStrictEqual(globalsPackage.default.mocha);
+    expect(config?.languageOptions?.['globals']).toStrictEqual(globals.mocha);
 
     expect(configResult.getLoadedPlugin('mocha')).toBeDefined();
   });
@@ -92,6 +86,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  arrowFunctions: 'arrow-functions/test.spec.js',
+  functionCallbacks: 'test/function-callbacks.js',
+  testInTestDirectory: 'test/app.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('mocha');

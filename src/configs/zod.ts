@@ -12,18 +12,6 @@ import {
   defineUnConfig,
 } from './index';
 
-type ZodObjectSchemaType = (GetRuleOptions<
-  'zod',
-  'consistent-object-schema-type'
->['allow'] & {})[number];
-const ALL_ZOD_OBJECT_SCHEMA_TYPES = allUnionMembers<ZodObjectSchemaType, {readonly: true}>()([
-  'object',
-  'looseObject',
-  'strictObject',
-]);
-
-type ZodSchemaCompiler = 'zodCompilerPackage' | 'zodCompileBuiltIn';
-
 /**
  * [Shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
  * of [`eslint-plugin-zod`](https://npmx.dev/eslint-plugin-zod),
@@ -46,6 +34,13 @@ export interface ZodPluginSettings {
    */
   importSources?: readonly (string | {source: string; export?: string})[];
 }
+
+type ZodObjectSchemaType = (GetRuleOptions<
+  'zod',
+  'consistent-object-schema-type'
+>['allow'] & {})[number];
+
+type ZodSchemaCompiler = 'zodCompilerPackage' | 'zodCompileBuiltIn';
 
 interface MiniSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends UnFlatConfigEntryBase<
   ExtraPlugins,
@@ -243,6 +238,12 @@ const resolveConsistentImportOptions = <Syntax extends string>(userOptions: {
   return [severity, options] as const;
 };
 
+const ALL_ZOD_OBJECT_SCHEMA_TYPES = allUnionMembers<ZodObjectSchemaType, {readonly: true}>()([
+  'object',
+  'looseObject',
+  'strictObject',
+]);
+
 const resolveConsistentObjectSchemaTypeOptions = (
   userOptions: Pick<ZodEslintConfigOptions, 'allowedObjectSchemaTypes'>,
 ) => {
@@ -273,20 +274,21 @@ const resolveConsistentSchemaVarNameOptions = (
   const {schemaVariableName} = userOptions;
 
   const severity = schemaVariableName ? ERROR : OFF;
-  const options: GetRuleOptions<'zod', 'consistent-schema-var-name', 'all'> = schemaVariableName
-    ? [
-        typeof schemaVariableName === 'object'
-          ? schemaVariableName
-          : {
-              after:
-                typeof schemaVariableName === 'string'
-                  ? schemaVariableName
-                  : DEFAULT_SCHEMA_VARIABLE_NAME,
-            },
-      ]
-    : [];
+  const schemaNameOptions: GetRuleOptions<'zod', 'consistent-schema-var-name', 'all'> =
+    schemaVariableName
+      ? [
+          typeof schemaVariableName === 'object'
+            ? schemaVariableName
+            : {
+                after:
+                  typeof schemaVariableName === 'string'
+                    ? schemaVariableName
+                    : DEFAULT_SCHEMA_VARIABLE_NAME,
+              },
+        ]
+      : [];
 
-  return [severity, options] as const;
+  return [severity, schemaNameOptions] as const;
 };
 
 export default defineUnConfig<ZodEslintConfigOptions>('zod', {
@@ -300,9 +302,9 @@ export default defineUnConfig<ZodEslintConfigOptions>('zod', {
     schemaVariableName: DEFAULT_SCHEMA_VARIABLE_NAME,
   });
 
+  const zodPackageVersions = context.packagesInfo.zod?.versions;
   const {arrayStyle, configCore, configMini} = optionsResolved;
 
-  const zodPackageVersions = context.packagesInfo.zod?.versions;
   const severityForRulesOnlyForV4 = (zodPackageVersions?.major ?? 4) >= 4 ? ERROR : OFF;
   // `.validate()` added in v4.6
   const severityForPreferValidate =

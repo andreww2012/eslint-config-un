@@ -489,10 +489,7 @@ export default definePluginMetadata('unicorn', {
       stylistic: true,
     },
     'prefer-map-from-entries': {
-      requiresTypeInfo: [
-        false,
-        'only reads the `checkJs` compiler option, never asks about a type',
-      ],
+      requiresTypeInfo: [false, 'only reads the `checkJs` compiler option, never checks a type'],
     },
     'prefer-map-get': {
       requiresTypeInfo: [true, 'does nothing without it instead of throwing'],
@@ -606,10 +603,7 @@ export default definePluginMetadata('unicorn', {
       ],
     },
     'prefer-string-repeat': {
-      requiresTypeInfo: [
-        false,
-        'only reads the `checkJs` compiler option, never asks about a type',
-      ],
+      requiresTypeInfo: [false, 'only reads the `checkJs` compiler option, never checks a type'],
       stylistic: true,
     },
     'prefer-string-replace-all': {

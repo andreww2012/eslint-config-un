@@ -107,12 +107,14 @@ export const resolveProbeConfig = async (
   ruleIdsToSkip: readonly string[],
   linter: 'oxlint' | 'eslint' = 'oxlint',
 ) => {
-  const {config, plugins, settingsToInject} = await resolveOxlintConfig(
-    {plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}},
-    {testMode: true},
-  );
+  const {
+    config: oxlintConfig,
+    plugins,
+    settingsToInject,
+  } = await resolveOxlintConfig({plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}}, {testMode: true});
+
   const optionsByRuleId = new Map<string, unknown[]>(
-    config.overrides.flatMap(({rules = {}}) =>
+    oxlintConfig.overrides.flatMap(({rules = {}}) =>
       Object.entries(rules).flatMap(([ruleId, entry]) =>
         Array.isArray(entry) && entry.length > 1 ? [[ruleId, entry.slice(1)] as const] : [],
       ),
@@ -169,12 +171,13 @@ export const resolveProbeConfig = async (
       ] as const;
     }),
   );
+
   return {
     config:
       mode === 'config'
         ? {
-            ...config,
-            overrides: config.overrides.map(({rules, ...override}) => ({
+            ...oxlintConfig,
+            overrides: oxlintConfig.overrides.map(({rules, ...override}) => ({
               ...override,
               ...(rules && {
                 rules: Object.fromEntries(
@@ -184,10 +187,10 @@ export const resolveProbeConfig = async (
             })),
           }
         : {
-            ...config,
+            ...oxlintConfig,
             overrides: [
               // The globals stay, as they are what the rules expect in each file
-              ...config.overrides.flatMap(({rules, ...override}) =>
+              ...oxlintConfig.overrides.flatMap(({rules, ...override}) =>
                 override.globals ? override : [],
               ),
               {
@@ -203,6 +206,7 @@ export const resolveProbeConfig = async (
                       const inProcessOptions = plugins
                         .get(oxlintPluginName)
                         ?.inProcessOptions?.get(ruleName);
+
                       // ESLint gets the options the rule gets in-process in oxlint
                       const ruleEntry: OxlintRuleEntry = [
                         'warn',
@@ -210,6 +214,7 @@ export const resolveProbeConfig = async (
                           ? resolveInProcessOptions(inProcessOptions, ruleOptions)
                           : ruleOptions),
                       ];
+
                       return [ruleId, ruleEntry] as const;
                     }),
                   ),

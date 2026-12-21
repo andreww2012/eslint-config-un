@@ -16,15 +16,6 @@ const MODULE_PATH = '../../src/utils/package-detection';
 const {fetchPackageInfo, fetchProjectPackagesInfo} =
   await vi.importActual<PackageDetectionModule>(MODULE_PATH);
 
-const PLAIN_OBJECT_FIXTURE_PATH = path.join(
-  import.meta.dirname,
-  '..',
-  'fixtures',
-  'plain-object.json',
-);
-
-const SOURCE_FILE_REGEXP = /package-detection\.ts$/;
-
 const importModuleFromStore = async () => {
   vi.resetModules();
   vi.doMock(import('empathic/package'), async (importOriginal) => ({
@@ -81,6 +72,15 @@ const stubInstalledPackage = (directory: string, packageJson: PackageJson) => ({
   [`${directory}/index.js`]: '',
 });
 
+const PLAIN_OBJECT_FIXTURE_PATH = path.join(
+  import.meta.dirname,
+  '..',
+  'fixtures',
+  'plain-object.json',
+);
+
+const SOURCE_FILE_REGEX = /package-detection\.ts$/;
+
 /** Makes the package available only from the current working directory */
 const stubProjectWithPackage = async (packageName: string, version: string) => {
   useAsCwd(
@@ -89,14 +89,6 @@ const stubProjectWithPackage = async (packageName: string, version: string) => {
     ),
   );
 };
-
-const fetchProjectPackageVersions = async (
-  ...arguments_: Parameters<typeof fetchProjectPackagesInfo<string>>
-) =>
-  mapValues(
-    await fetchProjectPackagesInfo(...arguments_),
-    (packageInfo) => packageInfo?.versions.full ?? null,
-  );
 
 describe('fetchPackageInfo', () => {
   it('returns `null` for a package that cannot be resolved', async () => {
@@ -148,19 +140,19 @@ describe('fetchPackageInfo', () => {
       createRequire(import.meta.url),
     );
 
-    const importModuleUnderPnp = async () => {
-      process.versions['pnp'] = '3';
-      vi.resetModules();
-      vi.doMock(import('node:module'), () => ({createRequire: () => requirePnpApi}));
-      return await vi.importActual<PackageDetectionModule>(MODULE_PATH);
-    };
-
     afterEach(() => {
       delete process.versions['pnp'];
       resolveToUnqualified.mockReset();
       vi.doUnmock(import('node:module'));
       vi.resetModules();
     });
+
+    const importModuleUnderPnp = async () => {
+      process.versions['pnp'] = '3';
+      vi.resetModules();
+      vi.doMock(import('node:module'), () => ({createRequire: () => requirePnpApi}));
+      return await vi.importActual<PackageDetectionModule>(MODULE_PATH);
+    };
 
     it('reads `package.json` located by the PnP API', async () => {
       resolveToUnqualified.mockReturnValue(PLAIN_OBJECT_FIXTURE_PATH);
@@ -171,7 +163,7 @@ describe('fetchPackageInfo', () => {
       });
       expect(resolveToUnqualified).toHaveBeenCalledExactlyOnceWith(
         'typescript/package.json',
-        expect.stringMatching(SOURCE_FILE_REGEXP),
+        expect.stringMatching(SOURCE_FILE_REGEX),
       );
     });
 
@@ -224,6 +216,14 @@ describe('fetchPackageInfo', () => {
     });
   });
 });
+
+const fetchProjectPackageVersions = async (
+  ...arguments_: Parameters<typeof fetchProjectPackagesInfo<string>>
+) =>
+  mapValues(
+    await fetchProjectPackagesInfo(...arguments_),
+    (packageInfo) => packageInfo?.versions.full ?? null,
+  );
 
 describe('fetchProjectPackagesInfo', () => {
   it('only finds the installed packages the project declares', async () => {

@@ -11,7 +11,7 @@ import {
 } from './index';
 
 /**
- * [PostgreSQL](https://www.postgresql.org) specific rules.
+ * [PostgreSQL](https://postgresql.org) specific rules.
  * They also apply to `sql` code blocks in Markdown and MDX files.
  *
  * 📁 Default `files`: <code>**&#47;*.sql</code>
@@ -51,8 +51,6 @@ export default defineUnConfig<PostgresqlEslintConfigOptions>('postgresql', {
   const optionsResolved = assignDefaults(optionsRaw, {
     configEmbeddedSql: false,
   });
-
-  const {configEmbeddedSql} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'postgresql');
 
@@ -175,6 +173,7 @@ export default defineUnConfig<PostgresqlEslintConfigOptions>('postgresql', {
     .enableConfigTesterForPlugin('postgresql')
     .addOverrides();
 
+  const {configEmbeddedSql} = optionsResolved;
   const configBuilderEmbeddedSql = context.createConfigBuilder(configEmbeddedSql, null);
   if (!configBuilderEmbeddedSql) {
     return;

@@ -13,36 +13,6 @@ import {
 } from '../utils';
 import {isOwnCopyImportable, resolveFromProject} from '../utils/package-detection';
 
-const NUXT_CONFIG_FILE_NAMES: readonly string[] = ['ts', 'mts', 'cts', 'js', 'mjs', 'cjs'].map(
-  (extension) => `nuxt.config.${extension}`,
-);
-
-/**
- * Every auto-import is emitted as its own `const <name>: ...` line inside a `declare global` block
- */
-const NUXT_GLOBAL_DECLARATION_REGEX = /^[\t ]*const[\t ]+([$A-Z_a-z][\w$]*)[\t ]*:/gm;
-
-/** Every auto-imported component is emitted as a top level `export const <Name>: ...` */
-const NUXT_COMPONENT_DECLARATION_REGEX = /^export const ([$A-Z_a-z][\w$]*)[\t ]*:/gm;
-
-// Directives are ordinary auto-imports that Nuxt tells apart by name alone, so an unrelated
-// composable named this way is read as one too - harmless, as the worst it does is stop a directive
-// name from being reported
-const NUXT_DIRECTIVE_NAME_REGEX = /^v[A-Z]/;
-
-const extractDeclaredNames = (regex: RegExp, source: string | null) =>
-  source == null
-    ? []
-    : Array.from(source.matchAll(regex), ([, name]) => name).filter((name) => name != null);
-
-const relativeDirectoryWithin = (from: string, to: string) => {
-  const relativePath = path.relative(from, to);
-  // No ESLint pattern can reach outside the directory it is resolved against
-  return relativePath.length === 0 || isSafeRelativePath(relativePath)
-    ? toForwardSlashes(relativePath)
-    : null;
-};
-
 type NuxtComponentsOption =
   | boolean
   | string
@@ -58,7 +28,7 @@ const collectNuxtComponentDirectories = (option: NuxtComponentsOption): readonly
   }
 
   if (option === true || option === undefined) {
-    // Holds the `global` and `islands` ones too
+    // This directory holds the `global` and `islands` components too
     return ['components'];
   }
 
@@ -116,41 +86,6 @@ export const resolveNuxtLayerDirectories = (
   };
 };
 
-const resolveNuxtLayers = (
-  cwd: string,
-  {alias, _layers: layers}: NuxtOptions,
-  resolveAlias: (path: string, alias: Record<string, string>) => string,
-) => {
-  const resolveIn = (base: string, directory: string) =>
-    path.resolve(base, resolveAlias(directory, alias));
-
-  const [projectLayer, ...otherLayers] = layers.map(({config}) => {
-    const {
-      app: sourceDirectory,
-      modules: modulesDirectory,
-      server: serverDirectory,
-      shared: sharedDirectory,
-      ...directoriesInApp
-    } = resolveNuxtLayerDirectories(config, resolveIn);
-    const app = relativeDirectoryWithin(cwd, sourceDirectory);
-    const modules = relativeDirectoryWithin(cwd, modulesDirectory);
-    const server = relativeDirectoryWithin(cwd, serverDirectory);
-    const shared = relativeDirectoryWithin(cwd, sharedDirectory);
-    // A layer installed as a package is none of the project's code
-    return app == null ||
-      modules == null ||
-      server == null ||
-      shared == null ||
-      app.split('/').includes('node_modules')
-      ? null
-      : {app, modules, server, shared, ...directoriesInApp};
-  });
-
-  return projectLayer
-    ? ([projectLayer, ...otherLayers.filter((layer) => layer != null)] as const)
-    : null;
-};
-
 /** Relative to the ESLint working directory */
 export interface NuxtLayerDirectories {
   /** `srcDir` */
@@ -159,7 +94,8 @@ export interface NuxtLayerDirectories {
   server: string;
   shared: string;
 
-  // Relative to `app` instead, so the project's ones move along with `vueOrNuxtProjectDir`
+  // The paths below are relative to `app` instead, so the ones of the project move along with
+  // `vueOrNuxtProjectDir`
   components: readonly string[];
   layouts: string;
   middleware: string;
@@ -227,22 +163,91 @@ export interface NuxtAutoImportsFailure {
 
 export type NuxtAutoImportsResult = NuxtAutoImports | NuxtAutoImportsFailure;
 
+const relativeDirectoryWithin = (from: string, to: string) => {
+  const relativePath = path.relative(from, to);
+  // No ESLint pattern can reach outside the directory it is resolved against
+  return relativePath.length === 0 || isSafeRelativePath(relativePath)
+    ? toForwardSlashes(relativePath)
+    : null;
+};
+
+const resolveNuxtLayers = (
+  cwd: string,
+  {alias, _layers: layers}: NuxtOptions,
+  resolveAlias: (path: string, alias: Record<string, string>) => string,
+) => {
+  const resolveIn = (base: string, directory: string) =>
+    path.resolve(base, resolveAlias(directory, alias));
+
+  const [projectLayer, ...otherLayers] = layers.map(({config}) => {
+    const {
+      app: sourceDirectory,
+      modules: modulesDirectory,
+      server: serverDirectory,
+      shared: sharedDirectory,
+      ...directoriesInApp
+    } = resolveNuxtLayerDirectories(config, resolveIn);
+
+    const app = relativeDirectoryWithin(cwd, sourceDirectory);
+    const modules = relativeDirectoryWithin(cwd, modulesDirectory);
+    const server = relativeDirectoryWithin(cwd, serverDirectory);
+    const shared = relativeDirectoryWithin(cwd, sharedDirectory);
+
+    // A layer installed as a package is none of the project's code
+    return app == null ||
+      modules == null ||
+      server == null ||
+      shared == null ||
+      app.split('/').includes('node_modules')
+      ? null
+      : {app, modules, server, shared, ...directoriesInApp};
+  });
+
+  return projectLayer
+    ? ([projectLayer, ...otherLayers.filter((layer) => layer != null)] as const)
+    : null;
+};
+
 const importNuxtKit = async (cwd: string) => {
   const nuxtKitUrl = resolveFromProject('nuxt/kit', cwd);
   if (nuxtKitUrl) {
     // eslint-disable-next-line un/no-type-assertion -- Resolved from a fixed specifier
-    return (await import(nuxtKitUrl)) as typeof import('nuxt/kit');
+    const {loadNuxtConfig, resolveAlias} = (await import(nuxtKitUrl)) as typeof import('nuxt/kit');
+    return {loadNuxtConfig, resolveAlias};
   }
 
   // Yarn PnP has no `node_modules` to resolve from, while a store shared between projects may hold
   // another project's Nuxt
   if (isOwnCopyImportable('nuxt')) {
     // eslint-disable-next-line import/no-extraneous-dependencies -- Nuxt is an optional integration loaded only when available
-    return await import('nuxt/kit');
+    const {loadNuxtConfig, resolveAlias} = await import('nuxt/kit');
+    return {loadNuxtConfig, resolveAlias};
   }
 
   throw new Error("Cannot find package 'nuxt'");
 };
+
+const NUXT_CONFIG_FILE_NAMES: readonly string[] = ['ts', 'mts', 'cts', 'js', 'mjs', 'cjs'].map(
+  (extension) => `nuxt.config.${extension}`,
+);
+
+/**
+ * Every auto-import is emitted as its own `const <name>: ...` line inside a `declare global` block
+ */
+const NUXT_GLOBAL_DECLARATION_REGEX = /^[\t ]*const[\t ]+([$A-Z_a-z][\w$]*)[\t ]*:/gm;
+
+/** Every auto-imported component is emitted as a top level `export const <Name>: ...` */
+const NUXT_COMPONENT_DECLARATION_REGEX = /^export const ([$A-Z_a-z][\w$]*)[\t ]*:/gm;
+
+// Directives are ordinary auto-imports that Nuxt tells apart by name alone, so an unrelated
+// composable named this way is read as one too - harmless, as the worst it does is stop a directive
+// name from being reported
+const NUXT_DIRECTIVE_NAME_REGEX = /^v[A-Z]/;
+
+const extractDeclaredNames = (regex: RegExp, source: string | null) =>
+  source == null
+    ? []
+    : Array.from(source.matchAll(regex), ([, name]) => name).filter((name) => name != null);
 
 const loadNuxtOptions = async (cwd: string) => {
   try {
@@ -263,7 +268,7 @@ export const resolveNuxtAutoImports = async ({
   cwd = process.cwd(),
   buildDir: buildDirectoryOption,
 }: {cwd?: string; buildDir?: string} = {}): Promise<NuxtAutoImportsResult | null> => {
-  // Yes, bounded to `cwd` because a potential config above it belongs to a different project
+  // The search stops at `cwd`, because a config above it belongs to a different project
   const hasNuxtConfig = findUp.any([...NUXT_CONFIG_FILE_NAMES], {cwd, last: cwd}) != null;
   if (!hasNuxtConfig && !buildDirectoryOption) {
     return null;
@@ -294,11 +299,6 @@ export const resolveNuxtAutoImports = async ({
     return {error, cacheKey: sha256(error)};
   }
 
-  const layers = loadResult?.layers || null;
-  const isV4DirectoryStructure = nuxtOptions
-    ? nuxtOptions.srcDir !== nuxtOptions.rootDir
-    : undefined;
-
   const sources = await Promise.all([
     readFileSafe(path.join(buildDirectory, 'types', 'imports.d.ts')),
     readFileSafe(path.join(buildDirectory, 'types', 'nitro-imports.d.ts')),
@@ -313,6 +313,10 @@ export const resolveNuxtAutoImports = async ({
   }
 
   const [appSource, serverSource, sharedSource, componentsSource] = sources;
+  const layers = loadResult?.layers || null;
+  const isV4DirectoryStructure = nuxtOptions
+    ? nuxtOptions.srcDir !== nuxtOptions.rootDir
+    : undefined;
   const appGlobals = extractDeclaredNames(NUXT_GLOBAL_DECLARATION_REGEX, appSource);
 
   return {

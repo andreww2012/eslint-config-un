@@ -24,7 +24,7 @@ export type ArrayOrBooleanRecord<
 export const mergeArrayOrBooleanRecords = (
   ...sources: readonly (ArrayOrBooleanRecord | readonly string[] | Falsy)[]
 ): string[] => {
-  const result = new Set<string>();
+  const enabledKeys = new Set<string>();
 
   sources.forEach((source) => {
     if (source) {
@@ -34,13 +34,13 @@ export const mergeArrayOrBooleanRecords = (
         const key = isEntryPlainKey ? entry : entry[0];
         const isEnabled = isEntryPlainKey || entry[1];
         if (isEnabled) {
-          result.add(key);
+          enabledKeys.add(key);
         } else {
-          result.delete(key);
+          enabledKeys.delete(key);
         }
       });
     }
   });
 
-  return [...result];
+  return [...enabledKeys];
 };

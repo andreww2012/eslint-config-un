@@ -1,7 +1,3 @@
-const FIXTURES = {
-  jsonImportWithoutTypeAttribute: 'json-import-without-type-attribute.mjs',
-} as const;
-
 describe('basic tests', () => {
   it('creates `module-interop` eslint config and loads `module-interop` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('moduleInterop');
@@ -70,6 +66,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  jsonImportWithoutTypeAttribute: 'json-import-without-type-attribute.mjs',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('moduleInterop');

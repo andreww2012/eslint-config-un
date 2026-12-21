@@ -1,7 +1,3 @@
-const FIXTURES = {
-  iifeAsync: 'bin/iife-async.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `cli` eslint config and loads `unicorn` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('cli');
@@ -62,6 +58,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  iifeAsync: 'bin/iife-async.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('cli');

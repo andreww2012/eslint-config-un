@@ -11,30 +11,9 @@ import {
   unwrapTypeOnlyWrappers,
 } from '../rule-utils';
 
-type Mode = 'non-strict' | 'strict';
-
 type NullishValue = 'null' | 'undefined';
 
-// The values `== null` matches
-type LooselyNullishValue = NullishValue | 'document.all';
-
 type LooseOperator = '!=' | '==';
-
-type MessageId = 'joinComparisons' | 'replace' | 'replaceByType' | 'splitComparison';
-
-interface NullishComparison {
-  node: ESTree.BinaryExpression;
-  operand: ESTree.Expression;
-  nullishOperand: ESTree.Expression;
-  nullishValue: NullishValue;
-  looseOperator: LooseOperator;
-  isStrict: boolean;
-}
-
-const NULLISH_VALUES = allUnionMembers<NullishValue>()(['null', 'undefined']);
-
-// What an expression of an unknown type may hold, leaving out the rare `document.all`
-const UNKNOWN_TYPE_VALUES_SET: ReadonlySet<LooselyNullishValue> = new Set(NULLISH_VALUES);
 
 const OTHER_NULLISH_VALUE: Readonly<Record<NullishValue, NullishValue>> = {
   null: 'undefined',
@@ -54,6 +33,27 @@ const PAIR_OPERATORS: Readonly<Record<LooseOperator, ESTree.LogicalOperator>> = 
   '==': '||',
   '!=': '&&',
 };
+
+// The values `== null` matches
+type LooselyNullishValue = NullishValue | 'document.all';
+
+const NULLISH_VALUES = allUnionMembers<NullishValue>()(['null', 'undefined']);
+
+// What an expression of an unknown type may hold, leaving out the rare `document.all`
+const UNKNOWN_TYPE_VALUES_SET: ReadonlySet<LooselyNullishValue> = new Set(NULLISH_VALUES);
+
+type Mode = 'non-strict' | 'strict';
+
+type MessageId = 'joinComparisons' | 'replace' | 'replaceByType' | 'splitComparison';
+
+interface NullishComparison {
+  node: ESTree.BinaryExpression;
+  operand: ESTree.Expression;
+  nullishOperand: ESTree.Expression;
+  nullishValue: NullishValue;
+  looseOperator: LooseOperator;
+  isStrict: boolean;
+}
 
 /**
  * Creates a function that returns which of the values `== null` matches (`null`, `undefined` and
@@ -140,10 +140,6 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [Mode?]; MessageIds: MessageId
 
   create: (context) => {
     const {sourceCode} = context;
-    const [mode] = context.options;
-    const getLooselyNullishValues = createLooselyNullishValuesGetter(
-      getTypeInformation(sourceCode),
-    );
 
     const getNullishValue = (node: ESTree.Node) =>
       node.type === 'Literal' && node.raw === 'null'
@@ -153,6 +149,11 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [Mode?]; MessageIds: MessageId
             isGlobalReference(sourceCode, node, 'value')
           ? 'undefined'
           : undefined;
+
+    const getLooselyNullishValues = createLooselyNullishValuesGetter(
+      getTypeInformation(sourceCode),
+    );
+    const [mode] = context.options;
 
     const parseComparison = (node: ESTree.Node): NullishComparison | undefined => {
       const looseOperator = node.type === 'BinaryExpression' && LOOSE_OPERATORS[node.operator];
@@ -203,8 +204,8 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [Mode?]; MessageIds: MessageId
           }
 
           const {operand, nullishValue, looseOperator} = comparison;
-          const values = getLooselyNullishValues(operand);
-          if (values.has('document.all')) {
+          const operandValues = getLooselyNullishValues(operand);
+          if (operandValues.has('document.all')) {
             return;
           }
 
@@ -213,29 +214,33 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [Mode?]; MessageIds: MessageId
 
           // If the type allows neither value, the comparison likely guards against a wrong type, so
           // it keeps matching both
-          const [value, ...otherValues] = NULLISH_VALUES.filter((nullish) => values.has(nullish));
-          if (value && otherValues.length === 0) {
+          const [matchedValue, ...otherValues] = NULLISH_VALUES.filter((nullish) =>
+            operandValues.has(nullish),
+          );
+          if (matchedValue && otherValues.length === 0) {
             context.report({
               node,
               messageId: 'replaceByType',
               data: {
                 original,
-                replacement: `${strictOperator} ${value}`,
-                impossibleValue: OTHER_NULLISH_VALUE[value],
+                replacement: `${strictOperator} ${matchedValue}`,
+                impossibleValue: OTHER_NULLISH_VALUE[matchedValue],
               },
-              fix: (fixer) => replaceComparison(fixer, comparison, strictOperator, value),
+              fix: (fixer) => replaceComparison(fixer, comparison, strictOperator, matchedValue),
             });
             return;
           }
 
           const pairOperator = PAIR_OPERATORS[looseOperator];
           const {parent} = node;
+
           const needsParentheses =
             !isParenthesized(node, sourceCode) &&
             (parent.type === 'BinaryExpression' ||
               (parent.type === 'LogicalExpression' &&
                 parent.operator !== '||' &&
                 parent.operator !== pairOperator));
+
           const operandText = isParenthesized(operand, sourceCode)
             ? `(${sourceCode.getText(operand)})`
             : sourceCode.getText(operand);

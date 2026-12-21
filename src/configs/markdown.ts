@@ -23,44 +23,6 @@ type MarkdownDialect = 'commonmark' | 'gfm';
 
 type CodeBlockLanguage = ShikiLanguageCodesList | (string & {});
 
-const DEFAULT_FILES = [GLOB_MARKDOWN] as const;
-// The blocks of the other languages are added once it's known which ones are parsed
-const DEFAULT_FILES_FOR_CODE_BLOCKS = [`${GLOB_MARKDOWN}/**/*.${GLOB_JS_TS_X_EXTENSION}`] as const;
-
-const GFM_ALERTS_TYPES = ['note', 'tip', 'important', 'warning', 'caution'] as const;
-
-const generateNoMissingLabelRefsOptions = (
-  dialect: MarkdownDialect,
-): GetRuleOptions<'markdown', 'no-missing-label-refs', 'all'> => [
-  {
-    // TODO remove once https://github.com/eslint/markdown/issues/294 is landed
-    ...(dialect === 'gfm' && {
-      allowLabels: GFM_ALERTS_TYPES.flatMap((alertType) => [
-        `!${alertType}`,
-        `!${alertType.toUpperCase()}`,
-        `!${capitalize(alertType)}`,
-      ]),
-    }),
-  },
-];
-
-const GLOB_CHANGESETS = '.changeset/**/*.md';
-
-// Changesets copies the text of a changeset into `CHANGELOG.md` and the release notes
-const RULES_TO_DISABLE_IN_CHANGESETS: readonly UnAllRuleNames[] = [
-  // Check links against the changeset file, which is never where the text is read
-  'markdown/no-missing-link-fragments',
-  'markdown-links/no-missing-fragments',
-  'markdown-links/no-missing-path',
-  'unicorn/no-missing-local-resource',
-  // All the changesets in the changelog share one set of link definition labels
-  'markdown-preferences/prefer-link-reference-definitions',
-  // A wrapped line shows up as a line break in the release notes
-  'markdown-preferences/max-len',
-  // The front matter only lists the bumped packages
-  'unicorn/require-frontmatter-fields',
-];
-
 /**
  * Markdown related rules.
  *
@@ -231,6 +193,44 @@ export interface MarkdownEslintConfigOptions<
   parseFrontmatter?: MarkdownLanguageOptions['frontmatter'];
 }
 
+const GFM_ALERTS_TYPES = ['note', 'tip', 'important', 'warning', 'caution'] as const;
+
+const DEFAULT_FILES = [GLOB_MARKDOWN] as const;
+// The blocks of the other languages are added once it's known which ones are parsed
+const DEFAULT_FILES_FOR_CODE_BLOCKS = [`${GLOB_MARKDOWN}/**/*.${GLOB_JS_TS_X_EXTENSION}`] as const;
+
+const generateNoMissingLabelRefsOptions = (
+  dialect: MarkdownDialect,
+): GetRuleOptions<'markdown', 'no-missing-label-refs', 'all'> => [
+  {
+    // TODO remove once https://github.com/eslint/markdown/issues/294 is landed
+    ...(dialect === 'gfm' && {
+      allowLabels: GFM_ALERTS_TYPES.flatMap((alertType) => [
+        `!${alertType}`,
+        `!${alertType.toUpperCase()}`,
+        `!${capitalize(alertType)}`,
+      ]),
+    }),
+  },
+];
+
+const GLOB_CHANGESETS = '.changeset/**/*.md';
+
+// Changesets copies the text of a changeset into `CHANGELOG.md` and the release notes
+const RULES_TO_DISABLE_IN_CHANGESETS: readonly UnAllRuleNames[] = [
+  // Check links against the changeset file, which is never where the text is read
+  'markdown/no-missing-link-fragments',
+  'markdown-links/no-missing-fragments',
+  'markdown-links/no-missing-path',
+  'unicorn/no-missing-local-resource',
+  // All the changesets in the changelog share one set of link definition labels
+  'markdown-preferences/prefer-link-reference-definitions',
+  // A wrapped line shows up as a line break in the release notes
+  'markdown-preferences/max-len',
+  // The front matter only lists the bumped packages
+  'unicorn/require-frontmatter-fields',
+];
+
 export default defineUnConfig<MarkdownEslintConfigOptions>('markdown', {phase: 'last'})((
   context,
   optionsRaw,
@@ -361,11 +361,6 @@ export default defineUnConfig<MarkdownEslintConfigOptions>('markdown', {phase: '
 
   const configBuilderCodeBlocks = context.createConfigBuilder(configCodeBlocks, null);
 
-  const {ignoredLanguages: codeBlocksIgnoredLanguages, impliedStrictMode} = assignDefaults(
-    configCodeBlocks,
-    {impliedStrictMode: true},
-  );
-
   configBuilderCodeBlocks?.addConfig(
     [
       'markdown/code-blocks-processor',
@@ -397,6 +392,11 @@ export default defineUnConfig<MarkdownEslintConfigOptions>('markdown', {phase: '
         },
       ),
     },
+  );
+
+  const {ignoredLanguages: codeBlocksIgnoredLanguages, impliedStrictMode} = assignDefaults(
+    configCodeBlocks,
+    {impliedStrictMode: true},
   );
 
   const configCodeBlocksEntry = configBuilderCodeBlocks

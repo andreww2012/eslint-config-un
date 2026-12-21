@@ -1,11 +1,6 @@
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
 import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
-const FIXTURES = {
-  publishedPackageJson: 'published-package/package.json',
-  pnpmPublishedPackageJson: 'pnpm-published-package/package.json',
-} as const;
-
 const DETECTED_PACKAGE_MANAGER = {name: 'pnpm', agent: 'pnpm'} as const;
 
 vi.mock(import('package-manager-detector/detect'));
@@ -17,6 +12,11 @@ vi.mocked(detectPackageManager).mockResolvedValue(DETECTED_PACKAGE_MANAGER);
 beforeEach(() => {
   vi.mocked(detectPackageManager).mockResolvedValue(DETECTED_PACKAGE_MANAGER);
 });
+
+const FIXTURES = {
+  publishedPackageJson: 'published-package/package.json',
+  pnpmPublishedPackageJson: 'pnpm-published-package/package.json',
+} as const;
 
 describe('lockfile: sub config `package.json`', () => {
   describe('basic tests', () => {

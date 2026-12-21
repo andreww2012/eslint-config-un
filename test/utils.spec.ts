@@ -13,10 +13,6 @@ import {
 } from '../src/utils';
 import {pinTerminalStreams} from './helpers/terminal-streams';
 
-const FIXTURES = {
-  plainObjectJson: 'plain-object.json',
-} as const;
-
 const fixturePath = (fixtureName: string) =>
   path.join(import.meta.dirname, 'fixtures', fixtureName);
 
@@ -165,6 +161,10 @@ describe('isVersionAtLeast', () => {
     expect(isVersionAtLeast('latest', '1')).toBe(false);
   });
 });
+
+const FIXTURES = {
+  plainObjectJson: 'plain-object.json',
+} as const;
 
 describe('readAndParseJson', () => {
   it('parses the contents of the file at the given path', async () => {

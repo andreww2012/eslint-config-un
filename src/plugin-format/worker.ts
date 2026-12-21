@@ -46,28 +46,6 @@ export type FormatRequest = Prettify<
   )
 >;
 
-const DPRINT_PACKAGE_PREFIX = '@dprint/';
-
-const DPRINT_BUILTIN_LANGUAGES: ReadonlySet<string> = new Set([
-  'json',
-  'toml',
-  'markdown',
-  'typescript',
-  'dockerfile',
-]);
-
-const URL_REGEXP = /^[\w-]+:\/\//;
-
-const OXFMT_UNSUPPORTED_FILE_ERROR_PREFIX = 'Unsupported file type:';
-
-const DPRINT_UNSUPPORTED_FILE_ERROR_PREFIX = 'No plugin found for file:';
-
-const dprintFormatters = new Map<string, Promise<Dprint.Formatter>>();
-const dprintContexts = new Map<string, Promise<Dprint.FormatterContext>>();
-
-// `@dprint/*` plugin packages are not our dependencies, so only the project can reach them
-const projectRequire = createRequire(path.join(process.cwd(), 'package.json'));
-
 const getOrInsertPromise = <Value>(
   map: Map<string, Promise<Value>>,
   key: string,
@@ -82,6 +60,26 @@ const getOrInsertPromise = <Value>(
   map.set(key, promise);
   return promise;
 };
+
+// `@dprint/*` plugin packages are not our dependencies, so only the project can reach them
+const projectRequire = createRequire(path.join(process.cwd(), 'package.json'));
+
+const DPRINT_UNSUPPORTED_FILE_ERROR_PREFIX = 'No plugin found for file:';
+
+const dprintFormatters = new Map<string, Promise<Dprint.Formatter>>();
+const dprintContexts = new Map<string, Promise<Dprint.FormatterContext>>();
+
+const URL_REGEX = /^[\w-]+:\/\//;
+
+const DPRINT_BUILTIN_LANGUAGES: ReadonlySet<string> = new Set([
+  'json',
+  'toml',
+  'markdown',
+  'typescript',
+  'dockerfile',
+]);
+
+const DPRINT_PACKAGE_PREFIX = '@dprint/';
 
 const loadDprintPlugin = async (source: string) => {
   if (source.startsWith(DPRINT_PACKAGE_PREFIX)) {
@@ -110,13 +108,11 @@ const loadDprintPlugin = async (source: string) => {
     return Buffer.from(source.slice(source.indexOf(',') + 1), 'base64');
   }
 
-  return await (URL_REGEXP.test(source)
-    ? (await fetch(source)).arrayBuffer()
-    : fs.readFile(source));
+  return await (URL_REGEX.test(source) ? (await fetch(source)).arrayBuffer() : fs.readFile(source));
 };
 
 const formatWithDprint = async (code: string, filePath: string, options: DprintOptions) => {
-  const dprint = await import('@dprint/formatter');
+  const {createContext, createFromBuffer} = await import('@dprint/formatter');
 
   if ('language' in options) {
     const {language, languageOptions = {}, ...globalConfig} = options;
@@ -124,8 +120,9 @@ const formatWithDprint = async (code: string, filePath: string, options: DprintO
       ? `${DPRINT_PACKAGE_PREFIX}${language}`
       : language;
     const formatter = await getOrInsertPromise(dprintFormatters, source, async () =>
-      dprint.createFromBuffer(await loadDprintPlugin(source)),
+      createFromBuffer(await loadDprintPlugin(source)),
     );
+
     formatter.setConfig(globalConfig, languageOptions);
     return formatter.formatText({filePath, fileText: code});
   }
@@ -139,7 +136,7 @@ const formatWithDprint = async (code: string, filePath: string, options: DprintO
       })),
     );
 
-    const newContext = dprint.createContext(globalConfig);
+    const newContext = createContext(globalConfig);
     // The order matters: a file is formatted by the first plugin matching it
     loadedPlugins.forEach(({buffer, pluginOptions = {}}) => {
       newContext.addPlugin(buffer, pluginOptions);
@@ -156,6 +153,8 @@ const formatWithDprint = async (code: string, filePath: string, options: DprintO
     throw error;
   }
 };
+
+const OXFMT_UNSUPPORTED_FILE_ERROR_PREFIX = 'Unsupported file type:';
 
 const formatWithOxfmt = async (code: string, filePath: string, options: OxfmtOptions) => {
   const {format} = await import('oxfmt');
@@ -179,13 +178,11 @@ const formatWithPrettier = async (
   options: PrettierOptions,
   shouldReadConfig: boolean,
 ) => {
-  const prettier = await import('prettier');
+  const {format, resolveConfig} = await import('prettier');
   // Code blocks resolve as files in the Markdown file, getting the overrides for their extension
-  const config = shouldReadConfig
-    ? await prettier.resolveConfig(filePath, {editorconfig: true})
-    : null;
+  const config = shouldReadConfig ? await resolveConfig(filePath, {editorconfig: true}) : null;
   try {
-    return await prettier.format(code, {...config, filepath: filePath, ...options});
+    return await format(code, {...config, filepath: filePath, ...options});
   } catch (error) {
     // Neither the file path nor the options and plugins tell Prettier how to parse the file
     if (error instanceof Error && error.name === 'UndefinedParserError') {

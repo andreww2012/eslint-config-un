@@ -1,10 +1,5 @@
 import {CHECKED_LODASH_METHODS} from '../../../src/constants';
 
-const FIXTURES = {
-  lodashMapUsage: 'lodash-map-usage.js',
-  lodashMapUsageInsideHtml: 'lodash-map-usage-inside-html.html',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({lodash: '4.17.21'});
 });
@@ -149,6 +144,11 @@ describe('basic tests', () => {
     );
   });
 });
+
+const FIXTURES = {
+  lodashMapUsage: 'lodash-map-usage.js',
+  lodashMapUsageInsideHtml: 'lodash-map-usage-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('youDontNeedLodashUnderscore');

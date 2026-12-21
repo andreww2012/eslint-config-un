@@ -43,7 +43,7 @@ export default definePluginMetadata('ts', {
     'naming-convention': {
       requiresTypeInfo: [
         'optional',
-        'the plugin reports it as type-aware, but the rule asks for the services leniently and only loses the checks that need a type',
+        'the plugin reports it as type-aware, but the rule requests the services leniently and only loses the checks that need a type',
       ],
       stylistic: true,
     },

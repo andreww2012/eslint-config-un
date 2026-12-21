@@ -1,10 +1,3 @@
-const FIXTURES = {
-  exportedSchemaWithoutSuffix: 'exported-schema-without-suffix.js',
-  looseObjectSchema: 'loose-object-schema.js',
-  namedImport: 'named-import.js',
-  parseAtModuleScopeAndInFunction: 'parse-at-module-scope-and-in-function.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({valibot: '1.5.0'});
 });
@@ -93,6 +86,13 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  exportedSchemaWithoutSuffix: 'exported-schema-without-suffix.js',
+  looseObjectSchema: 'loose-object-schema.js',
+  namedImport: 'named-import.js',
+  parseAtModuleScopeAndInFunction: 'parse-at-module-scope-and-in-function.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

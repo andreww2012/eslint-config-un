@@ -263,7 +263,7 @@ export default defineUnConfig<NodeEslintConfigOptions>('node', {
       [
         'node',
         {
-          // They run in browsers
+          // These scripts run in browsers
           ignoresDefault: [GLOB_HTML_SCRIPTS, GLOB_ASTRO_CLIENT_SCRIPTS],
           ignoresDefaultMergedWithUserIgnores: true,
           settings: {

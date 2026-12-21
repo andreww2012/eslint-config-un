@@ -77,11 +77,11 @@ export default defineUnConfig<RxjsEslintConfigOptions>('rxjs', {enabledBy: {pack
   } = optionsResolved;
 
   const banObservables = getKeysOfTruthyValues(banObservablesRaw, 'object');
-  const hasBannedObservables = !isEmptyValue(banObservables);
 
   const banOperators = Array.isArray(banOperatorsRaw)
     ? objectFromKeys(banOperatorsRaw, () => true)
     : getKeysOfTruthyValues({tap: true, ...banOperatorsRaw}, 'object');
+  const hasBannedObservables = !isEmptyValue(banObservables);
   const hasBannedOperators = !isEmptyValue(banOperators);
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'rxjs');

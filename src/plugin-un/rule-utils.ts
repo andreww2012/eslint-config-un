@@ -21,17 +21,6 @@ export interface TypeOnlyWrapperExpression {
   typeAnnotation?: TSESTree.TypeNode;
 }
 
-// Set by the scope analysis of `typescript-eslint`, which keeps types and values apart
-interface TypeScriptVariableTraits {
-  isTypeVariable?: boolean;
-  isValueVariable?: boolean;
-}
-
-interface ParserServicesWithTypeInformation {
-  program: ts.Program;
-  esTreeNodeToTSNodeMap: {get: (node: ESTree.Node) => ts.Node | undefined};
-}
-
 export const TYPE_ONLY_WRAPPER_TYPES: ReadonlySet<string> = new Set(
   allUnionMembers<TypeOnlyWrapperExpression['type']>()([
     'TSAsExpression',
@@ -63,16 +52,6 @@ export const unwrapTypeOnlyWrappers = (
   }
 };
 
-// A line starting with `(` or `[` continues these statements if they don't end with a semicolon
-const EXPRESSION_ENDING_STATEMENT_TYPES: ReadonlySet<string> = new Set([
-  'ExportDefaultDeclaration',
-  'ExportNamedDeclaration',
-  'ExpressionStatement',
-  'ReturnStatement',
-  'ThrowStatement',
-  'VariableDeclaration',
-]);
-
 // Expressions that can be the object of a member access without parentheses
 export const MEMBER_OBJECT_TYPES: ReadonlySet<string> = new Set([
   'ArrayExpression',
@@ -83,6 +62,11 @@ export const MEMBER_OBJECT_TYPES: ReadonlySet<string> = new Set([
   'ThisExpression',
   'TSNonNullExpression',
 ]);
+
+interface ParserServicesWithTypeInformation {
+  program: ts.Program;
+  esTreeNodeToTSNodeMap: {get: (node: ESTree.Node) => ts.Node | undefined};
+}
 
 const hasTypeInformation = (
   parserServices: unknown,
@@ -138,7 +122,7 @@ export const isIndexSignatureRead = (
   }
 
   const {computed, object, property} = access;
-  const key =
+  const propertyKey =
     computed && property.type === 'Literal'
       ? String(property.value)
       : !computed && property.type === 'Identifier'
@@ -149,12 +133,22 @@ export const isIndexSignatureRead = (
     objectType == null ||
     getConstituents(checker, objectType).some((constituent) => {
       const apparentType = checker.getApparentType(constituent);
-      return key == null
+      return propertyKey == null
         ? checker.getIndexInfosOfType(apparentType).length > 0
-        : checker.getPropertyOfType(apparentType, key) == null;
+        : checker.getPropertyOfType(apparentType, propertyKey) == null;
     })
   );
 };
+
+// A line starting with `(` or `[` continues these statements if they don't end with a semicolon
+const EXPRESSION_ENDING_STATEMENT_TYPES: ReadonlySet<string> = new Set([
+  'ExportDefaultDeclaration',
+  'ExportNamedDeclaration',
+  'ExpressionStatement',
+  'ReturnStatement',
+  'ThrowStatement',
+  'VariableDeclaration',
+]);
 
 const getStatementSiblings = (parent: Eslint.Rule.Node | null): readonly ESTree.BaseNode[] => {
   switch (parent?.type) {
@@ -199,6 +193,12 @@ export const needsSemicolonBefore = (
     : node.parent != null &&
       sourceCode.getRange(node.parent)[0] === sourceCode.getRange(node)[0] &&
       needsSemicolonBefore(sourceCode, node.parent);
+
+// Set by the scope analysis of `typescript-eslint`, which keeps types and values apart
+interface TypeScriptVariableTraits {
+  isTypeVariable?: boolean;
+  isValueVariable?: boolean;
+}
 
 // Whether the name refers to the global, like `Array`, rather than to a declaration that shadows it
 export const isGlobalReference = (

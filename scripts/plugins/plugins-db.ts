@@ -41,11 +41,9 @@ class EslintPluginsDbParseError extends Data.TaggedError('EslintPluginsDbParseEr
   cause: unknown;
 }> {}
 
-const writeEslintPluginsDb = (data: EslintPluginsDb) =>
+const writeEslintPluginsDb = (eslintPluginsDb: EslintPluginsDb) =>
   Effect.gen(function* () {
     const fs = yield* FileSystem.FileSystem;
-
-    const dataWritten = sortKeys(data, (nameA, nameB) => nameA.localeCompare(nameB));
 
     // Renaming the temp file avoids `UNKNOWN` errors thrown by `fs.writeFile` when the file is
     // already locked on Windows
@@ -56,6 +54,7 @@ const writeEslintPluginsDb = (data: EslintPluginsDb) =>
 
     yield* fs.makeDirectory(temporaryFileDirectoryPath, {recursive: true});
 
+    const dataWritten = sortKeys(eslintPluginsDb, (nameA, nameB) => nameA.localeCompare(nameB));
     const temporaryFilePath = path.join(
       temporaryFileDirectoryPath,
       `eslint-plugins-db-${Date.now()}.json.tmp`,

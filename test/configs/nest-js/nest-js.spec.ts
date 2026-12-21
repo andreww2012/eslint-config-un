@@ -1,9 +1,5 @@
 /* eslint-disable case-police/string-check -- Preserve the public option name throughout these tests */
 
-const FIXTURES = {
-  duplicateDecorators: 'duplicate-decorators.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@nestjs/core': '10.0.0'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  duplicateDecorators: 'duplicate-decorators.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('nestJs');

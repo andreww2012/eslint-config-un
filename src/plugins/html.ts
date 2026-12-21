@@ -15,7 +15,7 @@ export default definePluginMetadata('html', {
       stylistic: true,
       autofixDisabled: [
         true,
-        // Reported: https://github.com/yeonjuan/html-eslint/issues/709
+        // TODO reconsider once this is fixed: https://github.com/yeonjuan/html-eslint/issues/709
         'moving stylesheets and sync scripts past each other changes which styles win and when the scripts run',
       ],
     },

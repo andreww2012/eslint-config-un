@@ -1,32 +1,15 @@
 // cspell:ignore apos
 import GithubSlugger from 'github-slugger';
 
-const LOWERCASE_START_REGEXP = /^[a-z]/;
-const BACKTICKS_REGEXP = /`+/g;
-const HTML_ENTITY_REGEXP = /&(?:#(\d+)|#x([\da-f]+)|(amp|lt|gt|quot|apos));/gi;
-const MARKDOWN_ESCAPE_REGEXP = /\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g;
-const HEADING_REGEXP = /^#{1,6} (.*)$/;
-const FENCE_REGEXP = /^\s*(`{3,}|~{3,})/;
-const HEADING_ID_REGEXP = /\{#([\w-]+)\}$/;
-const ANCHOR_MARKER_REGEXP = / <!--anchor:([^>]*)-->/;
-const ANCHOR_REFERENCE_REGEXP = /#@anchor:([^\s)]+)/g;
-// The inputs are short Markdown snippets from the package source
-// eslint-disable-next-line sonar/super-linear-regex -- See above
-const INLINE_LINK_REGEXP = /!?\[([^\]]*)\]\([^)]*\)/g;
-// eslint-disable-next-line sonar/super-linear-regex -- See above
-const HTML_TAG_REGEXP = /<[^>]+>/g;
-const EMPHASIS_REGEXP = /\*/g;
-const CODE_SPAN_REGEXP = /`+([^`]*)`+/;
-const TABLE_PIPE_REGEXP = /\|/g;
-const NEWLINE_REGEXP = /\n/g;
-const HTML_SPECIAL_CHARACTERS_REGEXP = /["&<>]/g;
+const LOWERCASE_START_REGEX = /^[a-z]/;
 
-const HTML_ESCAPES: Readonly<Record<string, string>> = {
-  '"': '&quot;',
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-};
+/**
+ * Makes the first letter uppercase and leaves the rest as is, unlike the utility of the same name
+ */
+export const capitalize = (text: string) =>
+  LOWERCASE_START_REGEX.test(text) ? `${text[0]?.toUpperCase()}${text.slice(1)}` : text;
+
+const HTML_ENTITY_REGEX = /&(?:#(\d+)|#x([\da-f]+)|(amp|lt|gt|quot|apos));/gi;
 
 const NAMED_ENTITIES: Readonly<Record<string, string>> = {
   amp: '&',
@@ -36,14 +19,8 @@ const NAMED_ENTITIES: Readonly<Record<string, string>> = {
   apos: "'",
 };
 
-/**
- * Makes the first letter uppercase and leaves the rest as is, unlike the utility of the same name
- */
-export const capitalize = (text: string) =>
-  LOWERCASE_START_REGEXP.test(text) ? `${text[0]?.toUpperCase()}${text.slice(1)}` : text;
-
 export const decodeHtmlEntities = (text: string) =>
-  text.replaceAll(HTML_ENTITY_REGEXP, (_, decimal?: string, hex?: string, name?: string) => {
+  text.replaceAll(HTML_ENTITY_REGEX, (_, decimal?: string, hex?: string, name?: string) => {
     if (decimal) {
       return String.fromCodePoint(Number(decimal));
     }
@@ -55,29 +32,45 @@ export const decodeHtmlEntities = (text: string) =>
     return NAMED_ENTITIES[name?.toLowerCase() || ''] || '';
   });
 
-export const escapeHtml = (text: string) =>
-  text.replaceAll(HTML_SPECIAL_CHARACTERS_REGEXP, (char) => HTML_ESCAPES[char] || char);
+const HTML_SPECIAL_CHARACTERS_REGEX = /["&<>]/g;
 
-export const unescapeMarkdown = (text: string) => text.replaceAll(MARKDOWN_ESCAPE_REGEXP, '$1');
+const HTML_ESCAPES: Readonly<Record<string, string>> = {
+  '"': '&quot;',
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+};
+
+export const escapeHtml = (text: string) =>
+  text.replaceAll(HTML_SPECIAL_CHARACTERS_REGEX, (char) => HTML_ESCAPES[char] || char);
+
+const MARKDOWN_ESCAPE_REGEX = /\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g;
+
+export const unescapeMarkdown = (text: string) => text.replaceAll(MARKDOWN_ESCAPE_REGEX, '$1');
+
+const BACKTICKS_REGEX = /`+/g;
 
 /**
  * A code span that survives backticks inside the code
  */
 export const codeSpan = (code: string) => {
-  const longestRun = Math.max(0, ...(code.match(BACKTICKS_REGEXP) || []).map(({length}) => length));
+  const longestRun = Math.max(0, ...(code.match(BACKTICKS_REGEX) || []).map(({length}) => length));
   const fence = '`'.repeat(longestRun + 1);
   const padding = code.startsWith('`') || code.endsWith('`') ? ' ' : '';
   return `${fence}${padding}${code}${padding}${fence}`;
 };
 
 export const codeBlock = (code: string, language = 'ts') => {
-  const longestRun = Math.max(2, ...(code.match(BACKTICKS_REGEXP) || []).map(({length}) => length));
+  const longestRun = Math.max(2, ...(code.match(BACKTICKS_REGEX) || []).map(({length}) => length));
   const fence = '`'.repeat(longestRun + 1);
   return `${fence}${language}\n${code}\n${fence}`;
 };
 
+const TABLE_PIPE_REGEX = /\|/g;
+const NEWLINE_REGEX = /\n/g;
+
 export const escapeTableCell = (text: string) =>
-  text.replaceAll(TABLE_PIPE_REGEXP, String.raw`\|`).replaceAll(NEWLINE_REGEXP, ' ');
+  text.replaceAll(TABLE_PIPE_REGEX, String.raw`\|`).replaceAll(NEWLINE_REGEX, ' ');
 
 export const renderTable = (header: readonly string[], rows: readonly (readonly string[])[]) =>
   [
@@ -86,21 +79,32 @@ export const renderTable = (header: readonly string[], rows: readonly (readonly 
     ...rows.map((cells) => `| ${cells.join(' | ')} |`),
   ].join('\n');
 
+// The inputs are short Markdown snippets from the package source
+// eslint-disable-next-line sonar/super-linear-regex -- See above
+const INLINE_LINK_REGEX = /!?\[([^\]]*)\]\([^)]*\)/g;
+
+// eslint-disable-next-line sonar/super-linear-regex -- See above
+const HTML_TAG_REGEX = /<[^>]+>/g;
+const EMPHASIS_REGEX = /\*/g;
+const CODE_SPAN_REGEX = /`+([^`]*)`+/;
+
 /**
  * Plain text of an inline Markdown snippet, close to what a reader sees
  */
 export const markdownToPlainText = (markdown: string) =>
   markdown
-    .replaceAll(INLINE_LINK_REGEXP, '$1')
-    .split(CODE_SPAN_REGEXP)
+    .replaceAll(INLINE_LINK_REGEX, '$1')
+    .split(CODE_SPAN_REGEX)
     .map((part, index) =>
       // Odd parts are the contents of code spans, kept as they are
       index % 2 === 1
         ? part
-        : decodeHtmlEntities(part.replaceAll(HTML_TAG_REGEXP, '').replaceAll(EMPHASIS_REGEXP, '')),
+        : decodeHtmlEntities(part.replaceAll(HTML_TAG_REGEX, '').replaceAll(EMPHASIS_REGEX, '')),
     )
     .join('')
     .trim();
+
+const FENCE_REGEX = /^\s*(`{3,}|~{3,})/;
 
 /**
  * Calls `transform` for every line outside fenced code blocks, with all the lines of the Markdown
@@ -113,7 +117,7 @@ export const mapLinesOutsideCodeFences = (
   return markdown
     .split('\n')
     .map((line, index, lines) => {
-      const fence = line.match(FENCE_REGEXP)?.[1];
+      const fence = line.match(FENCE_REGEX)?.[1];
       if (fence) {
         if (openFence == null) {
           openFence = fence;
@@ -138,6 +142,12 @@ export const anchoredHeading = (level: number, text: string, anchorKey: string) 
 
 export const anchorLink = (anchorKey: string) => `#@anchor:${anchorKey}`;
 
+const HEADING_REGEX = /^#{1,6} (.*)$/;
+
+const HEADING_ID_REGEX = /\{#([\w-]+)\}$/;
+const ANCHOR_MARKER_REGEX = / <!--anchor:([^>]*)-->/;
+const ANCHOR_REFERENCE_REGEX = /#@anchor:([^\s)]+)/g;
+
 /**
  * Computes the anchors of all the headings of a page the way Astro does, replaces the references
  * made with {@link anchorLink} and returns the anchors by their keys
@@ -146,15 +156,15 @@ export const resolveAnchors = (markdown: string) => {
   const slugger = new GithubSlugger();
   const anchors = new Map<string, string>();
   const withoutMarkers = mapLinesOutsideCodeFences(markdown, (line) => {
-    const heading = line.match(HEADING_REGEXP);
+    const heading = line.match(HEADING_REGEX);
     if (!heading) {
       return line;
     }
 
-    const anchorKey = line.match(ANCHOR_MARKER_REGEXP)?.[1];
-    const text = (heading[1] || '').replace(ANCHOR_MARKER_REGEXP, '').trim();
+    const anchorKey = line.match(ANCHOR_MARKER_REGEX)?.[1];
+    const text = (heading[1] || '').replace(ANCHOR_MARKER_REGEX, '').trim();
     // A heading with an explicit ID takes no slug
-    const slug = text.match(HEADING_ID_REGEXP)?.[1] || slugger.slug(markdownToPlainText(text));
+    const slug = text.match(HEADING_ID_REGEX)?.[1] || slugger.slug(markdownToPlainText(text));
     if (anchorKey != null) {
       if (anchors.has(anchorKey)) {
         throw new Error(`Anchor key \`${anchorKey}\` is used twice`);
@@ -163,10 +173,10 @@ export const resolveAnchors = (markdown: string) => {
       anchors.set(anchorKey, slug);
     }
 
-    return line.replace(ANCHOR_MARKER_REGEXP, '');
+    return line.replace(ANCHOR_MARKER_REGEX, '');
   });
 
-  const resolved = withoutMarkers.replaceAll(ANCHOR_REFERENCE_REGEXP, (_, anchorKey: string) => {
+  const resolved = withoutMarkers.replaceAll(ANCHOR_REFERENCE_REGEX, (_, anchorKey: string) => {
     const slug = anchors.get(anchorKey);
     if (slug == null) {
       throw new Error(`Unknown anchor key \`${anchorKey}\``);

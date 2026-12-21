@@ -29,6 +29,7 @@ import {
   pluginsLoaders,
 } from '../loaders';
 import {
+  allKeyed,
   arrayPartition,
   arrayWithoutFalsy,
   arrayify,
@@ -63,6 +64,116 @@ import type {CacheDataInFs} from './cache';
 import {withRuleReplacements} from './rule-replacements';
 import type {EslintConfigUnOptions, PackageRequester, UnConfigContext} from './shared';
 
+/**
+ * Resolves the rules whose autofix `autofixDisabledGloballyFor` and the `autofixDisabled` trait
+ * disable, with the canonical plugin prefixes.
+ * With `withDefaults: false`, only `autofixDisabledGloballyFor` itself disables autofixes
+ */
+export const resolveAutofixDisabledGlobally = (
+  context: UnConfigContext,
+  {withDefaults = true}: {withDefaults?: boolean} = {},
+) => {
+  const autofixDisabledGloballyForRaw = context.rootOptions.autofixDisabledGloballyFor;
+  const autofixDisabledGloballyFor: EslintConfigUnOptions['autofixDisabledGloballyFor'] =
+    autofixDisabledGloballyForRaw === true ||
+    (autofixDisabledGloballyForRaw === false
+      ? {}
+      : {
+          ...autofixDisabledGloballyForRaw,
+          rules: {
+            ...(withDefaults && context.ruleTraits.autofixDisabled),
+            ...autofixDisabledGloballyForRaw?.rules,
+          },
+        });
+
+  const pluginsAutofixDisabledStatuses: Partial<Record<string, boolean>> =
+    (typeof autofixDisabledGloballyFor === 'object' && autofixDisabledGloballyFor.plugins) || {};
+
+  const rulesAutofixDisabledStatuses = mapValues(
+    Object.groupBy(
+      Object.entries(
+        typeof autofixDisabledGloballyFor === 'object'
+          ? autofixDisabledGloballyFor.rules || {}
+          : {},
+      ).map(([ruleName, isAutofixDisabled]) => ({
+        ...getRuleNameAndPluginPrefixByFullName(context, ruleName),
+        isAutofixDisabled,
+      })),
+      /* v8 ignore next The rules listed in the option are always prefixed */
+      (item) => item.pluginPrefixCanonical || '',
+    ),
+    (rules = []): Partial<Record<string, boolean>> =>
+      Object.fromEntries(
+        rules.map(({ruleNameUnprefixed, isAutofixDisabled}) => [
+          ruleNameUnprefixed,
+          isAutofixDisabled,
+        ]),
+      ),
+  );
+
+  /**
+   * Whether the autofix of every rule of the plugin is disabled, unless a rule says otherwise
+   */
+  const isAutofixDisabledForAllRules = (pluginPrefixCanonical: string) =>
+    autofixDisabledGloballyFor === true ||
+    pluginsAutofixDisabledStatuses[pluginPrefixCanonical] ||
+    false;
+
+  return {
+    autofixDisabledGloballyFor,
+    rulesAutofixDisabledStatuses,
+    isAutofixDisabledForAllRules,
+    isAutofixDisabled: (pluginPrefixCanonical: string, ruleName: string) =>
+      rulesAutofixDisabledStatuses[pluginPrefixCanonical]?.[ruleName] ??
+      isAutofixDisabledForAllRules(pluginPrefixCanonical),
+  };
+};
+
+const PACKAGE_REQUESTER_RENDERERS = {
+  config: (configKeys) =>
+    `${configKeys.map((configKey) => styleConfigName(configKey)).join(', ')} ${pluralize(configKeys.length, 'config')}`,
+  option: (optionNames) =>
+    `${optionNames.map((optionName) => styleText('cyan', optionName)).join(', ')} ${pluralize(optionNames.length, 'option')}`,
+  package: (packageNames) =>
+    `a dependency of ${packageNames.map((packageName) => stylePackageName(packageName)).join(', ')}`,
+} as const satisfies Record<string, (names: readonly string[]) => string>;
+
+const collator = new Intl.Collator();
+
+// Without the flag, pnpm and Yarn Classic refuse to add a dependency to the root of a workspace
+const resolveWorkspaceRootFlag = async (
+  packageManager: UnConfigContext['meta']['usedPackageManager'],
+) => {
+  if (packageManager?.name === 'pnpm') {
+    return fs.existsSync(path.join(process.cwd(), 'pnpm-workspace.yaml')) ? '-w' : null;
+  }
+
+  if (packageManager?.agent === 'yarn') {
+    const packageJson = await readAndParseJson<{workspaces?: unknown}>(
+      path.join(process.cwd(), 'package.json'),
+    );
+    return packageJson?.workspaces == null ? null : '-W';
+  }
+
+  return null;
+};
+
+const INSTALLATION_COMMAND_PARTS_BY_PACKAGE_MANAGER: Readonly<
+  Record<
+    NonNullable<UnConfigContext['meta']['usedPackageManager']>['name'],
+    {subcommand?: 'add' | 'i'; dev?: string; exact?: string}
+  >
+> = {
+  aube: {subcommand: 'add'},
+  bun: {dev: '--dev', exact: '--exact'},
+  deno: {subcommand: 'add', dev: '--dev'},
+  npm: {},
+  nub: {},
+  pnpm: {},
+  upm: {subcommand: 'add', dev: '--dev', exact: '--exact'},
+  yarn: {subcommand: 'add', dev: '--dev', exact: '--exact'},
+};
+
 const checkIfModuleCorrectlyLoaded = async (
   moduleResult: {packageName: string; module: unknown} | null,
 ) => {
@@ -87,40 +198,6 @@ const checkIfModuleCorrectlyLoaded = async (
 const PANDA_CONFIG_NOT_FOUND_ERROR_CODE = 'ERR_PANDA_CONFIG_NOT_FOUND';
 
 const VERSION_IN_OUR_PEER_DEPENDENCIES_PREFIX_REGEX = /^(?:\^|~)/;
-
-const INSTALLATION_COMMAND_PARTS_BY_PACKAGE_MANAGER: Readonly<
-  Record<
-    NonNullable<UnConfigContext['meta']['usedPackageManager']>['name'],
-    {subcommand?: 'add' | 'i'; dev?: string; exact?: string}
-  >
-> = {
-  aube: {subcommand: 'add'},
-  bun: {dev: '--dev', exact: '--exact'},
-  deno: {subcommand: 'add', dev: '--dev'},
-  npm: {},
-  nub: {},
-  pnpm: {},
-  upm: {subcommand: 'add', dev: '--dev', exact: '--exact'},
-  yarn: {subcommand: 'add', dev: '--dev', exact: '--exact'},
-};
-
-// Without the flag, pnpm and Yarn Classic refuse to add a dependency to the root of a workspace
-const resolveWorkspaceRootFlag = async (
-  packageManager: UnConfigContext['meta']['usedPackageManager'],
-) => {
-  if (packageManager?.name === 'pnpm') {
-    return fs.existsSync(path.join(process.cwd(), 'pnpm-workspace.yaml')) ? '-w' : null;
-  }
-
-  if (packageManager?.agent === 'yarn') {
-    const packageJson = await readAndParseJson<{workspaces?: unknown}>(
-      path.join(process.cwd(), 'package.json'),
-    );
-    return packageJson?.workspaces == null ? null : '-W';
-  }
-
-  return null;
-};
 
 const generateInstallationCommand = (
   packageManagerName: string | null,
@@ -149,17 +226,6 @@ const generateInstallationCommand = (
   ].join(' ');
 };
 
-const PACKAGE_REQUESTER_RENDERERS = {
-  config: (configKeys) =>
-    `${configKeys.map((configKey) => styleConfigName(configKey)).join(', ')} ${pluralize(configKeys.length, 'config')}`,
-  option: (optionNames) =>
-    `${optionNames.map((optionName) => styleText('cyan', optionName)).join(', ')} ${pluralize(optionNames.length, 'option')}`,
-  package: (packageNames) =>
-    `a dependency of ${packageNames.map((packageName) => stylePackageName(packageName)).join(', ')}`,
-} as const satisfies Record<string, (names: readonly string[]) => string>;
-
-const collator = new Intl.Collator();
-
 /**
  * Turns the requesters of a single package into the reason it is needed, such as
  * "vue, svelte configs"
@@ -186,71 +252,6 @@ interface ResolveConfigAsyncDataOptions {
   usedPackagesPrefixes: readonly LoadablePackagePrefix[];
 }
 
-/**
- * Resolves the rules whose autofix `autofixDisabledGloballyFor` and the `autofixDisabled` trait
- * disable, with the canonical plugin prefixes.
- * With `withDefaults: false`, only `autofixDisabledGloballyFor` itself disables autofixes
- */
-export const resolveAutofixDisabledGlobally = (
-  context: UnConfigContext,
-  {withDefaults = true}: {withDefaults?: boolean} = {},
-) => {
-  const autofixDisabledGloballyForRaw = context.rootOptions.autofixDisabledGloballyFor;
-  const autofixDisabledGloballyFor: EslintConfigUnOptions['autofixDisabledGloballyFor'] =
-    autofixDisabledGloballyForRaw === true ||
-    (autofixDisabledGloballyForRaw === false
-      ? {}
-      : {
-          ...autofixDisabledGloballyForRaw,
-          rules: {
-            ...(withDefaults && context.ruleTraits.autofixDisabled),
-            ...autofixDisabledGloballyForRaw?.rules,
-          },
-        });
-
-  const rulesAutofixDisabledStatuses = mapValues(
-    Object.groupBy(
-      Object.entries(
-        typeof autofixDisabledGloballyFor === 'object'
-          ? autofixDisabledGloballyFor.rules || {}
-          : {},
-      ).map(([ruleName, isAutofixDisabled]) => ({
-        ...getRuleNameAndPluginPrefixByFullName(context, ruleName),
-        isAutofixDisabled,
-      })),
-      /* v8 ignore next The rules listed in the option are always prefixed */
-      (item) => item.pluginPrefixCanonical || '',
-    ),
-    (rules = []): Partial<Record<string, boolean>> =>
-      Object.fromEntries(
-        rules.map(({ruleNameUnprefixed, isAutofixDisabled}) => [
-          ruleNameUnprefixed,
-          isAutofixDisabled,
-        ]),
-      ),
-  );
-
-  const pluginsAutofixDisabledStatuses: Partial<Record<string, boolean>> =
-    (typeof autofixDisabledGloballyFor === 'object' && autofixDisabledGloballyFor.plugins) || {};
-
-  /**
-   * Whether the autofix of every rule of the plugin is disabled, unless a rule says otherwise
-   */
-  const isAutofixDisabledForAllRules = (pluginPrefixCanonical: string) =>
-    autofixDisabledGloballyFor === true ||
-    pluginsAutofixDisabledStatuses[pluginPrefixCanonical] ||
-    false;
-
-  return {
-    autofixDisabledGloballyFor,
-    rulesAutofixDisabledStatuses,
-    isAutofixDisabledForAllRules,
-    isAutofixDisabled: (pluginPrefixCanonical: string, ruleName: string) =>
-      rulesAutofixDisabledStatuses[pluginPrefixCanonical]?.[ruleName] ??
-      isAutofixDisabledForAllRules(pluginPrefixCanonical),
-  };
-};
-
 export const resolveConfigAsyncData = async (
   context: UnConfigContext,
   options: ResolveConfigAsyncDataOptions | {cachedData: CacheDataInFs},
@@ -274,6 +275,17 @@ export const resolveConfigAsyncData = async (
     }
   }
 
+  const cacheData = 'cachedData' in options ? options.cachedData : null;
+
+  const packageRequesters: Map<string, Set<PackageRequester>> = cacheData
+    ? new Map(
+        Object.entries(cacheData.packageRequesters).map(([packageName, requesters]) => [
+          packageName,
+          new Set(requesters),
+        ]),
+      )
+    : mapMapValues(context.packageRequesters, (requesters) => new Set(requesters));
+
   const {usedPluginPrefixes, usedParserPrefixes, usedPackagesPrefixes} =
     'cachedData' in options
       ? ({
@@ -283,7 +295,6 @@ export const resolveConfigAsyncData = async (
         } satisfies ResolveConfigAsyncDataOptions)
       : options;
 
-  const cacheData = 'cachedData' in options ? options.cachedData : null;
   const cachedConfigsByName = keyedBy(cacheData?.configs || [], (config) => config.name);
 
   const packagesToManuallyInstallOrUpdate = new Map<
@@ -294,21 +305,9 @@ export const resolveConfigAsyncData = async (
       installedVersion?: string;
     }
   >();
+
   const packagesBackingPlugins = new Set<string>();
-
   const configModifyFns: (() => void)[] = [];
-  const modifyConfigs = () => {
-    callAll(...configModifyFns)();
-  };
-
-  const packageRequesters: Map<string, Set<PackageRequester>> = cacheData
-    ? new Map(
-        Object.entries(cacheData.packageRequesters).map(([packageName, requesters]) => [
-          packageName,
-          new Set(requesters),
-        ]),
-      )
-    : mapMapValues(context.packageRequesters, (requesters) => new Set(requesters));
 
   const loadPlugin = async (pluginPrefix: LoadablePluginPrefix) => {
     const loader = pluginsLoaders[pluginPrefix];
@@ -320,7 +319,7 @@ export const resolveConfigAsyncData = async (
         // The option itself is the only requester
         packageRequesters.get(loader.packageName)?.size === 1;
       // A project without a Panda config cannot load the plugin.
-      // This must not break loading every plugin, unless something else asks for this one
+      // This must not break loading every plugin, unless something else requests this one
       if (
         isOnlyLoadedWithEveryPlugin &&
         isNodeError(error) &&
@@ -336,8 +335,8 @@ export const resolveConfigAsyncData = async (
     }
   };
 
-  const [loadedPluginsRaw, , loadedPackages] = await Promise.all([
-    Promise.all(
+  const {loadedPluginsRaw, loadedPackages} = await allKeyed({
+    loadedPluginsRaw: Promise.all(
       usedPluginPrefixes.map(async (pluginPrefix) => {
         const pluginResult = isKeyIn(pluginPrefix, pluginsLoaders)
           ? await loadPlugin(pluginPrefix)
@@ -369,8 +368,7 @@ export const resolveConfigAsyncData = async (
         return plugin ? ([pluginPrefix, plugin] as const) : null;
       }),
     ),
-
-    Promise.all(
+    loadedParsers: Promise.all(
       usedParserPrefixes.map(async (parserPrefix) => {
         const parserResult = await parsersLoaders[parserPrefix](context);
 
@@ -399,8 +397,7 @@ export const resolveConfigAsyncData = async (
         });
       }),
     ),
-
-    Promise.all(
+    loadedPackages: Promise.all(
       usedPackagesPrefixes.map(async (packagePrefix) => {
         const packageResult = await packagesLoaders[packagePrefix](context);
 
@@ -420,7 +417,7 @@ export const resolveConfigAsyncData = async (
         };
       }),
     ),
-  ]);
+  });
 
   // Must be read only after the modules above were loaded: any of them might have failed to
   // resolve a dependency of its own. Nothing is cached when missing packages are found
@@ -444,6 +441,7 @@ export const resolveConfigAsyncData = async (
       usedPackageManager?.name || (userAgent && substringBefore(userAgent, '@'));
     const workspaceRootFlag = await resolveWorkspaceRootFlag(usedPackageManager);
     const areColorsEnabled = styleText('cyan', ' ') !== ' ';
+
     const renderInstallationCommand = (packageNames: readonly string[], isExact?: boolean) =>
       styleText(
         'cyan',
@@ -502,9 +500,6 @@ ${renderInstallationCommand(
     });
   }
 
-  const {autofixDisabledGloballyFor, rulesAutofixDisabledStatuses, isAutofixDisabledForAllRules} =
-    resolveAutofixDisabledGlobally(context);
-
   const disableAutofixPluginsWithPrefixedMethod = objectEntriesUnsafe(
     context.disabledAutofixes,
   ).map(([pluginPrefix, ruleNames = []]) => ({
@@ -520,87 +515,6 @@ ${renderInstallationCommand(
     (plugin) =>
       internalOptions.keepRuleMetaLanguages ? plugin : removeRuleLanguagesFromPlugin(plugin),
   );
-
-  const disableAutofixPlugin: EslintPlugin = {
-    meta: {
-      name: 'eslint-plugin-disable-autofix',
-    },
-    rules: objectEntriesUnsafe({
-      ...loadedPlugins,
-      '': eslintPluginVanillaRules,
-    }).reduce<EslintPlugin['rules'] & {}>((acc, [pluginPrefixCanonical, plugin]) => {
-      if (
-        plugin &&
-        (disableAutofixPluginsWithPrefixedMethod.some(
-          (entry) => entry.pluginPrefix === pluginPrefixCanonical,
-        ) ||
-          internalOptions.disableAutofixForAllFixableRulesOnly)
-      ) {
-        const pluginPrefix = resolvePluginPrefix(context, pluginPrefixCanonical);
-        debug(
-          `Created a copy of \`${stylePluginPrefix(pluginPrefix || '<builtin>')}\` plugin's rules with \`disable-autofix\` prefix`,
-        );
-        return Object.assign(acc, disableAutofixForAllRulesInPlugin(pluginPrefix, plugin));
-      }
-
-      return acc;
-    }, {}),
-  };
-
-  const plugins = internalOptions.disableAutofixForAllFixableRulesOnly
-    ? /* v8 ignore next `disableAutofixForAllFixableRulesOnly` is not passed anywhere yet */ {}
-    : Object.fromEntries(
-        objectEntriesUnsafe(loadedPlugins).map(([pluginPrefixCanonical, plugin]) => {
-          /* v8 ignore next The vanilla rules are not registered as a plugin */
-          const pluginPrefix = resolvePluginPrefix(context, pluginPrefixCanonical);
-          const pluginRulesAutofixDisabledStatuses =
-            rulesAutofixDisabledStatuses[pluginPrefixCanonical] || {};
-
-          if (
-            !plugin ||
-            (autofixDisabledGloballyFor !== true &&
-              isEmptyValue(pluginRulesAutofixDisabledStatuses))
-          ) {
-            return [pluginPrefix, plugin];
-          }
-
-          const isAutofixDisabledForAllPluginRulesByDefault =
-            isAutofixDisabledForAllRules(pluginPrefixCanonical);
-          // Selected by name: checking `meta.fixable` here would load every lazily loaded rule
-          const rulesToDisableAutofixFor = Object.keys(
-            /* v8 ignore next A plugin whose autofixes are disabled always has rules */
-            plugin.rules || {},
-          ).filter(
-            (ruleName) =>
-              pluginRulesAutofixDisabledStatuses[ruleName] ??
-              isAutofixDisabledForAllPluginRulesByDefault,
-          );
-
-          if (rulesToDisableAutofixFor.length === 0) {
-            return [pluginPrefix, plugin];
-          }
-
-          const rulesWithAutofixKept = Object.keys(pluginRulesAutofixDisabledStatuses).filter(
-            (ruleName) => !pluginRulesAutofixDisabledStatuses[ruleName],
-          );
-          debug(
-            `Globally disabling autofix for ${isAutofixDisabledForAllPluginRulesByDefault ? `${styleText('red', 'all rules')} in ${stylePluginPrefix(pluginPrefix)} plugin${rulesWithAutofixKept.length > 0 ? ` except for: ${rulesWithAutofixKept.map((ruleName) => styleRuleName(ruleName)).join(', ')}` : ''}` : `the following ${stylePluginPrefix(pluginPrefix)} plugin rules: ${rulesToDisableAutofixFor.map((ruleName) => styleRuleName(ruleName)).join(', ')}`}`,
-          );
-
-          return [
-            pluginPrefix,
-            {
-              ...plugin,
-              rules: mapPluginRules(
-                /* v8 ignore next A plugin whose autofixes are disabled always has rules */
-                plugin.rules || {},
-                rulesToDisableAutofixFor,
-                (rule) => (rule.meta?.fixable ? disableRuleAutofix(rule) : rule),
-              ),
-            } satisfies typeof plugin,
-          ];
-        }),
-      );
 
   const loadedPackagesMap = Object.fromEntries(
     loadedPackages
@@ -634,6 +548,7 @@ ${renderInstallationCommand(
                     const isRegularFunction =
                       isStartsWithPropertyName || functionBodyRaw.startsWith('function ');
                     const functionBody = `return (${isStartsWithPropertyName ? 'function ' : ''}${functionBodyRaw})${isRegularFunction ? '.call(this, ' : '('}...arguments_)`;
+
                     return {
                       valueTransformFn: {
                         fn:
@@ -680,6 +595,93 @@ ${renderInstallationCommand(
       },
     );
   });
+
+  const modifyConfigs = () => {
+    callAll(...configModifyFns)();
+  };
+
+  const disableAutofixPlugin: EslintPlugin = {
+    meta: {
+      name: 'eslint-plugin-disable-autofix',
+    },
+    rules: objectEntriesUnsafe({
+      ...loadedPlugins,
+      '': eslintPluginVanillaRules,
+    }).reduce<EslintPlugin['rules'] & {}>((acc, [pluginPrefixCanonical, plugin]) => {
+      if (
+        plugin &&
+        (disableAutofixPluginsWithPrefixedMethod.some(
+          (entry) => entry.pluginPrefix === pluginPrefixCanonical,
+        ) ||
+          internalOptions.disableAutofixForAllFixableRulesOnly)
+      ) {
+        const pluginPrefix = resolvePluginPrefix(context, pluginPrefixCanonical);
+        debug(
+          `Created a copy of \`${stylePluginPrefix(pluginPrefix || '<builtin>')}\` plugin's rules with \`disable-autofix\` prefix`,
+        );
+        return Object.assign(acc, disableAutofixForAllRulesInPlugin(pluginPrefix, plugin));
+      }
+
+      return acc;
+    }, {}),
+  };
+  const {autofixDisabledGloballyFor, rulesAutofixDisabledStatuses, isAutofixDisabledForAllRules} =
+    resolveAutofixDisabledGlobally(context);
+  const plugins = internalOptions.disableAutofixForAllFixableRulesOnly
+    ? /* v8 ignore next `disableAutofixForAllFixableRulesOnly` is not passed anywhere yet */ {}
+    : Object.fromEntries(
+        objectEntriesUnsafe(loadedPlugins).map(([pluginPrefixCanonical, plugin]) => {
+          /* v8 ignore next The vanilla rules are not registered as a plugin */
+          const pluginPrefix = resolvePluginPrefix(context, pluginPrefixCanonical);
+          const pluginRulesAutofixDisabledStatuses =
+            rulesAutofixDisabledStatuses[pluginPrefixCanonical] || {};
+
+          if (
+            !plugin ||
+            (autofixDisabledGloballyFor !== true &&
+              isEmptyValue(pluginRulesAutofixDisabledStatuses))
+          ) {
+            return [pluginPrefix, plugin];
+          }
+
+          const isAutofixDisabledForAllPluginRulesByDefault =
+            isAutofixDisabledForAllRules(pluginPrefixCanonical);
+          // The rules are selected by name, because checking `meta.fixable` here would load every
+          // lazily loaded rule
+          const rulesToDisableAutofixFor = Object.keys(
+            /* v8 ignore next A plugin whose autofixes are disabled always has rules */
+            plugin.rules || {},
+          ).filter(
+            (ruleName) =>
+              pluginRulesAutofixDisabledStatuses[ruleName] ??
+              isAutofixDisabledForAllPluginRulesByDefault,
+          );
+
+          if (rulesToDisableAutofixFor.length === 0) {
+            return [pluginPrefix, plugin];
+          }
+
+          const rulesWithAutofixKept = Object.keys(pluginRulesAutofixDisabledStatuses).filter(
+            (ruleName) => !pluginRulesAutofixDisabledStatuses[ruleName],
+          );
+          debug(
+            `Globally disabling autofix for ${isAutofixDisabledForAllPluginRulesByDefault ? `${styleText('red', 'all rules')} in ${stylePluginPrefix(pluginPrefix)} plugin${rulesWithAutofixKept.length > 0 ? ` except for: ${rulesWithAutofixKept.map((ruleName) => styleRuleName(ruleName)).join(', ')}` : ''}` : `the following ${stylePluginPrefix(pluginPrefix)} plugin rules: ${rulesToDisableAutofixFor.map((ruleName) => styleRuleName(ruleName)).join(', ')}`}`,
+          );
+
+          return [
+            pluginPrefix,
+            {
+              ...plugin,
+              rules: mapPluginRules(
+                /* v8 ignore next A plugin whose autofixes are disabled always has rules */
+                plugin.rules || {},
+                rulesToDisableAutofixFor,
+                (rule) => (rule.meta?.fixable ? disableRuleAutofix(rule) : rule),
+              ),
+            } satisfies typeof plugin,
+          ];
+        }),
+      );
 
   const allPlugins: EslintFlatConfigEntry['plugins'] & {} = {
     ...plugins,

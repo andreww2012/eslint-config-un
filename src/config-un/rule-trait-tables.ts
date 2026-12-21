@@ -40,11 +40,23 @@ const generatedRuleTraits = {
  */
 export type RuleTraitTables = typeof generatedRuleTraits;
 
+/**
+ * The traits a rule gets, to write into the tables
+ */
+export interface RuleTraitsChange {
+  pluginPrefix: string;
+  ruleName: string;
+  traits: RuleTraitValues;
+}
+
 interface TraitValueChange<Value> {
   pluginPrefix: string;
   ruleName: string;
   value: Value | undefined;
 }
+
+const getFullRuleNames = (changes: readonly TraitValueChange<unknown>[]) =>
+  changes.map(({pluginPrefix, ruleName}) => prefixRuleName(pluginPrefix, ruleName));
 
 /**
  * Reads and changes the table of a single trait
@@ -53,9 +65,6 @@ interface TraitTableAccess<Table, Value> {
   read: (table: Table, pluginPrefix: string, ruleName: string) => Value | undefined;
   withChanges: (table: Table, changes: readonly TraitValueChange<Value>[]) => Table;
 }
-
-const getFullRuleNames = (changes: readonly TraitValueChange<unknown>[]) =>
-  changes.map(({pluginPrefix, ruleName}) => prefixRuleName(pluginPrefix, ruleName));
 
 const getFullRuleNamesHavingTrait = (changes: readonly TraitValueChange<unknown>[]) =>
   getFullRuleNames(changes.filter(({value}) => value != null));
@@ -145,35 +154,6 @@ const withDefaultTrait = <
   return traits;
 };
 
-/**
- * The traits a rule gets, to write into the tables
- */
-export interface RuleTraitsChange {
-  pluginPrefix: string;
-  ruleName: string;
-  traits: RuleTraitValues;
-}
-
-const withChangedTraitTable = <
-  // eslint-disable-next-line ts/no-unnecessary-type-parameters -- Only a type parameter makes the body checked per trait
-  Trait extends RuleTrait,
->(
-  tables: RuleTraitTables,
-  trait: Trait,
-  changes: readonly RuleTraitsChange[],
-) => {
-  tables[trait] = TRAIT_TABLES_ACCESS[trait].withChanges(
-    generatedRuleTraits[trait],
-    changes.map(({pluginPrefix, ruleName, traits}) => ({
-      pluginPrefix,
-      ruleName,
-      // Lets the type checker see that the value is not nullable
-      value: traits[trait] || undefined,
-    })),
-  );
-  return tables;
-};
-
 const readDefaultRuleTraits = (pluginPrefix: string, ruleName: string) =>
   RULE_TRAITS_ORDERED.reduce<RuleTraitValues>(
     (acc, trait) => withDefaultTrait(acc, trait, pluginPrefix, ruleName),
@@ -232,9 +212,30 @@ export const getRuleTraitsChange = (
     (builtinReplacement?.isOnByDefault && builtinReplacement.originalTraits) ||
     readDefaultRuleTraits(ownerPluginPrefix, ownerRuleName);
   const traits = overrides ? withOverriddenTraits(ownerTraits, overrides) : ownerTraits;
+
   return areTraitsEqual(traits, readDefaultRuleTraits(pluginPrefix, ruleName))
     ? null
     : {pluginPrefix, ruleName, traits};
+};
+
+const withChangedTraitTable = <
+  // eslint-disable-next-line ts/no-unnecessary-type-parameters -- Only a type parameter makes the body checked per trait
+  Trait extends RuleTrait,
+>(
+  tables: RuleTraitTables,
+  trait: Trait,
+  changes: readonly RuleTraitsChange[],
+) => {
+  tables[trait] = TRAIT_TABLES_ACCESS[trait].withChanges(
+    generatedRuleTraits[trait],
+    changes.map(({pluginPrefix, ruleName, traits}) => ({
+      pluginPrefix,
+      ruleName,
+      // Lets the type checker see that the value is not nullable
+      value: traits[trait] || undefined,
+    })),
+  );
+  return tables;
 };
 
 /**

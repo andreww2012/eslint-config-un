@@ -1,10 +1,5 @@
 import {file as findUpFile} from 'empathic/find';
 
-const FIXTURES = {
-  listWithIndexKeys: 'list-with-index-keys.jsx',
-  reactRouterDomImport: 'react-router-dom-import.jsx',
-} as const;
-
 const SHADCN_CONFIG_FILE_NAME = vi.hoisted(() => 'components.json');
 
 vi.mock(import('empathic/find'), async (importOriginal) => {
@@ -20,11 +15,6 @@ vi.mock(import('empathic/find'), async (importOriginal) => {
 
 const {file: findUpFileOriginal} =
   await vi.importActual<typeof import('empathic/find')>('empathic/find');
-
-const getPluginSettings = async (...arguments_: Parameters<typeof computeEslintConfig>) => {
-  const configResult = await computeEslintConfig(...arguments_);
-  return configResult.getConfigByUnPostfix('react-doctor')?.settings?.['react-doctor'];
-};
 
 beforeEach(() => {
   addInstalledPackages({react: '19.2.0'});
@@ -98,6 +88,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  listWithIndexKeys: 'list-with-index-keys.jsx',
+  reactRouterDomImport: 'react-router-dom-import.jsx',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {
@@ -177,6 +172,11 @@ describe('rules', () => {
     });
   });
 });
+
+const getPluginSettings = async (...arguments_: Parameters<typeof computeEslintConfig>) => {
+  const configResult = await computeEslintConfig(...arguments_);
+  return configResult.getConfigByUnPostfix('react-doctor')?.settings?.['react-doctor'];
+};
 
 describe('plugin settings', () => {
   it('sets `unknown` framework and the capabilities of React by default', async () => {

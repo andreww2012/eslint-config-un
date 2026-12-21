@@ -9,16 +9,9 @@ import {
 } from '../../../src/constants';
 import type {ReturnTypeAwaited} from '../../../src/types';
 
-const FIXTURES = {
-  defaultExport: 'default-export.js',
-  relativeImportWithExtension: 'relative-import-with-extension.js',
-  tsImportValid: 'ts-import-valid.ts',
-  virtualModuleImports: 'virtual-module-imports.js',
-} as const;
-
 vi.mock(import('package-manager-detector/detect'), {spy: true});
 
-// Keeps the real resolver, but lets us see the options it was built with
+// The mock keeps the real resolver, but lets us see the options it was built with
 vi.mock(import('eslint-import-resolver-typescript'), async (importOriginal) => {
   const original = await importOriginal();
 
@@ -92,6 +85,13 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  defaultExport: 'default-export.js',
+  relativeImportWithExtension: 'relative-import-with-extension.js',
+  tsImportValid: 'ts-import-valid.ts',
+  virtualModuleImports: 'virtual-module-imports.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('import');
@@ -214,10 +214,6 @@ describe('un options', () => {
 
 describe('options', () => {
   describe('option: `extraneousDependenciesCheck`', () => {
-    const IGNORE_PATTERNS = ['**/test/**', '**/spec/**'] as const;
-    const PACKAGE_DIRECTORIES = ['.', 'packages/my-package'] as const;
-    const WHITELIST = ['my-bundled-lib', 'another-lib'] as const;
-
     it('enables `import/no-extraneous-dependencies` rule and allows dev dependencies by default', async () => {
       const configResult = await computeEslintConfig('import');
 
@@ -235,6 +231,8 @@ describe('options', () => {
         '[2, {"devDependencies": ["**/*[._-]spec.?([cm])[jt]s?(x)", "**/*.test.?([cm])[jt]s?(x)", "**/__test?(s)__/**/*.?([cm])[jt]s?(x)", "**/*.{bench,benchmark}.?([cm])[jt]s?(x)", "**/*.cy.?([cm])[jt]s?(x)", "**/*.{stories,story}.?([cm])[jt]s?(x)", "**/*.config.?([cm])[jt]s?(x)", "**/.*rc.?([cm])[jt]s?(x)"]}]',
       );
     });
+
+    const IGNORE_PATTERNS = ['**/test/**', '**/spec/**'] as const;
 
     it('respects the `files` of `tests` config in the default ignore patterns when `mode` is `lib`', async () => {
       const configResult = await computeEslintConfig(
@@ -353,6 +351,8 @@ describe('options', () => {
       ).toMatchInlineSnapshot('[2, {"devDependencies": true}]');
     });
 
+    const WHITELIST = ['my-bundled-lib', 'another-lib'] as const;
+
     it('never reports the whitelisted packages', async () => {
       const configResult = await computeEslintConfig({
         import: {extraneousDependenciesCheck: {whitelist: [...WHITELIST]}},
@@ -362,6 +362,8 @@ describe('options', () => {
         configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
       ).toStrictEqual([{devDependencies: true, whitelist: WHITELIST}]);
     });
+
+    const PACKAGE_DIRECTORIES = ['.', 'packages/my-package'] as const;
 
     it('looks up the dependencies in the given directory when `packageDir` is a string', async () => {
       const configResult = await computeEslintConfig({

@@ -82,7 +82,7 @@ export interface ParsingDialectDefinition {
   filesDefault: string[];
 
   /**
-   * Files the dialect only parses when a Config asks for them, as they need extra language options
+   * Files the dialect only parses when a Config requests them, as they need extra language options
    */
   filesOnRequest?: readonly string[];
 
@@ -92,22 +92,6 @@ export interface ParsingDialectDefinition {
    */
   // Only one deferred property fits in an object, so one of the two would be silently dropped
   languageOptionsDefault?: (context: UnConfigContext) => Record<string, unknown> | null;
-}
-
-interface ParsingLanguageDefinition {
-  dialects: Record<string, ParsingDialectDefinition>;
-  dialectDefault: string;
-
-  /**
-   * Which other Configs lint the files of the language too:
-   * - `true`: all of them, as rules written for JS work on the files;
-   * - a list of languages (not a language with its dialect): only the Configs written for any of
-   *   them, as their rules work on the files too.
-   *   The rest ignore the files, but only while the language parses them.
-   *   The language doesn't parse the files that the Config written for it ignores;
-   * - not set: none of them, so they always ignore the files
-   */
-  lintedByOtherConfigs?: true | readonly ParsingLanguages[];
 }
 
 // Checks that every default dialect is one of the language's own
@@ -407,6 +391,22 @@ export const PARSING_LANGUAGES = defineParsingLanguages({
 
 export type ParsingLanguages = keyof typeof PARSING_LANGUAGES;
 
+interface ParsingLanguageDefinition {
+  dialects: Record<string, ParsingDialectDefinition>;
+  dialectDefault: string;
+
+  /**
+   * Which other Configs lint the files of the language too:
+   * - `true`: all of them, as rules written for JS work on the files;
+   * - a list of languages (not a language with its dialect): only the Configs written for any of
+   *   them, as their rules work on the files too.
+   *   The rest ignore the files, but only while the language parses them.
+   *   The language doesn't parse the files that the Config written for it ignores;
+   * - not set: none of them, so they always ignore the files
+   */
+  lintedByOtherConfigs?: true | readonly ParsingLanguages[];
+}
+
 /**
  * The files a Config written for the language may lint, so it must not ignore them.
  * Without a dialect, any of them may be the one that ends up set up
@@ -494,7 +494,7 @@ interface ParsingEntry<Key extends ParsingLanguages = ParsingLanguages> {
    * Files parsed with this language.
    *
    * Defaults to the union of the `files` of every enabled Config whose rules target this language,
-   * which keeps the set of linted files exactly what the enabled Configs asked for.
+   * which keeps the set of linted files exactly what the enabled Configs requested.
    * Providing it switches the entry to fully explicit mode
    */
   files?: string[];
@@ -571,6 +571,11 @@ export interface ParsingRequest {
   requestedBy?: PackageRequester;
 }
 
+interface LanguageOptions {
+  [key: string]: unknown;
+  [packageToLoadSymbol]?: PackageToLoadInfo;
+}
+
 interface ResolvedParsingEntry {
   dialect: string;
 
@@ -580,12 +585,13 @@ interface ResolvedParsingEntry {
   ignores?: string[];
   languageOptions?: LanguageOptions;
 
-  // Kept apart because the layers are emitted over the entry and must not override it
+  // The options of the user are kept apart, because the layers are emitted over the entry and must
+  // not override them
   languageOptionsFromUser?: LanguageOptions;
 
   entryProperties?: Record<string, unknown>;
 
-  /** Requests asking for an entry of their own on top of this one */
+  /** Requests that need an entry of their own on top of this one */
   layers?: readonly ParsingRequest[];
 
   /**
@@ -596,11 +602,6 @@ interface ResolvedParsingEntry {
 
 // Several sources write into these at once, so they are merged rather than replaced
 const LANGUAGE_OPTIONS_MERGED_KEYS = ['parserOptions', 'globals'] as const;
-
-interface LanguageOptions {
-  [key: string]: unknown;
-  [packageToLoadSymbol]?: PackageToLoadInfo;
-}
 
 const mergeLanguageOptions = (lower: LanguageOptions, higher: LanguageOptions | undefined) => {
   if (higher == null) {
@@ -661,10 +662,6 @@ const resolveEntriesForLanguage = (
   });
 
   const augmentingLayers = requests.filter(({kind}) => kind === 'augments');
-  const layersOfDialect = (dialect: string) => [
-    ...(requestsByDialect.get(dialect) || []).filter(({nameSuffix}) => nameSuffix != null),
-    ...augmentingLayers,
-  ];
 
   const requestersOfDialect = (dialect: string) =>
     (requestsByDialect.get(dialect) || [])
@@ -674,17 +671,24 @@ const resolveEntriesForLanguage = (
   const contributorsOfDialect = (dialect: string) =>
     (requestsByDialect.get(dialect) || []).filter(({nameSuffix}) => nameSuffix == null);
 
+  const layersOfDialect = (dialect: string) => [
+    ...(requestsByDialect.get(dialect) || []).filter(({nameSuffix}) => nameSuffix != null),
+    ...augmentingLayers,
+  ];
+
   // A Config without `files` contributes nothing rather than everything: an unscoped parser would
   // take the whole project over, and the language's own defaults are the closest safe answer
   const filesFromRequests = (dialect: string) => {
     const dialectRequests = contributorsOfDialect(dialect);
     const requestsWrittenForDialect = dialectRequests.filter(({kind}) => kind === 'writtenFor');
     const filesDefault = definition.dialects[dialect]?.filesDefault || [];
+
     const files: NonNullable<EslintFlatConfigEntry['files']> = [
       // Narrowing what a Config lints must not narrow what gets parsed
       ...(dialectRequests.some(({kind}) => kind === 'setUpOnly') ? filesDefault : []),
       ...requestsWrittenForDialect.flatMap(({config}) => config?.files || []),
     ];
+
     if (files.length === 0) {
       return filesDefault;
     }
@@ -711,27 +715,27 @@ const resolveEntriesForLanguage = (
     );
 
   // Naming `files` anywhere makes every entry stand on its own; without it they are modifiers
-  // applied to every dialect the Configs asked for
+  // applied to every dialect the Configs requested
   if (userEntries.some((entry) => entry.files != null)) {
-    // Naming `files` collapses the dialects, so the one the Configs asked for beats the default
+    // Naming `files` collapses the dialects, so the one the Configs requested beats the default
     const [dialectRequested, ...otherDialectsRequested] = requestsByDialect.keys();
     const dialectFallback =
       dialectRequested && otherDialectsRequested.length === 0
         ? dialectRequested
         : definition.dialectDefault;
 
-    return userEntries.map((entry) => {
-      const dialect = entry.dialect || dialectFallback;
+    return userEntries.map((userEntry) => {
+      const dialect = userEntry.dialect || dialectFallback;
       return {
         dialect,
         requesters: requestersOfDialect(dialect),
-        files: entry.files || filesFromRequests(dialect),
-        ignores: entry.ignores,
+        files: userEntry.files || filesFromRequests(dialect),
+        ignores: userEntry.ignores,
         languageOptions: mergeLanguageOptions(
           languageOptionsFromRequests(dialect),
-          entry.languageOptions,
+          userEntry.languageOptions,
         ),
-        languageOptionsFromUser: entry.languageOptions,
+        languageOptionsFromUser: userEntry.languageOptions,
         entryProperties: entryPropertiesFromRequests(dialect),
         layers: layersOfDialect(dialect),
       };
@@ -747,7 +751,7 @@ const resolveEntriesForLanguage = (
   const dialectsToEmit =
     requestsByDialect.size > 0
       ? Object.keys(definition.dialects).filter((dialect) => requestsByDialect.has(dialect))
-      : // Nothing targets the language, so it is only set up when explicitly asked for
+      : // Nothing targets the language, so it is only set up when explicitly requested
         option === true
         ? [dialectFromUser || definition.dialectDefault]
         : [];
@@ -807,6 +811,7 @@ export const resolveParsingConfigs = (
   const parsingOptions = context.rootOptions.parsing || {};
   const resultConfigs: EslintFlatConfigEntry[] = [];
   const occurrences = new Map<string, number>();
+
   // The `ignores` are propagated only once every language has said which files it parses
   const resolved: {
     language: ParsingLanguages;
@@ -814,6 +819,7 @@ export const resolveParsingConfigs = (
     entries: readonly ResolvedParsingEntry[];
     configsOfLanguage: readonly EslintFlatConfigEntry[];
   }[] = [];
+
   const configsKeptOffCodeBlocks = new Set<EslintFlatConfigEntry>();
 
   objectKeysUnsafe(PARSING_LANGUAGES).forEach((language) => {
@@ -822,29 +828,32 @@ export const resolveParsingConfigs = (
       ({config: configA}, {config: configB}) =>
         configNameCollator.compare(configA?.name || '', configB?.name || ''),
     );
+
     const {lintedByOtherConfigs}: ParsingLanguageDefinition = PARSING_LANGUAGES[language];
+
     // The files ignored by the Config written for such a language are left to the other Configs, so
     // the language must not parse them
     const ignoresOfConfig =
       typeof lintedByOtherConfigs === 'object'
         ? requests.flatMap(({config, kind}) => (kind === 'writtenFor' && config?.ignores) || [])
         : [];
-    const entries = resolveEntriesForLanguage(language, parsingOptions[language], requests);
+
+    const parsingEntries = resolveEntriesForLanguage(language, parsingOptions[language], requests);
     const configsOfLanguage: EslintFlatConfigEntry[] = [];
 
-    entries.forEach((entry) => {
-      if (entry.isDisabled) {
+    parsingEntries.forEach((parsingEntry) => {
+      if (parsingEntry.isDisabled) {
         return;
       }
 
-      // Nothing asked for any file, and an entry without `files` would claim all of them
-      const entryFiles = entry.files;
+      // Nothing requested any file, and an entry without `files` would claim all of them
+      const entryFiles = parsingEntry.files;
       if (!entryFiles?.length) {
         return;
       }
 
       const {dialects}: ParsingLanguageDefinition = PARSING_LANGUAGES[language];
-      const dialectDefinition = dialects[entry.dialect];
+      const dialectDefinition = dialects[parsingEntry.dialect];
       /* v8 ignore next The dialect is validated by the option types */
       if (!dialectDefinition) {
         return;
@@ -852,7 +861,9 @@ export const resolveParsingConfigs = (
 
       const {mechanism} = dialectDefinition;
       // Whoever provided a parser meant it, so the dialect's own is neither loaded nor assigned
-      const hasParserAlready = isObject(entry.languageOptions) && 'parser' in entry.languageOptions;
+      const hasParserAlready =
+        isObject(parsingEntry.languageOptions) && 'parser' in parsingEntry.languageOptions;
+
       const languageOptions = mergeLanguageOptions(
         {
           ...(!hasParserAlready &&
@@ -860,18 +871,20 @@ export const resolveParsingConfigs = (
             generatePackageToLoadProperty('parser', mechanism.parserPackage)),
           ...dialectDefinition.languageOptionsDefault?.(context),
         },
-        entry.languageOptions,
+        parsingEntry.languageOptions,
       );
-      const occurrenceKey = `${language}/${entry.dialect}`;
+
+      const occurrenceKey = `${language}/${parsingEntry.dialect}`;
       const occurrence = occurrences.get(occurrenceKey) || 0;
+
       occurrences.set(occurrenceKey, occurrence + 1);
 
       const hasSingleDialect = Object.keys(PARSING_LANGUAGES[language].dialects).length === 1;
-      const ignores = [...ignoresOfConfig, ...(entry.ignores || [])];
+      const ignores = [...ignoresOfConfig, ...(parsingEntry.ignores || [])];
 
-      const config: EslintFlatConfigEntry = {
+      const configEntry: EslintFlatConfigEntry = {
         name: generateFlatConfigEntryName(
-          `parsing/${language}${hasSingleDialect ? '' : `/${entry.dialect}`}${occurrence > 0 ? `#${occurrence}` : ''}`,
+          `parsing/${language}${hasSingleDialect ? '' : `/${parsingEntry.dialect}`}${occurrence > 0 ? `#${occurrence}` : ''}`,
         ),
         files: entryFiles,
         ...(ignores.length > 0 && {ignores}),
@@ -880,35 +893,35 @@ export const resolveParsingConfigs = (
         }),
         ...('processorPackage' in mechanism &&
           generatePackageToLoadProperty('processor', mechanism.processorPackage)),
-        ...entry.entryProperties,
+        ...parsingEntry.entryProperties,
         ...(Reflect.ownKeys(languageOptions).length > 0 && {languageOptions}),
       };
 
       const requesters: PackageRequester[] =
-        entry.requesters.length > 0 ? entry.requesters : ['option:parsing'];
+        parsingEntry.requesters.length > 0 ? parsingEntry.requesters : ['option:parsing'];
 
       if ('language' in mechanism) {
         context.registerUsedPlugin(mechanism.language[0], requesters);
       }
 
       if (!hasParserAlready && 'parser' in mechanism) {
-        mapGetOrInsert(context.usedParsers, mechanism.parser, []).push(config);
+        mapGetOrInsert(context.usedParsers, mechanism.parser, []).push(configEntry);
         context.recordPackageRequester('parser', mechanism.parser, requesters);
       }
 
-      savePackagesToLoadFromConfig(context, config, requesters);
+      savePackagesToLoadFromConfig(context, configEntry, requesters);
 
-      resultConfigs.push(config);
-      configsOfLanguage.push(config);
+      resultConfigs.push(configEntry);
+      configsOfLanguage.push(configEntry);
       if (ignoresOfConfig.includes(GLOB_MD_X_CODE_BLOCKS)) {
-        configsKeptOffCodeBlocks.add(config);
+        configsKeptOffCodeBlocks.add(configEntry);
       }
 
-      entry.layers?.forEach((layer) => {
-        const layerIgnores = arrayUnion(entry.ignores || [], layer.ignores || []);
+      parsingEntry.layers?.forEach((layer) => {
+        const layerIgnores = arrayUnion(parsingEntry.ignores || [], layer.ignores || []);
         const layerLanguageOptions = mergeLanguageOptions(
           {...layer.languageOptions},
-          entry.languageOptionsFromUser,
+          parsingEntry.languageOptionsFromUser,
         );
         // A layer only ever covers part of what the entry parses, so it cannot reach past it
         const layerFiles = layer.files?.length
@@ -939,7 +952,7 @@ export const resolveParsingConfigs = (
       });
     });
 
-    resolved.push({language, requests, entries, configsOfLanguage});
+    resolved.push({language, requests, entries: parsingEntries, configsOfLanguage});
   });
 
   const filesParsedByAnyLanguage = new Set(resultConfigs.flatMap(({files = []}) => files));
@@ -992,21 +1005,22 @@ export const resolveParsingConfigs = (
   resolved.forEach(({language, configsOfLanguage}) => {
     const placeholder = getParsedFilesPlaceholder(language);
     const ignoresOfParsedFiles = getIgnoresOfParsedFiles(configsOfLanguage);
-    [...configEntries, ...resultConfigs].forEach((entry) => {
-      if (!entry.ignores?.includes(placeholder)) {
+    [...configEntries, ...resultConfigs].forEach((configEntry) => {
+      if (!configEntry.ignores?.includes(placeholder)) {
         return;
       }
 
       const ignores = [
-        // Go first, as they may have patterns starting with `!`, which bring back the files ignored
-        // by any pattern before them
+        // These patterns go first, as some may start with `!`, which brings back the files ignored
+        // by any pattern before it
         ...ignoresOfParsedFiles,
-        ...entry.ignores.filter((glob) => glob !== placeholder),
+        ...configEntry.ignores.filter((glob) => glob !== placeholder),
       ];
+
       if (ignores.length > 0) {
-        entry.ignores = ignores;
+        configEntry.ignores = ignores;
       } else {
-        delete entry.ignores;
+        delete configEntry.ignores;
       }
     });
   });

@@ -1,9 +1,5 @@
 import {PANDACSS_PLUGIN_OPTIONS} from '../../../scripts/shared/pandacss';
 
-const FIXTURES = {
-  styleWithNestedSelectorWithoutAmpersand: 'style-with-nested-selector-without-ampersand.ts',
-} as const;
-
 const unOptions = {plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}};
 
 beforeEach(() => {
@@ -149,6 +145,10 @@ describe('plugin loading', () => {
     ).rejects.toThrow(CONFIG_NOT_FOUND_MESSAGE);
   });
 });
+
+const FIXTURES = {
+  styleWithNestedSelectorWithoutAmpersand: 'style-with-nested-selector-without-ampersand.ts',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

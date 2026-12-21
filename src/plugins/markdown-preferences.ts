@@ -23,7 +23,8 @@ export default definePluginMetadata('markdown-preferences', {
     'heading-casing': {
       autofixDisabled: [
         true,
-        // Reported: https://github.com/ota-meshi/eslint-plugin-markdown-preferences/issues/239
+        // TODO reconsider once this is fixed:
+        // https://github.com/ota-meshi/eslint-plugin-markdown-preferences/issues/239
         'may change the meaning of the text',
       ],
     },
@@ -60,7 +61,8 @@ export default definePluginMetadata('markdown-preferences', {
     'table-header-casing': {
       autofixDisabled: [
         true,
-        // Reported: https://github.com/ota-meshi/eslint-plugin-markdown-preferences/issues/239
+        // TODO reconsider once this is fixed:
+        // https://github.com/ota-meshi/eslint-plugin-markdown-preferences/issues/239
         'may change the meaning of the text',
       ],
     },
@@ -84,7 +86,8 @@ export default definePluginMetadata('markdown-preferences', {
       prettierIncompatible: true,
       autofixDisabled: [
         true,
-        // Reported: https://github.com/ota-meshi/eslint-plugin-markdown-preferences/issues/326
+        // TODO check if the fix is safe now that this is closed:
+        // https://github.com/ota-meshi/eslint-plugin-markdown-preferences/issues/326
         'a `---` line right after a paragraph turns the paragraph into a heading',
       ],
     },

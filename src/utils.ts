@@ -16,6 +16,7 @@ import {coerce, satisfies} from 'verkit';
 import type {Falsy, Nullable} from './types';
 
 export {
+  allKeyed,
   allUnionMembers,
   type AllUnionMembers,
   arrayDifference,
@@ -140,7 +141,7 @@ export function findArrayInversions<Item>(
   compareFn: (a: Item, b: Item) => number,
   shouldGroup?: boolean,
 ): readonly (readonly [Item, Item])[] | ReadonlyMap<Item, readonly Item[]> {
-  const result: (readonly [Item, Item])[] = [];
+  const inversions: (readonly [Item, Item])[] = [];
   const addedPairsCompoundIndexes = new Set<`${number}-${number}`>();
 
   array
@@ -162,7 +163,7 @@ export function findArrayInversions<Item>(
         /* v8 ignore else Reachability depends on the engine's sort algorithm: V8's TimSort does compare the same pair twice, while a plain insertion sort never does */
         if (!addedPairsCompoundIndexes.has(pairIndex)) {
           addedPairsCompoundIndexes.add(pairIndex);
-          result.push([aForComparator, bForComparator]);
+          inversions.push([aForComparator, bForComparator]);
         }
       }
 
@@ -172,13 +173,13 @@ export function findArrayInversions<Item>(
 
   if (shouldGroup) {
     const resultMap = new Map<Item, Item[]>();
-    result.forEach(([key, value]) => {
+    inversions.forEach(([key, value]) => {
       mapGetOrInsert(resultMap, key, []).push(value);
     });
     return resultMap;
   }
 
-  return result;
+  return inversions;
 }
 
 export const sha256 = (input: string | Buffer) => {
@@ -239,14 +240,14 @@ export function getKeysOfTruthyValues<
         : objectOrArray;
   }
 
-  const result = objectEntriesUnsafe(
+  const truthyEntries = objectEntriesUnsafe(
     // eslint-disable-next-line ts/no-non-null-assertion, ts/no-unnecessary-condition -- For correct types
     objectOrArray! || {},
   ).filter(([, value]) => value);
-  if (mode === 'nonEmptyArray' && result.length === 0) {
+  if (mode === 'nonEmptyArray' && truthyEntries.length === 0) {
     return undefined;
   }
 
   // eslint-disable-next-line un/no-typeof-like-comparisons -- Not the `typeof` comparison
-  return mode === 'object' ? Object.fromEntries(result) : result.map(([key]) => key);
+  return mode === 'object' ? Object.fromEntries(truthyEntries) : truthyEntries.map(([key]) => key);
 }

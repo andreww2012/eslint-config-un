@@ -115,7 +115,7 @@ export default defineUnConfig<HeadersEslintConfigOptions>(
 )((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
 
-  const {options} = optionsResolved;
+  const {options: ruleOptions} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'headers');
 
@@ -124,7 +124,7 @@ export default defineUnConfig<HeadersEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('headers')
-    .addRule('header-format', ERROR, options ? [options] : []) /** @since 0.1.0 */
+    .addRule('header-format', ERROR, ruleOptions ? [ruleOptions] : []) /** @since 0.1.0 */
     .enableConfigTesterForPlugin('headers')
     .addOverrides();
 });

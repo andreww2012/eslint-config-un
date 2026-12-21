@@ -30,7 +30,8 @@ export default definePluginMetadata('e18e', {
       ],
       autofixDisabled: [
         true,
-        // Reported: https://github.com/e18e/eslint-plugin/issues/155
+        // TODO check if the fix is safe now that this is closed:
+        // https://github.com/e18e/eslint-plugin/issues/155
         'the mapper runs between iterator pulls instead of after the spread drained them, and a local `Array` binding gets called instead of the global one',
       ],
       disableInCodeBlocks: 'performance',
@@ -42,7 +43,8 @@ export default definePluginMetadata('e18e', {
       ],
       autofixDisabled: [
         true,
-        // Reported: https://github.com/e18e/eslint-plugin/issues/168
+        // TODO check if the fix is safe now that this is closed:
+        // https://github.com/e18e/eslint-plugin/issues/168
         'a falsy found element flips the check, even with type information',
       ],
     },
@@ -92,7 +94,8 @@ export default definePluginMetadata('e18e', {
       stylistic: true,
       autofixDisabled: [
         true,
-        // Reported: https://github.com/e18e/eslint-plugin/issues/167
+        // TODO check if the fix is safe now that this is closed:
+        // https://github.com/e18e/eslint-plugin/issues/167
         'the fix drops the semicolon, so a next line starting with `[` or `(` becomes part of the assignment',
       ],
     },
@@ -103,7 +106,8 @@ export default definePluginMetadata('e18e', {
       stylistic: true,
       autofixDisabled: [
         true,
-        // Reported: https://github.com/e18e/eslint-plugin/issues/170
+        // TODO check if the fix is safe now that this is closed:
+        // https://github.com/e18e/eslint-plugin/issues/170
         'a `concat()` argument typed as either an element or an array gets nested instead of flattened, and spreading a non-iterable array-like throws',
       ],
     },
@@ -114,7 +118,8 @@ export default definePluginMetadata('e18e', {
     'prefer-timer-args': {
       autofixDisabled: [
         true,
-        // Reported: https://github.com/e18e/eslint-plugin/issues/169
+        // TODO check if the fix is safe now that this is closed:
+        // https://github.com/e18e/eslint-plugin/issues/169
         'the arguments are read when the timer is set instead of when it fires',
       ],
       disableInCodeBlocks: 'performance',

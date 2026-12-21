@@ -74,7 +74,7 @@ export interface SolidPluginSettings {
 }
 
 /**
- * [SolidJS](https://www.solidjs.com) specific rules.
+ * [SolidJS](https://solidjs.com) specific rules.
  *
  * 📁 Default `files`: all files
  */
@@ -92,18 +92,17 @@ export default defineUnConfig<SolidEslintConfigOptions, readonly ['js']>('solid'
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'solid');
 
-  const solidPackageVersion = context.packagesInfo['solid-js']?.versions.full || '';
-
   const pluginSettings = context.getPluginSettings('solid');
 
+  const solidPackageVersion = context.packagesInfo['solid-js']?.versions.full || '';
   const solidVersionFromUser = String(pluginSettings?.version ?? '');
 
   const solidMajorVersion = Number.parseInt(solidVersionFromUser || solidPackageVersion, 10) || 0;
-  const errorIfSolidVersion2 = solidMajorVersion >= 2 ? ERROR : OFF;
 
   const isMinorVersionDetectedFromPackage =
     !solidVersionFromUser.includes('.') &&
     Number.parseInt(solidPackageVersion, 10) === solidMajorVersion;
+  const errorIfSolidVersion2 = solidMajorVersion >= 2 ? ERROR : OFF;
   const solidMajorAndMinorVersionForLessComparisons =
     Number.parseFloat(
       isMinorVersionDetectedFromPackage ? solidPackageVersion : solidVersionFromUser,

@@ -41,10 +41,10 @@ export type ModuleLoader<
 };
 
 // ESM says "package" for bare specifiers and "module" for paths, CJS always says "module"
-const MODULE_NOT_FOUND_ERROR_MESSAGE_REGEXP = /^Cannot find (?:module|package) '([^']+)'/;
+const MODULE_NOT_FOUND_ERROR_MESSAGE_REGEX = /^Cannot find (?:module|package) '([^']+)'/;
 
 // Specifiers starting with a dot, a slash or a Windows drive letter are paths, not package names
-const PATH_SPECIFIER_REGEXP = /^(?:[./\\]|[a-z]:)/i;
+const PATH_SPECIFIER_REGEX = /^(?:[./\\]|[a-z]:)/i;
 
 // Every Node version fails when a CommonJS module `require()`s a module an `import()` is still
 // loading: https://nodejs.org/api/errors.html#err_require_esm_race_condition
@@ -56,7 +56,7 @@ function createModuleLoader<Module, PackageName extends string>(
   module: (context: ModuleLoaderContext) => MaybePromise<Module | {default: Module}>,
   ignoredErrors?: MaybeReadonlyArray<string>,
 ): ModuleLoader<Module, PackageName> {
-  const result: ModuleLoader<Module, PackageName> = async (context, options) => {
+  const loader: ModuleLoader<Module, PackageName> = async (context, options) => {
     const isPluginOptionalPeerDependency = packageName in OPTIONAL_PEER_DEPENDENCIES;
     await moduleLoadingMutex.acquire();
     try {
@@ -98,11 +98,11 @@ function createModuleLoader<Module, PackageName extends string>(
       // might not be
       /* v8 ignore else Every ignored error a loader declares is a module-not-found one */
       if (MODULE_NOT_FOUND_ERROR_CODES.includes(error.code)) {
-        const missingPackageNameMatch = error.message.match(MODULE_NOT_FOUND_ERROR_MESSAGE_REGEXP);
+        const missingPackageNameMatch = error.message.match(MODULE_NOT_FOUND_ERROR_MESSAGE_REGEX);
         const missingPackageName = missingPackageNameMatch?.[1];
         if (
           missingPackageName &&
-          !PATH_SPECIFIER_REGEXP.test(missingPackageName) &&
+          !PATH_SPECIFIER_REGEX.test(missingPackageName) &&
           // A loader failing to load its own package is not a missing *dependency*: this case is
           // reported separately, together with the supported version range, and only if
           // the package is actually needed
@@ -118,8 +118,8 @@ function createModuleLoader<Module, PackageName extends string>(
     }
   };
 
-  result.packageName = packageName;
-  return result;
+  loader.packageName = packageName;
+  return loader;
 }
 
 type ResolvesToNull<PackageName extends string, IgnoredErrors> = IgnoredErrors extends undefined

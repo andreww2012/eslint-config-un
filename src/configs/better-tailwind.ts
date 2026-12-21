@@ -11,11 +11,6 @@ import {
   defineUnConfig,
 } from './index';
 
-type SupportedTailwindVersion = 3 | 4;
-const SUPPORTED_TAILWIND_VERSIONS: ReadonlySet<number> = new Set(
-  allUnionMembers<SupportedTailwindVersion>()([3, 4]),
-);
-
 type AnyRuleOptions = GetRuleOptions<'better-tailwindcss', 'enforce-shorthand-classes'>;
 
 /**
@@ -106,6 +101,8 @@ export type BetterTailwindPluginSettings = RequireExactlyOne<{
   selectors?: AnyRuleOptions['selectors'];
 };
 
+type SupportedTailwindVersion = 3 | 4;
+
 /**
  * [TailwindCSS](https://tailwindcss.com) specific rules.
  *
@@ -169,6 +166,10 @@ export interface BetterTailwindEslintConfigOptions<
   restrictedClasses?: string[];
 }
 
+const SUPPORTED_TAILWIND_VERSIONS: ReadonlySet<number> = new Set(
+  allUnionMembers<SupportedTailwindVersion>()([3, 4]),
+);
+
 export default defineUnConfig<BetterTailwindEslintConfigOptions, readonly ['css']>(
   'betterTailwind',
   {
@@ -176,19 +177,15 @@ export default defineUnConfig<BetterTailwindEslintConfigOptions, readonly ['css'
     needs: ['css'],
   },
 )((context, optionsRaw, {css}) => {
-  const cssResolvedOptions = css?.optionsResolved;
   const optionsResolved = assignDefaults(optionsRaw, {
     classOrder: true,
   });
-
-  const {breakUpClassesIntoMultipleLines, classOrder, restrictedClasses} = optionsResolved;
-
-  const pluginSettings = context.getPluginSettings('better-tailwindcss');
 
   const tailwindPackageInfo = context.packagesInfo.tailwindcss;
   const tailwindMajorVersion =
     optionsResolved.tailwindVersion || tailwindPackageInfo?.versions.major;
 
+  const pluginSettings = context.getPluginSettings('better-tailwindcss');
   const requiredSettingsKey =
     tailwindMajorVersion === 4
       ? 'entryPoint'
@@ -208,8 +205,8 @@ export default defineUnConfig<BetterTailwindEslintConfigOptions, readonly ['css'
     );
   }
 
+  const cssResolvedOptions = css?.optionsResolved;
   const cssFilesFromCssConfig = resolveFilesOption(cssResolvedOptions?.files, []);
-  const cssFiles = cssFilesFromCssConfig.length > 0 ? cssFilesFromCssConfig : [GLOB_CSS];
 
   if (optionsResolved.configCss == null && optionsResolved.files != null) {
     context.logger.warn(
@@ -217,6 +214,8 @@ export default defineUnConfig<BetterTailwindEslintConfigOptions, readonly ['css'
     );
   }
 
+  const {breakUpClassesIntoMultipleLines, classOrder, restrictedClasses} = optionsResolved;
+  const cssFiles = cssFilesFromCssConfig.length > 0 ? cssFilesFromCssConfig : [GLOB_CSS];
   const isV3 = tailwindMajorVersion === 3;
 
   // Legend:

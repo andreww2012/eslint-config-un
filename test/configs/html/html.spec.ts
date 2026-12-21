@@ -1,10 +1,5 @@
 import {GLOB_HTM, GLOB_HTML, GLOB_HTM_HTML} from '../../../src/constants';
 
-const FIXTURES = {
-  elementWithRepeatedAttribute: 'element-with-repeated-attribute.html',
-  textWithRepeatedSpaces: 'text-with-repeated-spaces.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `html` eslint config and loads `html` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('html');
@@ -85,6 +80,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  elementWithRepeatedAttribute: 'element-with-repeated-attribute.html',
+  textWithRepeatedSpaces: 'text-with-repeated-spaces.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('html');

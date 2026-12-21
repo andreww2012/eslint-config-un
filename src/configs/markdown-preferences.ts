@@ -14,26 +14,6 @@ type EnforceableCasing = GetRuleOptions<'markdown-preferences', 'heading-casing'
 
 type CasingEnforcementPlace = 'headings' | 'tableHeaders';
 
-// Copied from https://github.com/ota-meshi/eslint-plugin-markdown-preferences/blob/82e0c36a269a77719906b6a1cac454e9f4ec193d/src/rules/heading-casing.ts#L88-L99
-const DEFAULT_IGNORE_PATTERNS = [
-  // Version numbers (e.g., v1.2.3, 2.0.1)
-  String.raw`/^v\d+/u`,
-
-  // File extensions and names
-  String.raw`/\w+\.[a-z\d]+$/u`,
-
-  // Common technical patterns
-  /* eslint-disable case-police/string-check -- These patterns intentionally match different capitalization styles */
-  String.raw`/\w+(?:API|Api)$/u`, // webAPI, restAPI, etc.
-  String.raw`/\w+(?:SDK|Sdk)$/u`, // nodeSDK, etc.
-  String.raw`/\w+(?:CLI|Cli)$/u`, // nodeCLI, etc.
-  /* eslint-enable case-police/string-check -- Only the technical suffix patterns allow mixed capitalization */
-] as const;
-
-// `true` or no value means the default value
-const resolveNestedOption = <Value>(value: boolean | Value | undefined, defaultValue: Value) =>
-  value == null || value === true ? defaultValue : value;
-
 /**
  * An ESLint plugin that helps enforce consistent writing style and formatting conventions in
  * Markdown files.
@@ -232,6 +212,26 @@ export interface MarkdownPreferencesConfigResult {
   optionsResolved: MarkdownPreferencesEslintConfigOptions;
 }
 
+// Copied from https://github.com/ota-meshi/eslint-plugin-markdown-preferences/blob/82e0c36a269a77719906b6a1cac454e9f4ec193d/src/rules/heading-casing.ts#L88-L99
+const DEFAULT_IGNORE_PATTERNS = [
+  // Version numbers (e.g., v1.2.3, 2.0.1)
+  String.raw`/^v\d+/u`,
+
+  // File extensions and names
+  String.raw`/\w+\.[a-z\d]+$/u`,
+
+  // Common technical patterns
+  /* eslint-disable case-police/string-check -- These patterns intentionally match different capitalization styles */
+  String.raw`/\w+(?:API|Api)$/u`, // webAPI, restAPI, etc.
+  String.raw`/\w+(?:SDK|Sdk)$/u`, // nodeSDK, etc.
+  String.raw`/\w+(?:CLI|Cli)$/u`, // nodeCLI, etc.
+  /* eslint-enable case-police/string-check -- Only the technical suffix patterns allow mixed capitalization */
+] as const;
+
+// `true` or no value means the default value
+const resolveNestedOption = <Value>(value: boolean | Value | undefined, defaultValue: Value) =>
+  value == null || value === true ? defaultValue : value;
+
 export default defineUnConfig<
   MarkdownPreferencesEslintConfigOptions,
   readonly [],
@@ -258,6 +258,13 @@ export default defineUnConfig<
     wordsToPreserveCasingOf,
   } = optionsResolved;
 
+  const getEnforcedCasing = (place: CasingEnforcementPlace): EnforceableCasing | null | undefined =>
+    typeof enforceCasing === 'object'
+      ? enforceCasing[place]
+      : enforceCasing === true
+        ? 'Sentence case'
+        : enforceCasing || null;
+
   const defaultPreserveWords = mergeArrayOrBooleanRecords(
     markdownPreferencesPlugin.resources.defaultPreserveWords,
     wordsToPreserveCasingOf,
@@ -268,12 +275,6 @@ export default defineUnConfig<
     casingEnforcementIgnorePatterns,
   );
 
-  const getEnforcedCasing = (place: CasingEnforcementPlace): EnforceableCasing | null | undefined =>
-    typeof enforceCasing === 'object'
-      ? enforceCasing[place]
-      : enforceCasing === true
-        ? 'Sentence case'
-        : enforceCasing || null;
   const enforcedCasingForHeadings = getEnforcedCasing('headings');
   const enforcedCasingForTableHeaders = getEnforcedCasing('tableHeaders');
 

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  unusedImport: 'unused-import.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `unused-imports/no-unused-imports` eslint config and loads `unused-imports` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('unusedImports');
@@ -75,6 +71,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  unusedImport: 'unused-import.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('unusedImports');

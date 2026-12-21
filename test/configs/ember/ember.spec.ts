@@ -1,9 +1,4 @@
-const FIXTURES = {
-  thisGetCall: 'this-get-call/test.js',
-  templateReferencesLetVariable: 'template-references-let-variable/test.gjs',
-  templateUsesEqKeyword: 'template-uses-eq-keyword/test.gjs',
-  trackedBuiltInsImport: 'tracked-built-ins-import/test.js',
-} as const;
+import {allKeyed} from '../../../src/utils';
 
 beforeEach(() => {
   addInstalledPackages({'ember-source': '5.0.0'});
@@ -90,6 +85,13 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  thisGetCall: 'this-get-call/test.js',
+  templateReferencesLetVariable: 'template-references-let-variable/test.gjs',
+  templateUsesEqKeyword: 'template-uses-eq-keyword/test.gjs',
+  trackedBuiltInsImport: 'tracked-built-ins-import/test.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('ember');
@@ -192,13 +194,13 @@ describe('un options', () => {
 
 describe('options', () => {
   describe('option: `settings`', () => {
-    const SETTINGS = {version: '7.3.0'} as const;
-
     it('does not set ember settings by default', async () => {
       const configResult = await computeEslintConfig('ember');
 
       expect(configResult.getConfigByUnPostfix('ember')?.settings?.['ember']).toBeUndefined();
     });
+
+    const SETTINGS = {version: '7.3.0'} as const;
 
     it('sets ember settings when `settings` is provided', async () => {
       const configResult = await computeEslintConfig('ember', {
@@ -231,15 +233,15 @@ describe('options', () => {
     it('lets the ember parser treat Ember 7.1 template keywords as defined only when `version` is set to 7.1 or newer', async () => {
       const EMBER_CONFIG = {ember: {overridesAny: {'no-undef': 2}}} as const;
 
-      const [resultsWithoutVersion, resultsWithVersion] = await Promise.all([
-        testEslintConfig(EMBER_CONFIG, FIXTURES.templateUsesEqKeyword, {
+      const {resultsWithoutVersion, resultsWithVersion} = await allKeyed({
+        resultsWithoutVersion: testEslintConfig(EMBER_CONFIG, FIXTURES.templateUsesEqKeyword, {
           searchFixturesRelativeToPath: import.meta.dirname,
         }),
-        testEslintConfig(EMBER_CONFIG, FIXTURES.templateUsesEqKeyword, {
+        resultsWithVersion: testEslintConfig(EMBER_CONFIG, FIXTURES.templateUsesEqKeyword, {
           searchFixturesRelativeToPath: import.meta.dirname,
           un: {plugins: {ember: {settings: SETTINGS}}},
         }),
-      ]);
+      });
 
       expect(
         findLintMessageFromLintResults(
@@ -258,15 +260,15 @@ describe('options', () => {
     });
 
     it('`ember/no-tracked-built-ins` rule fires on a `tracked-built-ins` import only when `version` is set to 6.8 or newer', async () => {
-      const [resultsWithoutVersion, resultsWithVersion] = await Promise.all([
-        testEslintConfig('ember', FIXTURES.trackedBuiltInsImport, {
+      const {resultsWithoutVersion, resultsWithVersion} = await allKeyed({
+        resultsWithoutVersion: testEslintConfig('ember', FIXTURES.trackedBuiltInsImport, {
           searchFixturesRelativeToPath: import.meta.dirname,
         }),
-        testEslintConfig('ember', FIXTURES.trackedBuiltInsImport, {
+        resultsWithVersion: testEslintConfig('ember', FIXTURES.trackedBuiltInsImport, {
           searchFixturesRelativeToPath: import.meta.dirname,
           un: {plugins: {ember: {settings: SETTINGS}}},
         }),
-      ]);
+      });
 
       expect(
         findLintMessageFromLintResults(

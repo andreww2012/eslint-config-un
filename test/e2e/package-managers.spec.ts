@@ -13,8 +13,6 @@ import {
   substringAfterLast,
 } from '../../src/utils';
 
-type CommandLine = readonly [command: string, ...arguments: string[]];
-
 const PrintConfigZod = z.object({rules: z.record(z.string(), z.unknown())});
 
 const LintResultsZod = z
@@ -31,35 +29,11 @@ const LintResultsZod = z
   })
   .array();
 
-const NPM_ENV_VARIABLE_REGEXP = /^npm_/i;
-
-// `--print-config` output alone is around 100 kilobytes
-const COMMAND_REPORT_STDOUT_MAX_LENGTH = 2000;
-
 const FIXTURE_PROJECT_DIRECTORY = path.join(import.meta.dirname, 'fixtures', 'project');
-
-const FIXTURE_JS_PROJECT_DIRECTORY = path.join(import.meta.dirname, 'fixtures', 'project-js');
-
-const WORKSPACE_PACKAGE_DIRECTORY = 'packages/app';
 
 const FIXTURE_EXAMPLE_LINES: readonly string[] = (
   await fs.readFile(path.join(FIXTURE_PROJECT_DIRECTORY, 'src', 'example.ts'), 'utf8')
 ).split('\n');
-
-const PACKAGE_MANAGERS_INSTALL_DIRECTORY = path.join(
-  import.meta.dirname,
-  '..',
-  '..',
-  'node_modules',
-  '.cache',
-  'e2e-package-managers',
-);
-
-const PNPM = `pnpm@${packageJson.devEngines.packageManager.version}` as const;
-
-const YARN_BERRY = '@yarnpkg/cli-dist@4.18.0';
-
-const AUBE = '@endevco/aube@2.2.4';
 
 const FIXTURE_DEPENDENCIES = {
   '@tanstack/eslint-plugin-query': packageJson.devDependencies['@tanstack/eslint-plugin-query'],
@@ -77,14 +51,24 @@ const FIXTURE_DEPENDENCIES = {
   typescript: substringAfterLast(packageJson.devDependencies.typescript, '@'),
 } as const;
 
+const NPM_ENV_VARIABLE_REGEX = /^npm_/i;
+
 // Scripts receive the config of the package manager running them through these variables, which
 // would override the fixture's `.npmrc`
 const CHILD_PROCESS_ENV = {
   ...objectFromKeys(
-    Object.keys(process.env).filter((name) => NPM_ENV_VARIABLE_REGEXP.test(name)),
+    Object.keys(process.env).filter((name) => NPM_ENV_VARIABLE_REGEX.test(name)),
     () => undefined,
   ),
 } as const;
+
+type CommandLine = readonly [command: string, ...arguments: string[]];
+
+const PNPM = `pnpm@${packageJson.devEngines.packageManager.version}` as const;
+
+const YARN_BERRY = '@yarnpkg/cli-dist@4.18.0';
+
+const AUBE = '@endevco/aube@2.2.4';
 
 const getPnpmFiles = (extraSettings: readonly string[] = []) => ({
   'pnpm-workspace.yaml': [
@@ -217,6 +201,42 @@ const PACKAGE_MANAGERS: readonly {
 // Set in CI to run a single package manager per job
 const SELECTED_PACKAGE_MANAGER_ID = process.env['E2E_PACKAGE_MANAGER'];
 
+beforeAll(() => {
+  if (
+    SELECTED_PACKAGE_MANAGER_ID != null &&
+    PACKAGE_MANAGERS.every(({id}) => id !== SELECTED_PACKAGE_MANAGER_ID)
+  ) {
+    throw new Error(`Unknown package manager \`${SELECTED_PACKAGE_MANAGER_ID}\``);
+  }
+});
+
+const getEnabledRuleNames = (printConfigOutput: string) =>
+  Object.entries(PrintConfigZod.parse(JSON.parse(printConfigOutput)).rules)
+    .filter(([, ruleEntry]) => arrayify(ruleEntry)[0] !== 0)
+    .map(([ruleName]) => ruleName);
+
+const getMessagesByFileName = (lintOutput: string) =>
+  new Map(
+    LintResultsZod.parse(JSON.parse(lintOutput)).map(({filePath, messages}) => [
+      path.basename(filePath),
+      messages,
+    ]),
+  );
+
+const getFixtureExampleLine = (lineStart: string) =>
+  FIXTURE_EXAMPLE_LINES.findIndex((line) => line.startsWith(lineStart)) + 1;
+
+const PACKAGE_MANAGERS_INSTALL_DIRECTORY = path.join(
+  import.meta.dirname,
+  '..',
+  '..',
+  'node_modules',
+  '.cache',
+  'e2e-package-managers',
+);
+
+const WORKSPACE_PACKAGE_DIRECTORY = 'packages/app';
+
 const installPackageManager = async (npmPackage: string) => {
   const installDirectory = path.join(
     PACKAGE_MANAGERS_INSTALL_DIRECTORY,
@@ -244,21 +264,10 @@ const installPackageManager = async (npmPackage: string) => {
   return binDirectory;
 };
 
-const getEnabledRuleNames = (printConfigOutput: string) =>
-  Object.entries(PrintConfigZod.parse(JSON.parse(printConfigOutput)).rules)
-    .filter(([, ruleEntry]) => arrayify(ruleEntry)[0] !== 0)
-    .map(([ruleName]) => ruleName);
+const FIXTURE_JS_PROJECT_DIRECTORY = path.join(import.meta.dirname, 'fixtures', 'project-js');
 
-const getMessagesByFileName = (lintOutput: string) =>
-  new Map(
-    LintResultsZod.parse(JSON.parse(lintOutput)).map(({filePath, messages}) => [
-      path.basename(filePath),
-      messages,
-    ]),
-  );
-
-const getFixtureExampleLine = (lineStart: string) =>
-  FIXTURE_EXAMPLE_LINES.findIndex((line) => line.startsWith(lineStart)) + 1;
+// `--print-config` output alone is around 100 kilobytes
+const COMMAND_REPORT_STDOUT_MAX_LENGTH = 2000;
 
 const setUpProject = async (
   {id, npmPackage, install, getFiles, isWorkspacePackage}: (typeof PACKAGE_MANAGERS)[number],
@@ -334,15 +343,6 @@ const setUpProject = async (
 
   return run;
 };
-
-beforeAll(() => {
-  if (
-    SELECTED_PACKAGE_MANAGER_ID != null &&
-    PACKAGE_MANAGERS.every(({id}) => id !== SELECTED_PACKAGE_MANAGER_ID)
-  ) {
-    throw new Error(`Unknown package manager \`${SELECTED_PACKAGE_MANAGER_ID}\``);
-  }
-});
 
 describe.each(PACKAGE_MANAGERS)('$id', (packageManager) => {
   const {id, eslint} = packageManager;

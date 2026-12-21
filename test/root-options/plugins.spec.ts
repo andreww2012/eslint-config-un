@@ -2,15 +2,15 @@ import type {EslintPlugin} from '../../src/eslint/eslint-types';
 
 type PluginsOption = ((Parameters<typeof computeEslintConfig>[1] & {})['un'] & {})['plugins'];
 
+const computeUnicornConfig = (plugins?: PluginsOption) =>
+  computeEslintConfig('unicorn', {un: {plugins}});
+
 const DEV_PLUGIN = {
   meta: {name: 'eslint-plugin-case-police', version: '0.0.0-dev'},
   rules: {
     'dev-only-rule': {meta: {type: 'problem', schema: []}, create: () => ({})},
   },
 } as const satisfies EslintPlugin;
-
-const computeUnicornConfig = (plugins?: PluginsOption) =>
-  computeEslintConfig('unicorn', {un: {plugins}});
 
 const getPluginPrefixes = async (plugins: PluginsOption) =>
   Object.keys(

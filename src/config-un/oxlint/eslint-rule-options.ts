@@ -2,9 +2,6 @@ import type * as Eslint from 'eslint';
 import type {EslintPluginRule} from '../../eslint/eslint-utils';
 import {getErrorMessage} from '../../utils';
 
-const PROBE_PLUGIN_PREFIX = 'options';
-const PROBE_RULE_NAME = 'options';
-
 /**
  * Returns a deep copy of the value, or the value itself if it can't be copied
  */
@@ -19,16 +16,19 @@ const cloneIfPossible = <Value>(value: Value) => {
 
 export type EslintRuleOptionsResolver = Awaited<ReturnType<typeof createEslintRuleOptionsResolver>>;
 
+const PROBE_PLUGIN_PREFIX = 'options';
+const PROBE_RULE_NAME = 'options';
+
 /**
  * Returns a function giving the options ESLint gives the rule for the options of a rule entry,
  * with its default options and the defaults of its schema applied.
  * The function throws the error ESLint throws for the options
  */
 export const createEslintRuleOptionsResolver = async () => {
-  // Loaded on demand, as it is only needed for the options that oxlint can't get
+  // ESLint is loaded on demand, as it is only needed for the options that oxlint can't get
   const {Linter} = await import('eslint');
   const linter = new Linter();
-  return (rule: EslintPluginRule, options: readonly unknown[]) => {
+  return (rule: EslintPluginRule, ruleOptions: readonly unknown[]) => {
     let resolvedOptions: unknown[] = [];
     const probeRule: Eslint.Rule.RuleModule = {
       // ESLint may change the default options while applying the defaults of the schema
@@ -50,7 +50,7 @@ export const createEslintRuleOptionsResolver = async () => {
       [
         {
           plugins: {[PROBE_PLUGIN_PREFIX]: {rules: {[PROBE_RULE_NAME]: probeRule}}},
-          rules: {[`${PROBE_PLUGIN_PREFIX}/${PROBE_RULE_NAME}`]: ['error', ...options]},
+          rules: {[`${PROBE_PLUGIN_PREFIX}/${PROBE_RULE_NAME}`]: ['error', ...ruleOptions]},
         },
       ],
       'file.js',
@@ -59,7 +59,7 @@ export const createEslintRuleOptionsResolver = async () => {
   };
 };
 
-// Everything up to the name of the rule, which is the one the function above gives it
+// Matches everything up to the name of the rule, which is the one the function above gives it
 const ESLINT_CONFIG_ERROR_PREFIX_REGEX = /^.*Key "[^"]*":/su;
 
 /**

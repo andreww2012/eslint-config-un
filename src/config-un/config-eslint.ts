@@ -187,7 +187,7 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
       ),
       usedPackages: mapMapValues(context.usedPackages, (usedPackagesInfo) =>
         usedPackagesInfo
-          .map(({config, path, info}) => {
+          .map(({config, path: propertyPath, info}) => {
             const configName = config.name;
             /* v8 ignore next Every config using a package is named */
             if (!configName) {
@@ -196,7 +196,7 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
 
             return {
               configName,
-              path,
+              path: propertyPath,
               ...info,
             };
           })

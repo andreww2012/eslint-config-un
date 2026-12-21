@@ -53,8 +53,10 @@ const setUpPopup = (word: HTMLElement, index: number) => {
       bottom: GAP,
       left: GAP,
     };
+
     // The popup is measured without the limits of the last time it was shown
     Object.assign(popup.style, {maxWidth: '', maxHeight: ''});
+
     const {x, y, placement} = await computePosition(word, popup, {
       placement: 'bottom-start',
       middleware: [
@@ -73,6 +75,7 @@ const setUpPopup = (word: HTMLElement, index: number) => {
         }),
       ],
     });
+
     Object.assign(popup.style, {left: `${x}px`, top: `${y}px`});
     popup.dataset.placement = placement;
 

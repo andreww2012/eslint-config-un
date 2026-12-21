@@ -8,15 +8,8 @@ import {
   defineUnConfig,
 } from './index';
 
-const VUE_TEMPLATE_RULE_OPTIONS: Readonly<GetRuleOptions<'i18next', 'no-literal-string'>> = {
-  framework: 'vue',
-  mode: 'vue-template-only',
-  // Matches the default `jsx-text-only` mode, which never reports attribute values
-  'jsx-attributes': {exclude: ['.*']},
-};
-
 /**
- * [i18next](https://www.i18next.com) specific rules.
+ * [i18next](https://i18next.com) specific rules.
  *
  * 📁 Default `files`: all files
  */
@@ -53,6 +46,13 @@ export interface I18nextEslintConfigOptions<
   options?: GetRuleOptions<'i18next', 'no-literal-string'>;
 }
 
+const VUE_TEMPLATE_RULE_OPTIONS: Readonly<GetRuleOptions<'i18next', 'no-literal-string'>> = {
+  framework: 'vue',
+  mode: 'vue-template-only',
+  // Matches the default `jsx-text-only` mode, which never reports attribute values
+  'jsx-attributes': {exclude: ['.*']},
+};
+
 export default defineUnConfig<I18nextEslintConfigOptions>('i18next', {
   // `i18next` is only a peer dependency of the bindings, so it might not be resolvable
   enabledBy: {
@@ -63,7 +63,7 @@ export default defineUnConfig<I18nextEslintConfigOptions>('i18next', {
     configVue: context.configsMeta.vue.enabled,
   });
 
-  const {configVue, options} = optionsResolved;
+  const {configVue, options: ruleOptions} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'i18next');
 
@@ -78,7 +78,7 @@ export default defineUnConfig<I18nextEslintConfigOptions>('i18next', {
         skipTypeInfoSplit: true,
       },
     ])
-    .addRule('no-literal-string', ERROR, options ? [options] : []) /** @since 1.0.0 */ // 🟢
+    .addRule('no-literal-string', ERROR, ruleOptions ? [ruleOptions] : []) /** @since 1.0.0 */ // 🟢
     .enableConfigTesterForPlugin('i18next')
     .addOverrides();
 
@@ -92,12 +92,12 @@ export default defineUnConfig<I18nextEslintConfigOptions>('i18next', {
       {
         filesDefault: [GLOB_VUE],
         parseWith: 'vue',
-        // Same reason as above ^
+        // The rule works without type information, while the split would limit it to TS files only
         skipTypeInfoSplit: true,
       },
     ])
     .addRule('no-literal-string', ERROR, [
-      {...options, ...VUE_TEMPLATE_RULE_OPTIONS, ...vueOptions},
+      {...ruleOptions, ...VUE_TEMPLATE_RULE_OPTIONS, ...vueOptions},
     ]) /** @since 1.0.0 */ // 🟢
     .addOverrides();
 });

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  unitsConnectedWithForward: 'units-connected-with-forward.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({effector: '23.5.2'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  unitsConnectedWithForward: 'units-connected-with-forward.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

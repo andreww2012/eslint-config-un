@@ -11,10 +11,6 @@ import type {
 } from '../../src/plugins/shared';
 import type {Prettify} from '../../src/types';
 
-const PLUGINS_DIRECTORY = pathe.join(import.meta.dirname, '../../src/plugins');
-
-const NON_METADATA_MODULES: ReadonlySet<string> = new Set(['shared.ts']);
-
 export interface DiscoveredPlugin {
   prefix: PluginPrefix;
   fileName: string;
@@ -124,6 +120,10 @@ export const collectRuleReplacements = (plugins: readonly DiscoveredPlugin[]) =>
 
 export const collectRuleReplacementsOnByDefault = (plugins: readonly DiscoveredPlugin[]) =>
   collectRuleReplacements(plugins).filter(({isOnByDefault}) => isOnByDefault);
+
+const PLUGINS_DIRECTORY = pathe.join(import.meta.dirname, '../../src/plugins');
+
+const NON_METADATA_MODULES: ReadonlySet<string> = new Set(['shared.ts']);
 
 /**
  * Loads every plugin metadata module

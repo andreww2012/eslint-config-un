@@ -1,7 +1,3 @@
-const FIXTURES = {
-  wrongIndentation: 'wrong-indentation.yaml',
-} as const;
-
 const CONFIG_POSTFIX = 'no-prettier-incompatible-rules';
 
 beforeEach(() => {
@@ -119,6 +115,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  wrongIndentation: 'wrong-indentation.yaml',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('noPrettierIncompatibleRules');

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  nonPascalCaseName: 'non-pascal-case.stories.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({storybook: '8.0.0'});
 });
@@ -88,6 +84,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  nonPascalCaseName: 'non-pascal-case.stories.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('storybook');

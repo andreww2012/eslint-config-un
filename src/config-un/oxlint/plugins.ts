@@ -89,8 +89,8 @@ export const getOxlintPluginName = (pluginPrefix: string) => {
 
 const PLUGINS_REGISTRY_KEY = `${ourPackageJson.name}:oxlint-plugins`;
 
-// `rules` is read when oxlint registers the plugin, so a language server reloading the config
-// gets the rules it registered last
+// The `rules` getter runs when oxlint registers the plugin, so a language server reloading the
+// config gets the rules it registered last
 const renderPluginModule = (
   pluginName: string,
 ) => `const plugins = globalThis[Symbol.for(${JSON.stringify(PLUGINS_REGISTRY_KEY)})];
@@ -124,8 +124,8 @@ const getPluginModuleFileName = (pluginName: string) =>
 export const registerOxlintPlugins = async (
   plugins: ReadonlyMap<string, EslintPlugin>,
 ): Promise<{name: string; specifier: string}[]> => {
-  // Kept on the global object, as oxlint loads the plugin modules in the process that has evaluated
-  // the config file
+  // The registry is kept on the global object, as oxlint loads the plugin modules in the process
+  // that has evaluated the config file
   const pluginRegistrySymbol = Symbol.for(PLUGINS_REGISTRY_KEY);
   const existingPluginRegistry: unknown = Reflect.get(globalThis, pluginRegistrySymbol);
   // eslint-disable-next-line ts/no-unsafe-assignment -- Not possible to work this around
@@ -181,17 +181,6 @@ export const PARSED_BY_TYPESCRIPT_ESLINT_GLOBAL = 'parsed by typescript-eslint';
  */
 export const PARSED_BY_COMPONENT_PARSER_GLOBAL = 'parsed by a component parser';
 
-// What the parser of `typescript-eslint` gives without type information. The node maps stay empty,
-// as oxlint has no TypeScript nodes to map. Frozen, as every rule of every file gets this object
-const TYPESCRIPT_ESLINT_PARSER_SERVICES = Object.freeze({
-  program: null,
-  esTreeNodeToTSNodeMap: new WeakMap(),
-  tsNodeToESTreeNodeMap: new WeakMap(),
-  emitDecoratorMetadata: false,
-  experimentalDecorators: false,
-  isolatedDeclarations: false,
-});
-
 // Some rules still report the way ESLint took reports before the descriptors, with the node and
 // the message as arguments of their own, which oxlint takes too
 type ReportArguments = [descriptor: Eslint.Rule.ReportDescriptor, ...legacyArguments: unknown[]];
@@ -203,62 +192,6 @@ interface RuleCreation {
 
 // The rule being created in a file that a component parser parses in ESLint
 let ruleBeingCreated: RuleCreation | null = null;
-
-/**
- * Returns the parser services, noting when the rule being created asks for one that is missing
- */
-const trackMissingParserServices = <ParserServices extends object>(
-  parserServices: ParserServices,
-) =>
-  new Proxy(parserServices, {
-    get: (target, key, receiver) => {
-      if (ruleBeingCreated && typeof key === 'string' && !Reflect.has(target, key)) {
-        ruleBeingCreated.readsMissingParserService = true;
-      }
-
-      return Reflect.get(target, key, receiver);
-    },
-    has: (target, key) => {
-      const hasKey = Reflect.has(target, key);
-      if (ruleBeingCreated && typeof key === 'string' && !hasKey) {
-        ruleBeingCreated.readsMissingParserService = true;
-      }
-
-      return hasKey;
-    },
-  });
-
-interface FileParsers {
-  isParsedByTypescriptEslint: boolean;
-  isParsedByComponentParser: boolean;
-}
-
-/**
- * Returns a copy of the source code object with the parser services ESLint would give, as far as
- * oxlint can, the same for every rule linting the file
- */
-// A copy of the own properties, so that spreading it gives what spreading the original does. A new
-// one for each file, as the rules may cache what they compute by the source code object
-const getSourceCodeOfFile = cachePerFile(
-  (
-    sourceCode: Eslint.SourceCode,
-    {isParsedByTypescriptEslint, isParsedByComponentParser}: FileParsers,
-  ) => {
-    const parserServices: unknown = isParsedByTypescriptEslint
-      ? TYPESCRIPT_ESLINT_PARSER_SERVICES
-      : sourceCode.parserServices;
-    return Object.create(Reflect.getPrototypeOf(sourceCode), {
-      ...Object.getOwnPropertyDescriptors(sourceCode),
-      parserServices: {
-        enumerable: true,
-        value:
-          isParsedByComponentParser && isObject(parserServices)
-            ? trackMissingParserServices(parserServices)
-            : parserServices,
-      },
-    }) as Eslint.SourceCode; // eslint-disable-line un/no-type-assertion -- Only `parserServices` is replaced
-  },
-);
 
 /**
  * The key of the object the oxlint config gives as the options of a rule that gets them in-process,
@@ -311,13 +244,6 @@ export interface PluginForOxlint {
    * The options the rules get in-process, by rule name
    */
   inProcessOptions?: ReadonlyMap<string, InProcessRuleOptions>;
-}
-
-interface RuleChanges {
-  eslintRuleName: string;
-  isKnownByAnotherNameInOxlint: boolean;
-  settings: Record<string, unknown> | null;
-  inProcessOptions: InProcessRuleOptions | undefined;
 }
 
 interface LineAndColumn {
@@ -374,6 +300,80 @@ const withSafeFix =
     }
   };
 
+// What the parser of `typescript-eslint` gives without type information. The node maps stay empty,
+// as oxlint has no TypeScript nodes to map. Frozen, as every rule of every file gets this object
+const TYPESCRIPT_ESLINT_PARSER_SERVICES = Object.freeze({
+  program: null,
+  esTreeNodeToTSNodeMap: new WeakMap(),
+  tsNodeToESTreeNodeMap: new WeakMap(),
+  emitDecoratorMetadata: false,
+  experimentalDecorators: false,
+  isolatedDeclarations: false,
+});
+
+/**
+ * Returns the parser services, noting when the rule being created requests one that is missing
+ */
+const trackMissingParserServices = <ParserServices extends object>(
+  parserServices: ParserServices,
+) =>
+  new Proxy(parserServices, {
+    get: (target, key, receiver) => {
+      if (ruleBeingCreated && typeof key === 'string' && !Reflect.has(target, key)) {
+        ruleBeingCreated.readsMissingParserService = true;
+      }
+
+      return Reflect.get(target, key, receiver);
+    },
+    has: (target, key) => {
+      const hasKey = Reflect.has(target, key);
+      if (ruleBeingCreated && typeof key === 'string' && !hasKey) {
+        ruleBeingCreated.readsMissingParserService = true;
+      }
+
+      return hasKey;
+    },
+  });
+
+interface FileParsers {
+  isParsedByTypescriptEslint: boolean;
+  isParsedByComponentParser: boolean;
+}
+
+/**
+ * Returns a copy of the source code object with the parser services ESLint would give, as far as
+ * oxlint can, the same for every rule linting the file
+ */
+// A copy of the own properties, so that spreading it gives what spreading the original does. A new
+// one for each file, as the rules may cache what they compute by the source code object
+const getSourceCodeOfFile = cachePerFile(
+  (
+    sourceCode: Eslint.SourceCode,
+    {isParsedByTypescriptEslint, isParsedByComponentParser}: FileParsers,
+  ) => {
+    const parserServices: unknown = isParsedByTypescriptEslint
+      ? TYPESCRIPT_ESLINT_PARSER_SERVICES
+      : sourceCode.parserServices;
+    return Object.create(Reflect.getPrototypeOf(sourceCode), {
+      ...Object.getOwnPropertyDescriptors(sourceCode),
+      parserServices: {
+        enumerable: true,
+        value:
+          isParsedByComponentParser && isObject(parserServices)
+            ? trackMissingParserServices(parserServices)
+            : parserServices,
+      },
+    }) as Eslint.SourceCode; // eslint-disable-line un/no-type-assertion -- Only `parserServices` is replaced
+  },
+);
+
+interface RuleChanges {
+  eslintRuleName: string;
+  isKnownByAnotherNameInOxlint: boolean;
+  settings: Record<string, unknown> | null;
+  inProcessOptions: InProcessRuleOptions | undefined;
+}
+
 /**
  * Returns the report with fixes that are left out if they throw
  */
@@ -402,10 +402,7 @@ const withContextChanges = (
   }),
   create: (context: Eslint.Rule.RuleContext) => {
     const globals = context.languageOptions.globals || {};
-    const fileParsers: FileParsers = {
-      isParsedByTypescriptEslint: Object.hasOwn(globals, PARSED_BY_TYPESCRIPT_ESLINT_GLOBAL),
-      isParsedByComponentParser: Object.hasOwn(globals, PARSED_BY_COMPONENT_PARSER_GLOBAL),
-    };
+
     const reportToOxlint = (...reportArguments: ReportArguments) => {
       const [descriptor, ...legacyArguments] = reportArguments;
       if (legacyArguments.length > 0) {
@@ -429,11 +426,16 @@ const withContextChanges = (
       }
     };
 
+    const fileParsers: FileParsers = {
+      isParsedByTypescriptEslint: Object.hasOwn(globals, PARSED_BY_TYPESCRIPT_ESLINT_GLOBAL),
+      isParsedByComponentParser: Object.hasOwn(globals, PARSED_BY_COMPONENT_PARSER_GLOBAL),
+    };
     const creation: RuleCreation | null = fileParsers.isParsedByComponentParser
       ? {readsMissingParserService: false, reports: []}
       : null;
     const changedContext = Object.create(context, {
-      // Configurable, as a rule may wrap the context in a proxy returning something else for them
+      // The properties are configurable, as a rule may wrap the context in a proxy returning
+      // something else for them
       ...(settings && {settings: {configurable: true, enumerable: true, value: settings}}),
       ...(inProcessOptions && {
         options: {
@@ -467,7 +469,7 @@ const withContextChanges = (
     ruleBeingCreated = creation;
     try {
       const visitor = rule.create(changedContext);
-      // A rule asking for a parser service oxlint does not give, and reporting before it has seen
+      // A rule requesting a parser service oxlint does not give, and reporting before it has seen
       // any code, reports the missing parser, like the rules of `eslint-plugin-vue` do
       const hasReportedMissingParser =
         creation.readsMissingParserService && creation.reports.length > 0;

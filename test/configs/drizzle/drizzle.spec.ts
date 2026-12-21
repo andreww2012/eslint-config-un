@@ -1,8 +1,3 @@
-const FIXTURES = {
-  deleteWithoutWhereClause: 'delete-without-where-clause.js',
-  updateWithoutWhereClause: 'update-without-where-clause.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'drizzle-orm': '0.38.0'});
 });
@@ -85,6 +80,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  deleteWithoutWhereClause: 'delete-without-where-clause.js',
+  updateWithoutWhereClause: 'update-without-where-clause.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

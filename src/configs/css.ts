@@ -242,7 +242,7 @@ const DEFAULT_FILES = [GLOB_CSS] as const;
 const SCSS_ALLOWED_BASELINE_AT_RULES = ['function'] as const;
 
 // Leaves out the old IE `filter` hacks listed by Recess
-const PROPERTY_NAME_REGEXP = /^[-a-z]+$/;
+const PROPERTY_NAME_REGEX = /^[-a-z]+$/;
 
 const loadStylelintPropertyOrder = async (name: 'recess' | 'clean') => {
   const groups =
@@ -253,7 +253,7 @@ const loadStylelintPropertyOrder = async (name: 'recess' | 'clean') => {
       : (await import('stylelint-config-clean-order/property-groups')).propertyGroups;
   // The rule rejects duplicates
   const propertyNames = arrayUnique(groups.flat()).filter((propertyName) =>
-    PROPERTY_NAME_REGEXP.test(propertyName),
+    PROPERTY_NAME_REGEX.test(propertyName),
   );
   return isNonEmptyArray(propertyNames) && propertyNames;
 };
@@ -288,11 +288,10 @@ export default defineUnConfig<CssEslintConfigOptions, readonly [], CssConfigResu
       })),
   };
 
+  const scssCustomSyntax = typeof configScss === 'object' ? configScss.customSyntax : undefined;
   const scssFiles = configScss
     ? resolveFilesOption(typeof configScss === 'object' ? configScss.files : undefined, [GLOB_SCSS])
     : [];
-
-  const scssCustomSyntax = typeof configScss === 'object' ? configScss.customSyntax : undefined;
   const scssLanguageOptions = generatePackageToLoadProperty(
     'customSyntax',
     ['scsstree', 'eslintCssTreeSyntax', '_utils'],
@@ -382,9 +381,9 @@ export default defineUnConfig<CssEslintConfigOptions, readonly [], CssConfigResu
           }),
         },
       ]) /** @since 0.9.0 */
+      .addRule('selector-complexity', OFF) /** @since 0.13.0 */
       // We're keeping `warn` severity, see the discussion in this issue and specifically this
       // comment https://github.com/eslint/css/issues/80#issuecomment-2787414430
-      .addRule('selector-complexity', OFF) /** @since 0.13.0 */
       .addRule('use-baseline', WARNING, [
         {
           ...generateUseBaselineRuleOptions(context),

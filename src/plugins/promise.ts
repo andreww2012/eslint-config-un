@@ -17,7 +17,8 @@ export default definePluginMetadata('promise', {
     'prefer-catch': {
       autofixDisabled: [
         true,
-        // Reported: https://github.com/eslint-community/eslint-plugin-promise/issues/613
+        // TODO reconsider once this is fixed:
+        // https://github.com/eslint-community/eslint-plugin-promise/issues/613
         '`then(a, b)` becomes `catch(b).then(a)`, so `a` also runs after `b` recovers',
       ],
       disableInCodeBlocks: 'runtimeOnly',

@@ -28,8 +28,6 @@ import type {ConfigEnabledBy, ConfigManifest, PackageToCheck} from './define-con
 import type {PluginSettingsMap} from './plugin-settings';
 import type {PackageRequester, UnConfigContext} from './shared';
 
-const MISC_GROUP_CONFIGS_SET: ReadonlySet<keyof UnConfigs> = new Set(MISC_GROUP_CONFIGS);
-
 const parsePackageToCheck = (packageToCheck: PackageToCheck) => {
   const {name, version} = parseNpmPackageSpecifier(packageToCheck) || {
     name: packageToCheck,
@@ -43,6 +41,8 @@ const parsePackageToCheck = (packageToCheck: PackageToCheck) => {
     ...(version && {versionRangeToSatisfy: version}),
   };
 };
+
+const MISC_GROUP_CONFIGS_SET: ReadonlySet<keyof UnConfigs> = new Set(MISC_GROUP_CONFIGS);
 
 const isPackageInstalled = (
   context: UnConfigContext,
@@ -65,19 +65,18 @@ function getIsConfigEnabled(
     preCondition?: readonly [condition: boolean, description: string];
   } = {},
 ): boolean {
-  const {configs = {}, defaultConfigsStatus} = this.rootOptions;
-
   let enabledByUser: boolean | undefined;
   let enabledBySystem: boolean | undefined;
   let reason: string | undefined;
 
-  const providedConfig = configs[configName];
   /* v8 ignore start Only needed in the test mode */
   if (this.isTestMode) {
     enabledBySystem ??= true;
     reason ??= 'all configs are enabled in the test mode';
   }
 
+  const {configs = {}, defaultConfigsStatus} = this.rootOptions;
+  const providedConfig = configs[configName];
   /* v8 ignore stop */
   if (providedConfig != null) {
     enabledByUser ??= Boolean(providedConfig);

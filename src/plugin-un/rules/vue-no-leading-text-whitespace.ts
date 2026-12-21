@@ -43,8 +43,10 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [RuleOptions?]}> = {
 
   create: (context) => {
     const {sourceCode} = context;
-    const [options] = context.options;
+
     const getText = (node: AST.HasLocation) => sourceCode.text.slice(...node.range);
+
+    const [options] = context.options;
 
     // The whitespace at the start of such an element is what separates its text from that content
     const isRightAfterContent = (element: AST.VElement): boolean => {
@@ -66,18 +68,22 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [RuleOptions?]}> = {
     };
 
     return defineElementVisitor(context, options?.ignoredElements, (element) => {
-      const [text, ...rest] = element.children;
+      const [firstChild, ...otherChildren] = element.children;
       // Formatters put the content of the root `<template>` on separate lines
-      if (text?.type !== 'VText' || rest.length > 0 || element.parent.type !== 'VElement') {
+      if (
+        firstChild?.type !== 'VText' ||
+        otherChildren.length > 0 ||
+        element.parent.type !== 'VElement'
+      ) {
         return;
       }
 
-      const whitespace = LEADING_WHITESPACE_REGEX.exec(getText(text))?.[0];
+      const whitespace = LEADING_WHITESPACE_REGEX.exec(getText(firstChild))?.[0];
       if (whitespace == null || isRightAfterContent(element)) {
         return;
       }
 
-      const [start] = text.range;
+      const [start] = firstChild.range;
       const end = start + whitespace.length;
       context.report({
         loc: {start: sourceCode.getLocFromIndex(start), end: sourceCode.getLocFromIndex(end)},

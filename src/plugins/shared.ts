@@ -28,7 +28,7 @@ export const REPORTS_MORE_WITHOUT_TYPE_INFO = [
  * - `fragment` means the rule judges a whole Markdown document, which a snippet is only a part of.
  * - `typeAware` is for the rules that only degrade without type information: the ones that
  * throw are disabled in code blocks automatically.
- * - `typeStrictness` means the rule asks for strict or explicit types, which a snippet nobody
+ * - `typeStrictness` means the rule requires strict or explicit types, which a snippet nobody
  * type-checks doesn't need
  */
 type CodeBlocksReason =

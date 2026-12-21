@@ -7,7 +7,7 @@
   "include": ["src", "scripts", "eslint-local-rules", "*.ts", ".*.ts"],
   "exclude": ["node_modules", "scripts/temp", ".claude/worktrees"],
 
-  // Based on https://www.totaltypescript.com/tsconfig-cheat-sheet
+  // Based on https://totaltypescript.com/tsconfig-cheat-sheet
   "compilerOptions": {
     "plugins": [
       {"name": "@effect/language-service"},

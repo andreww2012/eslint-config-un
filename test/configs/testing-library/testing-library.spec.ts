@@ -1,7 +1,3 @@
-const FIXTURES = {
-  unawaitedFindByQuery: 'unawaited-findby-query/test.spec.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@testing-library/dom': '10.4.1'});
 });
@@ -103,6 +99,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  unawaitedFindByQuery: 'unawaited-findby-query/test.spec.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('testingLibrary');

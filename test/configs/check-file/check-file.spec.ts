@@ -2,13 +2,6 @@ import {GLOB_HTML_SCRIPTS} from '../../../src/constants';
 import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
 import type {NonEmptyTuple} from '../../../src/types';
 
-const FIXTURES = {
-  pascalCasedFilename: 'pascal-cased-filename/MyBadFile.js',
-  pascalCasedJsonFilename: 'pascal-cased-filename/MyBadFile.json',
-  pascalCasedHtmlFilename: 'pascal-cased-filename/MyBadPage.html',
-  pascalCasedFolder: 'pascal-cased-folder/MyBadFolder/index.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `check-file` eslint config and does not load `check-file` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('checkFile');
@@ -79,6 +72,13 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  pascalCasedFilename: 'pascal-cased-filename/MyBadFile.js',
+  pascalCasedJsonFilename: 'pascal-cased-filename/MyBadFile.json',
+  pascalCasedHtmlFilename: 'pascal-cased-filename/MyBadPage.html',
+  pascalCasedFolder: 'pascal-cased-folder/MyBadFolder/index.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('checkFile');

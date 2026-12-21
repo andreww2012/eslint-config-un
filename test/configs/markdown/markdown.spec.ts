@@ -1,10 +1,6 @@
 import {GLOB_MARKDOWN} from '../../../src/constants';
 import type {NonEmptyTuple} from '../../../src/types';
 
-const FIXTURES = {
-  skippedHeadingLevel: 'skipped-heading-level.md',
-} as const;
-
 describe('basic tests', () => {
   it('creates `markdown/markdown` eslint config and loads `markdown` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('markdown');
@@ -67,6 +63,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  skippedHeadingLevel: 'skipped-heading-level.md',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('markdown');

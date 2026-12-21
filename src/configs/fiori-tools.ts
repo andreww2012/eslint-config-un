@@ -17,13 +17,8 @@ import {
   defineUnConfig,
 } from './index';
 
-const GLOB_WEBAPP_TESTS = '**/webapp/test/**';
-
-const {manifestAndAnnotations: MANIFEST_AND_ANNOTATIONS_RULES, tests: TESTS_RULES} =
-  RULE_CATEGORIES_PER_PLUGIN['fiori-tools'];
-
 /**
- * [SAP Fiori](https://www.sap.com/design-system/fiori-design-web) specific rules for the code of
+ * [SAP Fiori](https://sap.com/design-system/fiori-design-web) specific rules for the code of
  * the apps built with [SAPUI5](https://ui5.sap.com).
  *
  * 📁 Default `files`: <code>**&#47;webapp&#47;**&#47;*.?([cm])[jt]s</code>
@@ -83,6 +78,11 @@ export interface FioriToolsEslintConfigOptions<
   configTests?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'fiori-tools'>;
 }
 
+const GLOB_WEBAPP_TESTS = '**/webapp/test/**';
+
+const {manifestAndAnnotations: MANIFEST_AND_ANNOTATIONS_RULES, tests: TESTS_RULES} =
+  RULE_CATEGORIES_PER_PLUGIN['fiori-tools'];
+
 export default defineUnConfig<FioriToolsEslintConfigOptions>('fioriTools', {
   enabledBy: {package: '@sap/ux-ui5-tooling'},
 })((context, optionsRaw) => {
@@ -90,8 +90,6 @@ export default defineUnConfig<FioriToolsEslintConfigOptions>('fioriTools', {
     configManifestAndAnnotations: true,
     configTests: true,
   });
-
-  const {configManifestAndAnnotations, configTests} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'fiori-tools');
 
@@ -177,6 +175,7 @@ export default defineUnConfig<FioriToolsEslintConfigOptions>('fioriTools', {
     })
     .addOverrides();
 
+  const {configManifestAndAnnotations, configTests} = optionsResolved;
   const configBuilderTests = context.createConfigBuilder(configTests, 'fiori-tools');
 
   configBuilderTests

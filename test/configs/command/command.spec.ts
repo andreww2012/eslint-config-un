@@ -1,7 +1,3 @@
-const FIXTURES = {
-  arrowWithToFunctionDirective: 'arrow-with-to-function-directive.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `command` eslint config and loads `command` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('command');
@@ -60,6 +56,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  arrowWithToFunctionDirective: 'arrow-with-to-function-directive.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('command');

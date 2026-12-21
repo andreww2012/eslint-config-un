@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import pathe from 'pathe';
-import {arrayUnique, invariant, keyedBy, mapEntries, mapValues} from 'utilery';
+import {allKeyed, arrayUnique, invariant, keyedBy, mapEntries, mapValues} from 'utilery';
 import {prefixRuleName} from '../../../src/eslint/eslint-utils';
 import {RULE_CATEGORIES_PER_PLUGIN} from '../../../src/eslint-rule-categories.gen';
 import {ALL_RULES_PER_PLUGIN} from '../../../src/eslint-rules.gen';
@@ -29,8 +29,6 @@ import {
   ruleEntries,
 } from '../../shared/plugin-metadata';
 
-const ROOT_DIRECTORY = pathe.join(import.meta.dirname, '../../..');
-
 const styleTrait = (trait: RuleTrait) => styleText('cyan', trait);
 const styleFileName = (fileName: string) => styleText('yellow', fileName);
 
@@ -54,7 +52,6 @@ const validate = (
   oxlintNativeRules: readonly OxlintNativeRule[],
 ) => {
   const errors: string[] = [];
-  const warnings: string[] = [];
 
   const declaredPrefixes: ReadonlySet<string> = new Set(plugins.map(({prefix}) => prefix));
   Object.keys(pluginsLoaders)
@@ -63,6 +60,7 @@ const validate = (
       errors.push(`${stylePluginPrefix(prefix)} is loadable, but has no metadata file`);
     });
 
+  const warnings: string[] = [];
   plugins.forEach((plugin) => {
     const {prefix, fileName, metadata} = plugin;
 
@@ -84,13 +82,11 @@ const validate = (
         );
       }
 
-      // An empty list is a valid answer, an absent one means the question was never asked
+      // An empty list says that no Config uses the plugin, while a missing one says nothing
       if (metadata.configs == null) {
         errors.push(`${stylePluginPrefix(prefix)} does not say which Configs it serves`);
       }
     }
-
-    const knownRuleNames = new Set(RULE_NAMES_PER_PLUGIN[prefix] || []);
 
     const typeAwareRuleNames = TYPE_AWARE_CATEGORIES[prefix];
     if (typeAwareRuleNames) {
@@ -105,6 +101,7 @@ const validate = (
       });
     }
 
+    const knownRuleNames = new Set(RULE_NAMES_PER_PLUGIN[prefix] || []);
     ruleEntries(plugin).forEach(({ruleName, fullRuleName, traits}) => {
       if (!knownRuleNames.has(ruleName)) {
         errors.push(`${styleRuleName(fullRuleName)} is not a rule of the plugin (anymore)`);
@@ -204,31 +201,13 @@ const validate = (
   return {errors, warnings};
 };
 
-/**
- * Expands the plugins declaring every one of their rules stylistic
- */
-const withAllStylisticRules = (plugins: readonly DiscoveredPlugin[], rules: CollectedRules) => [
-  ...rules,
-  ...plugins.flatMap(({prefix, metadata}) =>
-    metadata.allRulesStylistic
-      ? (RULE_NAMES_PER_PLUGIN[prefix] || []).map((ruleName) => ({
-          prefix,
-          ruleName,
-          fullRuleName: prefixRuleName(prefix, ruleName),
-          value: true,
-          reason: null,
-        }))
-      : [],
-  ),
-];
-
-type CollectedRules = ReturnType<typeof collectTrait>;
-
 const renderFlatList = (ruleNames: readonly string[]) =>
   ruleNames.map((ruleName) => `  '${ruleName}',`).join('\n');
 
 const renderUnion = (ruleNames: readonly string[]) =>
   ruleNames.length === 0 ? 'never' : ruleNames.map((ruleName) => `\n  | '${ruleName}'`).join('');
+
+type CollectedRules = ReturnType<typeof collectTrait>;
 
 const renderPerPlugin = (rules: CollectedRules, renderValue: (value: boolean | string) => string) =>
   Array.from(
@@ -373,6 +352,24 @@ const readTraitValues = (fullRuleName: string, tables: Record<RuleTrait, Collect
     }),
   );
 
+/**
+ * Expands the plugins declaring every one of their rules stylistic
+ */
+const withAllStylisticRules = (plugins: readonly DiscoveredPlugin[], rules: CollectedRules) => [
+  ...rules,
+  ...plugins.flatMap(({prefix, metadata}) =>
+    metadata.allRulesStylistic
+      ? (RULE_NAMES_PER_PLUGIN[prefix] || []).map((ruleName) => ({
+          prefix,
+          ruleName,
+          fullRuleName: prefixRuleName(prefix, ruleName),
+          value: true,
+          reason: null,
+        }))
+      : [],
+  ),
+];
+
 const renderReplacements = (
   replacements: Replacements,
   tablesWithoutReplacements: Record<RuleTrait, CollectedRules>,
@@ -416,11 +413,11 @@ const renderArtifacts = (
     cliFiles: collectTrait(plugins, 'cliFiles'),
   };
 
-  const replacements = collectRuleReplacements(plugins);
   const defaultReplacements = collectRuleReplacementsOnByDefault(plugins);
   const tables = mapValues(tablesWithoutReplacements, (rules) =>
     withDefaultReplacements(rules, defaultReplacements),
   );
+  const replacements = collectRuleReplacements(plugins);
   // A rejected rule stays configurable through the config's own options, so it stays in the union
   const prettierMentioned = withDefaultReplacements(
     collectTrait(plugins, 'prettierIncompatible', {includeRejections: true}),
@@ -513,6 +510,8 @@ export type BuiltinReplacedRules =${renderUnion(replacements.map(({target}) => t
 `;
 };
 
+const ROOT_DIRECTORY = pathe.join(import.meta.dirname, '../../..');
+
 const CONFIG_UN_SHARED_PATH = pathe.join(ROOT_DIRECTORY, 'src/config-un/shared.ts');
 
 const AUTOFIX_DEFAULTS_JSDOC_INTRO =
@@ -533,7 +532,7 @@ const writeAutofixDefaultsJsdoc = async (plugins: readonly DiscoveredPlugin[]) =
   }
 
   const pluginsByPrefix = keyedBy(plugins, (plugin) => plugin.prefix);
-  const list = withDefaultReplacements(
+  const rulesList = withDefaultReplacements(
     collectTrait(plugins, 'autofixDisabled'),
     collectRuleReplacementsOnByDefault(plugins),
   )
@@ -543,18 +542,19 @@ const writeAutofixDefaultsJsdoc = async (plugins: readonly DiscoveredPlugin[]) =
       return `   * - ${renderRuleName(fullRuleName, plugin && getRulePageUrl(plugin.metadata, ruleName))}\n`;
     })
     .join('');
+
   // The rules are listed in the JSDoc too, so that they show up on hover
   await fs.writeFile(
     CONFIG_UN_SHARED_PATH,
-    `${source.slice(0, intro + AUTOFIX_DEFAULTS_JSDOC_INTRO.length)}${list}${source.slice(listEnd)}`,
+    `${source.slice(0, intro + AUTOFIX_DEFAULTS_JSDOC_INTRO.length)}${rulesList}${source.slice(listEnd)}`,
   );
 };
 
 export const writePluginMetadataArtifacts = async (format: (code: string) => Promise<string>) => {
-  const [plugins, oxlintNativeRules] = await Promise.all([
-    readPluginMetadata(),
-    readOxlintNativeRules(),
-  ]);
+  const {plugins, oxlintNativeRules} = await allKeyed({
+    plugins: readPluginMetadata(),
+    oxlintNativeRules: readOxlintNativeRules(),
+  });
 
   const {errors, warnings} = validate(plugins, oxlintNativeRules);
   invariant(

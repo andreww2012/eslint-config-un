@@ -5,12 +5,6 @@ import {up as findUpPackageJson} from 'empathic/package';
 import {GLOB_GRAPHQL} from '../../../src/constants';
 import {objectFromKeys} from '../../../src/utils';
 
-const FIXTURES = {
-  graphqlCodeBlockWithHashtagDescriptionMd: 'graphql-code-block-with-hashtag-description.md',
-  packageJsonWithGraphqlConfig: 'package-with-graphql-config/package.json',
-  typeWithCommentDescription: 'type-with-comment-description.graphql',
-} as const;
-
 vi.mock(import('empathic/find'), async (importOriginal) => {
   const original = await importOriginal();
   return {...original, any: vi.fn<typeof original.any>(original.any)};
@@ -26,14 +20,6 @@ const {any: findUpAnyOriginal} =
 
 const {up: findUpPackageJsonOriginal} =
   await vi.importActual<typeof import('empathic/package')>('empathic/package');
-
-const mockGraphqlConfigFile = () => {
-  vi.mocked(findUpAny).mockImplementation((names, options) =>
-    names.includes('graphql.config.ts')
-      ? '/project/graphql.config.ts'
-      : findUpAnyOriginal(names, options),
-  );
-};
 
 beforeEach(() => {
   addInstalledPackages({graphql: '16.11.0'});
@@ -136,6 +122,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  graphqlCodeBlockWithHashtagDescriptionMd: 'graphql-code-block-with-hashtag-description.md',
+  packageJsonWithGraphqlConfig: 'package-with-graphql-config/package.json',
+  typeWithCommentDescription: 'type-with-comment-description.graphql',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('graphql');
@@ -240,6 +232,14 @@ describe('un options', () => {
     expect(configResult.getRuleEntrySeverity('graphql', 'no-console')).toBe(0);
   });
 });
+
+const mockGraphqlConfigFile = () => {
+  vi.mocked(findUpAny).mockImplementation((names, options) =>
+    names.includes('graphql.config.ts')
+      ? '/project/graphql.config.ts'
+      : findUpAnyOriginal(names, options),
+  );
+};
 
 describe('options', () => {
   describe('option: `disableRulesRequiringOperations`', () => {

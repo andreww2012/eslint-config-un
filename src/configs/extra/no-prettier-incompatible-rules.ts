@@ -9,19 +9,7 @@ import {
   defineUnConfig,
 } from '../index';
 
-// oxfmt formats TOML natively, Astro natively since v0.83.0, and Svelte only with its `svelte`
-// option on. Values are the minimum versions, `null` for any version
-const PACKAGES_ENABLING_LANGUAGE = {
-  astro: {'prettier-plugin-astro': null, oxfmt: '0.83.0'},
-  svelte: {'prettier-plugin-svelte': null},
-  toml: {'prettier-plugin-toml': null, oxfmt: null},
-} as const;
-
 type PrettierLanguage = keyof typeof PLUGINS_PER_PRETTIER_LANGUAGE;
-
-const PLUGINS_OF_PRETTIER_LANGUAGES: ReadonlySet<string> = new Set(
-  Object.values(PLUGINS_PER_PRETTIER_LANGUAGE).flat(),
-);
 
 /**
  * Disables rules that are unnecessary or might conflict with [Prettier](https://prettier.io) or
@@ -51,6 +39,18 @@ export interface NoPrettierIncompatibleRulesEslintConfigOptions<
    */
   languages?: Partial<Record<PrettierLanguage, boolean>>;
 }
+
+// oxfmt formats TOML natively, Astro natively since v0.83.0, and Svelte only with its `svelte`
+// option on. Values are the minimum versions, `null` for any version
+const PACKAGES_ENABLING_LANGUAGE = {
+  astro: {'prettier-plugin-astro': null, oxfmt: '0.83.0'},
+  svelte: {'prettier-plugin-svelte': null},
+  toml: {'prettier-plugin-toml': null, oxfmt: null},
+} as const;
+
+const PLUGINS_OF_PRETTIER_LANGUAGES: ReadonlySet<string> = new Set(
+  Object.values(PLUGINS_PER_PRETTIER_LANGUAGE).flat(),
+);
 
 export default defineUnConfig<NoPrettierIncompatibleRulesEslintConfigOptions>(
   'noPrettierIncompatibleRules',

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  deepImport: 'deep-import.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'react-native': '0.89.0'});
 });
@@ -94,6 +90,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  deepImport: 'deep-import.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

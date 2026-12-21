@@ -8,7 +8,7 @@ export default definePluginMetadata('tsdoc', {
     syntax: {
       requiresTypeInfo: [
         false,
-        'only reads `baseUrl` off the compiler options, never asks about a type',
+        'only reads `baseUrl` off the compiler options, never checks a type',
       ],
     },
   },

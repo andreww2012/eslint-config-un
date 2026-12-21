@@ -135,8 +135,8 @@ const unusedValue = 1;
  * Sources with the code the rules declared with `disableInOxlint` lint differently in oxlint.
  * Only those rules are compared in them
  */
-// Kept apart from the other fixtures, as the code here is picked to make oxlint and ESLint differ,
-// which the rules that are not declared would be reported for
+// These fixtures are kept apart from the other ones, as their code is picked to make oxlint and
+// ESLint differ, which the rules that are not declared would be reported for
 export const FIXTURE_FILES_FOR_RULES_DISABLED_IN_OXLINT: Readonly<Record<string, string>> = {
   // The values are declared in another file, as some rules read the type annotations of the file
   // they lint even without type information

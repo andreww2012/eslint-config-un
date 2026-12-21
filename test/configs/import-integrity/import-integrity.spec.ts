@@ -1,11 +1,6 @@
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
 import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
 
-const FIXTURES = {
-  builtInModuleImports: 'built-in-module-imports.js',
-  nodeImportWithoutNodeProtocolPrefix: 'node-import-without-node-protocol-prefix.js',
-} as const;
-
 vi.mock(import('package-manager-detector/detect'), {spy: true});
 
 describe('basic tests', () => {
@@ -76,6 +71,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  builtInModuleImports: 'built-in-module-imports.js',
+  nodeImportWithoutNodeProtocolPrefix: 'node-import-without-node-protocol-prefix.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('importIntegrity');

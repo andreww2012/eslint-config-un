@@ -13,7 +13,7 @@ import {
 } from './index';
 
 /**
- * [Cypress](https://www.cypress.io) specific rules.
+ * [Cypress](https://cypress.io) specific rules.
  *
  * 📁 Default `files`:
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
@@ -32,8 +32,6 @@ export default defineUnConfig<CypressEslintConfigOptions>('cypress', {
   const optionsResolved = assignDefaults(optionsRaw, {
     configNoOnlyTests: true,
   });
-
-  const {configNoOnlyTests} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'cypress');
 
@@ -73,6 +71,7 @@ export default defineUnConfig<CypressEslintConfigOptions>('cypress', {
     .enableConfigTesterForPlugin('cypress')
     .addOverrides();
 
+  const {configNoOnlyTests} = optionsResolved;
   generateConfigNoOnlyTests(context, 'cypress', configNoOnlyTests, optionsResolved, {
     filesDefault: configFilesFallback,
   });

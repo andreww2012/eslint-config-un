@@ -90,11 +90,6 @@ export default defineUnConfig<EmberEslintConfigOptions>('ember', {
     enforceGlimmerComponents: true,
   });
 
-  const {configTestFiles, enforceGettersInComputedProperties, enforceGlimmerComponents} =
-    optionsResolved;
-
-  const pluginSettings = context.getPluginSettings('ember');
-
   const configBuilder = context.createConfigBuilder(optionsResolved, 'ember');
 
   configBuilder?.addConfig([
@@ -105,6 +100,10 @@ export default defineUnConfig<EmberEslintConfigOptions>('ember', {
       parseWith: 'ember',
     },
   ]);
+
+  const pluginSettings = context.getPluginSettings('ember');
+  const {configTestFiles, enforceGettersInComputedProperties, enforceGlimmerComponents} =
+    optionsResolved;
 
   // Legend:
   // 🟢 - in recommended

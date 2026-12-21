@@ -7,6 +7,37 @@ import packageJson from './package.json' with {type: 'json'};
 const SCOPED_ESLINT_PACKAGES_NOT_PLUGINS = new Set(['config-inspector', 'compat']);
 
 /** @type {ReadonlySet<string>} */
+const ESLINT_PLUGINS_WITH_UNCONVENTIONAL_NAMES = new Set([
+  'eslint-cssicorn',
+  'eslint-mdx',
+  'eslint-soml',
+  'import-integrity-lint',
+]);
+
+/** @param {string} packageName Real package name, not an alias */
+const isEslintPlugin = (packageName) => {
+  const [nameScope, nameWithoutScope = ''] = packageName.split('/', 2);
+  return (
+    packageName.startsWith('eslint-plugin-') ||
+    nameWithoutScope.startsWith('eslint-plugin') ||
+    (nameScope === '@eslint' && !SCOPED_ESLINT_PACKAGES_NOT_PLUGINS.has(nameWithoutScope)) ||
+    ESLINT_PLUGINS_WITH_UNCONVENTIONAL_NAMES.has(packageName)
+  );
+};
+
+/** @type {Readonly<import('@andreww2012/npm-check-updates-config').PackageGroup>} */
+const ESLINT_GROUP = {icon: '🟡', priority: 3};
+/** @type {Readonly<import('@andreww2012/npm-check-updates-config').PackageGroup>} */
+const NON_ESLINT_GROUP = {icon: '✨', priority: null};
+
+/** @type {readonly string[]} */
+const ALL_DEPENDENCY_NAMES = Object.keys({
+  ...packageJson.dependencies,
+  ...packageJson.devDependencies,
+  ...packageJson.peerDependencies,
+});
+
+/** @type {ReadonlySet<string>} */
 const PLUGINS_PUBLISHED_FROM_MONOREPO_WITH_PACKAGES_UNRELATED_TO_ESLINT = new Set([
   '@cspell/eslint-plugin',
   '@docusaurus/eslint-plugin',
@@ -37,14 +68,6 @@ const PLUGINS_PUBLISHED_FROM_MONOREPO_WITH_PACKAGES_UNRELATED_TO_ESLINT = new Se
 ]);
 
 /** @type {ReadonlySet<string>} */
-const ESLINT_PLUGINS_WITH_UNCONVENTIONAL_NAMES = new Set([
-  'eslint-cssicorn',
-  'eslint-mdx',
-  'eslint-soml',
-  'import-integrity-lint',
-]);
-
-/** @type {ReadonlySet<string>} */
 const ESLINT_RELATED_PACKAGES_WITH_UNCONVENTIONAL_NAMES = new Set([
   '@humanwhocodes/scsstree',
   'browserslist',
@@ -68,29 +91,6 @@ const ALIASES_WITH_PINNED_MAJOR_VERSION = new Set([
   'angular-eslint-plugin-template17',
   'angular-eslint-plugin18',
 ]);
-
-/** @type {readonly string[]} */
-const ALL_DEPENDENCY_NAMES = Object.keys({
-  ...packageJson.dependencies,
-  ...packageJson.devDependencies,
-  ...packageJson.peerDependencies,
-});
-
-/** @type {Readonly<import('@andreww2012/npm-check-updates-config').PackageGroup>} */
-const ESLINT_GROUP = {icon: '🟡', priority: 3};
-/** @type {Readonly<import('@andreww2012/npm-check-updates-config').PackageGroup>} */
-const NON_ESLINT_GROUP = {icon: '✨', priority: null};
-
-/** @param {string} packageName Real package name, not an alias */
-const isEslintPlugin = (packageName) => {
-  const [nameScope, nameWithoutScope = ''] = packageName.split('/', 2);
-  return (
-    packageName.startsWith('eslint-plugin-') ||
-    nameWithoutScope.startsWith('eslint-plugin') ||
-    (nameScope === '@eslint' && !SCOPED_ESLINT_PACKAGES_NOT_PLUGINS.has(nameWithoutScope)) ||
-    ESLINT_PLUGINS_WITH_UNCONVENTIONAL_NAMES.has(packageName)
-  );
-};
 
 /**
  * Lists the given packages and the dependencies of the scope that are not ESLint plugins

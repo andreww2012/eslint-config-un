@@ -1,10 +1,5 @@
 import type {WebComponentsPluginSettings} from '../../../src/configs/web-components';
 
-const FIXTURES = {
-  customElementNameWithoutDash: 'custom-element-name-without-dash/index.js',
-  customElementNameWithoutDashInsideHtml: 'custom-element-name-without-dash-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `web-components` eslint config and loads `wc` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('webComponents');
@@ -76,6 +71,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  customElementNameWithoutDash: 'custom-element-name-without-dash/index.js',
+  customElementNameWithoutDashInsideHtml: 'custom-element-name-without-dash-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('webComponents');

@@ -12,6 +12,7 @@ import {getLastResolvedPackageJsonUrl} from 'import-meta-resolve/resolve';
 import {parse as parseYaml} from 'yaml';
 import type {Nullable, PackageJson} from '../types';
 import {
+  allKeyed,
   arrayPartition,
   arrayUnique,
   arrayWithoutFalsy,
@@ -25,16 +26,14 @@ import {
   readFileSafe,
 } from '../utils';
 
-const MAJOR_AND_MINOR_VERSION_REGEXP = /^\d+(?:\.\d+)?/;
+const ownPackageDirectory = path.dirname(
+  packageUtils.up({cwd: import.meta.dirname}) || import.meta.dirname,
+);
 
 // Yarn PnP has no `node_modules` for `import-meta-resolve` to traverse
 // eslint-disable-next-line ts/no-unsafe-assignment -- `pnpapi` has no bundled types
 const pnpApi: {resolveToUnqualified: (request: string, issuer: string) => string | null} | null =
   process.versions['pnp'] ? createRequire(import.meta.url)('pnpapi') : null;
-
-const ownPackageDirectory = path.dirname(
-  packageUtils.up({cwd: import.meta.dirname}) || import.meta.dirname,
-);
 
 // Where our own dependencies and peers are linked for us
 const ownDependenciesDirectory = `${path.dirname(ownPackageDirectory)}${path.sep}`;
@@ -112,6 +111,8 @@ export const resolvePackageJsonPath = (packageName: string) =>
     : resolveOwnPackageJsonUrl(packageName)) ||
   resolvePackageJsonPathFrom(packageName, process.cwd());
 
+const MAJOR_AND_MINOR_VERSION_REGEX = /^\d+(?:\.\d+)?/;
+
 const readPackageInfo = async (packageJsonPath: Nullable<string | URL>) => {
   const packageInfo = packageJsonPath ? await readAndParseJson<PackageJson>(packageJsonPath) : null;
   if (!packageInfo) {
@@ -127,7 +128,7 @@ const readPackageInfo = async (packageJsonPath: Nullable<string | URL>) => {
 
   // A string, as a number can't tell minor version 10 from 1
   /* v8 ignore next No package in `node_modules` declares a non-numeric version */
-  const majorAndMinorVersion = MAJOR_AND_MINOR_VERSION_REGEXP.exec(fullVersion)?.[0] || null;
+  const majorAndMinorVersion = MAJOR_AND_MINOR_VERSION_REGEX.exec(fullVersion)?.[0] || null;
 
   return {
     info: packageInfo,
@@ -139,11 +140,23 @@ const readPackageInfo = async (packageJsonPath: Nullable<string | URL>) => {
   };
 };
 
-type PackageInfo = NonNullable<Awaited<ReturnType<typeof readPackageInfo>>>;
-
 /** Finds the package the way our own code would, or else the way the project would */
 export const fetchPackageInfo = async (packageName: string) =>
   await readPackageInfo(resolvePackageJsonPath(packageName));
+
+// Deno installs the packages of `npm:` imports under their own names
+const DENO_NPM_SPECIFIER_REGEX = /^npm:\/?(?<name>(?:@[^/@]+\/)?[^/@]+)(?:@(?<range>[^/]*))?/;
+
+const DENO_CONFIG_FILE_NAMES = ['deno.json', 'deno.jsonc'] as const;
+
+interface DenoConfig {
+  imports?: Record<string, string>;
+  workspace?: string[];
+}
+
+const JSONC_COMMENTS_REGEX = /("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g;
+
+const JSONC_TRAILING_COMMAS_REGEX = /("(?:\\.|[^"\\])*")|,(?=\s*[\]}])/g;
 
 const INSTALLED_DEPENDENCY_FIELDS = [
   'dependencies',
@@ -154,52 +167,30 @@ const INSTALLED_DEPENDENCY_FIELDS = [
 // Unlike the ones of the project, dev dependencies of an installed package are not installed
 const DECLARED_DEPENDENCY_FIELDS = [...INSTALLED_DEPENDENCY_FIELDS, 'devDependencies'] as const;
 
-// npm, Yarn and Bun read the `workspaces` field of `package.json` instead
-const WORKSPACE_FILE_NAMES = ['pnpm-workspace.yaml', 'aube-workspace.yaml'] as const;
-
-const DENO_CONFIG_FILE_NAMES = ['deno.json', 'deno.jsonc'] as const;
-
-const MANIFEST_FILE_NAMES = ['package.json', ...DENO_CONFIG_FILE_NAMES] as const;
-
-// Only with a version range or a dist-tag is the installed package sure to have the declared name,
-// unlike with `npm:`, `catalog:`, `file:` and other such specifiers
-const PLAIN_SPECIFIER_REGEXP = /^[^/:]*$/;
-
-// Deno installs the packages of `npm:` imports under their own names
-const DENO_NPM_SPECIFIER_REGEXP = /^npm:\/?(?<name>(?:@[^/@]+\/)?[^/@]+)(?:@(?<range>[^/]*))?/;
-
-const JSONC_COMMENTS_REGEXP = /("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g;
-
-const JSONC_TRAILING_COMMAS_REGEXP = /("(?:\\.|[^"\\])*")|,(?=\s*[\]}])/g;
-
-interface DenoConfig {
-  imports?: Record<string, string>;
-  workspace?: string[];
-}
-
 const readDenoConfig = async (directory: string) => {
-  const contents = (
+  const configContent = (
     await Promise.all(
       DENO_CONFIG_FILE_NAMES.map((fileName) => readFileSafe(path.join(directory, fileName))),
     )
   ).find((fileContents) => fileContents != null);
+
   // Unlike JSON, it may have comments and trailing commas
   const config =
-    contents == null
+    configContent == null
       ? null
       : jsonParseSafe<DenoConfig | null>(
-          contents
-            .replaceAll(JSONC_COMMENTS_REGEXP, '$1')
-            .replaceAll(JSONC_TRAILING_COMMAS_REGEXP, '$1'),
+          configContent
+            .replaceAll(JSONC_COMMENTS_REGEX, '$1')
+            .replaceAll(JSONC_TRAILING_COMMAS_REGEX, '$1'),
         );
   return isObject(config) ? config : null;
 };
 
 const readManifest = async (directory: string) => {
-  const [packageJsonRaw, denoConfig] = await Promise.all([
-    readAndParseJson<PackageJson>(path.join(directory, 'package.json')),
-    readDenoConfig(directory),
-  ]);
+  const {packageJsonRaw, denoConfig} = await allKeyed({
+    packageJsonRaw: readAndParseJson<PackageJson>(path.join(directory, 'package.json')),
+    denoConfig: readDenoConfig(directory),
+  });
   const packageJson = isObject(packageJsonRaw) ? packageJsonRaw : null;
   if (!packageJson && !denoConfig) {
     return null;
@@ -211,7 +202,7 @@ const readManifest = async (directory: string) => {
     declaredPackages: [
       ...DECLARED_DEPENDENCY_FIELDS.flatMap((field) => Object.entries(packageJson?.[field] || {})),
       ...Object.values(denoConfig?.imports || {}).flatMap((specifier) => {
-        const {name, range = ''} = DENO_NPM_SPECIFIER_REGEXP.exec(specifier)?.groups || {};
+        const {name, range = ''} = DENO_NPM_SPECIFIER_REGEX.exec(specifier)?.groups || {};
         return name ? [[name, range] as const] : [];
       }),
     ],
@@ -221,6 +212,11 @@ const readManifest = async (directory: string) => {
     ],
   };
 };
+
+// npm, Yarn and Bun read the `workspaces` field of `package.json` instead
+const WORKSPACE_FILE_NAMES = ['pnpm-workspace.yaml', 'aube-workspace.yaml'] as const;
+
+const MANIFEST_FILE_NAMES = ['package.json', ...DENO_CONFIG_FILE_NAMES] as const;
 
 type Manifest = NonNullable<Awaited<ReturnType<typeof readManifest>>>;
 
@@ -262,6 +258,8 @@ const findWorkspacePackageDirectories = async ({directory, workspacePatterns}: M
   );
 };
 
+type PackageInfo = NonNullable<Awaited<ReturnType<typeof readPackageInfo>>>;
+
 const hasDependency = ({info}: PackageInfo, packageName: string) =>
   INSTALLED_DEPENDENCY_FIELDS.some((field) => objectHasOwn(info[field], packageName));
 
@@ -269,6 +267,10 @@ interface FoundPackage {
   packageInfo: PackageInfo;
   directory: string;
 }
+
+// Only with a version range or a dist-tag is the installed package sure to have the declared name,
+// unlike with `npm:`, `catalog:`, `file:` and other such specifiers
+const PLAIN_SPECIFIER_REGEX = /^[^/:]*$/;
 
 const findPackageFrom = async (
   packageName: string,
@@ -294,12 +296,14 @@ const createProjectPackageFinder = async (
   projectManifest: Manifest,
   installedThrough: Readonly<Record<string, readonly string[]>>,
 ) => {
-  const [workspaceManifests, parentManifests] = await Promise.all([
-    findWorkspacePackageDirectories(projectManifest).then((directories) =>
+  const {workspaceManifests, parentManifests} = await allKeyed({
+    workspaceManifests: findWorkspacePackageDirectories(projectManifest).then((directories) =>
       Promise.all(directories.map(readManifest)),
     ),
-    Promise.all(walk.up(path.dirname(projectManifest.directory)).map(readManifest)),
-  ]);
+    parentManifests: Promise.all(
+      walk.up(path.dirname(projectManifest.directory)).map(readManifest),
+    ),
+  });
   const manifests = arrayWithoutFalsy([projectManifest, ...workspaceManifests, ...parentManifests]);
 
   // The first manifest declaring a package decides where it's resolved from
@@ -320,7 +324,7 @@ const createProjectPackageFinder = async (
         arrayWithoutFalsy(
           await Promise.all(
             [...declarations]
-              .filter(([, {specifier}]) => !PLAIN_SPECIFIER_REGEXP.test(specifier))
+              .filter(([, {specifier}]) => !PLAIN_SPECIFIER_REGEX.test(specifier))
               .map(async ([packageAlias, {directory}]) => {
                 const foundPackage = await findPackageFrom(packageAlias, directory);
                 const packageName = foundPackage?.packageInfo.info.name;

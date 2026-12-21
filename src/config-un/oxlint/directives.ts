@@ -5,20 +5,6 @@ import {OFF} from '../../constants';
 import {getRuleSeverityFromEslintRuleEntry} from '../../eslint/eslint-utils';
 import {mapGetOrInsertComputed} from '../../utils';
 
-interface DisabledRange {
-  start: ESTree.Position;
-  end?: ESTree.Position;
-}
-
-interface RuleDirectives {
-  // By a comment configuring the rule, which applies to the whole file
-  isOffInFile: boolean;
-  lines: Set<number>;
-  ranges: DisabledRange[];
-}
-
-const commentParser = new ConfigCommentParser();
-
 /**
  * Wraps the function computing a value from the source code object of a file, so that it computes
  * the value once for each file
@@ -42,6 +28,20 @@ export const cachePerFile = <Arguments extends readonly unknown[], Value>(
 
 const isBefore = (left: ESTree.Position, right: ESTree.Position) =>
   left.line < right.line || (left.line === right.line && left.column < right.column);
+
+interface DisabledRange {
+  start: ESTree.Position;
+  end?: ESTree.Position;
+}
+
+interface RuleDirectives {
+  /** Whether a comment configuring the rule, which applies to the whole file, turns it off */
+  isOffInFile: boolean;
+  lines: Set<number>;
+  ranges: DisabledRange[];
+}
+
+const commentParser = new ConfigCommentParser();
 
 /**
  * Reads the `eslint-disable*` and `eslint-enable` comments naming rules, keyed by the rule names

@@ -1,15 +1,15 @@
 import {GLOB_HTML_SCRIPTS, GLOB_MD_X_CODE_BLOCKS} from '../../../src/constants';
 
+beforeEach(() => {
+  addInstalledPackages({prettier: '3.9.9'});
+});
+
+const CONFIG_POSTFIX = 'format/prettier/fenced-code-blocks';
+
 const FIXTURES = {
   unformattedMarkdownCodeBlock: 'unformatted-code-block.md',
   unformattedMdxCodeBlock: 'unformatted-code-block.mdx',
 } as const;
-
-const CONFIG_POSTFIX = 'format/prettier/fenced-code-blocks';
-
-beforeEach(() => {
-  addInstalledPackages({prettier: '3.9.9'});
-});
 
 describe('format: sub config `fencedCodeBlocks`', () => {
   describe('basic tests', () => {

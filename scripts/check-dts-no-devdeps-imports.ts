@@ -9,63 +9,14 @@ import ourPackageJson from '../package.json' with {type: 'json'};
 const ROOT = process.cwd();
 const DIST_DIRECTORY = path.join(ROOT, 'temp', 'dist');
 
-interface PackageJson {
-  dependencies?: Record<string, string>;
-  peerDependencies?: Record<string, string>;
-}
-
-/**
- * Extract bare-specifier imports from a declaration file.
- * Covers `import ... from 'pkg'`, `export ... from 'pkg'`, and `import 'pkg'`
- */
-function extractBareImports(filePath: string, content: string): readonly string[] {
-  const sourceFile = ts.createSourceFile(filePath, content, ts.ScriptTarget.ESNext, true);
-  const specifiers = new Set<string>();
-
-  function visit(node: ts.Node): void {
-    const moduleSpecifier =
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier != null &&
-      ts.isStringLiteral(node.moduleSpecifier)
-        ? node.moduleSpecifier.text
-        : null;
-
-    if (
-      moduleSpecifier != null &&
-      !moduleSpecifier.startsWith('.') &&
-      !moduleSpecifier.startsWith('/') &&
-      !moduleSpecifier.startsWith('node:')
-    ) {
-      specifiers.add(moduleSpecifier);
-    }
-
-    ts.forEachChild(node, visit);
-  }
-
-  visit(sourceFile);
-  return [...specifiers];
-}
-
-const NPM_ALIAS_REGEX = /^npm:(@?[^@]+)@/;
-
-/**
- * Collect allowed package names from `dependencies` + `peerDependencies`.
- * Handles npm aliases: `"alias": "npm:actual-pkg@version"` → adds both the alias and the resolved
- * package name
- */
-function resolveAllowedPackages(packageJson: PackageJson): ReadonlySet<string> {
-  const allowed = new Set<string>();
-  (['dependencies', 'peerDependencies'] as const).forEach((section) => {
-    Object.entries(packageJson[section] || {}).forEach(([name, version]) => {
-      allowed.add(name);
-      // TypeScript imports use the real name
-      const resolvedAlias = version.match(NPM_ALIAS_REGEX)?.[1];
-      if (resolvedAlias) {
-        allowed.add(resolvedAlias);
-      }
-    });
-  });
-  return allowed;
+const declarationFiles = await readFilesInDirectorySafe(DIST_DIRECTORY, {
+  recursive: true,
+  extensions: '.d.mts',
+  filter: (relativePath) => !relativePath.startsWith('node_modules/'),
+});
+if (!declarationFiles) {
+  console.error(styleText('red', `✗ ${DIST_DIRECTORY} not found, run 'build:code:test' first`));
+  process.exit(1);
 }
 
 /** Collect package names that are inlined into `dist/node_modules/` */
@@ -94,14 +45,64 @@ function collectInlinedPackages(distDirectory: string): ReadonlySet<string> {
   return inlined;
 }
 
-const declarationFiles = await readFilesInDirectorySafe(DIST_DIRECTORY, {
-  recursive: true,
-  extensions: '.d.mts',
-  filter: (relativePath) => !relativePath.startsWith('node_modules/'),
-});
-if (!declarationFiles) {
-  console.error(styleText('red', `✗ ${DIST_DIRECTORY} not found, run 'build:code:test' first`));
-  process.exit(1);
+interface PackageJson {
+  dependencies?: Record<string, string>;
+  peerDependencies?: Record<string, string>;
+}
+
+const NPM_ALIAS_REGEX = /^npm:(@?[^@]+)@/;
+
+/**
+ * Collect allowed package names from `dependencies` + `peerDependencies`.
+ * Handles npm aliases: `"alias": "npm:actual-pkg@version"` → adds both the alias and the resolved
+ * package name
+ */
+function resolveAllowedPackages(packageJson: PackageJson): ReadonlySet<string> {
+  const allowed = new Set<string>();
+  (['dependencies', 'peerDependencies'] as const).forEach((section) => {
+    Object.entries(packageJson[section] || {}).forEach(([name, version]) => {
+      allowed.add(name);
+      // TypeScript imports use the real name
+      const resolvedAlias = version.match(NPM_ALIAS_REGEX)?.[1];
+      if (resolvedAlias) {
+        allowed.add(resolvedAlias);
+      }
+    });
+  });
+  return allowed;
+}
+
+/**
+ * Extract bare-specifier imports from a declaration file.
+ * Covers `import ... from 'pkg'`, `export ... from 'pkg'`, and `import 'pkg'`
+ */
+function extractBareImports(filePath: string, content: string): readonly string[] {
+  const specifiers = new Set<string>();
+
+  const sourceFile = ts.createSourceFile(filePath, content, ts.ScriptTarget.ESNext, true);
+
+  function visit(node: ts.Node): void {
+    const moduleSpecifier =
+      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+      node.moduleSpecifier != null &&
+      ts.isStringLiteral(node.moduleSpecifier)
+        ? node.moduleSpecifier.text
+        : null;
+
+    if (
+      moduleSpecifier != null &&
+      !moduleSpecifier.startsWith('.') &&
+      !moduleSpecifier.startsWith('/') &&
+      !moduleSpecifier.startsWith('node:')
+    ) {
+      specifiers.add(moduleSpecifier);
+    }
+
+    ts.forEachChild(node, visit);
+  }
+
+  visit(sourceFile);
+  return [...specifiers];
 }
 
 const allowed = resolveAllowedPackages(ourPackageJson);

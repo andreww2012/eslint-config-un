@@ -1,9 +1,3 @@
-const FIXTURES = {
-  forBlockWithoutTemplateOutputTsrx: 'for-block-without-template-output.tsrx',
-  forBlockWithoutTemplateOutputRipple: 'for-block-without-template-output.ripple',
-  unusedVariable: 'unused-variable.tsrx',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@tsrx/core': '0.1.64'});
 });
@@ -101,6 +95,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  forBlockWithoutTemplateOutputTsrx: 'for-block-without-template-output.tsrx',
+  forBlockWithoutTemplateOutputRipple: 'for-block-without-template-output.ripple',
+  unusedVariable: 'unused-variable.tsrx',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

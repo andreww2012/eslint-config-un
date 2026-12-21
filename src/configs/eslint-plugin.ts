@@ -13,27 +13,6 @@ import {
   defineUnConfig,
 } from './index';
 
-const ESLINT_PLUGIN_TESTING_RELATED_RULES = RULE_CATEGORIES_PER_PLUGIN['eslint-plugin'].tests;
-
-type SchemaCompletenessCheck = keyof (GetRuleOptions<
-  'eslint-plugin',
-  'no-incomplete-meta-schema'
->['checks'] & {});
-
-const SCHEMA_COMPLETENESS_CHECKS = allUnionMembers<SchemaCompletenessCheck, {readonly: true}>()([
-  'boundedTuples',
-  'explicitAdditionalProperties',
-  'explicitItems',
-  'typedItems',
-]);
-
-// ⚠️ DO NOT FORGET to sync this list with the corresponding option's jsdoc
-const DEFAULT_SCHEMA_COMPLETENESS_CHECKS: Readonly<
-  Partial<Record<SchemaCompletenessCheck, boolean>>
-> = {
-  explicitAdditionalProperties: true,
-};
-
 /**
  * [`eslint-plugin-eslint-plugin`](https://npmx.dev/eslint-plugin-eslint-plugin) plugin
  * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
@@ -50,6 +29,13 @@ export interface EslintPluginPluginSettings {
    */
   ruleTesterConstructors?: NonEmptyTuple<string | RegExp>;
 }
+
+const ESLINT_PLUGIN_TESTING_RELATED_RULES = RULE_CATEGORIES_PER_PLUGIN['eslint-plugin'].tests;
+
+type SchemaCompletenessCheck = keyof (GetRuleOptions<
+  'eslint-plugin',
+  'no-incomplete-meta-schema'
+>['checks'] & {});
 
 /**
  * An ESLint plugin for linting ESLint plugins.
@@ -142,6 +128,20 @@ export interface EslintPluginEslintConfigOptions<
    */
   schemaCompletenessChecks?: boolean | 'all' | ArrayOrBooleanRecord<SchemaCompletenessCheck>;
 }
+
+const SCHEMA_COMPLETENESS_CHECKS = allUnionMembers<SchemaCompletenessCheck, {readonly: true}>()([
+  'boundedTuples',
+  'explicitAdditionalProperties',
+  'explicitItems',
+  'typedItems',
+]);
+
+// ⚠️ DO NOT FORGET to sync this list with the corresponding option's jsdoc
+const DEFAULT_SCHEMA_COMPLETENESS_CHECKS: Readonly<
+  Partial<Record<SchemaCompletenessCheck, boolean>>
+> = {
+  explicitAdditionalProperties: true,
+};
 
 export default defineUnConfig<EslintPluginEslintConfigOptions>(
   'eslintPlugin',

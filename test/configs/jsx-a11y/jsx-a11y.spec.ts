@@ -1,7 +1,3 @@
-const FIXTURES = {
-  imgWithoutAlt: 'img-without-alt.tsx',
-} as const;
-
 describe('basic tests', () => {
   it('creates `jsx-a11y` eslint config and loads `jsx-a11y` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('jsxA11y');
@@ -60,6 +56,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  imgWithoutAlt: 'img-without-alt.tsx',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('jsxA11y');

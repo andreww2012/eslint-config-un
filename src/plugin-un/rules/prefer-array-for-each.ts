@@ -12,52 +12,13 @@ import {
   needsLeadingSemicolon,
 } from '../rule-utils';
 
+const isIdentifierNamed = (node: ESTree.Node | null | undefined, name: string) =>
+  node?.type === 'Identifier' && node.name === name;
+
 // `sparse` arrays have holes, which loops visit, but `forEach` skips
 type ArrayState = 'array' | 'nonArray' | 'sparse' | 'unknown';
 
-interface Candidate {
-  receiver: ESTree.Node;
-  body: ESTree.Statement;
-  isKnownArray: boolean;
-  element: string;
-  index?: string;
-  /** Changes to the body of a classic `for` loop, which reads the element by its index */
-  replacements: readonly (readonly [range: Eslint.AST.Range, text: string])[];
-  continueStatements: ESTree.ContinueStatement[];
-}
-
-const KNOWN_ARRAY_FACTORIES: ReadonlySet<string> = new Set([
-  'Array.from',
-  'Array.of',
-  'Object.entries',
-  'Object.keys',
-  'Object.values',
-]);
-
 const ARRAY_TYPE_NAMES: ReadonlySet<string> = new Set(['Array', 'ReadonlyArray']);
-
-const FUNCTION_TYPES: ReadonlySet<string> = new Set([
-  'ArrowFunctionExpression',
-  'FunctionDeclaration',
-  'FunctionExpression',
-  'StaticBlock',
-]);
-
-const LOOP_TYPES: ReadonlySet<string> = new Set([
-  'DoWhileStatement',
-  'ForInStatement',
-  'ForOfStatement',
-  'ForStatement',
-  'WhileStatement',
-]);
-
-const BREAKABLE_TYPES: ReadonlySet<string> = new Set([...LOOP_TYPES, 'SwitchStatement']);
-
-// ASI stands for "Automatic semicolon insertion"
-const ASI_HAZARD_REGEX = /^[([]/;
-
-const isIdentifierNamed = (node: ESTree.Node | null | undefined, name: string) =>
-  node?.type === 'Identifier' && node.name === name;
 
 const isArrayTypeNode = (
   sourceCode: Eslint.SourceCode,
@@ -107,6 +68,45 @@ const isGlobalArray = (sourceCode: Eslint.SourceCode, node: ESTree.Node) =>
   node.type === 'Identifier' &&
   node.name === 'Array' &&
   isGlobalReference(sourceCode, node, 'value');
+
+const LOOP_TYPES: ReadonlySet<string> = new Set([
+  'DoWhileStatement',
+  'ForInStatement',
+  'ForOfStatement',
+  'ForStatement',
+  'WhileStatement',
+]);
+
+const FUNCTION_TYPES: ReadonlySet<string> = new Set([
+  'ArrowFunctionExpression',
+  'FunctionDeclaration',
+  'FunctionExpression',
+  'StaticBlock',
+]);
+
+const BREAKABLE_TYPES: ReadonlySet<string> = new Set([...LOOP_TYPES, 'SwitchStatement']);
+
+// ASI stands for "Automatic semicolon insertion"
+const ASI_HAZARD_REGEX = /^[([]/;
+
+const KNOWN_ARRAY_FACTORIES: ReadonlySet<string> = new Set([
+  'Array.from',
+  'Array.of',
+  'Object.entries',
+  'Object.keys',
+  'Object.values',
+]);
+
+interface Candidate {
+  receiver: ESTree.Node;
+  body: ESTree.Statement;
+  isKnownArray: boolean;
+  element: string;
+  index?: string;
+  /** Changes to the body of a classic `for` loop, which reads the element by its index */
+  replacements: readonly (readonly [range: Eslint.AST.Range, text: string])[];
+  continueStatements: ESTree.ContinueStatement[];
+}
 
 const getArrayState = (
   sourceCode: Eslint.SourceCode,
@@ -280,7 +280,6 @@ const rule: Eslint.Rule.RuleModule = {
 
   create: (context) => {
     const {sourceCode} = context;
-    const typeInformation = getTypeInformation(sourceCode);
     const candidates = new Map<ESTree.Node, Candidate>();
 
     const isInside = (node: ESTree.Node, container: ESTree.Node) => {
@@ -347,27 +346,33 @@ const rule: Eslint.Rule.RuleModule = {
       elementReads: readonly ESTree.Node[],
     ) => {
       const [statement] = body.type === 'BlockStatement' ? body.body : [];
+
       const declarator =
         statement?.type === 'VariableDeclaration' &&
         statement.kind === 'const' &&
         statement.declarations.length === 1
           ? statement.declarations[0]
           : undefined;
-      const id: (ESTree.Pattern & {typeAnnotation?: unknown}) | undefined = declarator?.id;
+
+      const declaratorId: (ESTree.Pattern & {typeAnnotation?: unknown}) | undefined =
+        declarator?.id;
       const initializer = declarator?.init;
+
       return statement != null &&
         declarator != null &&
         initializer != null &&
-        id?.type === 'Identifier' &&
-        id.typeAnnotation == null &&
+        declaratorId?.type === 'Identifier' &&
+        declaratorId.typeAnnotation == null &&
         elementReads.includes(initializer) &&
         sourceCode.getCommentsInside(declarator).length === 0 &&
         // A replaced `array[index]` must not end up referring to another variable with this name
-        sourceCode.getTokens(body).filter((token) => token.value === id.name).length ===
+        sourceCode.getTokens(body).filter((token) => token.value === declaratorId.name).length ===
           sourceCode.getDeclaredVariables(declarator)[0]?.references.length
-        ? {name: id.name, init: initializer, statement}
+        ? {name: declaratorId.name, init: initializer, statement}
         : undefined;
     };
+
+    const typeInformation = getTypeInformation(sourceCode);
 
     const addCandidate = (
       node: ESTree.ForOfStatement | ESTree.ForStatement,
@@ -378,11 +383,14 @@ const rule: Eslint.Rule.RuleModule = {
       // Holes are invisible to types, and an unhelpful type leaves only the syntax to rely on
       const receiverType =
         syntaxArrayState === 'sparse' ? undefined : typeInformation?.getType(receiver);
+
       const typeArrayState =
         typeInformation && receiverType
           ? getTypeArrayState(receiverType, typeInformation.checker)
           : 'unknown';
+
       const arrayState = typeArrayState === 'unknown' ? syntaxArrayState : typeArrayState;
+
       if (arrayState !== 'nonArray') {
         candidates.set(node, {
           ...candidate,
@@ -412,6 +420,7 @@ const rule: Eslint.Rule.RuleModule = {
         const object = MEMBER_OBJECT_TYPES.has(receiver.type) ? receiverText : `(${receiverText})`;
         const parameters = index == null ? element : `${element}, ${index}`;
         const head = `${object}.forEach((${parameters}) => ${isBlock ? '' : '{ '}`;
+
         return [
           fixer.replaceTextRange(
             [sourceCode.getRange(node)[0], bodyStart],
@@ -509,6 +518,7 @@ const rule: Eslint.Rule.RuleModule = {
         }
 
         const indexName = declarator.id.name;
+
         const lengthAccess =
           test?.type === 'BinaryExpression' &&
           test.operator === '<' &&
@@ -519,6 +529,7 @@ const rule: Eslint.Rule.RuleModule = {
           isIdentifierNamed(test.right.property, 'length')
             ? test.right
             : undefined;
+
         const isIncrement =
           update?.type === 'UpdateExpression'
             ? update.operator === '++' && isIdentifierNamed(update.argument, indexName)
@@ -527,7 +538,9 @@ const rule: Eslint.Rule.RuleModule = {
               isIdentifierNamed(update.left, indexName) &&
               update.right.type === 'Literal' &&
               update.right.value === 1;
+
         const [indexVariable] = sourceCode.getDeclaredVariables(declarator);
+
         if (
           lengthAccess == null ||
           !isIncrement ||

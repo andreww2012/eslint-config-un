@@ -14,13 +14,38 @@ export interface TypescriptNativeBackendLintResult {
   warnings: string[];
 }
 
-// Has a `tsconfig.json` that includes the file
-const TYPED_FILE_DIRECTORY = path.join(import.meta.dirname, '../plugin-un/rules/fixtures');
-
 const backend = process.argv[2];
 if (backend !== 'tsgo' && backend !== 'tsrs') {
   throw new Error(`Unknown backend: ${backend}`);
 }
+
+/** Reads a member of an object of the compiler and reports, like a rule that relies on the member */
+const createMemberRule = (
+  member: string,
+  valueName: string,
+  getObject: (node: ts.Node, checker: ts.TypeChecker) => object | undefined,
+  message = 'never reported',
+): Rule.RuleModule => ({
+  create: (context) => ({
+    [`Property[key.name="${valueName}"] > .value`]: (node: ESTree.Node) => {
+      const {esTreeNodeToTSNodeMap, program} =
+        // eslint-disable-next-line un/no-type-assertion -- The file has type information
+        context.sourceCode.parserServices as {
+          esTreeNodeToTSNodeMap: {get: (node: ESTree.Node) => ts.Node};
+          program: ts.Program;
+        };
+      const object = getObject(esTreeNodeToTSNodeMap.get(node), program.getTypeChecker());
+      if (!object) {
+        throw new Error(`Nothing to read \`${member}\` from`);
+      }
+
+      Reflect.get(object, member);
+      context.report({node, message});
+    },
+  }),
+});
+
+const getType = (node: ts.Node, checker: ts.TypeChecker) => checker.getTypeAtLocation(node);
 
 const warnings: string[] = [];
 const {wrapParser, wrapPlugins} = createTypescriptNativeBackend({
@@ -75,33 +100,8 @@ const ruleGuessingWithoutUnsupportedApi: Rule.RuleModule = {
   }),
 };
 
-/** Reads a member of an object of the compiler and reports, like a rule that relies on the member */
-const createMemberRule = (
-  member: string,
-  valueName: string,
-  getObject: (node: ts.Node, checker: ts.TypeChecker) => object | undefined,
-  message = 'never reported',
-): Rule.RuleModule => ({
-  create: (context) => ({
-    [`Property[key.name="${valueName}"] > .value`]: (node: ESTree.Node) => {
-      const {esTreeNodeToTSNodeMap, program} =
-        // eslint-disable-next-line un/no-type-assertion -- The file has type information
-        context.sourceCode.parserServices as {
-          esTreeNodeToTSNodeMap: {get: (node: ESTree.Node) => ts.Node};
-          program: ts.Program;
-        };
-      const object = getObject(esTreeNodeToTSNodeMap.get(node), program.getTypeChecker());
-      if (!object) {
-        throw new Error(`Nothing to read \`${member}\` from`);
-      }
-
-      Reflect.get(object, member);
-      context.report({node, message});
-    },
-  }),
-});
-
-const getType = (node: ts.Node, checker: ts.TypeChecker) => checker.getTypeAtLocation(node);
+// Has a `tsconfig.json` that includes the file
+const TYPED_FILE_DIRECTORY = path.join(import.meta.dirname, '../plugin-un/rules/fixtures');
 
 const lint = (code: string, rules: Record<string, Rule.RuleModule>) =>
   new Linter()

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  unusedRMap: 'unused-r-map.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({remeda: '2.1.0'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  unusedRMap: 'unused-r-map.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

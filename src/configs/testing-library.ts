@@ -229,6 +229,8 @@ export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary
     disableRootConfigIfFrameworkConfigIsEnabled: true,
   });
 
+  const pluginSettings = context.getPluginSettings('testing-library');
+
   const {
     configAngular,
     configMarko,
@@ -238,8 +240,6 @@ export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary
     disableRootConfigIfFrameworkConfigIsEnabled,
   } = optionsResolved;
 
-  const pluginSettings = context.getPluginSettings('testing-library');
-
   const generateConfigsForModule = (
     module: 'dom' | SupportedModules,
     options: AllPossibleModuleOptions,
@@ -248,15 +248,14 @@ export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary
       return;
     }
 
-    const isForFramework = module !== 'dom';
-    const isFireEventAsync = module === 'marko' || module === 'svelte' || module === 'vue';
-
     const moduleOptionsResolved = assignDefaults(options, {
       configNoOnlyTests: true,
       allowContainerFirstChild: true,
       preferUserEventOverFireEvent: true,
     });
 
+    const isForFramework = module !== 'dom';
+    const isFireEventAsync = module === 'marko' || module === 'svelte' || module === 'vue';
     const {
       configNoOnlyTests,
       allowContainerFirstChild,

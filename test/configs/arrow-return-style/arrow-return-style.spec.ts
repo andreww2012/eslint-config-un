@@ -1,8 +1,3 @@
-const FIXTURES = {
-  anonymousArrowDefaultExport: 'anonymous-arrow-default-export.js',
-  anonymousArrowDefaultExportInsideHtml: 'anonymous-arrow-default-export-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `arrow-return-style` eslint config and loads `arrow-return-style` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('arrowReturnStyle');
@@ -79,6 +74,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  anonymousArrowDefaultExport: 'anonymous-arrow-default-export.js',
+  anonymousArrowDefaultExportInsideHtml: 'anonymous-arrow-default-export-inside-html.html',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

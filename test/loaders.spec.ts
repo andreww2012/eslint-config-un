@@ -149,10 +149,12 @@ describe('module loaders', () => {
       // The setup file's mock would keep serving the package lookup evaluated outside the store
       vi.doUnmock(import('../src/utils/package-detection'));
       vi.resetModules();
+
       vi.doMock(import('empathic/package'), async (importOriginal) => ({
         ...(await importOriginal()),
         up: () => SHARED_STORE_PACKAGE_JSON_PATH,
       }));
+
       const {generateModuleLoader: generateModuleLoaderFromStore} =
         await import('../src/loaders/shared');
       const importModule = vi.fn<() => Record<string, unknown>>(() => ({}));

@@ -1,8 +1,3 @@
-const FIXTURES = {
-  optionalChaining: 'optional-chaining.js',
-  optionalChainingInsideHtml: 'optional-chaining-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `es` eslint config and loads `es` plugin by default', async () => {
     const configResult = await computeEslintConfig({es: {ecmaVersion: 2019}});
@@ -64,6 +59,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  optionalChaining: 'optional-chaining.js',
+  optionalChainingInsideHtml: 'optional-chaining-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('es');

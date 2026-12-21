@@ -11,10 +11,6 @@ import {
 } from './index';
 
 type ValibotObjectSchemaType = (GetRuleOptions<'valibot', 'no-loose-object'>['allow'] & {})[number];
-const ALL_VALIBOT_OBJECT_SCHEMA_TYPES = allUnionMembers<
-  ValibotObjectSchemaType,
-  {readonly: true}
->()(['object', 'looseObject', 'strictObject']);
 
 type ValibotSchemaNamingConvention = 'sameName' | 'suffix';
 
@@ -77,6 +73,11 @@ export interface ValibotEslintConfigOptions<
     | ValibotSchemaNamingConvention
     | GetRuleOptions<'valibot', 'consistent-schema-convention'>;
 }
+
+const ALL_VALIBOT_OBJECT_SCHEMA_TYPES = allUnionMembers<
+  ValibotObjectSchemaType,
+  {readonly: true}
+>()(['object', 'looseObject', 'strictObject']);
 
 // `true` keeps the rule defaults, and a string is a shorthand for the main rule option
 const resolveShorthandRuleOptions = <

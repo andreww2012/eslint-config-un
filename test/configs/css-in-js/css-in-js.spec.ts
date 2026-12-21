@@ -1,31 +1,3 @@
-const FIXTURES = {
-  dupeStyleProperties: 'dupe-style-properties.jsx',
-  noDupeStyleProperties: 'no-dupe-style-properties.jsx',
-  hexColorShort: 'hex-color-short.jsx',
-  hexColorLong: 'hex-color-long.jsx',
-  namedColor: 'named-color.jsx',
-  hexColorWithNamedEquivalent: 'hex-color-with-named-equivalent.jsx',
-  namedColorsMultipleProperties: 'named-colors-multiple-properties.jsx',
-  hexColorsMultipleProperties: 'hex-colors-multiple-properties.jsx',
-  leadingZero: 'leading-zero.jsx',
-  noLeadingZero: 'no-leading-zero.jsx',
-  propertyCamelCase: 'property-camelcase.jsx',
-  propertyKebabCase: 'property-kebabcase.jsx',
-  cssAttributeDupe: 'css-attribute-dupe.jsx',
-  cssAttributeNoDupe: 'css-attribute-no-dupe.jsx',
-  defineFunctionDupe: 'define-function-dupe.js',
-  defineFunctionNoDupe: 'define-function-no-dupe.js',
-} as const;
-
-const JSX_EXTRA_CONFIGS: Readonly<Parameters<typeof testEslintConfig>[2]> = {
-  un: {
-    // If `.jsx` file is not matched by any other config, it'll be ignored and there is no way to
-    // avoid this behavior
-    extraConfigs: [{files: ['**/*.jsx']}],
-  },
-  searchFixturesRelativeToPath: import.meta.dirname,
-};
-
 describe('basic tests', () => {
   it('creates `css-in-js` eslint config if set to `true`', async () => {
     const configResult = await computeEslintConfig('cssInJs');
@@ -81,6 +53,34 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  dupeStyleProperties: 'dupe-style-properties.jsx',
+  noDupeStyleProperties: 'no-dupe-style-properties.jsx',
+  hexColorShort: 'hex-color-short.jsx',
+  hexColorLong: 'hex-color-long.jsx',
+  namedColor: 'named-color.jsx',
+  hexColorWithNamedEquivalent: 'hex-color-with-named-equivalent.jsx',
+  namedColorsMultipleProperties: 'named-colors-multiple-properties.jsx',
+  hexColorsMultipleProperties: 'hex-colors-multiple-properties.jsx',
+  leadingZero: 'leading-zero.jsx',
+  noLeadingZero: 'no-leading-zero.jsx',
+  propertyCamelCase: 'property-camelcase.jsx',
+  propertyKebabCase: 'property-kebabcase.jsx',
+  cssAttributeDupe: 'css-attribute-dupe.jsx',
+  cssAttributeNoDupe: 'css-attribute-no-dupe.jsx',
+  defineFunctionDupe: 'define-function-dupe.js',
+  defineFunctionNoDupe: 'define-function-no-dupe.js',
+} as const;
+
+const JSX_EXTRA_CONFIGS: Readonly<Parameters<typeof testEslintConfig>[2]> = {
+  un: {
+    // If `.jsx` file is not matched by any other config, it'll be ignored and there is no way to
+    // avoid this behavior
+    extraConfigs: [{files: ['**/*.jsx']}],
+  },
+  searchFixturesRelativeToPath: import.meta.dirname,
+};
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

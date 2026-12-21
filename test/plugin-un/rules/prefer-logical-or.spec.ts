@@ -5,12 +5,6 @@ import {Linter, RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
 import {preferLogicalOr} from '../../../src/plugin-un/rules/prefer-logical-or';
 
-const RULE_NAME = 'prefer-logical-or';
-
-const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
-
-const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
-
 const withFix = (code: string, output: string, errorCount = 1, messageId = 'preferLogicalOr') => ({
   code,
   output,
@@ -26,6 +20,12 @@ const withSuggestionForZero = (code: string, output: string) => ({
     {messageId: 'preferLogicalOrForZero', suggestions: [{messageId: 'replaceOperator', output}]},
   ],
 });
+
+const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
+
+const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
+
+const RULE_NAME = 'prefer-logical-or';
 
 const withTypedFile = <TestCase extends {code: string}>(testCase: TestCase) => ({
   ...testCase,

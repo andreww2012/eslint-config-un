@@ -2,6 +2,26 @@ import type * as Eslint from 'eslint';
 import type {JSONSchema4} from 'json-schema';
 import type {FromSchema as InferJsonSchemaType} from 'json-schema-to-ts';
 
+const TAB_CODE_POINT = '\t'.codePointAt(0);
+const ESCAPE_SEQUENCE_CODE_POINT_REGEX = /^\\(?:x|u\{?)([\dA-Fa-f]+)\}?$/;
+
+const UNICODE_SPACE_REGEX = /^\p{Zs}$/u;
+const SPACE_CODE_POINT = ' '.codePointAt(0);
+
+const getCodePoint = (token: string) => {
+  const escapedCodePoint = ESCAPE_SEQUENCE_CODE_POINT_REGEX.exec(token)?.[1];
+  if (escapedCodePoint != null) {
+    return Number.parseInt(escapedCodePoint, 16);
+  }
+
+  return token === String.raw`\t` ? TAB_CODE_POINT : token.codePointAt(0);
+};
+
+// Raw text is scanned, so escapes count too; `\\` is consumed whole so the next char is not misread
+// as an escape
+const SPACE_TOKEN_REGEX =
+  /\\\\|[\p{Zs}\t]|\\t|\\x[\dA-Fa-f]{2}|\\u[\dA-Fa-f]{4}|\\u\{[\dA-Fa-f]+\}/gu;
+
 const EDGE_SPACES_ALLOWANCE_SCHEMA = {
   enum: ['always', 'never', 'stringOnly', 'linesOnly'],
 } as const satisfies JSONSchema4;
@@ -49,29 +69,8 @@ const RULE_OPTIONS_SCHEMA = {
 } as const satisfies JSONSchema4;
 
 type RuleOptions = InferJsonSchemaType<typeof RULE_OPTIONS_SCHEMA>;
-type EdgeSpacesOption = NonNullable<RuleOptions['allowLeadingSpaces']>;
+
 type SpaceKind = keyof NonNullable<RuleOptions['spaceCharacters']>;
-
-// Raw text is scanned, so escapes count too; `\\` is consumed whole so the next char is not misread
-// as an escape
-const SPACE_TOKEN_REGEXP =
-  /\\\\|[\p{Zs}\t]|\\t|\\x[\dA-Fa-f]{2}|\\u[\dA-Fa-f]{4}|\\u\{[\dA-Fa-f]+\}/gu;
-const UNICODE_SPACE_REGEXP = /^\p{Zs}$/u;
-const SPACE_CODE_POINT = ' '.codePointAt(0);
-const TAB_CODE_POINT = '\t'.codePointAt(0);
-const BACKSLASH_CODE_POINT = '\\'.codePointAt(0);
-const ESCAPE_SEQUENCE_CODE_POINT_REGEXP = /^\\(?:x|u\{?)([\dA-Fa-f]+)\}?$/;
-const ESCAPED_LINE_BREAKS: readonly string[] = [String.raw`\n`, String.raw`\r`];
-const LITERAL_AND_ESCAPED_LINE_BREAKS: readonly string[] = ['\n', '\r', ...ESCAPED_LINE_BREAKS];
-
-const getCodePoint = (token: string) => {
-  const escapedCodePoint = ESCAPE_SEQUENCE_CODE_POINT_REGEXP.exec(token)?.[1];
-  if (escapedCodePoint != null) {
-    return Number.parseInt(escapedCodePoint, 16);
-  }
-
-  return token === String.raw`\t` ? TAB_CODE_POINT : token.codePointAt(0);
-};
 
 const getSpaceKind = (token: string): SpaceKind | undefined => {
   const codePoint = getCodePoint(token);
@@ -83,7 +82,7 @@ const getSpaceKind = (token: string): SpaceKind | undefined => {
     return 'tab';
   }
 
-  return codePoint != null && UNICODE_SPACE_REGEXP.test(String.fromCodePoint(codePoint))
+  return codePoint != null && UNICODE_SPACE_REGEX.test(String.fromCodePoint(codePoint))
     ? 'unicodeSpaces'
     : undefined;
 };
@@ -97,7 +96,7 @@ interface SpaceRun {
 }
 
 const findSpaceRuns = (text: string) =>
-  text.matchAll(SPACE_TOKEN_REGEXP).reduce<SpaceRun[]>((runs, {index, 0: token}) => {
+  text.matchAll(SPACE_TOKEN_REGEX).reduce<SpaceRun[]>((runs, {index, 0: token}) => {
     const kind = getSpaceKind(token);
     if (kind == null) {
       return runs;
@@ -121,6 +120,8 @@ const findSpaceRuns = (text: string) =>
     return runs;
   }, []);
 
+const BACKSLASH_CODE_POINT = '\\'.codePointAt(0);
+
 // A backslash preceded by an odd number of backslashes is itself escaped
 const isEscapeStartingAt = (text: string, index: number) => {
   let backslashCount = 0;
@@ -131,12 +132,17 @@ const isEscapeStartingAt = (text: string, index: number) => {
   return backslashCount % 2 === 1;
 };
 
+const ESCAPED_LINE_BREAKS: readonly string[] = [String.raw`\n`, String.raw`\r`];
+const LITERAL_AND_ESCAPED_LINE_BREAKS: readonly string[] = ['\n', '\r', ...ESCAPED_LINE_BREAKS];
+
 const isLineBreakBefore = (text: string, index: number, lineBreaks: readonly string[]) =>
   lineBreaks.some(
     (lineBreak) =>
       text.endsWith(lineBreak, index) &&
       (!lineBreak.startsWith('\\') || isEscapeStartingAt(text, index - lineBreak.length)),
   );
+
+type EdgeSpacesOption = NonNullable<RuleOptions['allowLeadingSpaces']>;
 
 // String edges win over line edges: the string start is also its first line start
 const isEdgeAllowed = (
@@ -179,11 +185,9 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [RuleOptions?]}> = {
   },
 
   create: (context) => {
-    const {sourceCode} = context;
     const [options] = context.options;
-    const ignoreRegexps = (options?.ignorePatterns || []).map(
-      (pattern) => new RegExp(pattern, 'u'),
-    );
+
+    const {sourceCode} = context;
 
     const checkText = (
       node: Eslint.Rule.Node,
@@ -202,10 +206,6 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [RuleOptions?]}> = {
           return;
         }
 
-        const isStringStart = isFirst && start === 0;
-        const isStringEnd = isLast && end === text.length;
-        const isSpacesOnly = runs.length === 1 && isStringStart && isStringEnd;
-
         const isMixed = kinds.size > 1;
         const shouldReport = isMixed
           ? options?.reportMixedSpaces
@@ -214,6 +214,9 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [RuleOptions?]}> = {
           return;
         }
 
+        const isStringStart = isFirst && start === 0;
+        const isStringEnd = isLast && end === text.length;
+        const isSpacesOnly = runs.length === 1 && isStringStart && isStringEnd;
         if (isMixed) {
           // Indentation may mix tabs and spaces, like inline snapshots in files indented with tabs
           const isLineIndentation =
@@ -267,12 +270,16 @@ const rule: Eslint.JSRuleDefinition<{RuleOptions: [RuleOptions?]}> = {
       });
     };
 
+    const ignoreRegexes = (options?.ignorePatterns || []).map(
+      (pattern) => new RegExp(pattern, 'u'),
+    );
+
     const getTextInsideDelimiters = (node: Eslint.Rule.Node) =>
       sourceCode.getText(node).slice(1, -1);
 
     const isIgnored = (node: Eslint.Rule.Node) => {
       const innerText = getTextInsideDelimiters(node);
-      return ignoreRegexps.some((regexp) => regexp.test(innerText));
+      return ignoreRegexes.some((regex) => regex.test(innerText));
     };
 
     return {

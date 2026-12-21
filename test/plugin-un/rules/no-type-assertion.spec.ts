@@ -12,26 +12,7 @@ import {noTypeAssertion} from '../../../src/plugin-un/rules/no-type-assertion';
 
 const RULE_NAME = 'no-type-assertion';
 
-const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
-
-const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
-
 const MESSAGE_ID = 'noTypeAssertion';
-
-const withSuggestions = (code: string, outputs: {annotation?: string; satisfies: string}) => ({
-  code,
-  errors: [
-    {
-      messageId: MESSAGE_ID,
-      suggestions: [
-        ...(outputs.annotation == null
-          ? []
-          : [{messageId: 'replaceWithAnnotation', output: outputs.annotation}]),
-        {messageId: 'replaceWithSatisfies', output: outputs.satisfies},
-      ],
-    },
-  ],
-});
 
 const typescriptRuleTester = new RuleTester({languageOptions: {parser: typescriptParser}});
 
@@ -212,16 +193,35 @@ typescriptRuleTester.run(RULE_NAME, noTypeAssertion, {
   ],
 });
 
+const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
+
+const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
+
+const withTypedFile = <TestCase extends {code: string}>(testCase: TestCase) => ({
+  ...testCase,
+  filename: TYPED_FILE_PATH,
+});
+
+const withSuggestions = (code: string, outputs: {annotation?: string; satisfies: string}) => ({
+  code,
+  errors: [
+    {
+      messageId: MESSAGE_ID,
+      suggestions: [
+        ...(outputs.annotation == null
+          ? []
+          : [{messageId: 'replaceWithAnnotation', output: outputs.annotation}]),
+        {messageId: 'replaceWithSatisfies', output: outputs.satisfies},
+      ],
+    },
+  ],
+});
+
 const typeAwareRuleTester = new RuleTester({
   languageOptions: {
     parser: typescriptParser,
     parserOptions: {projectService: true, tsconfigRootDir: FIXTURES_DIRECTORY},
   },
-});
-
-const withTypedFile = <TestCase extends {code: string}>(testCase: TestCase) => ({
-  ...testCase,
-  filename: TYPED_FILE_PATH,
 });
 
 const withWideningAllowed = <TestCase extends {code: string}>(testCase: TestCase) =>

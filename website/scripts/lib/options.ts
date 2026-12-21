@@ -1,27 +1,6 @@
 import ts from 'typescript';
 import {type JsDoc, readJsDoc} from './jsdoc';
 
-const collator = new Intl.Collator('en');
-
-const SUB_CONFIG_PROPERTY_REGEXP = /^config[A-Z]/;
-const EXTRA_PLUGINS_ARGUMENT_REGEXP = /<ExtraPlugins>|\bExtraPlugins, ?/g;
-// The inputs are type annotations from the package source
-// eslint-disable-next-line sonar/super-linear-regex -- See above
-const JS_DOC_COMMENT_REGEXP = /^\s*\/\*\*[\s\S]*?\*\/\n/gm;
-const LINE_COMMENT_REGEXP = /(?:^|[\t ])\/\/.*$/gm;
-const LEADING_WHITESPACE_REGEXP = /^\s*/;
-
-/**
- * The options every Config accepts, documented on a page of their own
- */
-const COMMON_OPTIONS: ReadonlySet<string> = new Set([
-  'files',
-  'ignores',
-  'overrides',
-  'overridesAny',
-  'forceSeverity',
-]);
-
 export interface OptionDoc {
   name: string;
 
@@ -57,13 +36,22 @@ export interface ConfigOptionsDoc {
   subConfigs: readonly SubConfigDoc[];
 }
 
+const LEADING_WHITESPACE_REGEX = /^\s*/;
+
+const EXTRA_PLUGINS_ARGUMENT_REGEX = /<ExtraPlugins>|\bExtraPlugins, ?/g;
+
+// The inputs are type annotations from the package source
+// eslint-disable-next-line sonar/super-linear-regex -- See above
+const JS_DOC_COMMENT_REGEX = /^\s*\/\*\*[\s\S]*?\*\/\n/gm;
+const LINE_COMMENT_REGEX = /(?:^|[\t ])\/\/.*$/gm;
+
 const dedent = (text: string) => {
   const lines = text.split('\n');
   const indent = Math.min(
     ...lines
       .slice(1)
       .filter((line) => line.trim().length > 0)
-      .map((line) => line.match(LEADING_WHITESPACE_REGEXP)?.[0].length || 0),
+      .map((line) => line.match(LEADING_WHITESPACE_REGEX)?.[0].length || 0),
   );
   return [
     lines[0],
@@ -74,9 +62,9 @@ const dedent = (text: string) => {
 const cleanTypeText = (text: string) =>
   dedent(
     text
-      .replaceAll(JS_DOC_COMMENT_REGEXP, '')
-      .replaceAll(LINE_COMMENT_REGEXP, '')
-      .replaceAll(EXTRA_PLUGINS_ARGUMENT_REGEXP, ''),
+      .replaceAll(JS_DOC_COMMENT_REGEX, '')
+      .replaceAll(LINE_COMMENT_REGEX, '')
+      .replaceAll(EXTRA_PLUGINS_ARGUMENT_REGEX, ''),
   )
     .split('\n')
     .filter((line) => line.trim().length > 0)
@@ -93,6 +81,21 @@ const collectTypeLiterals = (node: ts.Node): ts.TypeLiteralNode[] => {
   });
   return literals;
 };
+
+const collator = new Intl.Collator('en');
+
+const SUB_CONFIG_PROPERTY_REGEX = /^config[A-Z]/;
+
+/**
+ * The options every Config accepts, documented on a page of their own
+ */
+const COMMON_OPTIONS: ReadonlySet<string> = new Set([
+  'files',
+  'ignores',
+  'overrides',
+  'overridesAny',
+  'forceSeverity',
+]);
 
 const readOptionDoc = (declaration: ts.PropertySignature): OptionDoc => ({
   name: declaration.name.getText(),
@@ -190,10 +193,10 @@ export const createOptionsReader = (program: ts.Program) => {
 
     return {
       options: custom
-        .filter(({name}) => !SUB_CONFIG_PROPERTY_REGEXP.test(name))
+        .filter(({name}) => !SUB_CONFIG_PROPERTY_REGEX.test(name))
         .map((property) => readOptionDoc(getPropertyDeclaration(property))),
       subConfigs: custom
-        .filter(({name}) => SUB_CONFIG_PROPERTY_REGEXP.test(name))
+        .filter(({name}) => SUB_CONFIG_PROPERTY_REGEX.test(name))
         .map((property) => {
           const declaration = getPropertyDeclaration(property);
           const nameWithoutPrefix = property.name.slice('config'.length);
@@ -201,6 +204,7 @@ export const createOptionsReader = (program: ts.Program) => {
             getObjectParts(checker.getTypeOfSymbol(property)),
           );
           const substitutions = getTypeArgumentSubstitutions(declaration.type);
+
           return {
             name: `${nameWithoutPrefix[0]?.toLowerCase()}${nameWithoutPrefix.slice(1)}`,
             propertyName: property.name,

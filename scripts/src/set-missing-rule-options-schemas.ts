@@ -1,4 +1,5 @@
 import type {JSONSchema} from 'json-schema-to-ts';
+import {allKeyed} from 'utilery';
 import type {EslintPlugin} from '../../src/eslint/eslint-types';
 import type {PluginPrefix} from '../../src/loaders';
 import {cloneDeep, interopDefault, mapValues, objectEntriesUnsafe} from '../../src/utils';
@@ -57,10 +58,10 @@ const PLUGIN_OPTIONS_SCHEMAS: Readonly<
 };
 
 export const addMissingRuleOptionsSchemas = async () => {
-  const [eslintPluginHeader, eslintPluginNoSecrets] = await Promise.all([
-    interopDefault(import('eslint-plugin-header')),
-    interopDefault(import('eslint-plugin-no-secrets')),
-  ]);
+  const {eslintPluginHeader, eslintPluginNoSecrets} = await allKeyed({
+    eslintPluginHeader: interopDefault(import('eslint-plugin-header')),
+    eslintPluginNoSecrets: interopDefault(import('eslint-plugin-no-secrets')),
+  });
 
   const plugins = {
     header: eslintPluginHeader,

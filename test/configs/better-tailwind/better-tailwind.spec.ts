@@ -1,9 +1,5 @@
 import path from 'node:path';
 
-const FIXTURES = {
-  tailwindInJsxDuplicateClasses: 'tailwind-in-jsx-duplicate-classes.jsx',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({tailwindcss: '3.4.17'});
 });
@@ -126,6 +122,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  tailwindInJsxDuplicateClasses: 'tailwind-in-jsx-duplicate-classes.jsx',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('betterTailwind', {

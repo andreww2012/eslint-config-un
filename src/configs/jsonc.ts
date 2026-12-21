@@ -59,7 +59,6 @@ export default defineUnConfig<JsoncEslintConfigOptions>('jsonc', {enabledBy: {gr
     configJsonc: false,
     configJson5: false,
   });
-  const {configJson, configJsonc, configJson5} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'jsonc');
 
@@ -127,6 +126,7 @@ export default defineUnConfig<JsoncEslintConfigOptions>('jsonc', {enabledBy: {gr
     .enableConfigTesterForPlugin('jsonc')
     .addOverrides();
 
+  const {configJson, configJsonc, configJson5} = optionsResolved;
   const configBuilderJson = context.createConfigBuilder(configJson, 'jsonc');
   configBuilderJson
     ?.addConfig([

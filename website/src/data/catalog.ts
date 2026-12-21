@@ -19,8 +19,6 @@ export interface CatalogCategory {
   configs: readonly string[];
 }
 
-const nameCollator = new Intl.Collator('en');
-
 /**
  * The Configs most projects use, shown first and marked with a star where their topic category
  * lists them
@@ -59,6 +57,8 @@ export const ESSENTIAL_CONFIG_KEYS: ReadonlySet<string> = new Set(ESSENTIALS.con
  * What the star of an essential Config tells
  */
 export const ESSENTIAL_LABEL = 'Essential';
+
+const nameCollator = new Intl.Collator('en');
 
 /**
  * The Configs of these categories are shown sorted by name

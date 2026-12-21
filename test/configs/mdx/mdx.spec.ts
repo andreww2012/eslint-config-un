@@ -1,12 +1,6 @@
 import path from 'node:path';
 import {GLOB_MDX} from '../../../src/constants';
 
-const FIXTURES = {
-  basic: 'basic.mdx',
-  duplicateHeadings: 'duplicate-headings.mdx',
-  unclosedJsxTag: 'unclosed-jsx-tag.mdx',
-} as const;
-
 describe('basic tests', () => {
   it('creates `mdx/mdx` eslint config with a processor and loads `mdx` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('mdx');
@@ -71,6 +65,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  basic: 'basic.mdx',
+  duplicateHeadings: 'duplicate-headings.mdx',
+  unclosedJsxTag: 'unclosed-jsx-tag.mdx',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('mdx');

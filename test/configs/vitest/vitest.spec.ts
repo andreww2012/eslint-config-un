@@ -1,7 +1,3 @@
-const FIXTURES = {
-  primitiveEqualityAssertion: 'primitive-equality-assertion/test.spec.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({vitest: '2.0.0'});
 });
@@ -15,10 +11,10 @@ describe('basic tests', () => {
     expect(config).toBeDefined();
     expect(configResult.getConfigByUnPostfix('vitest/ts')).toBeUndefined();
 
-    const eslintPluginVitest = await import('@vitest/eslint-plugin');
+    const {default: eslintPluginVitest} = await import('@vitest/eslint-plugin');
 
     expect(config?.languageOptions?.['globals']).toStrictEqual(
-      eslintPluginVitest.default.environments.env.globals,
+      eslintPluginVitest.environments.env.globals,
     );
 
     expect(configResult.getLoadedPlugin('vitest')).toBeDefined();
@@ -87,6 +83,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  primitiveEqualityAssertion: 'primitive-equality-assertion/test.spec.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('vitest');

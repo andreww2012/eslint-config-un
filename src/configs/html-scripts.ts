@@ -20,6 +20,31 @@ import {
 
 type ProcessorOptionKey = 'indent' | 'reportBadIndent' | 'scriptTags' | 'xmlExtensions';
 
+/**
+ * Lints the JavaScript inside `<script>` tags of HTML files, each tag as a virtual file named after
+ * the HTML file: `index.html/0_script-0.js` for a classic script (one without `type="module"`),
+ * `index.html/1_script-1.mjs` for a module one.
+ *
+ * 📁 Default `files`: <code>**&#47;*.{htm,html}</code>
+ */
+export interface HtmlScriptsEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
+  extends
+    UnFlatConfigEntryBase<ExtraPlugins, 'html-scripts'>,
+    Pick<HtmlProcessorOptions, ProcessorOptionKey> {
+  /**
+   * Language options of the scripts, merged with the default.
+   *
+   * Unless `sourceType` is specified here, classic scripts are parsed as scripts, and module ones
+   * (`<script type="module">`) as modules.
+   *
+   * To parse the scripts with another parser, set it in `parserOptions.parser`: `parser` itself
+   * must stay the one this Config sets, otherwise classic scripts don't see the global variables
+   * of the previous ones
+   * @default {globals: <browser globals>}
+   */
+  languageOptions?: Eslint.Linter.LanguageOptions;
+}
+
 const PROCESSOR_OPTION_KEYS = allUnionMembers<ProcessorOptionKey, {readonly: true}>()([
   'indent',
   'reportBadIndent',
@@ -51,31 +76,6 @@ const generateProcessorProperty = (processorOptions: HtmlProcessorOptions) =>
     },
   });
 
-/**
- * Lints the JavaScript inside `<script>` tags of HTML files, each tag as a virtual file named after
- * the HTML file: `index.html/0_script-0.js` for a classic script (one without `type="module"`),
- * `index.html/1_script-1.mjs` for a module one.
- *
- * 📁 Default `files`: <code>**&#47;*.{htm,html}</code>
- */
-export interface HtmlScriptsEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
-  extends
-    UnFlatConfigEntryBase<ExtraPlugins, 'html-scripts'>,
-    Pick<HtmlProcessorOptions, ProcessorOptionKey> {
-  /**
-   * Language options of the scripts, merged with the default.
-   *
-   * Unless `sourceType` is specified here, classic scripts are parsed as scripts, and module ones
-   * (`<script type="module">`) as modules.
-   *
-   * To parse the scripts with another parser, set it in `parserOptions.parser`: `parser` itself
-   * must stay the one this Config sets, otherwise classic scripts don't see the global variables
-   * of the previous ones
-   * @default {globals: <browser globals>}
-   */
-  languageOptions?: Eslint.Linter.LanguageOptions;
-}
-
 export default defineUnConfig<HtmlScriptsEslintConfigOptions>('htmlScripts', {
   enabledBy: true,
   // Turns off the `strict` rule of the `js` config in classic scripts, so we must win
@@ -83,7 +83,6 @@ export default defineUnConfig<HtmlScriptsEslintConfigOptions>('htmlScripts', {
 })((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
 
-  const {languageOptions} = optionsResolved;
   const processorOptions: HtmlProcessorOptions = pick(optionsResolved, PROCESSOR_OPTION_KEYS);
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'html-scripts');
@@ -112,6 +111,7 @@ export default defineUnConfig<HtmlScriptsEslintConfigOptions>('htmlScripts', {
     });
   }
 
+  const {languageOptions} = optionsResolved;
   configBuilder
     ?.addConfig(
       [

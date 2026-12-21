@@ -43,29 +43,6 @@ import {
   getRuleUnSeverityAndOptionsFromEntry,
 } from './index';
 
-type WellKnownSfcBlocks =
-  | 'template'
-  | 'script'
-  | 'script:not([setup])'
-  | 'script[setup]'
-  | 'style'
-  | 'style:not([scoped])'
-  | 'style[scoped]';
-
-const DEFAULT_PINIA_STORE_NAME_SUFFIX = 'Store';
-
-interface EnforceTypescriptInScriptionSectionConfigOptions<
-  ExtraPlugins extends ExtraPluginsType,
-> extends UnFlatConfigEntryBase<ExtraPlugins, Pick<UnRulesConfigPartial<'vue'>, 'vue/block-lang'>> {
-  /**
-   * What `ts` rules will be applied to the specified `files`.
-   * If you want more control over which TypeScript rules are applied to which Vue files, use `ts`
-   * config options for that
-   * @default true
-   */
-  typescriptRules?: boolean | 'only-non-type-aware';
-}
-
 /**
  * [`@intlify/eslint-plugin-vue-i18n`](https://npmx.dev/@intlify/eslint-plugin-vue-i18n) plugin
  * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
@@ -145,12 +122,33 @@ export interface VueI18nPluginSettings {
   cwd?: string;
 }
 
+interface EnforceTypescriptInScriptionSectionConfigOptions<
+  ExtraPlugins extends ExtraPluginsType,
+> extends UnFlatConfigEntryBase<ExtraPlugins, Pick<UnRulesConfigPartial<'vue'>, 'vue/block-lang'>> {
+  /**
+   * What `ts` rules will be applied to the specified `files`.
+   * If you want more control over which TypeScript rules are applied to which Vue files, use `ts`
+   * config options for that
+   * @default true
+   */
+  typescriptRules?: boolean | 'only-non-type-aware';
+}
+
 interface I18nSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends UnFlatConfigEntryBase<
   ExtraPlugins,
   'vue-i18n'
 > {}
 
 type NuxtPluginNuxtConfigRelatedRules = 'nuxt-config-keys-order';
+
+type WellKnownSfcBlocks =
+  | 'template'
+  | 'script'
+  | 'script:not([setup])'
+  | 'script[setup]'
+  | 'style'
+  | 'style:not([scoped])'
+  | 'style[scoped]';
 
 interface NuxtSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends UnFlatConfigEntryBase<
   ExtraPlugins,
@@ -237,13 +235,6 @@ interface ScopedCssEslintConfigOptions<
 }
 
 type SupportedVueMajorVersion = 2 | 3;
-const SUPPORTED_VUE_MAJOR_VERSIONS: ReadonlySet<number> = new Set(
-  allUnionMembers<SupportedVueMajorVersion>()([2, 3]),
-);
-const isSupportedVueMajorVersion = (
-  value: number | null | undefined,
-): value is SupportedVueMajorVersion => value != null && SUPPORTED_VUE_MAJOR_VERSIONS.has(value);
-const DEFAULT_VUE_MAJOR_VERSION = 3 satisfies SupportedVueMajorVersion;
 
 /**
  * [Vue.js](https://vuejs.org) specific rules.
@@ -584,6 +575,21 @@ export interface VueEslintConfigOptions<
   vueOrNuxtProjectDir?: string;
 }
 
+export interface VueConfigResult {
+  optionsResolved: VueEslintConfigOptions;
+}
+
+const SUPPORTED_VUE_MAJOR_VERSIONS: ReadonlySet<number> = new Set(
+  allUnionMembers<SupportedVueMajorVersion>()([2, 3]),
+);
+
+const DEFAULT_PINIA_STORE_NAME_SUFFIX = 'Store';
+
+const isSupportedVueMajorVersion = (
+  value: number | null | undefined,
+): value is SupportedVueMajorVersion => value != null && SUPPORTED_VUE_MAJOR_VERSIONS.has(value);
+const DEFAULT_VUE_MAJOR_VERSION = 3 satisfies SupportedVueMajorVersion;
+
 const DEFAULT_VUE_FILES: readonly string[] = [GLOB_VUE];
 
 // `vue/no-deprecated-html-elements` covers all the other tags disallowed by default
@@ -595,7 +601,6 @@ const HTML_TAGS_NOT_COVERED_BY_DEPRECATED_RULE: ReadonlySet<string> = new Set([
 ] satisfies (keyof typeof noRestrictedHtmlElementsDefault)[]);
 
 const VUE_KNOWN_COMPONENT_NAME_PATTERNS = ['^router-link$', '^router-view$'] as const;
-const NUXT_KNOWN_COMPONENT_NAME_PATTERNS = ['^(?:lazy-)?(?:nuxt-|(?:client|dev)-only$)'] as const;
 
 const NUXT_CONFIG_RULES: ReadonlySet<string> = new Set(
   allUnionMembers<
@@ -603,9 +608,7 @@ const NUXT_CONFIG_RULES: ReadonlySet<string> = new Set(
   >()(['no-nuxt-config-test-key', 'nuxt-config-keys-order']),
 );
 
-export interface VueConfigResult {
-  optionsResolved: VueEslintConfigOptions;
-}
+const NUXT_KNOWN_COMPONENT_NAME_PATTERNS = ['^(?:lazy-)?(?:nuxt-|(?:client|dev)-only$)'] as const;
 
 export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfigResult>('vue', {
   enabledBy: {package: 'vue'},
@@ -613,15 +616,12 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
   after: ['ts'],
   needs: ['js'],
 })((context, optionsRaw, {js}) => {
-  const vanillaFinalFlatConfigRules = js?.finalFlatConfigRules || {};
+  const vuePackageInfo = context.packagesInfo.vue;
+  const vuePackageMajorVersion = vuePackageInfo?.versions.major;
   const isPiniaPackageInstalled = context.packagesInfo.pinia != null;
   const vueI18nPackageInfo = context.packagesInfo['vue-i18n'];
   const nuxtPackageInfo = context.packagesInfo.nuxt;
-
   const isTypescriptEnabled = context.configsMeta.ts.enabled;
-
-  const vuePackageInfo = context.packagesInfo.vue;
-  const vuePackageMajorVersion = vuePackageInfo?.versions.major;
   const isVuePackageMajorVersionSupported = isSupportedVueMajorVersion(vuePackageMajorVersion);
 
   const optionsResolved = assignDefaults(optionsRaw, {
@@ -648,6 +648,16 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     };
   }
 
+  const isVueMajorVersionSetImplicitlyOrWrong =
+    !isVuePackageMajorVersionSupported &&
+    (typeof optionsRaw !== 'object' ||
+      (typeof optionsRaw === 'object' && optionsRaw.majorVersion == null));
+  if (isVueMajorVersionSetImplicitlyOrWrong) {
+    context.logger.warn(
+      `[vue config] Vue major version could not be detected or not supported and was also not explicitly passed. Defaulting to ${DEFAULT_VUE_MAJOR_VERSION}. If this is not correct, please install the supported version of \`vue\` package (${[...SUPPORTED_VUE_MAJOR_VERSIONS].join(', ')}) or specify the major version explicitly in the \`majorVersion\` config option.`,
+    );
+  }
+
   const {
     majorVersion: vueMajorVersion,
     configEnforceTypescriptInScriptSection,
@@ -664,30 +674,13 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     enforcePropsDestructuring,
     inheritBaseRuleSeverityAndOptionsForExtensionRules: inheritFromBase,
   } = optionsResolved;
-
-  const isVueMajorVersionSetImplicitlyOrWrong =
-    !isVuePackageMajorVersionSupported &&
-    (typeof optionsRaw !== 'object' ||
-      (typeof optionsRaw === 'object' && optionsRaw.majorVersion == null));
-  if (isVueMajorVersionSetImplicitlyOrWrong) {
-    context.logger.warn(
-      `[vue config] Vue major version could not be detected or not supported and was also not explicitly passed. Defaulting to ${DEFAULT_VUE_MAJOR_VERSION}. If this is not correct, please install the supported version of \`vue\` package (${[...SUPPORTED_VUE_MAJOR_VERSIONS].join(', ')}) or specify the major version explicitly in the \`majorVersion\` config option.`,
-    );
-  }
-
   const vueMajorAndMinorVersion = vuePackageInfo?.versions.majorAndMinor ?? vueMajorVersion;
 
   const isVue2 = vueMajorVersion === 2;
   const isVue3 = vueMajorVersion === 3;
-  const isMin3_3 = isVue3 && isVersionAtLeast(vueMajorAndMinorVersion, '3.3');
-  const isMin3_4 = isVue3 && isVersionAtLeast(vueMajorAndMinorVersion, '3.4');
   const isMin3_5 = isVue3 && isVersionAtLeast(vueMajorAndMinorVersion, '3.5');
-  const isLess2_5 = isVue2 && !isVersionAtLeast(vueMajorAndMinorVersion, '2.5');
-  const isLess2_6 = isVue2 && !isVersionAtLeast(vueMajorAndMinorVersion, '2.6');
-  const isLess3_1 = !isVersionAtLeast(vueMajorAndMinorVersion, '3.1');
 
   optionsResolved.preferUseTemplateRef ??= isMin3_5;
-  const {preferUseTemplateRef} = optionsResolved;
 
   const nuxtAutoImportsResult = configNuxt ? context.nuxtAutoImports : null;
   const nuxtAutoImports =
@@ -706,13 +699,17 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
   }
 
   const nuxtPackageMajorVersion = nuxtPackageInfo?.versions.major;
+
   const optionsNuxtResolved = assignDefaults(configNuxt, {
     configNuxtConfig: true,
     nuxtMajorVersion: nuxtPackageMajorVersion === 4 ? 4 : 3,
   });
+
   optionsNuxtResolved.v4DirectoryStructure ??=
     nuxtAutoImports?.isV4DirectoryStructure ?? optionsNuxtResolved.nuxtMajorVersion === 4;
+
   const {v4DirectoryStructure: nuxtV4DirectoryStructure} = optionsNuxtResolved;
+
   optionsResolved.vueOrNuxtProjectDir ??=
     nuxtAutoImports?.layers?.[0].app ?? (nuxtV4DirectoryStructure ? 'app' : '');
 
@@ -762,33 +759,17 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     ),
   });
 
-  const propsDestructurePreference =
-    enforcePropsDestructuring === true
-      ? 'never'
-      : enforcePropsDestructuring === 'onlyWhenAssigned'
-        ? 'only-when-assigned'
-        : enforcePropsDestructuring;
-
-  const knownComponentNames = mergeArrayOrBooleanRecords(
-    VUE_KNOWN_COMPONENT_NAME_PATTERNS,
-    configNuxt && NUXT_KNOWN_COMPONENT_NAME_PATTERNS,
-    nuxtAutoImports?.componentNames.map(
-      (name) => `^${regexEscape(name, {onlySyntaxCharacters: true})}$`,
-    ),
-    optionsResolved.knownComponentNames,
-  );
-  const knownDirectiveNames = mergeArrayOrBooleanRecords(
-    nuxtAutoImports?.directiveNames,
-    optionsResolved.knownDirectiveNames,
-  );
-
   const disallowedHtmlTags: Partial<Record<string, boolean>> = {
     ...noRestrictedHtmlElementsDefault,
     ...optionsResolved.disallowedHtmlTags,
   };
-  const allowedHtmlTags = Object.keys(disallowedHtmlTags).filter((tag) => !disallowedHtmlTags[tag]);
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'vue');
+
+  const isMin3_4 = isVue3 && isVersionAtLeast(vueMajorAndMinorVersion, '3.4');
+  const isLess2_5 = isVue2 && !isVersionAtLeast(vueMajorAndMinorVersion, '2.5');
+  const isLess2_6 = isVue2 && !isVersionAtLeast(vueMajorAndMinorVersion, '2.6');
+  const isLess3_1 = !isVersionAtLeast(vueMajorAndMinorVersion, '3.1');
 
   const vue2Severity = (severity: RuleSeverity) => (isVue2 ? severity : OFF);
   const vue3Severity = (severity: RuleSeverity) => (isVue3 ? severity : OFF);
@@ -947,6 +928,33 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     .addRule('no-v-html', ERROR) /** @since 4.7.0 */ // 3️⃣2️⃣
     .addRule('order-in-components', ERROR) /** @since 3.2.0 */ // 3️⃣2️⃣
     .addRule('this-in-template', ERROR); /** @since 3.13.0 */ // 3️⃣2️⃣
+
+  const isMin3_3 = isVue3 && isVersionAtLeast(vueMajorAndMinorVersion, '3.3');
+
+  const knownComponentNames = mergeArrayOrBooleanRecords(
+    VUE_KNOWN_COMPONENT_NAME_PATTERNS,
+    configNuxt && NUXT_KNOWN_COMPONENT_NAME_PATTERNS,
+    nuxtAutoImports?.componentNames.map(
+      (name) => `^${regexEscape(name, {onlySyntaxCharacters: true})}$`,
+    ),
+    optionsResolved.knownComponentNames,
+  );
+
+  const knownDirectiveNames = mergeArrayOrBooleanRecords(
+    nuxtAutoImports?.directiveNames,
+    optionsResolved.knownDirectiveNames,
+  );
+
+  const allowedHtmlTags = Object.keys(disallowedHtmlTags).filter((tag) => !disallowedHtmlTags[tag]);
+  const vanillaFinalFlatConfigRules = js?.finalFlatConfigRules || {};
+  const {preferUseTemplateRef} = optionsResolved;
+
+  const propsDestructurePreference =
+    enforcePropsDestructuring === true
+      ? 'never'
+      : enforcePropsDestructuring === 'onlyWhenAssigned'
+        ? 'only-when-assigned'
+        : enforcePropsDestructuring;
 
   mainConfig
     ?.markCategory('Uncategorized')
@@ -1295,11 +1303,6 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     ])
     .addOverrides();
 
-  const resolvePathInVueOrNuxtProjectDir = joinPaths.bind(
-    null,
-    optionsResolved.vueOrNuxtProjectDir,
-  );
-
   const [nuxtProjectLayer, ...nuxtOtherLayers] = nuxtAutoImports?.layers || [
     resolveNuxtLayerDirectories(
       {
@@ -1357,14 +1360,17 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
   }
 
   if (nuxtAutoImports) {
+    const appDirectories = nuxtLayers.map((layer) => layer.app);
+
     const codeFilesIn = (directories: readonly string[]) =>
       directories.flatMap((directory) => [
         joinPaths(directory, `**/*.${GLOB_JS_TS_X_EXTENSION}`),
         joinPaths(directory, '**/*.vue'),
       ]);
-    const appDirectories = nuxtLayers.map((layer) => layer.app);
+
     const serverDirectories = nuxtLayers.map((layer) => layer.server);
     const sharedDirectories = nuxtLayers.map((layer) => layer.shared);
+
     const isInsideAppDirectory = (directory: string) =>
       appDirectories.some(
         (appDirectory) =>
@@ -1407,6 +1413,11 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
       }
     });
   }
+
+  const resolvePathInVueOrNuxtProjectDir = joinPaths.bind(
+    null,
+    optionsResolved.vueOrNuxtProjectDir,
+  );
 
   configBuilder
     ?.addConfig(['vue/allow-single-word-component-names', {applyUserFilesAndIgnores: false}], {
@@ -1526,14 +1537,13 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     .enableConfigTesterForPlugin('pinia')
     .addOverrides();
 
-  const pluginI18nSettings = context.getPluginSettings('vue-i18n');
-
   const configBuilderI18n = context.createConfigBuilder(configI18n, 'vue-i18n');
 
   // Legend:
   // 🟢 - in recommended
 
   const vueI18nMajorVersion = vueI18nPackageInfo?.versions.major;
+  const pluginI18nSettings = context.getPluginSettings('vue-i18n');
   const [isMinVueI18nVersion9, isMinVueI18nVersion10] = [9, 10].map(
     (minVersion) => (vueI18nMajorVersion || 0) >= minVersion,
   );

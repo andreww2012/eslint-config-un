@@ -1,7 +1,3 @@
-const FIXTURES = {
-  checkboxHaveAttributeChecked: 'checkbox-have-attribute-checked/test.spec.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@testing-library/jest-dom': '6.9.1'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  checkboxHaveAttributeChecked: 'checkbox-have-attribute-checked/test.spec.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('jestDom');

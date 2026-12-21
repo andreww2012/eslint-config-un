@@ -26,10 +26,11 @@ export const getConfigsLists = (sidebar: readonly SidebarEntry[]) => {
   const topicEntries = sidebar.filter((entry) => !isEssentialsGroup(entry));
   // The link to the catalog page comes first
   const topicLinks = flattenLinks(topicEntries);
-  const [catalogLink] = topicLinks;
   const essentialsLinks = flattenLinks(sidebar.filter(isEssentialsGroup));
+  const [catalogLink] = topicLinks;
   const topicIndex = topicLinks.findIndex(({href}) => href === currentHref);
   const essentialsIndex = essentialsLinks.findIndex(({href}) => href === currentHref);
+
   const topicGroup = topicEntries.find(
     (entry) =>
       entry.type === 'group' && flattenLinks(entry.entries).some(({href}) => href === currentHref),

@@ -8,10 +8,6 @@ import {noArraySort} from '../../../src/plugin-un/rules/no-array-sort';
 
 const RULE_NAME = 'no-array-sort';
 
-const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
-
-const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
-
 const withSuggestion = (code: string, output: string) => ({
   code,
   errors: [{messageId: 'preferCopy', suggestions: [{messageId: 'switchToCopy', output}]}],
@@ -27,11 +23,6 @@ const withFix = (code: string, output: string) => ({
 const withInPlaceSuggestion = (code: string, output: string) => ({
   code,
   errors: [{messageId: 'preferInPlace', suggestions: [{messageId: 'switchToInPlace', output}]}],
-});
-
-const withTypedFile = <TestCase extends {code: string}>(testCase: TestCase) => ({
-  ...testCase,
-  filename: TYPED_FILE_PATH,
 });
 
 const ruleTester = new RuleTester();
@@ -437,6 +428,15 @@ typescriptRuleTester.run(`${RULE_NAME} (TypeScript)`, noArraySort, {
       'const Array = getArray(); let items: Array<number> = [b, a]; items.sort(); items.at(0);',
     ),
   ],
+});
+
+const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
+
+const TYPED_FILE_PATH = path.join(FIXTURES_DIRECTORY, 'file.ts');
+
+const withTypedFile = <TestCase extends {code: string}>(testCase: TestCase) => ({
+  ...testCase,
+  filename: TYPED_FILE_PATH,
 });
 
 const typeAwareRuleTester = new RuleTester({

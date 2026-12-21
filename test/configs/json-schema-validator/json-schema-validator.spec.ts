@@ -1,7 +1,3 @@
-const FIXTURES = {
-  objectWithoutName: 'object-without-name.json',
-} as const;
-
 describe('basic tests', () => {
   it('creates `json-schema-validator/js-ts` eslint config and loads `json-schema-validator` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('jsonSchemaValidator');
@@ -80,6 +76,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  objectWithoutName: 'object-without-name.json',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('jsonSchemaValidator');

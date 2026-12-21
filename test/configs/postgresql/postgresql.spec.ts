@@ -1,12 +1,5 @@
 import {GLOB_SQL} from '../../../src/constants';
 
-const FIXTURES = {
-  deleteWithoutWhere: 'delete-without-where.sql',
-  misspelledKeyword: 'misspelled-keyword.sql',
-  sqlCodeBlocksMd: 'sql-code-blocks.md',
-  sqlCodeBlockMdx: 'sql-code-block.mdx',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({pg: '8.16.0'});
 });
@@ -125,6 +118,13 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  deleteWithoutWhere: 'delete-without-where.sql',
+  misspelledKeyword: 'misspelled-keyword.sql',
+  sqlCodeBlocksMd: 'sql-code-blocks.md',
+  sqlCodeBlockMdx: 'sql-code-block.mdx',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

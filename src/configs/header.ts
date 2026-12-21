@@ -77,7 +77,7 @@ export default defineUnConfig<HeaderEslintConfigOptions>(
 )((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
 
-  const {options} = optionsResolved;
+  const {options: ruleOptions} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'header');
 
@@ -89,21 +89,22 @@ export default defineUnConfig<HeaderEslintConfigOptions>(
     .addRule(
       'header',
       ERROR,
-      options
-        ? Array.isArray(options)
-          ? options
-          : 'pathToFileWithComment' in options
-            ? [options.pathToFileWithComment]
+      ruleOptions
+        ? Array.isArray(ruleOptions)
+          ? ruleOptions
+          : 'pathToFileWithComment' in ruleOptions
+            ? [ruleOptions.pathToFileWithComment]
             : [
-                options.commentStyle || 'block',
-                isArray(options.comment) ? [...options.comment] : options.comment,
-                ...(options.numberOfNewlinesAfterHeader == null && options.lineEndings == null
+                ruleOptions.commentStyle || 'block',
+                isArray(ruleOptions.comment) ? [...ruleOptions.comment] : ruleOptions.comment,
+                ...(ruleOptions.numberOfNewlinesAfterHeader == null &&
+                ruleOptions.lineEndings == null
                   ? ([] satisfies readonly [])
                   : ([
-                      options.numberOfNewlinesAfterHeader ?? 1,
-                      ...(options.lineEndings == null
+                      ruleOptions.numberOfNewlinesAfterHeader ?? 1,
+                      ...(ruleOptions.lineEndings == null
                         ? ([] satisfies readonly [])
-                        : ([{lineEndings: options.lineEndings}] satisfies NonEmptyTuple)),
+                        : ([{lineEndings: ruleOptions.lineEndings}] satisfies NonEmptyTuple)),
                     ] satisfies NonEmptyTuple)),
               ]
         : [],

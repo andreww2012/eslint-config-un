@@ -13,6 +13,18 @@ import {
   defineUnConfig,
 } from './index';
 
+/**
+ * [`eslint-plugin-package-json`](https://npmx.dev/eslint-plugin-package-json) plugin
+ * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
+ * that will be assigned to the `packageJson` property of the `settings` flat config option
+ */
+export type {PackageJsonPluginSettings} from 'eslint-plugin-package-json';
+
+type IsRequireRule<RuleName extends string> = RuleName extends `require-${infer RequirableField}`
+  ? RequirableField
+  : never;
+type PackageJsonRequirableFields = IsRequireRule<GetRuleNamesInPlugin<'package-json'>>;
+
 type PackageJsonCollection =
   | 'scripts'
   | 'devDependencies'
@@ -36,98 +48,12 @@ type PackageJsonCollection =
 
 type PackageJsonCollectionsToSort = Partial<Record<PackageJsonCollection, boolean>>;
 
-// Note: unlike the rule's default, we don't sort `scripts`, `config` and `exports` sections
-const DEFAULT_COLLECTIONS_TO_SORT: Readonly<PackageJsonCollectionsToSort> = {
-  devDependencies: true,
-  dependencies: true,
-  peerDependencies: true,
-  peerDependenciesMeta: true,
-  optionalDependencies: true,
-  overrides: true,
-  resolutions: true,
-  dependenciesMeta: true,
-  'pnpm.allowedDeprecatedVersions': true,
-  'pnpm.overrides': true,
-  'pnpm.packageExtensions': true,
-  'pnpm.patchedDependencies': true,
-  'pnpm.peerDependencyRules.allowedVersions': true,
-};
-
-const DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY: Readonly<Partial<Record<string, boolean>>> = {
-  browserslist: true,
-};
-
-type IsRequireRule<RuleName extends string> = RuleName extends `require-${infer RequirableField}`
-  ? RequirableField
-  : never;
-type PackageJsonRequirableFields = IsRequireRule<GetRuleNamesInPlugin<'package-json'>>;
-
 interface RequireFieldsOption {
   /**
    * Require the specified fields to be present in the `package.json` file
    */
   requireFields?: Partial<Record<PackageJsonRequirableFields, boolean>>;
 }
-
-const POPULAR_TOOLS_TOP_LEVEL_PACKAGE_JSON_PROPERTIES = {
-  ava: 'AVA',
-  babel: 'Babel',
-  browserslist: 'Browserslist',
-  c8: 'c8',
-  commitlint: 'commitlint',
-  eslintConfig: 'ESLint',
-  jest: 'Jest',
-  'lint-staged': 'lint-staged',
-  mocha: 'Mocha',
-  'nano-staged': 'nano-staged',
-  nodemonConfig: 'nodemon',
-  np: 'np',
-  nyc: 'nyc',
-  oclif: 'oclif',
-  pnpm: 'pnpm',
-  prettier: 'Prettier',
-  release: 'semantic-release',
-  'release-it': 'release-it',
-  renovate: 'Renovate',
-  'simple-git-hooks': 'simple-git-hooks',
-  'size-limit': 'Size Limit',
-  stylelint: 'Stylelint',
-  tsd: 'tsd',
-  typedoc: 'TypeDoc',
-  volta: 'Volta',
-  wireit: 'Wireit', // cspell:disable-line
-  xo: 'XO',
-} as const;
-
-const PACKAGE_MANAGER_VERSIONS_SUPPORTING_DEV_ENGINES: Readonly<
-  Partial<Record<AgentName, string>>
-> = {
-  aube: '>=1.19.0',
-  npm: '>=10.9.0',
-  nub: '*',
-  pnpm: '>=11.0.0',
-};
-
-// The version is only known if the project declares it, and the latest versions support the field
-const isDevEnginesSupportedByPackageManager = (
-  packageManager: UnConfigContext['meta']['usedPackageManager'],
-) => {
-  const supportedVersions =
-    packageManager && PACKAGE_MANAGER_VERSIONS_SUPPORTING_DEV_ENGINES[packageManager.name];
-  if (!supportedVersions) {
-    return false;
-  }
-
-  const version = packageManager.version && coerce(packageManager.version);
-  return !version || satisfies(version, supportedVersions);
-};
-
-/**
- * [`eslint-plugin-package-json`](https://npmx.dev/eslint-plugin-package-json) plugin
- * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
- * that will be assigned to the `packageJson` property of the `settings` flat config option
- */
-export type {PackageJsonPluginSettings} from 'eslint-plugin-package-json';
 
 /**
  * An ESLint plugin with rules for consistent, readable, and valid `package.json` files.
@@ -270,6 +196,80 @@ export interface PackageJsonEslintConfigOptions<ExtraPlugins extends ExtraPlugin
     | GetRuleOptions<'package-json', 'consistent-package-manager-declaration'>['prefer'];
 }
 
+const PACKAGE_MANAGER_VERSIONS_SUPPORTING_DEV_ENGINES: Readonly<
+  Partial<Record<AgentName, string>>
+> = {
+  aube: '>=1.19.0',
+  npm: '>=10.9.0',
+  nub: '*',
+  pnpm: '>=11.0.0',
+};
+
+// Note: unlike the rule's default, we don't sort `scripts`, `config` and `exports` sections
+const DEFAULT_COLLECTIONS_TO_SORT: Readonly<PackageJsonCollectionsToSort> = {
+  devDependencies: true,
+  dependencies: true,
+  peerDependencies: true,
+  peerDependenciesMeta: true,
+  optionalDependencies: true,
+  overrides: true,
+  resolutions: true,
+  dependenciesMeta: true,
+  'pnpm.allowedDeprecatedVersions': true,
+  'pnpm.overrides': true,
+  'pnpm.packageExtensions': true,
+  'pnpm.patchedDependencies': true,
+  'pnpm.peerDependencyRules.allowedVersions': true,
+};
+
+const DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY: Readonly<Partial<Record<string, boolean>>> = {
+  browserslist: true,
+};
+
+const POPULAR_TOOLS_TOP_LEVEL_PACKAGE_JSON_PROPERTIES = {
+  ava: 'AVA',
+  babel: 'Babel',
+  browserslist: 'Browserslist',
+  c8: 'c8',
+  commitlint: 'commitlint',
+  eslintConfig: 'ESLint',
+  jest: 'Jest',
+  'lint-staged': 'lint-staged',
+  mocha: 'Mocha',
+  'nano-staged': 'nano-staged',
+  nodemonConfig: 'nodemon',
+  np: 'np',
+  nyc: 'nyc',
+  oclif: 'oclif',
+  pnpm: 'pnpm',
+  prettier: 'Prettier',
+  release: 'semantic-release',
+  'release-it': 'release-it',
+  renovate: 'Renovate',
+  'simple-git-hooks': 'simple-git-hooks',
+  'size-limit': 'Size Limit',
+  stylelint: 'Stylelint',
+  tsd: 'tsd',
+  typedoc: 'TypeDoc',
+  volta: 'Volta',
+  wireit: 'Wireit', // cspell:disable-line
+  xo: 'XO',
+} as const;
+
+// The version is only known if the project declares it, and the latest versions support the field
+const isDevEnginesSupportedByPackageManager = (
+  packageManager: UnConfigContext['meta']['usedPackageManager'],
+) => {
+  const supportedVersions =
+    packageManager && PACKAGE_MANAGER_VERSIONS_SUPPORTING_DEV_ENGINES[packageManager.name];
+  if (!supportedVersions) {
+    return false;
+  }
+
+  const version = packageManager.version && coerce(packageManager.version);
+  return !version || satisfies(version, supportedVersions);
+};
+
 export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
   supportsMultipleConfigs: true,
 })((context, optionsRaw) => {
@@ -293,19 +293,6 @@ export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
     packageManagerDeclaration: packageManagerDeclarationRaw,
   } = optionsResolved;
 
-  const packageManagerDeclaration =
-    packageManagerDeclarationRaw === true
-      ? isDevEnginesSupportedByPackageManager(context.meta.usedPackageManager) && 'devEngines'
-      : packageManagerDeclarationRaw;
-
-  const pluginSettings = context.getPluginSettings('package-json');
-
-  const propertiesAllowedToBeEmptyList = getKeysOfTruthyValues(
-    Array.isArray(propertiesAllowedToBeEmpty)
-      ? propertiesAllowedToBeEmpty
-      : {...DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY, ...propertiesAllowedToBeEmpty},
-  );
-
   const banTopLevelProperties = banTopLevelPropertiesRaw
     ? banTopLevelPropertiesRaw === 'popularTools'
       ? Object.entries(POPULAR_TOOLS_TOP_LEVEL_PACKAGE_JSON_PROPERTIES).map(
@@ -321,6 +308,20 @@ export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
           }),
         )
     : [];
+
+  const packageManagerDeclaration =
+    packageManagerDeclarationRaw === true
+      ? isDevEnginesSupportedByPackageManager(context.meta.usedPackageManager) && 'devEngines'
+      : packageManagerDeclarationRaw;
+
+  const pluginSettings = context.getPluginSettings('package-json');
+
+  const propertiesAllowedToBeEmptyList = getKeysOfTruthyValues(
+    Array.isArray(propertiesAllowedToBeEmpty)
+      ? propertiesAllowedToBeEmpty
+      : {...DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY, ...propertiesAllowedToBeEmpty},
+  );
+
   const hasBannedTopLevelProperties = !isEmptyValue(banTopLevelProperties);
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'package-json');

@@ -8,7 +8,7 @@ import {
 } from './index';
 
 /**
- * [RxAngular](https://www.rx-angular.io) specific rules, which also help to keep an Angular app
+ * [RxAngular](https://rx-angular.io) specific rules, which also help to keep an Angular app
  * ready to run without Zone.js.
  *
  * 📁 Default `files`: <code>**&#47;*.?([cm])[jt]s?(x)</code>
@@ -22,12 +22,12 @@ export interface RxAngularEslintConfigOptions<
    * Useful for an app that still runs on Zone.js and is being prepared to drop it.
    *
    * Affected rules:
-   * - [`rx-angular/no-zone-critical-browser-apis`](https://www.rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-browser-apis)
-   * - [`rx-angular/no-zone-critical-lodash-apis`](https://www.rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-lodash-apis)
-   * - [`rx-angular/no-zone-critical-rxjs-creation-apis`](https://www.rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-rxjs-creation-apis)
-   * - [`rx-angular/no-zone-critical-rxjs-operators`](https://www.rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-rxjs-operators)
-   * - [`rx-angular/no-zone-critical-rxjs-schedulers`](https://www.rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-rxjs-schedulers)
-   * - [`rx-angular/no-zone-run-apis`](https://www.rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-run-apis) (warns if `false`)
+   * - [`rx-angular/no-zone-critical-browser-apis`](https://rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-browser-apis)
+   * - [`rx-angular/no-zone-critical-lodash-apis`](https://rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-lodash-apis)
+   * - [`rx-angular/no-zone-critical-rxjs-creation-apis`](https://rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-rxjs-creation-apis)
+   * - [`rx-angular/no-zone-critical-rxjs-operators`](https://rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-rxjs-operators)
+   * - [`rx-angular/no-zone-critical-rxjs-schedulers`](https://rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-critical-rxjs-schedulers)
+   * - [`rx-angular/no-zone-run-apis`](https://rx-angular.io/docs/packages/eslint-plugin/reference/no-zone-run-apis) (warns if `false`)
    * @default false
    */
   reportZonePatchedApis?: boolean;

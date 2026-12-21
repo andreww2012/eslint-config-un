@@ -1,7 +1,5 @@
 import type {ReturnTypeAwaited} from '../../src/types';
 
-type PackageDetectionModule = typeof import('../../src/utils/package-detection');
-
 /**
  * Packages that the package detection mock reports as installed.
  *
@@ -14,8 +12,6 @@ type PackageDetectionModule = typeof import('../../src/utils/package-detection')
 // file, while a worker running several test files in a row keeps this module and the mock loaded
 const installedPackages = new Map<string, string>();
 
-const MAJOR_AND_MINOR_VERSION_REGEXP = /^\d+(?:\.\d+)?/;
-
 export const addInstalledPackages = (packages: Record<string, string>) => {
   Object.entries(packages).forEach(([packageName, version]) => {
     installedPackages.set(packageName, version);
@@ -27,6 +23,10 @@ export const setInstalledPackages = (packages: Record<string, string>) => {
   addInstalledPackages(packages);
 };
 
+type PackageDetectionModule = typeof import('../../src/utils/package-detection');
+
+const MAJOR_AND_MINOR_VERSION_REGEX = /^\d+(?:\.\d+)?/;
+
 const fetchPackageInfo: PackageDetectionModule['fetchPackageInfo'] = (packageName) => {
   const version = installedPackages.get(packageName);
   if (version == null) {
@@ -35,7 +35,7 @@ const fetchPackageInfo: PackageDetectionModule['fetchPackageInfo'] = (packageNam
 
   const majorVersionRaw = Number.parseInt(version, 10);
   const majorVersion = Number.isNaN(majorVersionRaw) ? null : majorVersionRaw;
-  const majorAndMinorVersion = MAJOR_AND_MINOR_VERSION_REGEXP.exec(version)?.[0] || null;
+  const majorAndMinorVersion = MAJOR_AND_MINOR_VERSION_REGEX.exec(version)?.[0] || null;
   return Promise.resolve({
     info: {name: packageName, version},
     versions: {full: version, major: majorVersion, majorAndMinor: majorAndMinorVersion},

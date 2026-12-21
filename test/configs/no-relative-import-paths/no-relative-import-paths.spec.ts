@@ -1,7 +1,3 @@
-const FIXTURES = {
-  relativeImport: 'relative-import.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `no-relative-import-paths` eslint config and loads plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('noRelativeImportPaths');
@@ -75,6 +71,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  relativeImport: 'relative-import.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

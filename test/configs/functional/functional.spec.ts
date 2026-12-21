@@ -1,10 +1,5 @@
 import type {FunctionalPluginSettings} from '../../../src/configs/functional';
 
-const FIXTURES = {
-  letDeclaration: 'let-declaration.ts',
-  letDeclarationInsideHtml: 'let-declaration-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `functional` eslint config and loads `functional` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('functional');
@@ -71,6 +66,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  letDeclaration: 'let-declaration.ts',
+  letDeclarationInsideHtml: 'let-declaration-inside-html.html',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

@@ -7,6 +7,7 @@ import type {Options as CompileOptions} from 'json-schema-to-typescript';
 import {toSafeString as normalizeIdentifier} from 'json-schema-to-typescript/dist/src/utils.js';
 import {
   type NonEmptyTuple,
+  allKeyed,
   arrayWithoutFalsy,
   arrayify,
   capitalize,
@@ -35,42 +36,45 @@ import {addMissingRuleOptionsSchemas} from './src/set-missing-rule-options-schem
 
 const __dirname = import.meta.dirname;
 
+// The functions below are called before they are declared, so the constants they use go first
 const COMPILE_OPTIONS: Readonly<Partial<CompileOptions>> = {bannerComment: '', format: false};
 
-const TYPE_ALIAS_DECLARATION_REGEXP = /^type /gm;
-const LINTER_RULE_ENTRY_REGEXP = /: Linter.RuleEntry<([^>]*)>/g;
+const TYPE_ALIAS_DECLARATION_REGEX = /^type /gm;
+const LINTER_RULE_ENTRY_REGEX = /: Linter.RuleEntry<([^>]*)>/g;
 
 const PLUGIN_LOADER_CONTEXT: Readonly<ModuleLoaderContext> = {
   rootOptions: {plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}},
   missingPackages: new Map(),
 };
 
-// Not a plugin prefix: names the types of the rules that the replacements on by default hide
+// This is not a plugin prefix. It names the types of the rules that the replacements on by default
+// hide
 const ORIGINAL_RULES_PSEUDO_PLUGIN_NAME = 'original';
 
-const [
-  {
+const {
+  ruleTypes: {
     allRuleTypesCode: allRuleTypesCodeUnformatted,
     perPluginCode: perPluginCodeUnformatted,
     fixableRulesOnlyCode,
     allRulesCode,
     ruleCategoriesCode,
   },
-  ,
-  {featuresCount},
-] = await Promise.all([
-  generateRuleTypes(),
-  fs.mkdir(resolveInOutDirectory(), {recursive: true}),
-  writeBaselineArtifacts(formatTypescript),
-]);
+  baseline: {featuresCount},
+} = await allKeyed({
+  // eslint-disable-next-line unicorn/prefer-top-level-await -- `allKeyed` awaits the promise
+  ruleTypes: generateRuleTypes(),
+  outDirectory: fs.mkdir(resolveInOutDirectory(), {recursive: true}),
+  baseline: writeBaselineArtifacts(formatTypescript),
+});
+
 console.log(
   `Generated the Baseline statuses of ${styleText('bold', String(featuresCount))} ${pluralize(featuresCount, 'feature')}`,
 );
 
-const [allRuleTypesCode, perPluginCode] = await Promise.all([
-  formatTypescript(allRuleTypesCodeUnformatted),
-  formatTypescript(perPluginCodeUnformatted),
-]);
+const {allRuleTypesCode, perPluginCode} = await allKeyed({
+  allRuleTypesCode: formatTypescript(allRuleTypesCodeUnformatted),
+  perPluginCode: formatTypescript(perPluginCodeUnformatted),
+});
 
 await printDiffBetweenMostRecentAndCurrentRuleTypes(allRuleTypesCode);
 
@@ -114,8 +118,8 @@ await Promise.all([
 
 const {pluginsCount, warnings: pluginMetadataWarnings} =
   // The module reads the rule artifacts written above, which may not exist yet
-  await import('./src/generation/plugins').then((module) =>
-    module.writePluginMetadataArtifacts(formatTypescript),
+  await import('./src/generation/plugins').then(({writePluginMetadataArtifacts}) =>
+    writePluginMetadataArtifacts(formatTypescript),
   );
 console.log(
   `Generated the metadata of ${styleText('bold', String(pluginsCount))} ${pluralize(pluginsCount, 'plugin')}`,
@@ -132,23 +136,23 @@ console.log(
 );
 
 async function generateRuleTypes() {
-  const [
+  const {
     loadedPlugins,
-    {plugin: pluginAngular, pluginTemplate: pluginAngularTemplate},
+    angularPlugins: {plugin: pluginAngular, pluginTemplate: pluginAngularTemplate},
     pluginsWithAddedRuleOptionSchemas,
     pluginsMetadata,
-  ] = await Promise.all([
-    Promise.all(
+  } = await allKeyed({
+    loadedPlugins: Promise.all(
       Object.entries(pluginsLoaders).map(
         async ([pluginPrefix, loadPlugin]) =>
           [pluginPrefix, (await loadPlugin(PLUGIN_LOADER_CONTEXT)).module] satisfies NonEmptyTuple,
       ),
     ),
-    generateAngularPluginsWithOldRules(),
-    addMissingRuleOptionsSchemas(),
-    // Read here, since the generated tables may not exist yet or be outdated
-    readPluginMetadata(),
-  ]);
+    angularPlugins: generateAngularPluginsWithOldRules(),
+    pluginsWithAddedRuleOptionSchemas: addMissingRuleOptionsSchemas(),
+    // The metadata is read here, since the generated tables may not exist yet or be outdated
+    pluginsMetadata: readPluginMetadata(),
+  });
 
   const allPlugins: Record<string, EslintPlugin> = Object.fromEntries(
     loadedPlugins.flatMap(([pluginPrefix, plugin]) =>
@@ -204,13 +208,12 @@ async function generateRuleTypes() {
     ),
   };
 
-  const [allRuleTypesCodeRaw, perPluginCodeRaw, originalRuleTypesCode] = await Promise.all([
-    pluginsToRulesDTS(pluginsWithDefaultReplacements, {
+  const {allRuleTypesCodeRaw, perPluginCodeRaw, originalRuleTypesCode} = await allKeyed({
+    allRuleTypesCodeRaw: pluginsToRulesDTS(pluginsWithDefaultReplacements, {
       includeAugmentation: false,
       compileOptions: COMPILE_OPTIONS,
     }),
-
-    Promise.all(
+    perPluginCodeRaw: Promise.all(
       Object.entries(pluginsWithDefaultReplacements).map(async ([pluginName, plugin]) => {
         const exportTypeName = normalizeIdentifier(`Plugin${capitalize(pluginName || 'js')}`);
         return {
@@ -222,13 +225,12 @@ async function generateRuleTypes() {
         };
       }),
     ),
-
-    generatePluginRuleTypes(
+    originalRuleTypesCode: generatePluginRuleTypes(
       ORIGINAL_RULES_PSEUDO_PLUGIN_NAME,
       originalRulesPseudoPlugin,
       'OriginalOptionsOfRulesReplacedByDefault',
     ),
-  ]);
+  });
 
   const perPluginCode = // eslint-disable-line ts/no-shadow -- Fine
     `${perPluginCodeRaw.map((pluginCode) => pluginCode.code).join('\n\n')}
@@ -237,7 +239,7 @@ ${originalRuleTypesCode}
 
 export type RuleOptionsPerPlugin = {
 ${perPluginCodeRaw.map((pluginCode) => `  '${pluginCode.pluginName}': ${pluginCode.exportTypeName};`).join('\n')}
-}\n`.replaceAll(LINTER_RULE_ENTRY_REGEXP, ': $1;');
+}\n`.replaceAll(LINTER_RULE_ENTRY_REGEX, ': $1;');
 
   const fixableRulesPerPluginEntries = perPluginCodeRaw
     .map(({pluginName, plugin}) => {
@@ -419,7 +421,7 @@ async function generatePluginRuleTypes(
       )
       // When a config's emitted `.d.ts` references a per-rule option type by name,
       // `rolldown-plugin-dts` needs a matching export, or it warns with `IMPORT_IS_UNDEFINED`
-      .replaceAll(TYPE_ALIAS_DECLARATION_REGEXP, 'export type ')
+      .replaceAll(TYPE_ALIAS_DECLARATION_REGEX, 'export type ')
   );
 }
 

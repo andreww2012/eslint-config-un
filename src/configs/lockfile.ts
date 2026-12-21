@@ -20,10 +20,6 @@ import {
 
 type LockfileRuleForPackageJson = 'no-weakening-config' | 'tracked';
 
-const LOCKFILE_RULES_FOR_PACKAGE_JSON_SET: ReadonlySet<string> = new Set(
-  allUnionMembers<LockfileRuleForPackageJson>()(['no-weakening-config', 'tracked']),
-);
-
 type SupportedPackageManagers = Extract<GetRuleOptions<'lockfile', 'flavor'>, string>;
 
 /**
@@ -155,6 +151,10 @@ const LOCKFILES_INFO_MAP: Readonly<
     'vlt-lock.json': 'json',
   },
 };
+
+const LOCKFILE_RULES_FOR_PACKAGE_JSON_SET: ReadonlySet<string> = new Set(
+  allUnionMembers<LockfileRuleForPackageJson>()(['no-weakening-config', 'tracked']),
+);
 
 const LOCKFILE_LANGUAGE_BY_NAME: readonly [string, keyof typeof LOCKFILE_LANGUAGES][] =
   Object.values(LOCKFILES_INFO_MAP).flatMap((lockfiles) => objectEntriesUnsafe(lockfiles));

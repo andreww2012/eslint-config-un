@@ -109,7 +109,7 @@ export default definePluginMetadata('sonar', {
     'no-implicit-dependencies': {
       requiresTypeInfo: [
         false,
-        'only reads the compiler options to build a module resolution host, never asks about a type',
+        'only reads the compiler options to build a module resolution host, never checks a type',
       ],
       disableInCodeBlocks: 'imports',
     },

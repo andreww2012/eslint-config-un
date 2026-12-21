@@ -1,9 +1,5 @@
 import type {NonEmptyTuple} from '../../../src/types';
 
-const FIXTURES = {
-  noHeader: 'no-header.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `header` eslint config and loads `header` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('header');
@@ -62,6 +58,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  noHeader: 'no-header.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('header');

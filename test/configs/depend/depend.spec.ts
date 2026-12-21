@@ -1,7 +1,3 @@
-const FIXTURES = {
-  bannedDependency: 'banned-dependency/package.json',
-} as const;
-
 describe('basic tests', () => {
   it('creates `depend` eslint config and loads `depend` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('depend');
@@ -60,6 +56,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  bannedDependency: 'banned-dependency/package.json',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('depend');

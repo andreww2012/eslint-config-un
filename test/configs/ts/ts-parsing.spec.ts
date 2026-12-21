@@ -87,7 +87,7 @@ describe('ts: how the files it lints are parsed', () => {
       ]);
     });
 
-    it('gets a name of its own for every entry the array form asks for', async () => {
+    it('gets a name of its own for every entry the array form requests', async () => {
       const configResult = await computeEslintConfig('ts', {
         un: {parsing: {ts: [{files: ['a/**/*.ts']}, {files: ['b/**/*.ts']}]}},
       });
@@ -118,7 +118,7 @@ describe('ts: how the files it lints are parsed', () => {
       ]);
     });
 
-    it('leaves out the vue files when they only asked for the non-type-aware rules', async () => {
+    it('leaves out the vue files when they only requested the non-type-aware rules', async () => {
       const configResult = await computeEslintConfig({
         ts: true,
         vue: {

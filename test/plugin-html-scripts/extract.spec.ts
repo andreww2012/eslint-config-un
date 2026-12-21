@@ -1,14 +1,14 @@
 import type {TagNode} from '../../src/plugin-html-scripts/css-selector';
 import {type IndentDescriptor, extract} from '../../src/plugin-html-scripts/extract';
 
-const INDENTATION_REGEXP = /^[\t ]*/;
+const INDENTATION_REGEX = /^[\t ]*/;
 
 const isScriptTag = ({tagName}: TagNode) => tagName === 'script';
 
 // Removes the indentation of the template literal, and of its last line, 2 spaces less indented
 const dedent = (text: string) => {
   const textWithoutLeadingLineBreak = text.startsWith('\n') ? text.slice(1) : text;
-  const indent = INDENTATION_REGEXP.exec(
+  const indent = INDENTATION_REGEX.exec(
     textWithoutLeadingLineBreak.split('\n').find((line) => line.trim()) || '',
   )?.[0];
   if (!indent) {

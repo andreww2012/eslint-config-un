@@ -1,6 +1,6 @@
 # Guidelines
 
-Source: <https://github.com/andreww2012/ai-guidelines/blob/@andreww2012/ai-guidelines@0.3.0/.agents/guidelines.md>
+Source: <https://github.com/andreww2012/ai-guidelines/blob/@andreww2012/ai-guidelines@0.3.1/.agents/guidelines.md>
 
 These are generic guidelines that might be copied or linked from a different repository.
 If anything stated here conflicts with the current project's rules or the prompt, those win.
@@ -19,6 +19,7 @@ Check how long such a permission lasts - once, until the end of the session or s
 If that isn't clear, treat it as a one-time permission.
 
 If someone points out that you violated the guidelines, explain why you deviated and suggest how to improve them, so that it's less likely to happen again.
+The suggested changes must follow the [rules for writing the guidelines](https://raw.githubusercontent.com/andreww2012/ai-guidelines/refs/heads/main/AGENTS.md).
 
 ## Communication and writing
 
@@ -35,7 +36,8 @@ Avoid:
 
 Don't overuse:
 
-- a colon that joins a statement with its explanation, like "The check failed: the cache was stale" (write two sentences instead, or join them with a word like "because", "so" or "which").
+- a colon that joins a statement with its explanation, like "The check failed: the cache was stale" (write two sentences instead, or join them with a word like "because", "so" or "which");
+- *ask* and similar words outside of real questions and requests, like "The rule asks for a title".
 
 None of the above is a hard ban: use anything if it actually fits.
 
@@ -57,6 +59,12 @@ Wrap all technical names, code snippets and the like in backticks.
 
 Never put a full stop at the very end of a comment, a commit body or a changeset.
 
+In URLs, avoid the `www.` subdomain and a slash at the end of the path, unless the URL doesn't work without them.
+When there is no path, put a slash before the query or the hash:
+
+- ✅ `example.com`, `example.com/?q`, `example.com/a?q`
+- ❌ `www.example.com`, `example.com/`, `example.com?q`, `example.com#h`, `example.com/a/`, `example.com/a/?q`
+
 ## Code
 
 Always challenge your implementation for performance, ergonomics and code length issues and find ways to improve it.
@@ -69,6 +77,8 @@ Suggest these changes to the user instead of making them on your own.
 Make sure the code works on all common platforms (usually Windows, Linux and macOS), unless that's not needed.
 
 If you need a utility or a utility type, first look for it in the project's own code and its direct dependencies (common candidates: `utilery`, `es-toolkit`, `type-fest`).
+Also look for hand-written code to replace with a utility, but only where the gain (like clearer or more reliable code) is worth the cost (like an extra function call).
+For example, a utility that does the same as `typeof x === 'number'` is not worth it.
 
 - Use `const` instead of `let` whenever possible.
 - Use arrow functions whenever possible.
@@ -92,7 +102,11 @@ If you need a utility or a utility type, first look for it in the project's own 
     The most common case: a variable that is later assigned to a property with a complex type (like an object) should get a type annotation, even though the assignment is type-checked without it.
 - Don't `export` symbols that are neither used in other files nor part of the public API.
   In other words, never add an `export` that changes nothing.
-- Hoist symbols and literals (like regexes, functions, constants, arrays, `Set`, etc.) as high as possible.
+- When you import a module dynamically, take the exports you need from it right there, and don't return or pass on the whole module, unless there is no other way.
+  Tools like `knip` can't tell which exports of the module are used after that, so they treat all of them as used.
+  - ✅ `const loadFoo = () => import('./foo').then(({foo}) => foo)`
+  - ❌ `const loadFoo = () => import('./foo')`
+- Hoist symbols and literals (like regexes, functions, constants, arrays, `Set`, etc.) to the highest possible scope.
   Exceptions: types, values whose state must not be shared between calls (like a regex with the `g`/`y` flag), and values that are costly to create but only needed sometimes.
 - Prefer non-strict equality for `null` and `undefined` comparisons (`== null`, `!= null`) unless it would actually change the existing logic.
 - Prefer "direct" conditions over negated ones:
@@ -119,6 +133,16 @@ If you need a utility or a utility type, first look for it in the project's own 
 - If `.toSorted()` and `.sort()` work the same, prefer `.sort()`, even if an ESLint rule like `unicorn/no-array-sort` requires the former: it's overly strict.
   The same goes for the other copying methods, like `.toReversed()`.
   Don't disable such lint rules globally though: they are still useful.
+- Use `regex` instead of `regexp` in names.
+- Within their scope, place symbols as close as reasonably possible to their first use.
+  At the top level, this applies only to non-exported symbols.
+- Put blank lines between logical parts within the same code block - don't let the code become too dense.
+- If `Promise.all(Settled)Keyed` or a utility that does the same is available, prefer it over `Promise.all(Settled)` with array destructuring.
+- Avoid vague names, unless the name can only mean one thing in its context:
+  - ❌ `data`, `result`, `value`, `item`, `list`, `options`, `id`, `path`, `headers` in a file that deals with several kinds of them
+  - ✅ `userId` and `orderId`, `sourcePath` and `targetPath`, `requestHeaders` and `responseHeaders`
+
+  The same goes for comments and docs.
 
 ### Performance
 
@@ -158,6 +182,9 @@ If you need a utility or a utility type, first look for it in the project's own 
 - JSDoc should describe what the symbol does or is.
   Keep reasons and implementation details out of it, because JSDoc is usually read separately from the symbol's code.
   They should go, if needed, into regular comments next to the code.
+- It must be instantly clear what a comment explains.
+  Put it as close as reasonably possible to the code it is about.
+- Start a comment about a bug that is likely temporary with `TODO`, and link the issue where the bug is reported, if there is one.
 
 ### Documentation
 
@@ -165,7 +192,7 @@ If you need to link to an npm package, prefer `https://npmx.dev/<package-name>` 
 
 ### Frontend
 
-Web UIs must adhere to the [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22) standard, level AA.
+Web UIs must adhere to the [Web Content Accessibility Guidelines (WCAG) 2.2](https://w3.org/TR/WCAG22) standard, level AA.
 
 On catalog and search pages, sync filter values and the search query with URL query parameters.
 Prefer `q` as the name of the search query parameter.
@@ -210,7 +237,7 @@ If the user asks you to draft an issue, draft it in the same session (NEVER send
 - in raw Markdown, with the issue title and body in separate code blocks (one block per field if the issue template has several fields);
 - with *minimal* text and a *minimal* reproduction;
 - with the "Writing on the hosting platform" rules applied;
-- with a direct link where the issue can be reported, shown as a plain URL.
+- with a direct link where the issue can be reported, shown as a plain URL, before the issue text.
 
 Before running any non-trivial command, check the machine's free resources, primarily RAM and CPU.
 Based on that, decide how to run such commands: in parallel, one by one, etc.
@@ -249,8 +276,7 @@ The main rule: use a more casual, less formal writing style.
 #### AI disclosure
 
 - Before you write, read the project's contribution rules (`CONTRIBUTING.md`, README, issue templates, AI policy, etc.).
-- If the project does not accept AI-generated contributions, do not write the content.
-  Tell the user why.
+- If the project does not accept AI-generated contributions, warn the user about it and refuse to publish the content.
 - If the project has its own rules for marking AI content, follow them.
   Otherwise, start the content with this preamble:
   ```md
@@ -270,9 +296,14 @@ Find out:
 Use the contribution rules, issue templates, recent issues, and maintainer replies as sources.
 If you cannot find this information, assume maintainers are busy people who do not trust AI content: be short and specific, and include only facts you verified.
 
-#### Environment details
+#### Other
 
-If you have to describe the environment (issue templates often ask for it), leave out sensitive details like the OS name/version, unless they actually matter.
+If you have to describe the environment (issue templates often require it), leave out sensitive details like the OS name/version, unless they actually matter.
+
+In an issue, don't mix the description of the problem with the analysis of its cause.
+If the analysis is needed, put it in a separate section, and hide a long one in `<details>`.
+
+If your text has package manager commands, prefer `pnpm`.
 
 ### Updating dependencies
 

@@ -15,19 +15,6 @@ import {allUnionMembers, arrayIncludes} from '../../../src/utils';
 
 const ROOT_DIRECTORY = pathe.join(import.meta.dirname, '../../..');
 const CONFIGS_DIRECTORY = pathe.join(ROOT_DIRECTORY, 'src/configs');
-const CONFIG_UN_SHARED_PATH = pathe.join(ROOT_DIRECTORY, 'src/config-un/shared.ts');
-
-const NON_CONFIG_MODULES: ReadonlySet<string> = new Set(['index.ts', 'shared.ts']);
-
-const KNOWN_PLUGIN_PREFIXES: ReadonlySet<string> = new Set(LOADABLE_PLUGIN_PREFIXES_LIST);
-
-const MISC_GROUP_BULLET_REGEXP = /^ {2}- `([^`]+)`$/;
-const JS_DOC_OPENING_REGEXP = /^\/\*\*/;
-const JS_DOC_LINE_PREFIX_REGEXP = /^\*/;
-const TS_EXTENSION_REGEXP = /\.ts$/;
-const SUB_CONFIG_PROPERTY_REGEXP = /^config[A-Z]/;
-
-const JS_DOC_CLOSING = '*/';
 
 export const isCascadeAnchor = (entry: string) => arrayIncludes(CASCADE_ANCHORS, entry);
 
@@ -89,6 +76,99 @@ export interface DiscoveredConfig {
   subConfigOptions: SubConfigOptionsTree;
 }
 
+const JS_DOC_OPENING_REGEX = /^\/\*\*/;
+const JS_DOC_LINE_PREFIX_REGEX = /^\*/;
+
+const JS_DOC_CLOSING = '*/';
+
+const CONFIG_UN_SHARED_PATH = pathe.join(ROOT_DIRECTORY, 'src/config-un/shared.ts');
+
+const MISC_GROUP_BULLET_REGEX = /^ {2}- `([^`]+)`$/;
+
+const getJsDocLines = (declaration: ts.Node) => {
+  const jsDoc = ts
+    .getJSDocCommentsAndTags(declaration)
+    .filter((node) => ts.isJSDoc(node))
+    .at(-1);
+  if (!jsDoc) {
+    return [];
+  }
+
+  const lines = jsDoc
+    .getText()
+    .split('\n')
+    .map((line) => {
+      const trimmed = line.trim().replace(JS_DOC_OPENING_REGEX, '');
+      const withoutPrefix =
+        trimmed === JS_DOC_CLOSING ? '' : trimmed.replace(JS_DOC_LINE_PREFIX_REGEX, '');
+      return (
+        withoutPrefix.endsWith(JS_DOC_CLOSING)
+          ? withoutPrefix.slice(0, -JS_DOC_CLOSING.length).trimEnd()
+          : withoutPrefix
+      ).replace(' ', '');
+    });
+  return lines.slice(1, -1).map((line) => line.trimEnd());
+};
+
+/**
+ * Configs the `defaultConfigsStatus` option JSDoc promises `misc-enabled` turns on
+ */
+export const readDocumentedMiscGroupConfigs = async () => {
+  const sourceFile = ts.createSourceFile(
+    CONFIG_UN_SHARED_PATH,
+    await fs.readFile(CONFIG_UN_SHARED_PATH, 'utf8'),
+    ts.ScriptTarget.Latest,
+    true,
+  );
+
+  const optionsInterface = sourceFile.statements.find(
+    (statement) =>
+      ts.isInterfaceDeclaration(statement) && statement.name.text === 'EslintConfigUnOptions',
+  );
+  const optionDeclaration =
+    optionsInterface &&
+    ts.isInterfaceDeclaration(optionsInterface) &&
+    optionsInterface.members.find((member) => member.name?.getText() === 'defaultConfigsStatus');
+  invariant(optionDeclaration, 'Could not locate the `defaultConfigsStatus` option declaration');
+
+  const docLines = getJsDocLines(optionDeclaration);
+  const miscBulletIndex = docLines.findIndex((line) => line.startsWith('- `misc-enabled`'));
+  if (miscBulletIndex === -1) {
+    throw new Error(
+      'Could not locate the `misc-enabled` bullet of the `defaultConfigsStatus` docs',
+    );
+  }
+
+  const linesAfterBullet = docLines.slice(miscBulletIndex + 1);
+  const firstUnrelatedLineIndex = linesAfterBullet.findIndex(
+    (line) => !MISC_GROUP_BULLET_REGEX.test(line),
+  );
+
+  return (
+    firstUnrelatedLineIndex === -1
+      ? linesAfterBullet
+      : linesAfterBullet.slice(0, firstUnrelatedLineIndex)
+  ).map((line) => line.match(MISC_GROUP_BULLET_REGEX)?.[1] || '');
+};
+
+const unwrapExpression = (expression: ts.Expression): ts.Expression => {
+  if (
+    ts.isParenthesizedExpression(expression) ||
+    ts.isAsExpression(expression) ||
+    ts.isSatisfiesExpression(expression)
+  ) {
+    return unwrapExpression(expression.expression);
+  }
+
+  return expression;
+};
+
+const SUB_CONFIG_PROPERTY_REGEX = /^config[A-Z]/;
+
+const KNOWN_PLUGIN_PREFIXES: ReadonlySet<string> = new Set(LOADABLE_PLUGIN_PREFIXES_LIST);
+
+const TS_EXTENSION_REGEX = /\.ts$/;
+
 /**
  * The Sub-config options of the options type, each mapped to the Sub-config options of its own
  */
@@ -100,7 +180,7 @@ const collectSubConfigOptions = (
   Object.fromEntries(
     checker
       .getPropertiesOfType(optionsType)
-      .filter(({name}) => SUB_CONFIG_PROPERTY_REGEXP.test(name))
+      .filter(({name}) => SUB_CONFIG_PROPERTY_REGEX.test(name))
       .map((property) => {
         const propertyType = checker.getNonNullableType(checker.getTypeOfSymbol(property));
         // A Sub-config can also be set to a boolean or a string, which have no options
@@ -128,31 +208,6 @@ const collectSubConfigOptions = (
       .sort(([a], [b]) => a.localeCompare(b)),
   );
 
-const getJsDocLines = (declaration: ts.Node) => {
-  const jsDoc = ts
-    .getJSDocCommentsAndTags(declaration)
-    .filter((node) => ts.isJSDoc(node))
-    .at(-1);
-  if (!jsDoc) {
-    return [];
-  }
-
-  const lines = jsDoc
-    .getText()
-    .split('\n')
-    .map((line) => {
-      const trimmed = line.trim().replace(JS_DOC_OPENING_REGEXP, '');
-      const withoutPrefix =
-        trimmed === JS_DOC_CLOSING ? '' : trimmed.replace(JS_DOC_LINE_PREFIX_REGEXP, '');
-      return (
-        withoutPrefix.endsWith(JS_DOC_CLOSING)
-          ? withoutPrefix.slice(0, -JS_DOC_CLOSING.length).trimEnd()
-          : withoutPrefix
-      ).replace(' ', '');
-    });
-  return lines.slice(1, -1).map((line) => line.trimEnd());
-};
-
 const getDefaultExportExpression = (sourceFile: ts.SourceFile) => {
   for (const statement of sourceFile.statements) {
     if (ts.isExportAssignment(statement) && !statement.isExportEquals) {
@@ -161,18 +216,6 @@ const getDefaultExportExpression = (sourceFile: ts.SourceFile) => {
   }
 
   return null;
-};
-
-const unwrapExpression = (expression: ts.Expression): ts.Expression => {
-  if (
-    ts.isParenthesizedExpression(expression) ||
-    ts.isAsExpression(expression) ||
-    ts.isSatisfiesExpression(expression)
-  ) {
-    return unwrapExpression(expression.expression);
-  }
-
-  return expression;
 };
 
 /**
@@ -211,46 +254,7 @@ const countDefineUnConfigCalls = (sourceFile: ts.SourceFile) => {
   return count;
 };
 
-/**
- * Configs the `defaultConfigsStatus` option JSDoc promises `misc-enabled` turns on
- */
-export const readDocumentedMiscGroupConfigs = async () => {
-  const sourceFile = ts.createSourceFile(
-    CONFIG_UN_SHARED_PATH,
-    await fs.readFile(CONFIG_UN_SHARED_PATH, 'utf8'),
-    ts.ScriptTarget.Latest,
-    true,
-  );
-
-  const optionsInterface = sourceFile.statements.find(
-    (statement) =>
-      ts.isInterfaceDeclaration(statement) && statement.name.text === 'EslintConfigUnOptions',
-  );
-  const optionDeclaration =
-    optionsInterface &&
-    ts.isInterfaceDeclaration(optionsInterface) &&
-    optionsInterface.members.find((member) => member.name?.getText() === 'defaultConfigsStatus');
-  invariant(optionDeclaration, 'Could not locate the `defaultConfigsStatus` option declaration');
-
-  const docLines = getJsDocLines(optionDeclaration);
-  const miscBulletIndex = docLines.findIndex((line) => line.startsWith('- `misc-enabled`'));
-  if (miscBulletIndex === -1) {
-    throw new Error(
-      'Could not locate the `misc-enabled` bullet of the `defaultConfigsStatus` docs',
-    );
-  }
-
-  const linesAfterBullet = docLines.slice(miscBulletIndex + 1);
-  const firstUnrelatedLineIndex = linesAfterBullet.findIndex(
-    (line) => !MISC_GROUP_BULLET_REGEXP.test(line),
-  );
-
-  return (
-    firstUnrelatedLineIndex === -1
-      ? linesAfterBullet
-      : linesAfterBullet.slice(0, firstUnrelatedLineIndex)
-  ).map((line) => line.match(MISC_GROUP_BULLET_REGEXP)?.[1] || '');
-};
+const NON_CONFIG_MODULES: ReadonlySet<string> = new Set(['index.ts', 'shared.ts']);
 
 const collectConfigModulePaths = async (directory: string): Promise<readonly string[]> => {
   const entries = await fs.readdir(directory, {withFileTypes: true});
@@ -315,9 +319,6 @@ export const discoverConfigs = async () => {
       const relativePath = pathe.relative(CONFIGS_DIRECTORY, filePath);
       const defaultExport = getDefaultExportExpression(sourceFile);
       const defineCall = defaultExport && findDefineUnConfigCall(defaultExport);
-      const defineCallsCount = countDefineUnConfigCalls(sourceFile);
-
-      const modulePath = `./${relativePath.replace(TS_EXTENSION_REGEXP, '')}`;
 
       if (!defineCall) {
         errors.push(
@@ -326,6 +327,7 @@ export const discoverConfigs = async () => {
         return;
       }
 
+      const defineCallsCount = countDefineUnConfigCalls(sourceFile);
       if (defineCallsCount > 1) {
         errors.push(`\`${relativePath}\`: \`defineUnConfig\` must be called exactly once`);
       }
@@ -336,16 +338,8 @@ export const discoverConfigs = async () => {
         return;
       }
 
-      const key = keyArgument.text;
-
       const manifestArgument = defineCall.arguments[1];
       const manifestObject = manifestArgument && unwrapExpression(manifestArgument);
-      const manifestProperties =
-        manifestObject && ts.isObjectLiteralExpression(manifestObject)
-          ? manifestObject.properties.flatMap((property) =>
-              property.name && ts.isIdentifier(property.name) ? property.name.text : [],
-            )
-          : null;
 
       const optionsTypeNode = defineCall.typeArguments?.[0];
       if (!optionsTypeNode || !ts.isTypeReferenceNode(optionsTypeNode)) {
@@ -355,15 +349,18 @@ export const discoverConfigs = async () => {
         return;
       }
 
-      const optionsInterfaceName = optionsTypeNode.typeName.getText();
       const optionsSymbolMaybeAlias = checker.getSymbolAtLocation(optionsTypeNode.typeName);
+
       const optionsSymbol =
         optionsSymbolMaybeAlias && optionsSymbolMaybeAlias.flags & ts.SymbolFlags.Alias
           ? checker.getAliasedSymbol(optionsSymbolMaybeAlias)
           : optionsSymbolMaybeAlias;
+
+      const optionsInterfaceName = optionsTypeNode.typeName.getText();
       const optionsDeclaration = optionsSymbol?.declarations?.find((declaration) =>
         ts.isInterfaceDeclaration(declaration),
       );
+
       if (!optionsSymbol || !optionsDeclaration) {
         errors.push(
           `\`${relativePath}\`: could not resolve the \`${optionsInterfaceName}\` options interface`,
@@ -379,6 +376,14 @@ export const discoverConfigs = async () => {
         return;
       }
 
+      const modulePath = `./${relativePath.replace(TS_EXTENSION_REGEX, '')}`;
+      const manifestProperties =
+        manifestObject && ts.isObjectLiteralExpression(manifestObject)
+          ? manifestObject.properties.flatMap((property) =>
+              property.name && ts.isIdentifier(property.name) ? property.name.text : [],
+            )
+          : null;
+      const configKey = keyArgument.text;
       const subConfigOptions = collectSubConfigOptions(
         checker,
         checker.getDeclaredTypeOfSymbol(optionsSymbol),
@@ -391,7 +396,7 @@ export const discoverConfigs = async () => {
         (await import(pathToFileURL(filePath).href)) as {default: AnyConfigManifest};
 
       configs.push({
-        key,
+        key: configKey,
         filePath,
         modulePath,
         manifest,

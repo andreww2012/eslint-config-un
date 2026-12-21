@@ -194,11 +194,17 @@ export interface ReactXPluginSettings {
   compilationMode?: 'infer' | 'annotation' | 'syntax' | 'all';
 }
 
-type EslintPluginReactDomRules =
-  | 'checked-requires-onchange-or-readonly'
-  | 'forbid-dom-props'
-  | 'no-invalid-html-attribute'
-  | 'no-is-mounted';
+/**
+ * [`eslint-plugin-react-hooks`](https://npmx.dev/eslint-plugin-react-hooks) plugin
+ * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
+ * that will be assigned to the `react-hooks` property of the `settings` flat config option
+ */
+export interface ReactHooksPluginSettings {
+  /**
+   * A regular expression with custom effect hooks
+   */
+  additionalEffectHooks?: string;
+}
 
 type ReactXTypeAwareRules =
   | 'no-implicit-children'
@@ -206,6 +212,12 @@ type ReactXTypeAwareRules =
   | 'no-implicit-ref'
   | 'no-leaked-conditional-rendering'
   | 'no-unused-props';
+
+type EslintPluginReactDomRules =
+  | 'checked-requires-onchange-or-readonly'
+  | 'forbid-dom-props'
+  | 'no-invalid-html-attribute'
+  | 'no-is-mounted';
 
 interface ReactXSubConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
@@ -270,18 +282,6 @@ interface ReactXSubConfigOptions<
         ExtraPlugins,
         Pick<UnRulesConfigPartial<'eslint-react'>, `eslint-react/${ReactXTypeAwareRules}`>
       >;
-}
-
-/**
- * [`eslint-plugin-react-hooks`](https://npmx.dev/eslint-plugin-react-hooks) plugin
- * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
- * that will be assigned to the `react-hooks` property of the `settings` flat config option
- */
-export interface ReactHooksPluginSettings {
-  /**
-   * A regular expression with custom effect hooks
-   */
-  additionalEffectHooks?: string;
 }
 
 interface HooksSubConfigOptions<
@@ -628,15 +628,7 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
   enabledBy: {package: 'react'},
   needs: ['ts'],
 })((context, optionsRaw, {ts: tsConfigResult}) => {
-  const tsFilesTypeAware = tsConfigResult?.filesTypeAware || [];
-  const tsIgnoresTypeAware = tsConfigResult?.ignoresTypeAware || [];
-
   const isReactDomInstalled = context.packagesInfo['react-dom'] != null;
-  const isRemixOrReactRouterInstalled = [...REMIX_PACKAGES, ...REACT_ROUTER_PACKAGES].some(
-    (packageName) => context.packagesInfo[packageName] != null,
-  );
-  const isViteInstalled = context.packagesInfo.vite != null;
-
   const reactPackageInfo = context.packagesInfo.react;
 
   const optionsResolved = assignDefaults(optionsRaw, {
@@ -653,9 +645,6 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     reactVersion: reactPackageInfo?.versions.major ?? LATEST_REACT_VERSION,
   });
 
-  const parentConfigFiles = resolveFilesOption(optionsResolved.files, DEFAULT_FILES);
-  const parentConfigIgnores = resolveIgnoresOption(optionsResolved.ignores, []);
-
   const {
     configAllowDefaultExportsInJsxFiles,
     configHooks,
@@ -669,49 +658,9 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     shorthandFragment,
     reactVersion,
   } = optionsResolved;
-
-  const pluginSettings = context.getPluginSettings('react');
-
-  const reactFullVersion = String(
-    (optionsRaw && typeof optionsRaw === 'object' ? optionsRaw.reactVersion : null) ??
-      reactPackageInfo?.versions.full ??
-      optionsResolved.reactVersion,
-  );
-
   const isMinVersion17 = isVersionAtLeast(reactVersion, '17');
-  const isMinVersion19 = isVersionAtLeast(reactVersion, '19');
 
   optionsResolved.newJsxTransform ??= isMinVersion17;
-  const {newJsxTransform} = optionsResolved;
-
-  const isConfigXDisabled = configReactX === false;
-  const isReactEnabled = pluginX !== 'only';
-  const isReactXEnabled = pluginX !== 'never';
-  const isReactPreferred = pluginX === 'avoid' || pluginX === 'never';
-  const isReactXPreferred = pluginX === 'prefer' || pluginX === 'only';
-
-  const getDoubleRuleName = <
-    NameX extends GetRuleNamesInPlugin<'eslint-react'>,
-    NameOriginal extends GetRuleNamesInPlugin<'react'>,
-  >(
-    nameXUnprefixed: NameX,
-    nameOriginal: NameOriginal,
-  ) => {
-    const prefix = isReactXPreferred ? 'eslint-react' : 'react';
-    const name = isReactXPreferred ? nameXUnprefixed : nameOriginal;
-    return [prefix, name] as const;
-  };
-
-  const getDoubleRuleSeverity = (severity: RuleSeverity, isXRule?: boolean) =>
-    (isReactXPreferred && !isReactXEnabled) ||
-    (isReactPreferred && !isReactEnabled) ||
-    (!isReactXPreferred && isXRule === true) ||
-    (!isReactPreferred && isXRule === false)
-      ? OFF
-      : severity;
-  const getXRuleSeverity = (severity: RuleSeverity) => (isReactXEnabled ? severity : OFF);
-
-  const configReactXOptions = typeof configReactX === 'object' ? configReactX : {};
 
   /**
    * These are read from the root of the `settings` object by the plugin, unlike the rest which are
@@ -723,6 +672,10 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     | 'linkComponents'
     | 'propWrapperFunctions';
 
+  const isReactXEnabled = pluginX !== 'never';
+
+  const pluginSettings = context.getPluginSettings('react');
+
   const {
     componentWrapperFunctions,
     formComponents,
@@ -730,12 +683,33 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     propWrapperFunctions,
     ...namespacedPluginSettings
   } = pluginSettings || {};
+
+  const isReactEnabled = pluginX !== 'only';
+  const isReactPreferred = pluginX === 'avoid' || pluginX === 'never';
+  const isReactXPreferred = pluginX === 'prefer' || pluginX === 'only';
+  const isConfigXDisabled = configReactX === false;
+
+  const getDoubleRuleSeverity = (severity: RuleSeverity, isXRule?: boolean) =>
+    (isReactXPreferred && !isReactXEnabled) ||
+    (isReactPreferred && !isReactEnabled) ||
+    (!isReactXPreferred && isXRule === true) ||
+    (!isReactPreferred && isXRule === false)
+      ? OFF
+      : severity;
+
+  const reactFullVersion = String(
+    (optionsRaw && typeof optionsRaw === 'object' ? optionsRaw.reactVersion : null) ??
+      reactPackageInfo?.versions.full ??
+      optionsResolved.reactVersion,
+  );
+
   const reactOriginalSettings = isReactEnabled
     ? ({
         version: reactFullVersion,
         ...namespacedPluginSettings,
       } satisfies OmitStrict<ReactPluginSettings, ReactRootPluginSettingName>)
     : null;
+
   const reactOriginalRootSettings = isReactEnabled
     ? ({
         componentWrapperFunctions,
@@ -744,12 +718,9 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
         propWrapperFunctions,
       } satisfies Pick<ReactPluginSettings, ReactRootPluginSettingName>)
     : null;
-  const reactXSettings = isReactXEnabled
-    ? ({
-        version: reactFullVersion,
-        ...context.getPluginSettings('eslint-react'),
-      } satisfies ReactXPluginSettings)
-    : null;
+
+  const {newJsxTransform} = optionsResolved;
+  const isMinVersion19 = isVersionAtLeast(reactVersion, '19');
 
   const extraFlatConfigForReactOriginal: EslintFlatConfigEntry = {
     // Copied from https://github.com/jsx-eslint/eslint-plugin-react/blob/e6b5b41191690ee166d0cca1e9db27092b910f03/index.js#L86
@@ -1019,6 +990,8 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
   const configHooksOptions = typeof configHooks === 'object' ? configHooks : {};
   const {enableReactCompilerRules = true} = configHooksOptions;
 
+  const parentConfigFiles = resolveFilesOption(optionsResolved.files, DEFAULT_FILES);
+  const parentConfigIgnores = resolveIgnoresOption(optionsResolved.ignores, []);
   const reactCompilerRulesSeverity = enableReactCompilerRules ? ERROR : OFF;
   const reactCompilerRulesWarnSeverity = enableReactCompilerRules ? WARNING : OFF;
 
@@ -1072,6 +1045,16 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     .addRule('void-use-memo', reactCompilerRulesSeverity) /** @since 7.0.0 */ // 🟣
     .enableConfigTesterForPlugin('react-hooks')
     .addOverrides();
+
+  const configReactXOptions = typeof configReactX === 'object' ? configReactX : {};
+  const reactXSettings = isReactXEnabled
+    ? ({
+        version: reactFullVersion,
+        ...context.getPluginSettings('eslint-react'),
+      } satisfies ReactXPluginSettings)
+    : null;
+
+  const getXRuleSeverity = (severity: RuleSeverity) => (isReactXEnabled ? severity : OFF);
 
   const {
     noLegacyApis = {},
@@ -1259,6 +1242,8 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     })
     .addOverrides();
 
+  const tsIgnoresTypeAware = tsConfigResult?.ignoresTypeAware || [];
+  const tsFilesTypeAware = tsConfigResult?.filesTypeAware || [];
   const configBuilderReactXTypeAware = context.createConfigBuilder(
     tsFilesTypeAware.length > 0 && configReactXTypeAwareRules,
     'eslint-react',
@@ -1284,6 +1269,18 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
       rulesToSkipInConfig: (ruleName) => !REACT_X_TYPE_AWARE_RULES.has(ruleName),
     })
     .addOverrides();
+
+  const getDoubleRuleName = <
+    NameX extends GetRuleNamesInPlugin<'eslint-react'>,
+    NameOriginal extends GetRuleNamesInPlugin<'react'>,
+  >(
+    nameXUnprefixed: NameX,
+    nameOriginal: NameOriginal,
+  ) => {
+    const prefix = isReactXPreferred ? 'eslint-react' : 'react';
+    const name = isReactXPreferred ? nameXUnprefixed : nameOriginal;
+    return [prefix, name] as const;
+  };
 
   const configBuilderDom = context.createConfigBuilder(configDom, 'eslint-react');
   configBuilderDom
@@ -1383,8 +1380,13 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     .addAnyRule('react', 'no-is-mounted', ERROR) /** @since 3.12.0 */ // 🟢
     .addOverrides();
 
+  const isRemixOrReactRouterInstalled = [...REMIX_PACKAGES, ...REACT_ROUTER_PACKAGES].some(
+    (packageName) => context.packagesInfo[packageName] != null,
+  );
+  const isViteInstalled = context.packagesInfo.vite != null;
   const configBuilderRefresh = context.createConfigBuilder(configRefresh, 'react-refresh');
   const configReactRefreshOptions = typeof configRefresh === 'object' ? configRefresh : {};
+
   configBuilderRefresh
     ?.addConfig([
       'react/refresh',

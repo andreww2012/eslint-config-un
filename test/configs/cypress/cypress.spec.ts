@@ -1,7 +1,3 @@
-const FIXTURES = {
-  cyWaitWithNumber: 'cy-wait-with-number/test.cy.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({cypress: '13.0.0'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  cyWaitWithNumber: 'cy-wait-with-number/test.cy.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('cypress');

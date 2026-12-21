@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {arrayWithoutFalsy, invariant, keyedBy, parseNpmPackageSpecifier} from 'utilery';
+import {allKeyed, arrayWithoutFalsy, invariant, keyedBy, parseNpmPackageSpecifier} from 'utilery';
 import type {ConfigEnabledBy} from '../../../src/config-un/define-config';
 import {PACKAGES_INSTALLED_THROUGH} from '../../../src/constants';
 import {pluralize} from '../../../src/utils';
@@ -13,21 +13,6 @@ import {
   isCascadeAnchor,
   readDocumentedMiscGroupConfigs,
 } from './configs-reader';
-
-const CONFIGS_DIRECTORY = path.join(import.meta.dirname, '../../../src/configs');
-
-const CONFIG_KEY_REGEXP = /^[a-z][\dA-Za-z]*$/;
-
-const CONFIG_REFERENCE_PROPERTIES = ['after', 'needs'] as const;
-
-const STATIC_MANIFEST_PROPERTIES = [
-  'enabledBy',
-  'requires',
-  'phase',
-  'after',
-  'needs',
-  'supportsMultipleConfigs',
-] as const;
 
 const npmxLink = (packageName: string) => `[\`${packageName}\`](https://npmx.dev/${packageName})`;
 
@@ -100,18 +85,6 @@ export const deriveEnabledByCondition = (enabledBy: ConfigEnabledBy): string | n
     : '`defaultConfigsStatus` is set to `misc-enabled`';
 };
 
-const renderDefaultTag = (enabledBy: ConfigEnabledBy = true) => {
-  // A conditional Config without an explicit default is enabled when its condition holds
-  const isEnabledByDefault =
-    typeof enabledBy === 'boolean' ? enabledBy : !('default' in enabledBy) || enabledBy.default;
-  const overrides = typeof enabledBy === 'boolean' ? null : enabledBy;
-  const condition = arrayWithoutFalsy([
-    overrides?.text || deriveEnabledByCondition(enabledBy),
-    overrides?.textAddendum,
-  ]).join(' ');
-  return `@default ${isEnabledByDefault}${condition ? ` // if ${condition}` : ''}`;
-};
-
 const PLUGINS_BY_CONFIG_KEY: ReadonlyMap<
   string,
   readonly {configKey: string; meta: PluginPackageMeta; packageName: string}[]
@@ -171,6 +144,10 @@ const renderJsDoc = (lines: readonly string[], indent: string) =>
     ...lines.map((line) => `${indent} *${line ? ` ${line}` : ''}`),
     `${indent} */`,
   ].join('\n');
+
+const CONFIG_KEY_REGEX = /^[a-z][\dA-Za-z]*$/;
+
+const CONFIG_REFERENCE_PROPERTIES = ['after', 'needs'] as const;
 
 const topologicallySort = <Item>(
   items: readonly Item[],
@@ -236,7 +213,7 @@ const validate = (
   configs.forEach((config) => {
     const {key, manifest, optionsInterfaceName} = config;
 
-    if (!CONFIG_KEY_REGEXP.test(key)) {
+    if (!CONFIG_KEY_REGEX.test(key)) {
       report(key, 'the key must be a non-empty camelCase identifier');
     }
 
@@ -313,15 +290,15 @@ const validate = (
     }
 
     if (typeof manifest.enabledBy === 'object') {
-      const {text, textAddendum} = manifest.enabledBy;
-      if (text != null && textAddendum != null) {
+      const {text: conditionText, textAddendum} = manifest.enabledBy;
+      if (conditionText != null && textAddendum != null) {
         report(
           key,
           '`enabledBy.text` replaces the generated text and `enabledBy.textAddendum` appends to it, please keep only one',
         );
       }
 
-      if (text === deriveEnabledByCondition(manifest.enabledBy)) {
+      if (conditionText === deriveEnabledByCondition(manifest.enabledBy)) {
         report(key, '`enabledBy.text` repeats the generated text, please remove it');
       }
 
@@ -440,6 +417,18 @@ const resolveCascadeOrder = (configs: readonly DiscoveredConfig[]) => {
   });
 };
 
+const renderDefaultTag = (enabledBy: ConfigEnabledBy = true) => {
+  const overrides = typeof enabledBy === 'boolean' ? null : enabledBy;
+  // A conditional Config without an explicit default is enabled when its condition holds
+  const isEnabledByDefault =
+    typeof enabledBy === 'boolean' ? enabledBy : !('default' in enabledBy) || enabledBy.default;
+  const condition = arrayWithoutFalsy([
+    overrides?.text || deriveEnabledByCondition(enabledBy),
+    overrides?.textAddendum,
+  ]).join(' ');
+  return `@default ${isEnabledByDefault}${condition ? ` // if ${condition}` : ''}`;
+};
+
 const renderIndexDts = (configs: readonly DiscoveredConfig[], allConfigKeys: readonly string[]) => {
   const properties = configs.map(
     ({key, manifest, optionsInterfaceName, modulePath, prose, subConfigs}) => {
@@ -455,7 +444,7 @@ const renderIndexDts = (configs: readonly DiscoveredConfig[], allConfigKeys: rea
     },
   );
 
-  const results = configs
+  const configResultLines = configs
     .filter(({resultInterfaceName}) => resultInterfaceName)
     .sort((a, b) => a.key.localeCompare(b.key))
     .map(
@@ -487,7 +476,7 @@ export type UnConfigsSupportingArraysGenerated =${configsSupportingArrays.length
  * \`null\` means the Config was disabled
  */
 export interface UnConfigResults {
-${results.join('\n') || `${' '.repeat(2)}// no Config results yet`}
+${configResultLines.join('\n') || `${' '.repeat(2)}// no Config results yet`}
 }
 
 export interface UnConfigsGenerated<ExtraPlugins extends ExtraPluginsType = never> {
@@ -495,6 +484,15 @@ ${properties.join('\n\n')}
 }
 `;
 };
+
+const STATIC_MANIFEST_PROPERTIES = [
+  'enabledBy',
+  'requires',
+  'phase',
+  'after',
+  'needs',
+  'supportsMultipleConfigs',
+] as const;
 
 const renderManifests = (configs: readonly DiscoveredConfig[], cascadeOrder: readonly string[]) => {
   const miscGroupConfigs = configs
@@ -553,11 +551,16 @@ ${cascadeOrder.map((entry) => `  '${entry}',`).join('\n')}
 `;
 };
 
+const CONFIGS_DIRECTORY = path.join(import.meta.dirname, '../../../src/configs');
+
 const generateConfigArtifacts = async () => {
-  const [documentedMiscGroupConfigs, {configs, errors: discoveryErrors}] = await Promise.all([
-    readDocumentedMiscGroupConfigs(),
-    discoverConfigs(),
-  ]);
+  const {
+    documentedMiscGroupConfigs,
+    discovery: {configs, errors: discoveryErrors},
+  } = await allKeyed({
+    documentedMiscGroupConfigs: readDocumentedMiscGroupConfigs(),
+    discovery: discoverConfigs(),
+  });
 
   const errors = [...discoveryErrors, ...validate(configs, {documentedMiscGroupConfigs})];
   invariant(

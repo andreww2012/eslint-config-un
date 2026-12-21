@@ -1,10 +1,5 @@
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
 
-const FIXTURES = {
-  pnpmWorkspace: 'pnpm-workspace.yaml',
-  packageJson: 'package.json',
-} as const;
-
 vi.mock(import('package-manager-detector/detect'));
 
 beforeEach(() => {
@@ -126,6 +121,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  pnpmWorkspace: 'pnpm-workspace.yaml',
+  packageJson: 'package.json',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('pnpm');

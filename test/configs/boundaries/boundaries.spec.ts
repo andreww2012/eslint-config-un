@@ -1,7 +1,3 @@
-const FIXTURES = {
-  elementTypesViolation: 'pages/Home.js',
-} as const;
-
 const PLUGIN_SETTINGS_OPTIONS: Readonly<Parameters<typeof expectConfigState>[3]> = {
   un: {plugins: {boundaries: {settings: {elements: []}}}},
 };
@@ -77,6 +73,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  elementTypesViolation: 'pages/Home.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('boundaries', {

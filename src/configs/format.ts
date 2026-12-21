@@ -23,17 +23,6 @@ interface SupportedFormatters {
   prettier: Prettify<PrettierOptions>;
 }
 
-const FORMATTER_PACKAGE_NAMES = {
-  dprint: '@dprint/formatter',
-  oxfmt: 'oxfmt',
-  prettier: 'prettier',
-} as const satisfies Record<keyof SupportedFormatters, string>;
-
-const defaultFilesForFencedCodeBlocks = [
-  GLOB_MARKDOWN_SUPPORTED_CODE_BLOCKS,
-  GLOB_MDX_SUPPORTED_CODE_BLOCKS,
-];
-
 /**
  * Formats files with [Prettier](https://prettier.io),
  * [oxfmt](https://oxc.rs/docs/guide/usage/formatter) or [dprint](https://dprint.dev), reporting the
@@ -104,6 +93,17 @@ export interface FormatEslintConfigOptions<
   usePlainParser?: boolean;
 }
 
+const FORMATTER_PACKAGE_NAMES = {
+  dprint: '@dprint/formatter',
+  oxfmt: 'oxfmt',
+  prettier: 'prettier',
+} as const satisfies Record<keyof SupportedFormatters, string>;
+
+const defaultFilesForFencedCodeBlocks = [
+  GLOB_MARKDOWN_SUPPORTED_CODE_BLOCKS,
+  GLOB_MDX_SUPPORTED_CODE_BLOCKS,
+];
+
 export default defineUnConfig<FormatEslintConfigOptions>('format', {
   enabledBy: false,
   supportsMultipleConfigs: true,
@@ -127,6 +127,12 @@ export default defineUnConfig<FormatEslintConfigOptions>('format', {
   Object.assign(optionsResolved, symbolProperties);
 
   const {configFencedCodeBlocks, formatter, readFormatterConfig, usePlainParser} = optionsResolved;
+
+  if (usePlainParser && resolveFilesOption(optionsResolved.files, []).length === 0) {
+    context.logger.warn(
+      '[format] `usePlainParser` was ignored because no `files` were specified. Specify the files that no ESLint parser reads, otherwise the whole project would be parsed as plain text',
+    );
+  }
 
   /** `null` if the formatter is not installed */
   const resolveFormatter = (
@@ -158,12 +164,6 @@ export default defineUnConfig<FormatEslintConfigOptions>('format', {
 
     return {formatterName, ruleOptions};
   };
-
-  if (usePlainParser && resolveFilesOption(optionsResolved.files, []).length === 0) {
-    context.logger.warn(
-      '[format] `usePlainParser` was ignored because no `files` were specified. Specify the files that no ESLint parser reads, otherwise the whole project would be parsed as plain text',
-    );
-  }
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'format');
   const parentFormatter =

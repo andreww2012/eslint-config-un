@@ -1,7 +1,3 @@
-const FIXTURES = {
-  propsInterfaceWithMutableProperty: 'props-interface-with-mutable-property.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'aws-cdk-lib': '2.180.0'});
 });
@@ -97,6 +93,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  propsInterfaceWithMutableProperty: 'props-interface-with-mutable-property.ts',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

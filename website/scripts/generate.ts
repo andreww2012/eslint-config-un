@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import pathe from 'pathe';
 import {discoverConfigs} from '../../scripts/src/generation/configs-reader';
 import {pluginsLoaders} from '../../src/loaders';
+import {allKeyed, mapValues} from '../../src/utils';
 import {CATALOG_ICONS} from '../src/data/catalog';
 import {configKeyToSlug} from '../src/data/slug';
 import {renderCatalogPage} from './lib/catalog-page';
@@ -29,7 +30,6 @@ import {
 } from './lib/reference-pages';
 
 const DOCS_DIRECTORY = pathe.join(import.meta.dirname, '..');
-const ROOT_DIRECTORY = pathe.join(DOCS_DIRECTORY, '..');
 const CONTENT_DIRECTORY = pathe.join(DOCS_DIRECTORY, 'src/content/docs');
 const CONFIGS_PAGES_DIRECTORY = pathe.join(CONTENT_DIRECTORY, 'configs');
 const NOTES_DIRECTORY = pathe.join(DOCS_DIRECTORY, 'src/config-notes');
@@ -40,11 +40,20 @@ const ICONS_DIRECTORY = pathe.join(DOCS_DIRECTORY, 'public', ICONS_PATH);
 const ENABLED_STATES_PATH = pathe.join(DOCS_DIRECTORY, 'src/data/config-enabled-states.json');
 // Read by the Markdown plugin that puts the icons of the Configs into the links to them
 const CONFIG_LINK_ICONS_PATH = pathe.join(DOCS_DIRECTORY, 'src/data/config-link-icons.json');
-const ROOT_OPTIONS_SOURCE_PATH = pathe.join(ROOT_DIRECTORY, 'src/config-un/shared.ts');
-const LOGO_FILE_NAME = 'eslint-config-un.svg';
+const ROOT_DIRECTORY = pathe.join(DOCS_DIRECTORY, '..');
 
-const readPartial = async (name: string) =>
-  (await fs.readFile(pathe.join(PARTIALS_DIRECTORY, `${name}.md`), 'utf8')).trim();
+const ROOT_OPTIONS_SOURCE_PATH = pathe.join(ROOT_DIRECTORY, 'src/config-un/shared.ts');
+
+const {configs, errors, program} = await discoverConfigs();
+if (errors.length > 0) {
+  throw new Error(`Could not read the Configs:\n${errors.map((error) => `- ${error}`).join('\n')}`);
+}
+
+const optionsReader = createOptionsReader(program);
+const rootOptions = optionsReader.readInterfaceMembers(
+  ROOT_OPTIONS_SOURCE_PATH,
+  'EslintConfigUnOptions',
+);
 
 /**
  * The hand-written notes of the Configs, by Config key. A note file is named after the page slug
@@ -70,6 +79,8 @@ const readNotes = async (knownKeys: readonly string[]) => {
   );
 };
 
+const notes = await readNotes(configs.map(({key}) => key));
+
 const collectOptionNames = (options: readonly OptionDoc[]): string[] =>
   options.flatMap(({name, members}) => [name, ...collectOptionNames(members)]);
 
@@ -84,42 +95,6 @@ const collectSubConfigNames = (subConfigs: readonly SubConfigDoc[]): string[] =>
     ...collectOptionNames(options),
     ...collectSubConfigNames(nested),
   ]);
-
-const writeJson = (path: string, value: unknown) =>
-  fs.writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
-
-const copyAssets = async () => {
-  await fs.rm(ICONS_DIRECTORY, {recursive: true, force: true});
-  await Promise.all(
-    [ICONS_DIRECTORY, ASSETS_DIRECTORY].map((directory) => fs.mkdir(directory, {recursive: true})),
-  );
-  await Promise.all([
-    ...new Set(Object.values(CATALOG_ICONS))
-      .values()
-      .map((fileName) =>
-        fs.copyFile(
-          pathe.join(ROOT_DIRECTORY, 'assets', fileName),
-          pathe.join(ICONS_DIRECTORY, fileName),
-        ),
-      ),
-    fs.copyFile(
-      pathe.join(ROOT_DIRECTORY, 'assets', LOGO_FILE_NAME),
-      pathe.join(ASSETS_DIRECTORY, LOGO_FILE_NAME),
-    ),
-  ]);
-};
-
-const {configs, errors, program} = await discoverConfigs();
-if (errors.length > 0) {
-  throw new Error(`Could not read the Configs:\n${errors.map((error) => `- ${error}`).join('\n')}`);
-}
-
-const optionsReader = createOptionsReader(program);
-const rootOptions = optionsReader.readInterfaceMembers(
-  ROOT_OPTIONS_SOURCE_PATH,
-  'EslintConfigUnOptions',
-);
-const notes = await readNotes(configs.map(({key}) => key));
 
 const configSources = configs.map((config): ConfigSource => ({
   key: config.key,
@@ -156,7 +131,6 @@ const linkTargets: LinkTargets = {
     ...ALL_RULE_NAMES,
   ]),
 };
-const linkCodeSpan = createCodeSpanLinker(linkTargets);
 
 const renderConfigPage = createConfigPageRenderer({
   rootOptions: new Set(rootOptions.map(({name}) => name)),
@@ -164,25 +138,75 @@ const renderConfigPage = createConfigPageRenderer({
 });
 const configPages = configSources.map(renderConfigPage);
 
-const [
-  configsIntro = '',
-  rootOptionsIntro = '',
-  builtInRulesIntro = '',
-  pluginPrefixesIntro = '',
-  globsIntro = '',
-  oxlintDisabledRulesIntro = '',
-] = await Promise.all(
-  [
-    'configs-index',
-    'root-options',
-    'built-in-rules',
-    'plugin-prefixes',
-    'globs',
-    'oxlint-disabled-rules',
-  ].map(readPartial),
+const linkCodeSpan = createCodeSpanLinker(linkTargets);
+
+const readPartial = async (name: string) =>
+  (await fs.readFile(pathe.join(PARTIALS_DIRECTORY, `${name}.md`), 'utf8')).trim();
+
+const {
+  configsIntro,
+  rootOptionsIntro,
+  builtInRulesIntro,
+  pluginPrefixesIntro,
+  globsIntro,
+  oxlintDisabledRulesIntro,
+} = await allKeyed(
+  mapValues(
+    {
+      configsIntro: 'configs-index',
+      rootOptionsIntro: 'root-options',
+      builtInRulesIntro: 'built-in-rules',
+      pluginPrefixesIntro: 'plugin-prefixes',
+      globsIntro: 'globs',
+      oxlintDisabledRulesIntro: 'oxlint-disabled-rules',
+    },
+    (partialName) => readPartial(partialName),
+  ),
 );
 
 const builtInRulesPage = renderBuiltInRulesPage(builtInRulesIntro, linkCodeSpan);
+
+const generatedFiles = new Map<string, string>([
+  ...configPages.map(({slug, markdown}) => [`configs/${slug}.md`, markdown] as const),
+  ['configs/index.mdx', renderCatalogPage(configPages, configsIntro)],
+  ['reference/root-options.md', renderRootOptionsPage(rootOptions, rootOptionsIntro, linkCodeSpan)],
+  ['reference/built-in-rules.md', builtInRulesPage.markdown],
+  ['reference/plugin-prefixes.md', await renderPluginPrefixesPage(pluginPrefixesIntro)],
+  ['reference/globs.md', await renderGlobsPage(ROOT_DIRECTORY, globsIntro)],
+  [
+    'reference/oxlint-disabled-rules.md',
+    await renderOxlintDisabledRulesPage(oxlintDisabledRulesIntro, linkCodeSpan),
+  ],
+]);
+
+await fs.rm(CONFIGS_PAGES_DIRECTORY, {recursive: true, force: true});
+await fs.mkdir(CONFIGS_PAGES_DIRECTORY, {recursive: true});
+
+const writeJson = (path: string, value: unknown) =>
+  fs.writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
+
+const LOGO_FILE_NAME = 'eslint-config-un.svg';
+
+const copyAssets = async () => {
+  await fs.rm(ICONS_DIRECTORY, {recursive: true, force: true});
+  await Promise.all(
+    [ICONS_DIRECTORY, ASSETS_DIRECTORY].map((directory) => fs.mkdir(directory, {recursive: true})),
+  );
+  await Promise.all([
+    ...new Set(Object.values(CATALOG_ICONS))
+      .values()
+      .map((fileName) =>
+        fs.copyFile(
+          pathe.join(ROOT_DIRECTORY, 'assets', fileName),
+          pathe.join(ICONS_DIRECTORY, fileName),
+        ),
+      ),
+    fs.copyFile(
+      pathe.join(ROOT_DIRECTORY, 'assets', LOGO_FILE_NAME),
+      pathe.join(ASSETS_DIRECTORY, LOGO_FILE_NAME),
+    ),
+  ]);
+};
 
 // The URLs of the sections that the code spans of the JSDoc are linked to
 const sectionUrls = new Map([
@@ -198,23 +222,8 @@ const sectionUrls = new Map([
   ),
 ]);
 
-const files = new Map<string, string>([
-  ...configPages.map(({slug, markdown}) => [`configs/${slug}.md`, markdown] as const),
-  ['configs/index.mdx', renderCatalogPage(configPages, configsIntro)],
-  ['reference/root-options.md', renderRootOptionsPage(rootOptions, rootOptionsIntro, linkCodeSpan)],
-  ['reference/built-in-rules.md', builtInRulesPage.markdown],
-  ['reference/plugin-prefixes.md', await renderPluginPrefixesPage(pluginPrefixesIntro)],
-  ['reference/globs.md', await renderGlobsPage(ROOT_DIRECTORY, globsIntro)],
-  [
-    'reference/oxlint-disabled-rules.md',
-    await renderOxlintDisabledRulesPage(oxlintDisabledRulesIntro, linkCodeSpan),
-  ],
-]);
-
-await fs.rm(CONFIGS_PAGES_DIRECTORY, {recursive: true, force: true});
-await fs.mkdir(CONFIGS_PAGES_DIRECTORY, {recursive: true});
 await Promise.all([
-  ...Array.from(files, ([path, content]) =>
+  ...Array.from(generatedFiles, ([path, content]) =>
     fs.writeFile(pathe.join(CONTENT_DIRECTORY, path), resolveDeferredLinks(content, sectionUrls)),
   ),
   writeJson(
@@ -237,4 +246,4 @@ await Promise.all([
   copyAssets(),
 ]);
 
-console.log(`Generated ${files.size} pages`);
+console.log(`Generated ${generatedFiles.size} pages`);

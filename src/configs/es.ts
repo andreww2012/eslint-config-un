@@ -10,6 +10,30 @@ import {
   defineUnConfig,
 } from './index';
 
+/**
+ * [`eslint-plugin-es-x`](https://npmx.dev/eslint-plugin-es-x) plugin
+ * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
+ * that will be assigned to the `es-x` property of the `settings` flat config option
+ */
+export interface EsPluginSettings {
+  /**
+   * "This plugin never reports prototype methods by default.
+   * Because it's hard to know the type of objects, it will cause false positives.
+   * If you configured the `aggressive` mode, this plugin reports prototype methods even if the
+   * rules couldn't know the type of objects"
+   * - [plugin docs](https://eslint-community.github.io/eslint-plugin-es-x#the-aggressive-mode)
+   */
+  aggressive?: boolean;
+
+  /**
+   * "This plugin has rules to report forbidden property accesses.
+   * These rules report all forbidden property accesses by default, but if you want to allow
+   * existence-tested properties in your scripts, you can use the `allowTestedProperty` mode"
+   * - [plugin docs](https://eslint-community.github.io/eslint-plugin-es-x#the-allowtestedproperty-mode)
+   */
+  allowTestedProperty?: boolean;
+}
+
 interface EcmaFeatures {
   2027:
     | 'asyncDisposableStack'
@@ -293,30 +317,6 @@ interface EcmaFeatures {
 type EcmaVersion = keyof EcmaFeatures;
 
 /**
- * [`eslint-plugin-es-x`](https://npmx.dev/eslint-plugin-es-x) plugin
- * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
- * that will be assigned to the `es-x` property of the `settings` flat config option
- */
-export interface EsPluginSettings {
-  /**
-   * "This plugin never reports prototype methods by default.
-   * Because it's hard to know the type of objects, it will cause false positives.
-   * If you configured the `aggressive` mode, this plugin reports prototype methods even if the
-   * rules couldn't know the type of objects"
-   * - [plugin docs](https://eslint-community.github.io/eslint-plugin-es-x#the-aggressive-mode)
-   */
-  aggressive?: boolean;
-
-  /**
-   * "This plugin has rules to report forbidden property accesses.
-   * These rules report all forbidden property accesses by default, but if you want to allow
-   * existence-tested properties in your scripts, you can use the `allowTestedProperty` mode"
-   * - [plugin docs](https://eslint-community.github.io/eslint-plugin-es-x#the-allowtestedproperty-mode)
-   */
-  allowTestedProperty?: boolean;
-}
-
-/**
  * An ESLint plugin to forbid certain JS syntax.
  *
  * 📁 Default `files`: all files
@@ -367,8 +367,6 @@ export const buildEsConfigs = (
 
   const {ecmaVersion, ecmaFeatures = {}} = optionsResolved;
 
-  const pluginSettings = context.getPluginSettings('es');
-
   const getEsVersionFeatures = memoize((version: EcmaVersion) => {
     const isOverallVersionSupported = ecmaVersion === 'latest' || version <= ecmaVersion;
     const esFeatures = ecmaFeatures[version] ?? isOverallVersionSupported;
@@ -376,6 +374,9 @@ export const buildEsConfigs = (
       ? {default: esFeatures}
       : {default: isOverallVersionSupported, ...esFeatures};
   });
+
+  const configBuilder = context.createConfigBuilder(optionsResolved, 'es');
+
   const isEsVersionFullySupported = memoize((version: EcmaVersion) => {
     const esFeatures = getEsVersionFeatures(version);
     return (
@@ -390,8 +391,7 @@ export const buildEsConfigs = (
     return (esFeatures[feature] ?? esFeatures.default) ? OFF : ERROR;
   };
 
-  const configBuilder = context.createConfigBuilder(optionsResolved, 'es');
-
+  const pluginSettings = context.getPluginSettings('es');
   const mainConfig = configBuilder?.addConfig([
     customConfig?.prefix || 'es',
     {

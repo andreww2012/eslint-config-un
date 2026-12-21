@@ -1,5 +1,5 @@
 {
-  "$schema": "https://www.schemastore.org/tsconfig.json",
+  "$schema": "https://schemastore.org/tsconfig.json",
   "compilerOptions": {
     "target": "esnext",
     "lib": ["esnext"],

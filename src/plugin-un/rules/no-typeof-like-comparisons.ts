@@ -5,26 +5,6 @@ import type {JSONSchema4} from 'json-schema';
 import type {FromSchema as InferJsonSchemaType} from 'json-schema-to-ts';
 import type {TypeOnlyWrapperExpression} from '../rule-utils';
 
-const TYPEOF_POSSIBLE_RETURN_VALUES_SET: ReadonlySet<string> = new Set([
-  'string',
-  'number',
-  'boolean',
-  'bigint',
-  'symbol',
-  'object',
-  'function',
-  'undefined',
-]);
-
-const COMPARISON_OPERATORS_SET: ReadonlySet<string> = new Set([
-  '==',
-  '===',
-  '!=',
-  '!==',
-] satisfies readonly ESTree.BinaryOperator[]);
-
-const DEFAULT_ALLOWED_LITERAL_VALUES_SET: ReadonlySet<string> = new Set(['undefined']);
-
 /**
  * Tells whether `node` is guaranteed to evaluate to the result of a `typeof` operator, resolving
  * identifiers to the expressions they are written with
@@ -108,6 +88,26 @@ const isTypeofResultExpression = (
     }
   }
 };
+
+const COMPARISON_OPERATORS_SET: ReadonlySet<string> = new Set([
+  '==',
+  '===',
+  '!=',
+  '!==',
+] satisfies readonly ESTree.BinaryOperator[]);
+
+const DEFAULT_ALLOWED_LITERAL_VALUES_SET: ReadonlySet<string> = new Set(['undefined']);
+
+const TYPEOF_POSSIBLE_RETURN_VALUES_SET: ReadonlySet<string> = new Set([
+  'string',
+  'number',
+  'boolean',
+  'bigint',
+  'symbol',
+  'object',
+  'function',
+  'undefined',
+]);
 
 const RULE_OPTIONS_SCHEMA = {
   type: 'object',

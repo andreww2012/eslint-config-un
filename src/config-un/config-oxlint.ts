@@ -91,8 +91,6 @@ export interface OxlintConfigUn {
   overrides: OxlintOverride[];
 }
 
-const ALL_FILES = '**/*';
-
 /**
  * Whether the value is `null`, a string, a boolean, a finite number other than `-0`, or an array
  * without holes or a plain object without symbol keys, holding only such values
@@ -112,7 +110,7 @@ const isJsonSafe = (value: unknown): boolean =>
         (key) => typeof key === 'string' && isJsonSafe(Reflect.get(value, key)),
       ));
 
-// In the order of their numbers
+// The index of each severity is its number
 const OXLINT_SEVERITIES = allUnionMembers<OxlintSeverity, {readonly: true}>()([
   'off',
   'warn',
@@ -135,13 +133,7 @@ const describeLeftOutRuleEntry = (
 ) =>
   `the ${styleRuleName(fullRuleName)} rule entry of ${describeEslintConfigEntry(eslintConfigEntry)} is left out, so the rule follows its earlier rule entries in the same files, as ${reasonToLeaveOut}`;
 
-interface RuleNames {
-  fullRuleName: string;
-  pluginPrefixCanonical: string;
-  ruleName: string;
-  oxlintPluginName: string;
-  oxlintRuleName: string;
-}
+const ALL_FILES = '**/*';
 
 /**
  * Converts the `files` and `ignores` of the flat config entry to the `files` and `excludeFiles` of
@@ -157,8 +149,6 @@ const convertEslintConfigEntryFiles = (eslintConfigEntry: EslintFlatConfigEntry)
     (pattern) => typeof pattern === 'string',
   );
 
-  const convertedIgnores = convertEslintConfigEntryIgnoresPatterns(ignores);
-
   const clientScriptsOwners =
     convertedFiles?.patterns.length === 0
       ? getPatternsOfClientScriptsOwners(
@@ -166,6 +156,7 @@ const convertEslintConfigEntryFiles = (eslintConfigEntry: EslintFlatConfigEntry)
         )
       : [];
 
+  const convertedIgnores = convertEslintConfigEntryIgnoresPatterns(ignores);
   const filesPatterns = convertedFiles
     ? [...convertedFiles.patterns, ...clientScriptsOwners]
     : [ALL_FILES];
@@ -203,19 +194,6 @@ const createOverridesForFilesOfEslintConfigEntries = (
 interface OverrideSource {
   eslintConfigEntry: EslintFlatConfigEntry;
   excludeFiles: readonly string[];
-}
-
-/**
- * A plugin the oxlint config uses, with the rules it uses
- */
-interface OxlintPlugin extends PluginForOxlint {
-  /**
-   * The canonical prefix, `null` for the plugin disabling autofixes, which holds the rules of
-   * several plugins
-   */
-  pluginPrefix: string | null;
-
-  inProcessOptions?: Map<string, InProcessRuleOptions>;
 }
 
 interface OverrideWithSource {
@@ -272,23 +250,31 @@ const collectPluginsOfEslintConfigEntries = (
     ),
   );
 
-  return eslintConfigEntries.reduce((result, eslintConfigEntry) => {
+  return eslintConfigEntries.reduce((acc, eslintConfigEntry) => {
     Object.entries(eslintConfigEntry.plugins || {}).forEach(([pluginPrefix, plugin]) => {
       if (
         prefixesTakenByOtherPlugins.has(pluginPrefix) ||
-        (result.has(pluginPrefix) && result.get(pluginPrefix) !== plugin)
+        (acc.has(pluginPrefix) && acc.get(pluginPrefix) !== plugin)
       ) {
         warningsToPrint.push(
           `the ${stylePluginPrefix(pluginPrefix)} plugin of ${describeEslintConfigEntry(eslintConfigEntry)} is not registered, as another plugin has its prefix`,
         );
       } else {
-        result.set(pluginPrefix, plugin);
+        acc.set(pluginPrefix, plugin);
       }
     });
 
-    return result;
+    return acc;
   }, new Map<string, EslintPlugin>());
 };
+
+interface RuleNames {
+  fullRuleName: string;
+  pluginPrefixCanonical: string;
+  ruleName: string;
+  oxlintPluginName: string;
+  oxlintRuleName: string;
+}
 
 /**
  * Splits the full rule names of the flat config entries into the canonical plugin prefixes and the
@@ -332,19 +318,6 @@ const createRuleNameResolver = (
   };
 };
 
-/**
- * The languages oxlint parses itself, entirely or the script parts, so that the rules written for
- * them run there too, unless their traits say otherwise
- */
-const LANGUAGES_PARSED_BY_OXLINT: ReadonlySet<ParsingLanguages> = new Set([
-  'ts',
-  ...COMPONENT_LANGUAGES,
-]);
-
-const GLOBAL_IGNORES_ESLINT_CONFIG_ENTRY_KEYS: ReadonlySet<
-  keyof OmitIndexSignature<EslintFlatConfigEntry>
-> = new Set(['name', 'ignores', 'basePath']);
-
 const ESLINT_TO_OXLINT_GLOBAL_VALUES: Readonly<Partial<Record<string, OxlintGlobalValue>>> = {
   true: 'writable',
   false: 'readonly',
@@ -359,17 +332,6 @@ const toOxlintGlobalValue = (value: unknown) =>
     ESLINT_TO_OXLINT_GLOBAL_VALUES[String(value)]) ||
   'readonly';
 
-// oxlint parses the `.js` and `.ts` files without `import` or `export` as scripts, whose top-level
-// declarations are globals, while ESLint parses every file as a module. With these options, the
-// rules treat such declarations as they do in modules
-const RULE_OPTIONS_FORCED_IN_OXLINT: Readonly<{
-  'no-redeclare': GetRuleOptions<'', 'no-redeclare'>;
-  'ts/no-redeclare': GetRuleOptions<'ts', 'no-redeclare'>;
-}> = {
-  'no-redeclare': {builtinGlobals: false},
-  'ts/no-redeclare': {builtinGlobals: false},
-};
-
 /**
  * Intersects the `files` of two flat config entries, where no `files` means every file
  */
@@ -383,6 +345,30 @@ const intersectEslintConfigEntriesFiles = (
         ...(typeof rightPatterns === 'string' ? [rightPatterns] : rightPatterns),
       ])
     : left.files || right.files;
+
+/**
+ * The languages oxlint parses itself, entirely or the script parts, so that the rules written for
+ * them run there too, unless their traits say otherwise
+ */
+const LANGUAGES_PARSED_BY_OXLINT: ReadonlySet<ParsingLanguages> = new Set([
+  'ts',
+  ...COMPONENT_LANGUAGES,
+]);
+
+const GLOBAL_IGNORES_ESLINT_CONFIG_ENTRY_KEYS: ReadonlySet<
+  keyof OmitIndexSignature<EslintFlatConfigEntry>
+> = new Set(['name', 'ignores', 'basePath']);
+
+// oxlint parses the `.js` and `.ts` files without `import` or `export` as scripts, whose top-level
+// declarations are globals, while ESLint parses every file as a module. With these options, the
+// rules treat such declarations as they do in modules
+const RULE_OPTIONS_FORCED_IN_OXLINT: Readonly<{
+  'no-redeclare': GetRuleOptions<'', 'no-redeclare'>;
+  'ts/no-redeclare': GetRuleOptions<'ts', 'no-redeclare'>;
+}> = {
+  'no-redeclare': {builtinGlobals: false},
+  'ts/no-redeclare': {builtinGlobals: false},
+};
 
 /**
  * Returns the override applying the rule entries to the files the flat config entry setting the
@@ -441,6 +427,19 @@ const mergeSettings = (
     },
     {...target},
   );
+
+/**
+ * A plugin the oxlint config uses, with the rules it uses
+ */
+interface OxlintPlugin extends PluginForOxlint {
+  /**
+   * The canonical prefix, `null` for the plugin disabling autofixes, which holds the rules of
+   * several plugins
+   */
+  pluginPrefix: string | null;
+
+  inProcessOptions?: Map<string, InProcessRuleOptions>;
+}
 
 /**
  * Gives the rules the options of all their rule entries in-process, as ESLint processes them,
@@ -511,7 +510,7 @@ const moveRuleOptionsInProcess = (
  * Leaves out the rule entries of the own rules of oxlint whose options it refuses.
  * Returns the warnings about them
  */
-// oxlint refuses the whole config for them
+// Because of such options, oxlint refuses the whole config
 const leaveOutNativeRuleEntriesWithRefusedOptions = async (
   usedNativeRules: ReadonlyMap<string, {fullRuleName: string}>,
   overridesWithSources: readonly OverrideWithSource[],
@@ -584,7 +583,6 @@ export const resolveOxlintConfig = async (
     },
     internalOptions,
   );
-  const {logger, ruleTraits} = context;
 
   const eslintConfigEntries = await resolveFlatConfigEntries(context);
 
@@ -598,8 +596,13 @@ export const resolveOxlintConfig = async (
     eslintConfigEntries,
     warningsToPrint,
   );
-  const resolveRuleName = createRuleNameResolver(context, pluginsOfEslintConfigEntries.keys());
 
+  const {logger, ruleTraits} = context;
+
+  const isRuleDisabledInOxlint = ({pluginPrefixCanonical, ruleName}: RuleNames) =>
+    ruleTraits.disableInOxlint[pluginPrefixCanonical]?.[ruleName] === true;
+
+  const resolveRuleName = createRuleNameResolver(context, pluginsOfEslintConfigEntries.keys());
   const eslintConfigEntriesWrittenForOtherLanguages = new Set(
     [...context.parsingRequests].flatMap(([language, requests]) =>
       LANGUAGES_PARSED_BY_OXLINT.has(language)
@@ -611,9 +614,6 @@ export const resolveOxlintConfig = async (
           ),
     ),
   );
-
-  const isRuleDisabledInOxlint = ({pluginPrefixCanonical, ruleName}: RuleNames) =>
-    ruleTraits.disableInOxlint[pluginPrefixCanonical]?.[ruleName] === true;
 
   /**
    * Returns the own rule of oxlint running the rule, if the rule requires type information
@@ -730,7 +730,6 @@ export const resolveOxlintConfig = async (
       eslintConfigEntry,
       excludeFiles: overrideFiles.excludeFiles || [],
     };
-    const override: OxlintOverride = {...overrideFiles};
 
     // oxlint lints the client scripts as a part of their component, so what a flat config entry
     // ignoring them turns on is left out of the whole component
@@ -745,18 +744,17 @@ export const resolveOxlintConfig = async (
           }
         : overrideSource;
 
-    const overrideOfRulesOn: OxlintOverride =
-      overrideSourceOfRulesOn === overrideSource
-        ? override
-        : {files: overrideFiles.files, excludeFiles: [...overrideSourceOfRulesOn.excludeFiles]};
-
-    const overridesRestoringRuleOptions: OxlintOverride[] = [];
-
+    const override: OxlintOverride = {...overrideFiles};
     const globals = eslintConfigEntry.languageOptions?.['globals'];
     if (isPlainObject(globals) && Object.keys(globals).length > 0) {
       override.globals = mapValues(globals, toOxlintGlobalValue);
     }
 
+    const overrideOfRulesOn: OxlintOverride =
+      overrideSourceOfRulesOn === overrideSource
+        ? override
+        : {files: overrideFiles.files, excludeFiles: [...overrideSourceOfRulesOn.excludeFiles]};
+    const overridesRestoringRuleOptions: OxlintOverride[] = [];
     Object.entries(eslintConfigEntry.rules || {}).forEach(([fullRuleName, eslintRuleEntry]) => {
       if (eslintRuleEntry == null) {
         return;
@@ -768,21 +766,13 @@ export const resolveOxlintConfig = async (
         return;
       }
 
-      const oxlintFullRuleName =
-        nativeRule?.oxlintFullRuleName ||
-        `${ruleNames.oxlintPluginName}/${ruleNames.oxlintRuleName}`;
       const severity = toOxlintSeverity(eslintRuleEntry);
       if (severity !== 'off' && isForOtherLanguagesOrClientScripts) {
         return;
       }
 
-      const [ruleOverrideSource, ruleOverride] =
-        severity === 'off'
-          ? [overrideSource, override]
-          : [overrideSourceOfRulesOn, overrideOfRulesOn];
-
-      // Turned off only for the rule itself to run with its autofix, which is the same rule in
-      // oxlint
+      // The counterpart without the autofix may be off only because the original rule is on. In
+      // oxlint, both are the same rule
       const eslintRuleEntryWithAutofix =
         ruleNames.oxlintPluginName === DISABLE_AUTOFIX
           ? eslintConfigEntry.rules?.[fullRuleName.slice(DISABLE_AUTOFIX_WITH_SLASH.length)]
@@ -796,6 +786,9 @@ export const resolveOxlintConfig = async (
         return;
       }
 
+      const oxlintFullRuleName =
+        nativeRule?.oxlintFullRuleName ||
+        `${ruleNames.oxlintPluginName}/${ruleNames.oxlintRuleName}`;
       const fullRuleNameCanonical = prefixRuleName(
         ruleNames.pluginPrefixCanonical,
         ruleNames.ruleName,
@@ -814,7 +807,7 @@ export const resolveOxlintConfig = async (
           (isAutofixDisabledByRuleEntry ||
             isAutofixDisabledGlobally(ruleNames.pluginPrefixCanonical, ruleNames.ruleName))
         ) {
-          // Without a warning when the autofix is disabled by default, which the readme explains
+          // No warning is given when the autofix is disabled by default, as the docs explain that
           if (
             isAutofixDisabledByRuleEntry ||
             isAutofixDisabledGloballyByOptions(ruleNames.pluginPrefixCanonical, ruleNames.ruleName)
@@ -854,6 +847,11 @@ export const resolveOxlintConfig = async (
 
         rulesWithInProcessOptions.set(oxlintFullRuleName, ruleNames);
       }
+
+      const [ruleOverrideSource, ruleOverride] =
+        severity === 'off'
+          ? [overrideSource, override]
+          : [overrideSourceOfRulesOn, overrideOfRulesOn];
 
       if (ruleOptions.length > 0) {
         mapGetOrInsert(ruleOptionsWithSources, oxlintFullRuleName, []).push({
@@ -955,12 +953,6 @@ export const resolveOxlintConfig = async (
     ),
   });
   modifyConfigs();
-
-  const settings = [...eslintConfigEntriesWithSettings].reduce<Record<string, unknown>>(
-    (result, eslintConfigEntry) =>
-      eslintConfigEntry.settings ? mergeSettings(result, eslintConfigEntry.settings) : result,
-    {},
-  );
 
   const oxlintPlugins = new Map(
     [...usedJsPluginRules].flatMap(([oxlintPluginName, pluginRules]): [string, OxlintPlugin][] => {
@@ -1090,13 +1082,6 @@ export const resolveOxlintConfig = async (
     logger.warn(`oxlint: ${warning}`);
   });
 
-  const allIgnorePatterns = arrayUnique([
-    ...ignorePatterns,
-    ...getPatternsOfFilesEslintSkips(
-      eslintConfigEntries.flatMap((eslintConfigEntry) => eslintConfigEntry.files || []),
-    ),
-  ]);
-
   // The parsers of the components also parse the files written in their languages, like
   // `*.svelte.js`
   const eslintConfigEntriesSettingComponentParsers = COMPONENT_LANGUAGES.flatMap((language) =>
@@ -1105,6 +1090,19 @@ export const resolveOxlintConfig = async (
         'parser' in mechanism ? context.usedParsers.get(mechanism.parser) || [] : [],
     ),
   );
+
+  const settings = [...eslintConfigEntriesWithSettings].reduce<Record<string, unknown>>(
+    (result, eslintConfigEntry) =>
+      eslintConfigEntry.settings ? mergeSettings(result, eslintConfigEntry.settings) : result,
+    {},
+  );
+
+  const allIgnorePatterns = arrayUnique([
+    ...ignorePatterns,
+    ...getPatternsOfFilesEslintSkips(
+      eslintConfigEntries.flatMap((eslintConfigEntry) => eslintConfigEntry.files || []),
+    ),
+  ]);
 
   // Tell the rules which parsers ESLint parses each file with. The files of the components get
   // both
@@ -1189,7 +1187,7 @@ export const resolveOxlintConfig = async (
 export const oxlintConfigInternal = async (
   options: EslintConfigUnOptions,
 ): Promise<OxlintConfigUn> => {
-  const {config, plugins, settingsToInject} = await resolveOxlintConfig(options);
+  const {config: oxlintConfig, plugins, settingsToInject} = await resolveOxlintConfig(options);
 
   const jsPlugins = await registerOxlintPlugins(
     new Map(
@@ -1201,7 +1199,7 @@ export const oxlintConfigInternal = async (
   );
 
   return {
-    ...config,
+    ...oxlintConfig,
     jsPlugins,
   };
 };

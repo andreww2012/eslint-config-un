@@ -8,8 +8,6 @@ import {remapMessages} from './remap-messages';
 import {deleteFileScripts, getScriptFilename, setFileScripts} from './scope-sharing';
 import {type Range, getLineStarts} from './transformable-string';
 
-const BYTE_ORDER_MARK = '\u{FEFF}';
-
 interface HtmlProcessorScriptTag {
   /**
    * CSS selector matching the tags whose content is a script, like `script[type="text/babel" i]`.
@@ -61,12 +59,22 @@ export interface HtmlProcessorOptions {
   lintMarkup?: boolean;
 }
 
+const DEFAULT_XML_EXTENSIONS: readonly string[] = ['.xhtml', '.xml'];
+
+const BAD_INDENT_SEVERITIES: Readonly<
+  Record<Exclude<HtmlProcessorOptions['reportBadIndent'] & {}, 'off'>, 1 | 2>
+> = {warn: 1, error: 2};
+
+const INDENT_REGEX = /^(\+)?(tab|\d+)$/;
+
 // No type, an empty type, or (application|text)/(x-)?(javascript|babel|ecmascript-6)
 const CLASSIC_SCRIPT_TYPES: readonly string[] = ['application', 'text'].flatMap((prefix) =>
   ['', 'x-'].flatMap((variant) =>
     ['javascript', 'babel', 'ecmascript-6'].map((name) => `${prefix}/${variant}${name}`),
   ),
 );
+
+const BYTE_ORDER_MARK = '\u{FEFF}';
 
 const DEFAULT_SCRIPT_TAGS: readonly HtmlProcessorScriptTag[] = [
   {
@@ -79,16 +87,8 @@ const DEFAULT_SCRIPT_TAGS: readonly HtmlProcessorScriptTag[] = [
   {match: 'script[type="module" i]:not([src])', module: true},
 ];
 
-const DEFAULT_XML_EXTENSIONS: readonly string[] = ['.xhtml', '.xml'];
-
-const BAD_INDENT_SEVERITIES: Readonly<
-  Record<Exclude<HtmlProcessorOptions['reportBadIndent'] & {}, 'off'>, 1 | 2>
-> = {warn: 1, error: 2};
-
-const INDENT_REGEXP = /^(\+)?(tab|\d+)$/;
-
 const parseIndent = (indent: HtmlProcessorOptions['indent']) => {
-  const [, relativityMark, spaces] = (indent != null && INDENT_REGEXP.exec(String(indent))) || [];
+  const [, relativityMark, spaces] = (indent != null && INDENT_REGEX.exec(String(indent))) || [];
   return spaces
     ? {
         isRelative: relativityMark === '+',
@@ -132,13 +132,16 @@ export const createProcessor = ({
   }
 
   const preprocessResults = new Map<string, ReturnType<typeof extract> & {html: string}>();
+
   const scriptMatchers = scriptTags.map(({match, module: isModule = false}) => ({
     match: parseCssSelector(match),
     isModule,
   }));
+
   const indentDescriptor = parseIndent(indent);
   const badIndentSeverity =
     reportBadIndent === 'off' ? null : BAD_INDENT_SEVERITIES[reportBadIndent];
+
   const optionsHash = crypto
     .createHash('sha1')
     .update(JSON.stringify({indent, reportBadIndent, scriptTags, xmlExtensions, lintMarkup}))

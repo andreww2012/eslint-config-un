@@ -1,7 +1,3 @@
-const FIXTURES = {
-  topLevelFunction: 'top-level-function.ts',
-} as const;
-
 describe('basic tests', () => {
   it('creates `antfu` eslint config and does not load `antfu` plugin (all rules are `OFF`) if set to `true`', async () => {
     const configResult = await computeEslintConfig('antfu');
@@ -59,6 +55,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  topLevelFunction: 'top-level-function.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('antfu');

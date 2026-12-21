@@ -3,9 +3,6 @@ import type {Prettify, ReturnTypeAwaited} from '../../src/types';
 import {type MaybeReadonlyArray, arrayify} from '../../src/utils';
 import {computeEslintConfig} from './test-eslint-config';
 
-type ConfigResultType = ReturnTypeAwaited<typeof computeEslintConfig>;
-type ComputeOptions = Parameters<typeof computeEslintConfig>[1];
-
 /**
  * Shorthand for the three common compute-option presets:
  * - `'all-disabled'`: every config disabled by default (the helper's implicit default)
@@ -14,6 +11,10 @@ type ComputeOptions = Parameters<typeof computeEslintConfig>[1];
  *   (`{reset: true, un: {defaultConfigsStatus: 'misc-enabled'}}`)
  */
 type ConfigMode = 'all-disabled' | 'default' | 'misc-enabled';
+
+type ConfigResultType = ReturnTypeAwaited<typeof computeEslintConfig>;
+
+type ComputeOptions = Parameters<typeof computeEslintConfig>[1];
 
 const CONFIG_MODE_OPTIONS: Readonly<Record<ConfigMode, ComputeOptions>> = {
   'all-disabled': undefined,

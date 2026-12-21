@@ -2,7 +2,7 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('boundaries', {
   configs: ['boundaries'],
-  docsUrl: 'https://www.jsboundaries.dev',
+  docsUrl: 'https://jsboundaries.dev',
   ruleDocsUrl: (ruleName, ref) =>
     ref
       ? `https://github.com/javierbrea/eslint-plugin-boundaries/blob/${ref}/docs/rules/${ruleName}.md`

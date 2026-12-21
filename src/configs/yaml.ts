@@ -8,8 +8,6 @@ import {
   defineUnConfig,
 } from './index';
 
-const CONFIG_DEFAULT_IGNORES = ['**/yarn.lock', '**/pnpm-lock.yaml', '**/aube-lock.yaml'] as const;
-
 /**
  * [`eslint-plugin-yml`](https://npmx.dev/eslint-plugin-yml) plugin
  * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
@@ -79,6 +77,8 @@ export interface YamlEslintConfigOptions<
     defaultYAMLVersion?: '1.2' | '1.1';
   };
 }
+
+const CONFIG_DEFAULT_IGNORES = ['**/yarn.lock', '**/pnpm-lock.yaml', '**/aube-lock.yaml'] as const;
 
 export default defineUnConfig<YamlEslintConfigOptions>('yaml', {
   enabledBy: {group: 'misc'},

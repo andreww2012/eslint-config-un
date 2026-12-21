@@ -2,9 +2,9 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('rx-angular', {
   configs: ['rxAngular'],
-  docsUrl: 'https://www.rx-angular.io/docs/packages/eslint-plugin',
+  docsUrl: 'https://rx-angular.io/docs/packages/eslint-plugin',
   ruleDocsUrl: (ruleName) =>
-    `https://www.rx-angular.io/docs/packages/eslint-plugin/reference/${ruleName}`,
+    `https://rx-angular.io/docs/packages/eslint-plugin/reference/${ruleName}`,
   gitTag: (version) => `eslint-plugin@${version}`,
   suggestedPrefix: ['@rx-angular', 'more concise and convenient to use; `@` feels redundant'],
   rules: {

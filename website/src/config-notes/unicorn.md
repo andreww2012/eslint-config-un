@@ -9,7 +9,7 @@ For example, [`unicorn/yaml`](/configs/unicorn#yaml) is on when the [`yaml`](/co
 Three rules of the plugin run our own implementations by default: [`unicorn/no-array-reverse`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-array-reverse.md), [`unicorn/no-array-sort`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-array-sort.md) and [`unicorn/no-array-splice`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-array-splice.md).
 They keep their names.
 
-The replacements don't ask you to copy a new array that nothing else uses, like the result of `.filter()`.
+The replacements don't require copying a new array that nothing else uses, like the result of `.filter()`.
 See [Built-in replacements](/guides/replacing-rules#built-in-replacements) for the differences and for how to turn them off.
 
 ### Rules that depend on the Node.js version

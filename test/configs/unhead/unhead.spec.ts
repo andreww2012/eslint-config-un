@@ -1,7 +1,3 @@
-const FIXTURES = {
-  useHeadWithDeprecatedTagProp: 'use-head-with-deprecated-tag-prop.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({unhead: '3.4.3'});
 });
@@ -94,6 +90,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  useHeadWithDeprecatedTagProp: 'use-head-with-deprecated-tag-prop.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  eslintRuleUsingMessage: 'eslint-rule-using-message.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `eslint-plugin` eslint config and loads `eslint-plugin` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('eslintPlugin');
@@ -70,6 +66,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  eslintRuleUsingMessage: 'eslint-rule-using-message.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('eslintPlugin');

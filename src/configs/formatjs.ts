@@ -110,6 +110,10 @@ export default defineUnConfig<FormatjsEslintConfigOptions>('formatJs', {
     enforceDescription: true,
   });
 
+  const pluginSettings = context.getPluginSettings('formatjs');
+
+  const configBuilder = context.createConfigBuilder(optionsResolved, 'formatjs');
+
   const {
     icuElementsBlocklist: icuElementsBlocklistMap = {},
     enforceDefaultMessage,
@@ -117,11 +121,6 @@ export default defineUnConfig<FormatjsEslintConfigOptions>('formatJs', {
     enforcePluralRules,
     enforceId,
   } = optionsResolved;
-
-  const pluginSettings = context.getPluginSettings('formatjs');
-
-  const configBuilder = context.createConfigBuilder(optionsResolved, 'formatjs');
-
   const icuElementsBlocklist = getKeysOfTruthyValues(icuElementsBlocklistMap);
 
   // Legend:

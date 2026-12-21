@@ -1,10 +1,5 @@
 import type {PlaywrightPluginSettings} from '../../../src/configs/playwright';
 
-const FIXTURES = {
-  testWithOnlyModifier: 'only-modifier/test.spec.ts',
-  testWithoutExpectCall: 'test-without-expect-call/test.spec.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@playwright/test': '1.45.0'});
 });
@@ -102,6 +97,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  testWithOnlyModifier: 'only-modifier/test.spec.ts',
+  testWithoutExpectCall: 'test-without-expect-call/test.spec.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('playwright');

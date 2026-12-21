@@ -78,6 +78,8 @@ export type ConfigEntryBuilderOptions<
   DefaultPrefix extends PluginPrefix | null,
 > = UnFlatConfigEntryBase<ExtraPlugins, DefaultPrefix extends null ? UnRulesConfig : DefaultPrefix>;
 
+export const configIndexProperty = Symbol('ConfigIndex');
+
 interface ConfigEntryChain<DefaultPrefix extends PluginPrefix | null> {
   config: SetRequired<EslintFlatConfigEntry, 'rules' | 'name'>;
   addRule: <RuleName extends GetRuleNamesInPlugin<DefaultPrefix>>(
@@ -134,8 +136,6 @@ const resolveFullRuleName = (
   pluginPrefix: PluginPrefix,
   ruleNameUnprefixed: string,
 ) => prefixRuleName(resolvePluginPrefix(context, pluginPrefix), ruleNameUnprefixed);
-
-export const configIndexProperty = Symbol('ConfigIndex');
 
 interface FlatConfigMetadata {
   /**
@@ -363,9 +363,9 @@ export class ConfigEntryBuilder<
   ) {
     const [configName, internalOptions] =
       typeof nameAndMaybeOptions === 'string' ? [nameAndMaybeOptions, {}] : nameAndMaybeOptions;
-    const configOptions = this.options;
 
     const {parseWith, parsingIgnoresInheritedFrom} = internalOptions;
+    const configOptions = this.options;
     const parseWithInfo =
       parseWith == null
         ? null
@@ -392,19 +392,8 @@ export class ConfigEntryBuilder<
           : filesWhenArray
         : [...(internalOptions.filesDefault || [])];
 
-      const filesWhenFn =
-        typeof filesOption === 'function'
-          ? filesOption({filesDefault: [...filesWhenArrayResolved]})
-          : undefined;
-
-      const ignoresOption = shouldApplyUserFilesAndIgnores
-        ? configOptions.ignores ||
-          (areConfigFilesAndIgnoresNotSpecified
-            ? internalOptions.inheritFilesAndIgnoresFrom?.ignores
-            : undefined)
-        : undefined;
-      const ignoresFromUser = typeof ignoresOption === 'function' ? undefined : ignoresOption;
       const {ignoresInternal: ignoresInternalOption} = internalOptions;
+
       const languagesLintedToo = [
         ...(parsingIgnoresInheritedFrom || []),
         ...(typeof ignoresInternalOption === 'object'
@@ -413,6 +402,7 @@ export class ConfigEntryBuilder<
             )
           : []),
       ];
+
       const filesNotIgnoredInternally = new Set([
         ...(parseWithInfo == null
           ? []
@@ -422,19 +412,37 @@ export class ConfigEntryBuilder<
             )),
         ...languagesLintedToo.flatMap((language) => getLanguageFiles(language)),
       ]);
+
       const ignoresInternal =
         ignoresInternalOption === false
           ? []
           : GLOBS_IGNORED_UNLESS_PARSED.filter(
               (glob) => ignoresInternalOption === true || !filesNotIgnoredInternally.has(glob),
             );
+
+      const ignoresOption = shouldApplyUserFilesAndIgnores
+        ? configOptions.ignores ||
+          (areConfigFilesAndIgnoresNotSpecified
+            ? internalOptions.inheritFilesAndIgnoresFrom?.ignores
+            : undefined)
+        : undefined;
+
+      const ignoresDefault = internalOptions.ignoresDefault || [];
+
+      const ignoresWhenFn =
+        typeof ignoresOption === 'function'
+          ? ignoresOption({ignoresDefault: [...ignoresDefault], ignoresImplicit: ignoresInternal})
+          : undefined;
+
+      const ignoresFromUser = typeof ignoresOption === 'function' ? undefined : ignoresOption;
+
       const languagesIgnoredWhileParsed =
         ignoresInternalOption === false
           ? []
           : getLanguagesIgnoredWhileParsed(
               new Set([...(parseWithInfo ? [parseWithInfo.language] : []), ...languagesLintedToo]),
             );
-      const ignoresDefault = internalOptions.ignoresDefault || [];
+
       const ignoresBeforeUserFn = [
         ...ignoresInternal,
         ...(!ignoresFromUser || internalOptions.ignoresDefaultMergedWithUserIgnores
@@ -443,11 +451,6 @@ export class ConfigEntryBuilder<
         ...(ignoresFromUser || []),
       ];
 
-      const ignoresWhenFn =
-        typeof ignoresOption === 'function'
-          ? ignoresOption({ignoresDefault: [...ignoresDefault], ignoresImplicit: ignoresInternal})
-          : undefined;
-
       // A function the user passes as `ignores` may drop the internal ignores. It's never given the
       // placeholders, as users must not see them, so they're dropped if it returned none of the
       // internal ignores it was given
@@ -455,6 +458,12 @@ export class ConfigEntryBuilder<
         !ignoresWhenFn ||
         internalOptions.ignoresInternalAlwaysApplied ||
         ignoresWhenFn.some((glob) => ignoresInternal.includes(glob));
+
+      const filesWhenFn =
+        typeof filesOption === 'function'
+          ? filesOption({filesDefault: [...filesWhenArrayResolved]})
+          : undefined;
+
       const ignoresFinal = [
         ...[
           ...(internalOptions.languagesCrashingRules || []),
@@ -734,9 +743,6 @@ export class ConfigEntryBuilder<
               // eslint-disable-next-line ts/no-non-null-assertion, ts/no-unnecessary-condition -- The test mode initializes these records before the callback runs
               addedRules![pluginPrefixToTest]! || {},
             );
-            const addedRulesForPluginNamesSet = new Set(
-              addedRulesForPlugin.map(([ruleName]) => ruleName),
-            );
 
             const [activePluginRules, deprecatedPluginRules] = arrayMap(
               arrayPartition(Object.entries(plugin.rules || {}), ([, {meta}]) => !meta?.deprecated),
@@ -762,6 +768,10 @@ export class ConfigEntryBuilder<
                 severity: 'warn',
               });
             }
+
+            const addedRulesForPluginNamesSet = new Set(
+              addedRulesForPlugin.map(([ruleName]) => ruleName),
+            );
 
             const notIncludedRules = (
               includeDeprecated === true
@@ -905,7 +915,8 @@ export class ConfigEntryBuilder<
         const possibleFiles = new Set(typeAwareParsingResolved.files);
         let extraFileExtensions: Set<string> | undefined;
         const rulesEntries = rulesToSplit.map(([ruleEntryName, rule]) => {
-          const entry = config.rules?.[ruleEntryName];
+          // The entry must be read before it's deleted from the original config
+          const ruleEntry = config.rules?.[ruleEntryName];
           if (doesRuleThrowWithoutTypeInfo(this.context, rule)) {
             Reflect.deleteProperty(config.rules || {}, ruleEntryName);
           }
@@ -918,7 +929,7 @@ export class ConfigEntryBuilder<
             (extraFileExtensions ||= new Set()).add(extraExtension);
           });
 
-          return [ruleEntryName, entry] as const;
+          return [ruleEntryName, ruleEntry] as const;
         });
 
         const originalParserOptions = config.languageOptions?.['parserOptions'];

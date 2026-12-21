@@ -1,7 +1,3 @@
-const FIXTURES = {
-  envVarDestructuring: 'env-var-destructuring.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({expo: '54.0.0'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  envVarDestructuring: 'env-var-destructuring.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

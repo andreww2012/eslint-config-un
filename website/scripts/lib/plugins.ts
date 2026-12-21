@@ -11,14 +11,6 @@ import pluginHtmlScripts from '../../../src/plugin-html-scripts';
 import pluginUn from '../../../src/plugin-un';
 import {ALWAYS_BUNDLED_DEPENDENCIES} from '../../../tsdown.config';
 
-const DEPENDENCIES: Readonly<Record<string, string>> = rootPackageJson.dependencies;
-const PEER_DEPENDENCIES: Readonly<Record<string, string>> = rootPackageJson.peerDependencies;
-
-const RULE_NAMES_PER_PLUGIN: Readonly<Record<string, readonly string[]>> = ALL_RULES_PER_PLUGIN;
-
-const NPMX_LINK_REGEXP = /\[`([^`]+)`\]\(https:\/\/npmx\.dev\/[^)]+\)/;
-const DOCS_LINK_REGEXP = /\(\[([^\]]+)\]\(([^)]+)\)\)/;
-
 /**
  * How a user gets the plugin: `dependency` and `inlined` ones come with the package
  */
@@ -67,30 +59,7 @@ export const renderPluginStatusBadge = (status: PluginStatus) => {
   return renderBadge(label, kind, title);
 };
 
-const getPackageStatus = (packageName: string): PluginStatus => {
-  if (DEPENDENCIES[packageName] != null) {
-    return 'dependency';
-  }
-
-  // Inlined ones are dev dependencies
-  if (ALWAYS_BUNDLED_DEPENDENCIES.includes(packageName)) {
-    return 'inlined';
-  }
-
-  if (PEER_DEPENDENCIES[packageName] != null) {
-    return 'peer';
-  }
-
-  throw new Error(`\`${packageName}\` is neither a dependency nor a peer dependency`);
-};
-
 const discoveredPlugins = await readPluginMetadata();
-
-const BUILT_IN_PLUGIN_MODULES: Readonly<Record<string, EslintPlugin>> = {
-  un: pluginUn,
-  format: pluginFormat,
-  'html-scripts': pluginHtmlScripts,
-};
 
 export interface BuiltInPlugin {
   prefix: string;
@@ -98,6 +67,12 @@ export interface BuiltInPlugin {
   plugin: EslintPlugin;
   configs: readonly string[];
 }
+
+const BUILT_IN_PLUGIN_MODULES: Readonly<Record<string, EslintPlugin>> = {
+  un: pluginUn,
+  format: pluginFormat,
+  'html-scripts': pluginHtmlScripts,
+};
 
 const readBuiltInPlugins = (): readonly BuiltInPlugin[] => {
   const unknownPrefixes = discoveredPlugins
@@ -132,6 +107,8 @@ export const BUILT_IN_PLUGINS = readBuiltInPlugins();
 export const getPluginMetadata = (prefix: string) =>
   discoveredPlugins.find((plugin) => plugin.prefix === prefix)?.metadata;
 
+const RULE_NAMES_PER_PLUGIN: Readonly<Record<string, readonly string[]>> = ALL_RULES_PER_PLUGIN;
+
 /**
  * The full names of the rules of all the plugins, like `ts/no-explicit-any` or `no-console`
  */
@@ -156,6 +133,26 @@ export const RULE_DOCS_URLS: ReadonlyMap<string, string> = new Map(
       }),
     ),
 );
+
+const DEPENDENCIES: Readonly<Record<string, string>> = rootPackageJson.dependencies;
+const PEER_DEPENDENCIES: Readonly<Record<string, string>> = rootPackageJson.peerDependencies;
+
+const getPackageStatus = (packageName: string): PluginStatus => {
+  if (DEPENDENCIES[packageName] != null) {
+    return 'dependency';
+  }
+
+  // Inlined ones are dev dependencies
+  if (ALWAYS_BUNDLED_DEPENDENCIES.includes(packageName)) {
+    return 'inlined';
+  }
+
+  if (PEER_DEPENDENCIES[packageName] != null) {
+    return 'peer';
+  }
+
+  throw new Error(`\`${packageName}\` is neither a dependency nor a peer dependency`);
+};
 
 const getPackagePluginInfo = (packageName: string): PluginInfo => {
   const meta = PLUGIN_PACKAGES_META[packageName];
@@ -188,17 +185,20 @@ export const getConfigPlugin = (configKey: string): PluginInfo | null => {
   return plugin ? getPackagePluginInfo(plugin.packageName) : null;
 };
 
+const NPMX_LINK_REGEX = /\[`([^`]+)`\]\(https:\/\/npmx\.dev\/[^)]+\)/;
+const DOCS_LINK_REGEX = /\(\[([^\]]+)\]\(([^)]+)\)\)/;
+
 /**
  * The plugin named by the `🧩 Main plugin` line of a Sub-config
  */
 export const parseMainPluginLine = (text: string) => {
-  const packageName = text.match(NPMX_LINK_REGEXP)?.[1];
+  const packageName = text.match(NPMX_LINK_REGEX)?.[1];
   if (packageName == null) {
     throw new Error(`Could not read the package from the main plugin line: ${text}`);
   }
 
   const info = getPackagePluginInfo(packageName);
-  const docs = text.match(DOCS_LINK_REGEXP);
+  const docs = text.match(DOCS_LINK_REGEX);
   return docs ? {...info, docs: {label: docs[1] || 'docs', url: docs[2] || ''}} : info;
 };
 

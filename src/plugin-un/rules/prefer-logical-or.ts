@@ -41,8 +41,8 @@ const rule: Eslint.Rule.RuleModule = {
     }
 
     const {checker, getType} = typeInformation;
-    const nonPrimitiveType = checker.getNonPrimitiveType();
     const numberType = checker.getNumberType();
+
     const falsyTypes = [
       {type: checker.getFalseType(), value: false},
       {type: checker.getNumberLiteralType(0), value: 0},
@@ -51,13 +51,17 @@ const rule: Eslint.Rule.RuleModule = {
       {type: checker.getBigIntLiteralType({negative: false, base10Value: '0'}), value: 0n},
       {type: checker.getStringLiteralType(''), value: ''},
     ];
+
     const falsyValues = falsyTypes.map(({value}) => value);
     const voidTypeFlags = checker.getVoidType().flags;
+
     const nullishOrNeverTypeFlags = new Set([
       checker.getNeverType().flags,
       checker.getNullType().flags,
       checker.getUndefinedType().flags,
     ]);
+
+    const nonPrimitiveType = checker.getNonPrimitiveType();
 
     const getNonNullishFalsyValues = (type: ts.Type): readonly unknown[] => {
       if (type.isUnion()) {

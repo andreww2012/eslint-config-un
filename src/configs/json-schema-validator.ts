@@ -86,8 +86,6 @@ export default defineUnConfig<JsonSchemaValidatorEslintConfigOptions>('jsonSchem
 })((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
 
-  const {configJson = true, configYaml = true, configToml = true} = optionsResolved;
-
   const pluginSettings = context.getPluginSettings('json-schema-validator');
 
   // Legend:
@@ -109,6 +107,7 @@ export default defineUnConfig<JsonSchemaValidatorEslintConfigOptions>('jsonSchem
     .enableConfigTesterForPlugin('json-schema-validator')
     .addOverrides();
 
+  const {configJson = true, configYaml = true, configToml = true} = optionsResolved;
   const configBuilderJson = context.createConfigBuilder(configJson, 'json-schema-validator');
 
   configBuilderJson

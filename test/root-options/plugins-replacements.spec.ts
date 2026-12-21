@@ -9,12 +9,6 @@ import {mapValues, objectFromKeys} from '../../src/utils';
 import {getLoadedPluginsWithExtraPlugins} from '../helpers/extra-plugins';
 import {filterRulesReplacedByBuiltins} from '../helpers/rule-replacements';
 
-type UnOption = (Parameters<typeof computeEslintConfig>[1] & {})['un'];
-
-const REPLACED_BY_DEFAULT = ['no-array-reverse', 'no-array-sort', 'no-array-splice'] as const;
-
-const UNICORN_REPLACEMENTS_OFF = {unicorn: {replacements: false}} as const;
-
 const createRule = (
   description: string,
   meta: EslintPluginRule['meta'] = {},
@@ -23,23 +17,29 @@ const createRule = (
   create: () => ({}),
 });
 
-const RULE_WITHOUT_SCHEMA_DESCRIPTION = 'Rule without schema';
-const RULE_WITHOUT_SCHEMA: Readonly<EslintPluginRule> = createRule(RULE_WITHOUT_SCHEMA_DESCRIPTION);
-
-const FIXABLE_RULE_DESCRIPTION = 'Fixable rule';
-const FIXABLE_RULE: Readonly<EslintPluginRule> = createRule(FIXABLE_RULE_DESCRIPTION, {
-  fixable: 'code',
-});
+type UnOption = (Parameters<typeof computeEslintConfig>[1] & {})['un'];
 
 const computeUnicornConfig = (un?: UnOption) => computeEslintConfig('unicorn', {un});
 
 const getUnicornRule = async (ruleName: string, un?: UnOption) =>
   (await computeUnicornConfig(un)).getLoadedPlugin('unicorn')?.rules?.[ruleName];
 
+const RULE_WITHOUT_SCHEMA_DESCRIPTION = 'Rule without schema';
+const RULE_WITHOUT_SCHEMA: Readonly<EslintPluginRule> = createRule(RULE_WITHOUT_SCHEMA_DESCRIPTION);
+
+const FIXABLE_RULE_DESCRIPTION = 'Fixable rule';
+const UNICORN_REPLACEMENTS_OFF = {unicorn: {replacements: false}} as const;
+
+const FIXABLE_RULE: Readonly<EslintPluginRule> = createRule(FIXABLE_RULE_DESCRIPTION, {
+  fixable: 'code',
+});
+
 const getReplacedUnicornRule = (
   ruleName: string,
   replacement: string | EslintPluginRule | ((original: EslintPluginRule) => EslintPluginRule),
 ) => getUnicornRule(ruleName, {plugins: {unicorn: {replacements: {[ruleName]: replacement}}}});
+
+const REPLACED_BY_DEFAULT = ['no-array-reverse', 'no-array-sort', 'no-array-splice'] as const;
 
 const getUnicornRulesReplacedByDefault = async (un?: UnOption) =>
   filterRulesReplacedByBuiltins(
@@ -113,7 +113,7 @@ describe('option: `plugins.<pluginName>.replacements`', () => {
       expect(configResult.getLoadedPlugin('un')).toBeUndefined();
     });
 
-    it('are not applied to a plugin provided via `plugin` unless asked for', async () => {
+    it('are not applied to a plugin provided via `plugin` unless requested', async () => {
       const {default: unicornPlugin} = await import('eslint-plugin-unicorn');
 
       await expect(
@@ -155,8 +155,6 @@ describe('option: `plugins.<pluginName>.replacements`', () => {
   });
 
   describe('replacing rules', () => {
-    const WRAPPED_RULE_DESCRIPTION = 'Wrapped';
-
     it('accepts the name of another rule, which is the rule of its own plugin, never a replaced one', async () => {
       const {default: unicornPlugin} = await import('eslint-plugin-unicorn');
       const rules = (
@@ -231,6 +229,8 @@ describe('option: `plugins.<pluginName>.replacements`', () => {
       ).resolves.toMatchObject({meta: {docs: {description: RULE_WITHOUT_SCHEMA_DESCRIPTION}}});
       expect(loadRule).toHaveBeenCalledExactlyOnceWith();
     });
+
+    const WRAPPED_RULE_DESCRIPTION = 'Wrapped';
 
     it('passes the rule of the plugin itself to a function declaring a parameter', async () => {
       const {default: unicornPlugin} = await import('eslint-plugin-unicorn');
@@ -388,13 +388,6 @@ describe('option: `plugins.<pluginName>.replacements`', () => {
 
   describe('option: `dropOptionsSetByConfigs`', () => {
     const NO_UNRESOLVED_REPLACEMENT = {rule: 'import-integrity/no-unresolved-imports'} as const;
-    const PLUGINS_DROPPING_OPTIONS_SET_BY_CONFIGS = {
-      import: {
-        replacements: {
-          'no-unresolved': {...NO_UNRESOLVED_REPLACEMENT, dropOptionsSetByConfigs: true},
-        },
-      },
-    } as const;
 
     it('keeps the options our Configs pass by default', async () => {
       const configResult = await computeEslintConfig('import', {
@@ -403,6 +396,14 @@ describe('option: `plugins.<pluginName>.replacements`', () => {
 
       expect(configResult.getRuleEntryOptions('import', 'import/no-unresolved')).not.toBeEmpty();
     });
+
+    const PLUGINS_DROPPING_OPTIONS_SET_BY_CONFIGS = {
+      import: {
+        replacements: {
+          'no-unresolved': {...NO_UNRESOLVED_REPLACEMENT, dropOptionsSetByConfigs: true},
+        },
+      },
+    } as const;
 
     it('drops the options our Configs pass when option is `true`', async () => {
       const configResult = await computeEslintConfig('import', {
@@ -506,8 +507,6 @@ describe('option: `plugins.<pluginName>.replacements`', () => {
 
   describe('an autofix disabled by default', () => {
     const RULE_WITH_AUTOFIX_DISABLED = 'prefer-at';
-    // Fixable, and its autofix is not disabled
-    const RULE_WITH_AUTOFIX = 'no-instanceof-builtins';
 
     it('is not kept for a rule object', async () => {
       const rule = await getReplacedUnicornRule(RULE_WITH_AUTOFIX_DISABLED, FIXABLE_RULE);
@@ -528,6 +527,9 @@ describe('option: `plugins.<pluginName>.replacements`', () => {
 
       expect(rule?.meta).not.toContainKey('fixable');
     });
+
+    // Fixable, and its autofix is not disabled
+    const RULE_WITH_AUTOFIX = 'no-instanceof-builtins';
 
     it('is taken from a built-in rule given by name', async () => {
       const rule = await getReplacedUnicornRule(

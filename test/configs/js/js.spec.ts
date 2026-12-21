@@ -2,28 +2,10 @@ import path from 'node:path';
 import {up as findUpPackageJson} from 'empathic/package';
 import {GLOB_TS_X} from '../../../src/constants';
 
-const FIXTURES = {
-  commonjsPackageJson: 'commonjs-package/package.json',
-  commonjsPackageUseStrictDirective: 'commonjs-package/use-strict-directive.js',
-  typescriptSyntax: 'typescript-syntax.ts',
-  usedConsoleLog: 'used-console-log.js',
-  useStrictDirectiveCjs: 'use-strict-directive.cjs',
-  useStrictDirectiveJs: 'use-strict-directive.js',
-} as const;
-
 vi.mock(import('empathic/package'), async (importOriginal) => {
   const original = await importOriginal();
   return {...original, up: vi.fn<typeof original.up>(original.up)};
 });
-
-const mockCommonjsPackage = () => {
-  vi.mocked(findUpPackageJson).mockReturnValue(
-    path.join(import.meta.dirname, 'fixtures', FIXTURES.commonjsPackageJson),
-  );
-  onTestFinished(() => {
-    vi.mocked(findUpPackageJson).mockReset();
-  });
-};
 
 describe('basic tests', () => {
   it('creates `js`, `js/disable-in-ts-files` and `js/commonjs` eslint configs if set to `true`', async () => {
@@ -89,6 +71,24 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  commonjsPackageJson: 'commonjs-package/package.json',
+  commonjsPackageUseStrictDirective: 'commonjs-package/use-strict-directive.js',
+  typescriptSyntax: 'typescript-syntax.ts',
+  usedConsoleLog: 'used-console-log.js',
+  useStrictDirectiveCjs: 'use-strict-directive.cjs',
+  useStrictDirectiveJs: 'use-strict-directive.js',
+} as const;
+
+const mockCommonjsPackage = () => {
+  vi.mocked(findUpPackageJson).mockReturnValue(
+    path.join(import.meta.dirname, 'fixtures', FIXTURES.commonjsPackageJson),
+  );
+  onTestFinished(() => {
+    vi.mocked(findUpPackageJson).mockReset();
+  });
+};
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('js');

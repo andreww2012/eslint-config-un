@@ -1,7 +1,3 @@
-const FIXTURES = {
-  routeWithWrongPropertyOrder: 'route-wrong-order.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@tanstack/react-router': '1.0.0'});
 });
@@ -107,6 +103,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  routeWithWrongPropertyOrder: 'route-wrong-order.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('tanstackRouter');

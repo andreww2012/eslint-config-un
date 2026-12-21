@@ -11,7 +11,18 @@ import {
   defineUnConfig,
 } from './index';
 
-const RULE_CATEGORIES_PER_FILE_TYPE = RULE_CATEGORIES_PER_PLUGIN.pnpm;
+/**
+ * [`eslint-plugin-pnpm`](https://npmx.dev/eslint-plugin-pnpm) plugin
+ * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
+ * that will be assigned to the `pnpm` property of the `settings` flat config option
+ */
+export interface PnpmPluginSettings {
+  /**
+   * Whether to create `pnpm-workspace.yaml` if it doesn't exist
+   * @default false
+   */
+  ensureWorkspaceFile?: boolean;
+}
 
 interface PnpmJsonSubConfigOptions<
   ExtraPlugins extends ExtraPluginsType,
@@ -58,19 +69,6 @@ interface PnpmYamlSubConfigOptions<
 }
 
 /**
- * [`eslint-plugin-pnpm`](https://npmx.dev/eslint-plugin-pnpm) plugin
- * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
- * that will be assigned to the `pnpm` property of the `settings` flat config option
- */
-export interface PnpmPluginSettings {
-  /**
-   * Whether to create `pnpm-workspace.yaml` if it doesn't exist
-   * @default false
-   */
-  ensureWorkspaceFile?: boolean;
-}
-
-/**
  * Rules specific to pnpm package manager.
  *
  * 📁 Default `files`: ❌ none, sub configs are used instead
@@ -92,6 +90,8 @@ export interface PnpmEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
    */
   configPnpmWorkspace?: boolean | PnpmYamlSubConfigOptions<ExtraPlugins>;
 }
+
+const RULE_CATEGORIES_PER_FILE_TYPE = RULE_CATEGORIES_PER_PLUGIN.pnpm;
 
 export default defineUnConfig<PnpmEslintConfigOptions>('pnpm', {
   enabledBy: {packageManager: 'pnpm'},

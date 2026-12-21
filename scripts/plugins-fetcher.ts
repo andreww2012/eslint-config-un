@@ -72,55 +72,10 @@ class RuntimeLayerTag extends Context.Service<
 
 // #endregion
 
-const TASK_QUEUE_CONCURRENCY = 10;
 const CACHED_DATA_FRESH_FOR_MS = 604800000 satisfies Ms<'1w'>;
 
 // eslint-disable-next-line unicorn/consistent-boolean-name -- Fine
 const SHOULD_REFETCH_ERRORED_PLUGIN_INFO_AFTER_MINIMUM_MS = 86400000 satisfies Ms<'1d'>;
-
-const argv = cli({
-  strictFlags: true,
-  flags: {
-    verbose: {
-      type: Boolean,
-      default: false,
-    },
-    clear: {
-      type: Boolean,
-      default: false,
-    },
-    deep: {
-      type: Boolean,
-      default: false,
-      description: 'Fetch all dependencies of dependencies, not already plugins',
-    },
-  },
-});
-
-const LoggerLayer = createLoggerLayer(argv.flags.verbose);
-const CliFlagsLayer = Layer.succeed(CliFlagsTag, argv.flags);
-
-const TaskQueueLayer = Layer.succeed(
-  TaskQueueTag,
-  new PQueue({concurrency: TASK_QUEUE_CONCURRENCY}),
-);
-
-const KnownMissingFromNpmPackagesLayer = Layer.succeed(
-  KnownMissingFromNpmPackagesTag,
-  createStorage<true>({
-    driver: unstorageFsDriver({
-      base: path.join(import.meta.dirname, CACHE_BASE_PATH, '../missing-from-npm-packages'),
-    }),
-  }),
-);
-
-const BaseLayer = Layer.mergeAll(
-  LoggerLayer,
-  CliFlagsLayer,
-  TaskQueueLayer,
-  PackagesInfoStorageLayer,
-  KnownMissingFromNpmPackagesLayer,
-);
 
 const isInOurDependencies = (packageName: string) =>
   packageName in ourPackageJson.dependencies || packageName in ourPackageJson.devDependencies;
@@ -180,40 +135,40 @@ const fetchPackageInfo = (packageName: string) =>
 
     let cachedInfoInitial: PackageInfo | undefined;
     const cachedInfo = yield* Effect.promise(async () => {
-      const result = await packagesInfoStorage.getItem(packageName);
-      if (result == null) {
-        return result;
+      const storedInfo = await packagesInfoStorage.getItem(packageName);
+      if (storedInfo == null) {
+        return storedInfo;
       }
 
-      cachedInfoInitial = result;
+      cachedInfoInitial = storedInfo;
 
-      if (Date.now() - new Date(result.updatedAt).getTime() > CACHED_DATA_FRESH_FOR_MS) {
+      if (Date.now() - new Date(storedInfo.updatedAt).getTime() > CACHED_DATA_FRESH_FOR_MS) {
         logger.warn(`Package ${styledPackageName} info fetched, but its info is stale`);
         return null;
       }
 
-      if ('error' in result) {
+      if ('error' in storedInfo) {
         const dateShouldRefetchPackageAfter = new Date(
-          new Date(result.updatedAt).getTime() +
+          new Date(storedInfo.updatedAt).getTime() +
             SHOULD_REFETCH_ERRORED_PLUGIN_INFO_AFTER_MINIMUM_MS +
-            (43200000 satisfies Ms<'12h'>) * (result.consecutiveErrorsCount - 1),
+            (43200000 satisfies Ms<'12h'>) * (storedInfo.consecutiveErrorsCount - 1),
         );
         const shouldRefetch = new Date() > dateShouldRefetchPackageAfter;
         if (shouldRefetch) {
           logger.info(
-            `Package ${styledPackageName} will be re-fetched after an error happened during the previous attempt (${styleText('red', result.error)}) on ${styleText('blue', result.updatedAt)}`,
+            `Package ${styledPackageName} will be re-fetched after an error happened during the previous attempt (${styleText('red', storedInfo.error)}) on ${styleText('blue', storedInfo.updatedAt)}`,
           );
         } else {
           logger.verbose(
-            `Package ${styledPackageName} last time errored with error code ${styleText('red', result.error)}, but we won't attempt to re-fetch it until ${styleText('blue', dateShouldRefetchPackageAfter.toISOString())}`,
+            `Package ${styledPackageName} last time errored with error code ${styleText('red', storedInfo.error)}, but we won't attempt to re-fetch it until ${styleText('blue', dateShouldRefetchPackageAfter.toISOString())}`,
           );
         }
 
-        return shouldRefetch ? null : result;
+        return shouldRefetch ? null : storedInfo;
       }
 
       logger.verbose(`Fetching package info skipped, already exists: ${styledPackageName}`);
-      return result;
+      return storedInfo;
     });
 
     if (cachedInfo && 'error' in cachedInfo) {
@@ -390,6 +345,52 @@ const queueFetchPackageInfo = (packageName: string, priority: number) =>
       {priority: adjustedPriority},
     );
   });
+
+const argv = cli({
+  strictFlags: true,
+  flags: {
+    verbose: {
+      type: Boolean,
+      default: false,
+    },
+    clear: {
+      type: Boolean,
+      default: false,
+    },
+    deep: {
+      type: Boolean,
+      default: false,
+      description: 'Fetch all dependencies of dependencies, not already plugins',
+    },
+  },
+});
+
+const LoggerLayer = createLoggerLayer(argv.flags.verbose);
+const CliFlagsLayer = Layer.succeed(CliFlagsTag, argv.flags);
+
+const TASK_QUEUE_CONCURRENCY = 10;
+
+const TaskQueueLayer = Layer.succeed(
+  TaskQueueTag,
+  new PQueue({concurrency: TASK_QUEUE_CONCURRENCY}),
+);
+
+const KnownMissingFromNpmPackagesLayer = Layer.succeed(
+  KnownMissingFromNpmPackagesTag,
+  createStorage<true>({
+    driver: unstorageFsDriver({
+      base: path.join(import.meta.dirname, CACHE_BASE_PATH, '../missing-from-npm-packages'),
+    }),
+  }),
+);
+
+const BaseLayer = Layer.mergeAll(
+  LoggerLayer,
+  CliFlagsLayer,
+  TaskQueueLayer,
+  PackagesInfoStorageLayer,
+  KnownMissingFromNpmPackagesLayer,
+);
 
 const saveEslintPluginsDbPeriodically = Effect.gen(function* () {
   const logger = yield* LoggerTag;

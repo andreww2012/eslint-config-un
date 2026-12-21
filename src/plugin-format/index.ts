@@ -14,44 +14,6 @@ import type {DprintOptions, FormatInWorker, FormatRequest} from './worker';
 // Built next to this module, keeping its extension
 const workerPath = path.join(import.meta.dirname, `worker${path.extname(import.meta.filename)}`);
 
-const MESSAGES: Readonly<Record<Difference['operation'], string>> = {
-  insert: 'Insert `{{ insertText }}`',
-  delete: 'Delete `{{ deleteText }}`',
-  replace: 'Replace `{{ deleteText }}` with `{{ insertText }}`',
-};
-
-const FILE_START_POSITION: Readonly<ESTree.Position> = {line: 1, column: 0};
-
-// Prettier appends the position to the message, which ESLint shows on its own
-const MESSAGE_POSITION_SUFFIX_REGEXP = / \(\d+:\d+\)$/;
-
-const ANY_OBJECT_SCHEMA: Readonly<JSONSchema4> = {
-  type: 'object',
-  additionalProperties: true,
-};
-
-const DPRINT_OPTIONS_SCHEMA: Readonly<JSONSchema4> = {
-  type: 'object',
-  properties: {
-    language: {type: 'string'},
-    languageOptions: {type: 'object'},
-    plugins: {type: 'array'},
-  },
-  additionalProperties: true,
-};
-
-const PRETTIER_RULE_OPTIONS_SCHEMA = {
-  type: 'object',
-  properties: {
-    readConfig: {
-      type: 'boolean',
-      description:
-        'Whether to read the Prettier config (and `.editorconfig`) that applies to the file. The rule options take precedence over it. Default: `true`',
-    },
-  },
-  additionalProperties: false,
-} as const satisfies JSONSchema4;
-
 let formatInWorker: Syncify<FormatInWorker> | undefined;
 
 // Spawning the worker thread is deferred until a file is actually formatted
@@ -81,6 +43,11 @@ const reportDifferences = (
   });
 };
 
+const FILE_START_POSITION: Readonly<ESTree.Position> = {line: 1, column: 0};
+
+// Prettier appends the position to the message, which ESLint shows on its own
+const MESSAGE_POSITION_SUFFIX_REGEX = / \(\d+:\d+\)$/;
+
 const reportError = (context: Eslint.Rule.RuleContext, error: unknown) => {
   if (error instanceof SyntaxError) {
     // Prettier's syntax errors carry the location and the code frame it also puts in the message
@@ -90,7 +57,7 @@ const reportError = (context: Eslint.Rule.RuleContext, error: unknown) => {
     }: SyntaxError & {codeFrame?: string; loc?: {start: {line: number; column: number}}} = error;
     const message = codeFrame ? error.message.replace(`\n${codeFrame}`, '') : error.message;
     context.report({
-      message: `Parsing error: ${loc ? message.replace(MESSAGE_POSITION_SUFFIX_REGEXP, '') : message}`,
+      message: `Parsing error: ${loc ? message.replace(MESSAGE_POSITION_SUFFIX_REGEX, '') : message}`,
       // Prettier counts columns from 1, unlike ESLint
       loc: loc ? {line: loc.start.line, column: loc.start.column - 1} : FILE_START_POSITION,
     });
@@ -103,9 +70,42 @@ const reportError = (context: Eslint.Rule.RuleContext, error: unknown) => {
   });
 };
 
+const PRETTIER_RULE_OPTIONS_SCHEMA = {
+  type: 'object',
+  properties: {
+    readConfig: {
+      type: 'boolean',
+      description:
+        'Whether to read the Prettier config (and `.editorconfig`) that applies to the file. The rule options take precedence over it. Default: `true`',
+    },
+  },
+  additionalProperties: false,
+} as const satisfies JSONSchema4;
+
 type FormatRule<RuleOptions extends unknown[]> = Eslint.JSRuleDefinition<{
   RuleOptions: RuleOptions;
 }>;
+
+const ANY_OBJECT_SCHEMA: Readonly<JSONSchema4> = {
+  type: 'object',
+  additionalProperties: true,
+};
+
+const DPRINT_OPTIONS_SCHEMA: Readonly<JSONSchema4> = {
+  type: 'object',
+  properties: {
+    language: {type: 'string'},
+    languageOptions: {type: 'object'},
+    plugins: {type: 'array'},
+  },
+  additionalProperties: true,
+};
+
+const MESSAGES: Readonly<Record<Difference['operation'], string>> = {
+  insert: 'Insert `{{ insertText }}`',
+  delete: 'Delete `{{ deleteText }}`',
+  replace: 'Replace `{{ deleteText }}` with `{{ insertText }}`',
+};
 
 const createFormatRule = <RuleOptions extends unknown[]>(
   description: string,

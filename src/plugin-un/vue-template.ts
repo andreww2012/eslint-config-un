@@ -5,12 +5,6 @@ import {toKebabCase} from '../utils';
 
 export type ElementChild = AST.VElement['children'][number];
 
-// Vue keeps the whitespace inside these as written
-const PREFORMATTED_ELEMENT_NAMES: ReadonlySet<string> = new Set(['pre', 'textarea']);
-
-// Vue treats only these characters as whitespace
-const WHITESPACE_ONLY_REGEX = /^[\t\n\f\r ]*$/;
-
 export const IGNORED_ELEMENTS_OPTION_SCHEMA = {
   type: 'array',
   items: {
@@ -19,14 +13,21 @@ export const IGNORED_ELEMENTS_OPTION_SCHEMA = {
   uniqueItems: true,
 } as const satisfies JSONSchema4;
 
+// Vue treats only these characters as whitespace
+const WHITESPACE_ONLY_REGEX = /^[\t\n\f\r ]*$/;
+
 export const isWhitespaceOnly = (node: ElementChild) =>
   node.type === 'VText' && WHITESPACE_ONLY_REGEX.test(node.value);
+
+// Vue keeps the whitespace inside these as written
+const PREFORMATTED_ELEMENT_NAMES: ReadonlySet<string> = new Set(['pre', 'textarea']);
 
 export const defineElementVisitor = (
   context: Eslint.Rule.RuleContext,
   ignoredElements: readonly string[] | undefined,
   visitElement: (element: AST.VElement) => void,
 ) => {
+  const ignoredElementNames = new Set(ignoredElements?.map((name) => toKebabCase(name)));
   // eslint-disable-next-line ts/no-unsafe-assignment -- ESLint types parser services as `any`
   const services: {
     defineTemplateBodyVisitor?: (visitor: {
@@ -35,7 +36,6 @@ export const defineElementVisitor = (
     // Other languages, like Markdown, have no parser services
   } = context.sourceCode.parserServices || {};
 
-  const ignoredElementNames = new Set(ignoredElements?.map((name) => toKebabCase(name)));
   const isIgnored = (element: AST.VElement): boolean =>
     PREFORMATTED_ELEMENT_NAMES.has(element.name) ||
     ignoredElementNames.has(toKebabCase(element.rawName)) ||

@@ -1,11 +1,5 @@
 import {GLOB_TOML} from '../../../src/constants';
 
-const FIXTURES = {
-  wrongIndent: 'wrong-indent.toml',
-  mixedTypeArray: 'mixed-type-array.toml',
-  tooManyFractionalSeconds: 'too-many-fractional-seconds.toml',
-} as const;
-
 describe('basic tests', () => {
   it('creates `toml` eslint config and loads `toml` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('toml');
@@ -69,6 +63,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  wrongIndent: 'wrong-indent.toml',
+  mixedTypeArray: 'mixed-type-array.toml',
+  tooManyFractionalSeconds: 'too-many-fractional-seconds.toml',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('toml');

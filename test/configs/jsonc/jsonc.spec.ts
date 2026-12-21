@@ -1,8 +1,3 @@
-const FIXTURES = {
-  dupKeysJson: 'dup-keys.json',
-  jsonCodeBlockWithSparseArrayMd: 'json-code-block-with-sparse-array.md',
-} as const;
-
 describe('basic tests', () => {
   it('creates `jsonc/all` eslint config and loads `jsonc` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('jsonc');
@@ -64,6 +59,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  dupKeysJson: 'dup-keys.json',
+  jsonCodeBlockWithSparseArrayMd: 'json-code-block-with-sparse-array.md',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('jsonc');

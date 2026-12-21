@@ -1,7 +1,3 @@
-const FIXTURES = {
-  unknownJsdocTag: 'unknown-jsdoc-tag.ts',
-} as const;
-
 describe('basic tests', () => {
   it('creates `tsdoc` eslint config and loads `tsdoc` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('tsdoc');
@@ -60,6 +56,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  unknownJsdocTag: 'unknown-jsdoc-tag.ts',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

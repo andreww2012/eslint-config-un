@@ -1,10 +1,5 @@
 import type {SonarPluginSettings} from '../../../src/configs/sonar';
 
-const FIXTURES = {
-  usingIncludesOnEmptyArray: 'using-includes-on-empty-array.js',
-  usingIncludesOnEmptyArrayInsideHtml: 'using-includes-on-empty-array-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `sonar` eslint config and loads `sonar` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('sonar');
@@ -66,6 +61,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  usingIncludesOnEmptyArray: 'using-includes-on-empty-array.js',
+  usingIncludesOnEmptyArrayInsideHtml: 'using-includes-on-empty-array-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('sonar');

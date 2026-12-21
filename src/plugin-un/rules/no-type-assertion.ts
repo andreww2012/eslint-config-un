@@ -5,38 +5,6 @@ import type {FromSchema as InferJsonSchemaType} from 'json-schema-to-ts';
 import type * as ts from 'typescript';
 import type {JsRuleDefinitionWithNodes} from '../../eslint/eslint-types';
 
-type TypeAssertion = TSESTree.TSAsExpression | TSESTree.TSTypeAssertion;
-
-// Vue templates have a token store of their own
-type TokenStore = Pick<
-  Eslint.SourceCode,
-  'getTokenAfter' | 'getTokenBefore' | 'getTokenByRangeStart'
->;
-
-interface TypeInformation {
-  checker: ts.TypeChecker;
-  getTsNode: (node: TSESTree.Node) => ts.Node | undefined;
-}
-
-const RULE_OPTIONS_SCHEMA = {
-  type: 'object',
-  properties: {
-    allowedTypes: {
-      type: 'array',
-      items: {
-        type: 'string',
-      },
-      uniqueItems: true,
-    },
-    allowWidening: {
-      type: 'boolean',
-    },
-  },
-  additionalProperties: false,
-} as const satisfies JSONSchema4;
-
-type RuleOptions = InferJsonSchemaType<typeof RULE_OPTIONS_SCHEMA>;
-
 const WHITESPACE_REGEX = /\s+/gu;
 
 const removeWhitespace = (text: string) => text.replaceAll(WHITESPACE_REGEX, '');
@@ -64,6 +32,12 @@ const getTypeNameEnd = (typeNode: TSESTree.TypeNode) => {
     }
   }
 };
+
+// Vue templates have a token store of their own
+type TokenStore = Pick<
+  Eslint.SourceCode,
+  'getTokenAfter' | 'getTokenBefore' | 'getTokenByRangeStart'
+>;
 
 // Unlike the text, tokens ignore whitespace and comments
 const getTokenValues = (tokenStore: TokenStore, [start, end]: TSESTree.Range) => {
@@ -98,6 +72,32 @@ const containsAny = (
   );
 };
 
+const RULE_OPTIONS_SCHEMA = {
+  type: 'object',
+  properties: {
+    allowedTypes: {
+      type: 'array',
+      items: {
+        type: 'string',
+      },
+      uniqueItems: true,
+    },
+    allowWidening: {
+      type: 'boolean',
+    },
+  },
+  additionalProperties: false,
+} as const satisfies JSONSchema4;
+
+type RuleOptions = InferJsonSchemaType<typeof RULE_OPTIONS_SCHEMA>;
+
+type TypeAssertion = TSESTree.TSAsExpression | TSESTree.TSTypeAssertion;
+
+interface TypeInformation {
+  checker: ts.TypeChecker;
+  getTsNode: (node: TSESTree.Node) => ts.Node | undefined;
+}
+
 // The same check as `satisfies` does, excess properties of object literals included
 const isWidening = ({checker, getTsNode}: TypeInformation, node: TypeAssertion) => {
   const expressionTsNode = getTsNode(node.expression);
@@ -110,6 +110,7 @@ const isWidening = ({checker, getTsNode}: TypeInformation, node: TypeAssertion) 
   const assertedType = checker.getTypeAtLocation(typeTsNode);
   const anyType = checker.getAnyType();
   const visitedTypes = new Set<ts.Type>();
+
   if ([expressionType, assertedType].some((type) => containsAny(type, anyType, visitedTypes))) {
     return false;
   }
@@ -149,7 +150,6 @@ const rule: JsRuleDefinitionWithNodes<TypeAssertion, [RuleOptions?]> = {
   create: (context) => {
     const {sourceCode} = context;
     const [options] = context.options;
-    const allowedTypes = new Set(options?.allowedTypes?.map(removeWhitespace));
 
     // eslint-disable-next-line ts/no-unsafe-assignment -- ESLint types parser services as `any`
     const parserServices: {
@@ -163,11 +163,8 @@ const rule: JsRuleDefinitionWithNodes<TypeAssertion, [RuleOptions?]> = {
       // Other languages, like Markdown, have no parser services
     } = sourceCode.parserServices || {};
     const {program, esTreeNodeToTSNodeMap} = parserServices;
-    // No type information is available for Vue templates
-    const scriptTypeInformation: TypeInformation | undefined =
-      program && esTreeNodeToTSNodeMap
-        ? {checker: program.getTypeChecker(), getTsNode: (node) => esTreeNodeToTSNodeMap.get(node)}
-        : undefined;
+
+    const allowedTypes = new Set(options?.allowedTypes?.map(removeWhitespace));
 
     const getText = ([start, end]: TSESTree.Range) => sourceCode.text.slice(start, end);
 
@@ -183,6 +180,7 @@ const rule: JsRuleDefinitionWithNodes<TypeAssertion, [RuleOptions?]> = {
       typeText: string,
     ) => {
       const {parent} = node;
+
       const canBeAnnotated =
         (parent.type === AST_NODE_TYPES.VariableDeclarator &&
           parent.init === node &&
@@ -190,14 +188,17 @@ const rule: JsRuleDefinitionWithNodes<TypeAssertion, [RuleOptions?]> = {
         (parent.type === AST_NODE_TYPES.PropertyDefinition &&
           parent.value === node &&
           parent.typeAnnotation == null);
+
       const firstToken = canBeAnnotated ? sourceCode.getTokenByRangeStart(node.range[0]) : null;
       const equalsToken = firstToken && sourceCode.getTokenBefore(firstToken, isEqualsToken);
       const annotationTarget = equalsToken && sourceCode.getTokenBefore(equalsToken);
+
       // `as T`, or `<T>` together with the whitespace after it
       const assertionStart =
         node.type === AST_NODE_TYPES.TSAsExpression
           ? sourceCode.getTokenBefore(operatorToken)?.range[1]
           : node.range[0];
+
       const assertionEnd =
         node.type === AST_NODE_TYPES.TSAsExpression
           ? node.range[1]
@@ -275,6 +276,12 @@ const rule: JsRuleDefinitionWithNodes<TypeAssertion, [RuleOptions?]> = {
         ...(isWideningAssertion && operatorToken && {suggest: getSuggestions(node, operatorToken)}),
       });
     };
+
+    // No type information is available for Vue templates
+    const scriptTypeInformation: TypeInformation | undefined =
+      program && esTreeNodeToTSNodeMap
+        ? {checker: program.getTypeChecker(), getTsNode: (node) => esTreeNodeToTSNodeMap.get(node)}
+        : undefined;
 
     const createVisitor = (tokenStore: TokenStore, typeInformation?: TypeInformation) => {
       const visit = (node: TypeAssertion) => {

@@ -32,7 +32,7 @@ export default definePluginMetadata('node', {
     'no-sync': {
       requiresTypeInfo: [
         true,
-        'asks for the parser services before reading `ignores`, so it throws on the first sync call of any file the TypeScript parser handles without type information',
+        'requests the parser services before reading `ignores`, so it throws on the first sync call of any file the TypeScript parser handles without type information',
       ],
     },
     'no-top-level-await': {disableInCodeBlocks: 'runtimeOnly', cliFiles: 'off'},

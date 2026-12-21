@@ -84,6 +84,22 @@ type LodashMethods =
   | 'uniq'
   | 'values';
 
+/**
+ * Helps in identifying places in your codebase where you don't (may not) need Lodash/Underscore.
+ *
+ * 📁 Default `files`: all files
+ */
+export interface YouDontNeedLodashUnderscoreEslintConfigOptions<
+  ExtraPlugins extends ExtraPluginsType = never,
+> extends UnFlatConfigEntryBase<ExtraPlugins, 'you-dont-need-lodash-underscore'> {
+  /**
+   * Lodash methods that will be exempted from the check.
+   * Will be merged with the default value
+   * @example {capitalize: true, cloneDeep: true, get: true, omit: true, throttle: true}
+   */
+  ignoredMethods?: Partial<Record<LodashMethods, boolean>>;
+}
+
 const LODASH_METHODS_TO_RULE_NAMES: Readonly<
   Record<LodashMethods, GetRuleNamesInPlugin<'you-dont-need-lodash-underscore'>>
 > = {
@@ -161,22 +177,6 @@ const LODASH_METHODS_TO_RULE_NAMES: Readonly<
   uniq: 'uniq',
   values: 'values',
 };
-
-/**
- * Helps in identifying places in your codebase where you don't (may not) need Lodash/Underscore.
- *
- * 📁 Default `files`: all files
- */
-export interface YouDontNeedLodashUnderscoreEslintConfigOptions<
-  ExtraPlugins extends ExtraPluginsType = never,
-> extends UnFlatConfigEntryBase<ExtraPlugins, 'you-dont-need-lodash-underscore'> {
-  /**
-   * Lodash methods that will be exempted from the check.
-   * Will be merged with the default value
-   * @example {capitalize: true, cloneDeep: true, get: true, omit: true, throttle: true}
-   */
-  ignoredMethods?: Partial<Record<LodashMethods, boolean>>;
-}
 
 export default defineUnConfig<YouDontNeedLodashUnderscoreEslintConfigOptions>(
   'youDontNeedLodashUnderscore',

@@ -134,9 +134,9 @@ const watchTypeChecker = <TypeChecker extends object>(
 ) =>
   new Proxy(typeChecker, {
     get: (target, member) => {
-      let value: unknown;
+      let memberValue: unknown;
       try {
-        value = Reflect.get(target, member, target);
+        memberValue = Reflect.get(target, member, target);
       } catch (error) {
         if (error instanceof Error) {
           failActiveRule(error.message);
@@ -146,11 +146,11 @@ const watchTypeChecker = <TypeChecker extends object>(
       }
 
       // Unlike the public methods, the internal ones are not even defined
-      if (value === undefined && typeof member === 'string') {
+      if (memberValue === undefined && typeof member === 'string') {
         failActiveRule(`TypeChecker#${member} is not available on the ${backend} API.`);
       }
 
-      return value;
+      return memberValue;
     },
   });
 
@@ -162,7 +162,7 @@ const watchMissingMembers = <Sample extends object>(
   kind: string,
   // All the objects of the same kind have the same prototype
   sample: Sample | undefined,
-  // Tell which of the objects have a value in the classic backend
+  // The functions tell which of the objects have a value of the member in the classic backend
   members: Record<string, (object: Sample) => boolean>,
   backend: TypescriptNativeBackendName,
 ) => {
@@ -198,17 +198,16 @@ const watchProgram = (
 ) => {
   const typeChecker = program.getTypeChecker();
   const sourceFile = program.getSourceFile(filePath);
-  const stringMethod = typeChecker
-    .getApparentType(typeChecker.getStringType())
-    .getProperty('toString');
 
   watchMissingMembers('SourceFile', sourceFile, {impliedNodeFormat: () => true}, backend);
+
   watchMissingMembers<{kind: number}>(
     'Node',
     sourceFile?.endOfFileToken,
     {flowNode: ({kind}) => kind === IDENTIFIER_SYNTAX_KIND},
     backend,
   );
+
   // Only some of the types have flags of their own
   watchMissingMembers<ts.Type & {objectFlags?: number}>(
     'Type',
@@ -220,6 +219,11 @@ const watchProgram = (
     },
     backend,
   );
+
+  const stringMethod = typeChecker
+    .getApparentType(typeChecker.getStringType())
+    .getProperty('toString');
+
   watchMissingMembers(
     'Signature',
     stringMethod && typeChecker.getTypeOfSymbol(stringMethod).getCallSignatures()[0],
@@ -235,14 +239,16 @@ const watchProgram = (
 const nativePrograms = new WeakSet<object>();
 
 const INVALID_LIB_ERROR_REGEX = /^Invalid value for lib provided: (.+)$/;
-// The last one is about the two backends asked for in the same process
+// The last one is about the two backends requested in the same process
 const BACKEND_UNAVAILABLE_ERROR_REGEX =
   /^(?:The experimental \w+ backend (?:could not be loaded|requires|can't run)|Failed to start the \w+ project service)/;
 const FILE_NOT_IN_PROJECT_ERROR_MESSAGE = ' was not found by the project service';
 
 // Files of other languages, like Vue, need `extraFileExtensions`, which the backend doesn't
-// support. A content mapper doesn't help either, as the backend then parses its output, not the
-// file itself: https://github.com/typescript-eslint/typescript-eslint/issues/13375
+// support.
+// TODO allow the files that have a content mapper once this is fixed, as for now the backend parses
+// the output of the mapper, not the file itself:
+// https://github.com/typescript-eslint/typescript-eslint/issues/13375
 const FILE_EXTENSIONS_SUPPORTED_BY_NATIVE_BACKENDS_REGEX = /\.[cm]?[jt]sx?$/i;
 
 const isTypeAwareParser = (
@@ -267,20 +273,21 @@ export const createTypescriptNativeBackend = ({
   debug: (message: string) => void;
   logger: {warn: (message: string) => void};
 }) => {
-  const reportedRules = new Set<string>();
   const aliasedLibNames = new Set<string>();
   let isBackendAvailable = true;
   let hasWarnedAboutFallback = false;
 
-  const toNativeParserOptions = (options: TsEslintParserOptions): TsEslintParserOptions | null => {
-    const {filePath, programs, project, projectService} = options;
+  const toNativeParserOptions = (
+    parserOptions: TsEslintParserOptions,
+  ): TsEslintParserOptions | null => {
+    const {filePath, programs, project, projectService} = parserOptions;
     return projectService &&
       !project &&
       !programs &&
       filePath &&
       FILE_EXTENSIONS_SUPPORTED_BY_NATIVE_BACKENDS_REGEX.test(filePath)
       ? {
-          ...omit(options, ['extraFileExtensions']),
+          ...omit(parserOptions, ['extraFileExtensions']),
           // The other options only matter for the files outside of any project, which the classic
           // backend takes over
           projectService: {
@@ -300,14 +307,14 @@ export const createTypescriptNativeBackend = ({
 
     const parseNatively = (
       code: string,
-      options: TsEslintParserOptions,
+      parserOptions: TsEslintParserOptions,
       nativeOptions: TsEslintParserOptions,
     ): ReturnType<typeof parseForESLint> => {
       try {
-        const result = parser.parseForESLint(code, nativeOptions);
-        const {program} = result.services;
+        const parseResult = parser.parseForESLint(code, nativeOptions);
+        const {program} = parseResult.services;
         if (!program) {
-          return result;
+          return parseResult;
         }
 
         if (!nativePrograms.has(program)) {
@@ -315,7 +322,7 @@ export const createTypescriptNativeBackend = ({
           nativePrograms.add(program);
         }
 
-        return {...result, services: watchParserServices(result.services)};
+        return {...parseResult, services: watchParserServices(parseResult.services)};
       } catch (error) {
         // Syntax errors are the same with any backend
         if (!(error instanceof Error) || error.name === 'TSError') {
@@ -326,7 +333,7 @@ export const createTypescriptNativeBackend = ({
         if (unknownLibName && !aliasedLibNames.has(unknownLibName)) {
           aliasedLibNames.add(unknownLibName);
           aliasUnknownLib(unknownLibName);
-          return parseNatively(code, options, nativeOptions);
+          return parseNatively(code, parserOptions, nativeOptions);
         }
 
         const isUnavailable = BACKEND_UNAVAILABLE_ERROR_REGEX.test(error.message);
@@ -337,7 +344,7 @@ export const createTypescriptNativeBackend = ({
 
         const message = isUnavailable
           ? `The \`${backend}\` backend is not used: ${error.message}`
-          : `The \`${backend}\` backend failed for ${options.filePath}, so the classic one is used: ${error.message}`;
+          : `The \`${backend}\` backend failed for ${parserOptions.filePath}, so the classic one is used: ${error.message}`;
         // A file outside of any project is expected, for example with `allowDefaultProject`
         if (hasWarnedAboutFallback || error.message.includes(FILE_NOT_IN_PROJECT_ERROR_MESSAGE)) {
           debug(message);
@@ -346,7 +353,7 @@ export const createTypescriptNativeBackend = ({
           logger.warn(message);
         }
 
-        return parser.parseForESLint(code, options);
+        return parser.parseForESLint(code, parserOptions);
       }
     };
 
@@ -360,6 +367,8 @@ export const createTypescriptNativeBackend = ({
       },
     };
   };
+
+  const reportedRules = new Set<string>();
 
   /**
    * Makes the rule give no more reports for a file, instead of crashing or guessing, once it fails
@@ -375,6 +384,8 @@ export const createTypescriptNativeBackend = ({
 
       const ruleRun: RuleRun = {usesTypeInformation: false, failureReason: null};
       let isSkipped = false;
+
+      let isLineDisabledByComments: ((line: number) => boolean) | undefined;
       const guard =
         <Arguments extends unknown[]>(fn: (...arguments_: Arguments) => void) =>
         (...arguments_: Arguments) => {
@@ -409,7 +420,6 @@ export const createTypescriptNativeBackend = ({
           );
         };
 
-      let isLineDisabledByComments: ((line: number) => boolean) | undefined;
       const watchedContext = Object.create(ruleContext, {
         report: {
           enumerable: true,

@@ -7,39 +7,6 @@ import {
   unescapeMarkdown,
 } from './markdown';
 
-const JS_DOC_START_REGEXP = /^\/\*\* ?/;
-const JS_DOC_END = '*/';
-const JS_DOC_LINE_PREFIX_REGEXP = /^\s*\* ?/;
-const TAG_LINE_REGEXP = /^@([a-z]+)\b\s?(.*)$/i;
-const FENCE_LINE_REGEXP = /^\s*```/;
-const ESCAPED_SLASH_REGEXP = /\\\//g;
-const HTML_CODE_REGEXP = /<code>(.*?)<\/code>/g;
-const LINK_TAG_REGEXP = /\{@link(?:code|plain)? ([^\s|}]+)(?:[ |]([^}]*))?\}/g;
-const CODE_SPAN_SPLIT_REGEXP = /(`+[^`]*`+)/;
-// Not followed by `:`, which would make it an autolink like `<https://example.com>`
-const HTML_TAG_START_REGEXP = /<\/?([a-z][\d\-a-z]*)(?![\w\-:])/gi;
-const HEADING_LINE_REGEXP = /^(#{1,6})(?=\s)/;
-const URL_REGEXP = /^https?:\/\/\S+$/;
-// The inputs are short Markdown snippets from the package source
-// eslint-disable-next-line sonar/super-linear-regex -- See above
-const INLINE_LINK_SPLIT_REGEXP = /(!?\[[^\]]*\]\([^)]*\))/;
-const CODE_SPAN_REGEXP = /`+[^`]*`+/g;
-const SINGLE_CODE_SPAN_REGEXP = /^`([^`]+)`$/;
-
-const ALLOWED_HTML_TAGS: ReadonlySet<string> = new Set([
-  'br',
-  'kbd',
-  'sub',
-  'sup',
-  'details',
-  'summary',
-]);
-
-/**
- * Lists longer than this are collapsed
- */
-const MAX_EXPANDED_LIST_ITEMS = 12;
-
 interface JsDocTag {
   name: string;
   text: string;
@@ -53,10 +20,14 @@ export interface JsDoc {
   tags: readonly JsDocTag[];
 }
 
-const EMPTY_JS_DOC: JsDoc = {description: [], tags: []};
+const JS_DOC_START_REGEX = /^\/\*\* ?/;
+const JS_DOC_END = '*/';
+const JS_DOC_LINE_PREFIX_REGEX = /^\s*\* ?/;
+const TAG_LINE_REGEX = /^@([a-z]+)\b\s?(.*)$/i;
+const FENCE_LINE_REGEX = /^\s*```/;
+const ESCAPED_SLASH_REGEX = /\\\//g;
 
-const hasCodeFence = (text: string) =>
-  text.split('\n').some((line) => FENCE_LINE_REGEXP.test(line));
+const EMPTY_JS_DOC: JsDoc = {description: [], tags: []};
 
 const trimEmptyLines = (lines: readonly string[]) => {
   const start = lines.findIndex((line) => line.trim().length > 0);
@@ -80,22 +51,22 @@ export const readJsDoc = (node: ts.Node): JsDoc => {
     return EMPTY_JS_DOC;
   }
 
-  const text = jsDoc.getText().replace(JS_DOC_START_REGEXP, '').trimEnd();
+  const text = jsDoc.getText().replace(JS_DOC_START_REGEX, '').trimEnd();
   const lines = (text.endsWith(JS_DOC_END) ? text.slice(0, -JS_DOC_END.length) : text)
     .split('\n')
     .map((line, index) =>
-      (index === 0 ? line : line.replace(JS_DOC_LINE_PREFIX_REGEXP, ''))
+      (index === 0 ? line : line.replace(JS_DOC_LINE_PREFIX_REGEX, ''))
         .trimEnd()
         // `*\/` is how a JSDoc comment says `*/`
-        .replaceAll(ESCAPED_SLASH_REGEXP, '/'),
+        .replaceAll(ESCAPED_SLASH_REGEX, '/'),
     );
 
   const description: string[] = [];
   const tags: {name: string; lines: string[]}[] = [];
   let isInsideFence = false;
   lines.forEach((line) => {
-    const tag = isInsideFence ? null : line.match(TAG_LINE_REGEXP);
-    if (FENCE_LINE_REGEXP.test(line)) {
+    const tag = isInsideFence ? null : line.match(TAG_LINE_REGEX);
+    if (FENCE_LINE_REGEX.test(line)) {
       isInsideFence = !isInsideFence;
     }
 
@@ -138,10 +109,24 @@ export interface MarkdownContext {
 }
 
 /**
+ * Lists longer than this are collapsed
+ */
+const MAX_EXPANDED_LIST_ITEMS = 12;
+
+const ALLOWED_HTML_TAGS: ReadonlySet<string> = new Set([
+  'br',
+  'kbd',
+  'sub',
+  'sup',
+  'details',
+  'summary',
+]);
+
+/**
  * Lists longer than {@link MAX_EXPANDED_LIST_ITEMS} items are collapsed in a `<details>` element
  */
 const collapseLongLists = (lines: readonly string[]) => {
-  const result: string[] = [];
+  const outputLines: string[] = [];
   let index = 0;
   while (index < lines.length) {
     const line = lines[index] || '';
@@ -150,49 +135,65 @@ const collapseLongLists = (lines: readonly string[]) => {
         .slice(index)
         .findIndex((listLine) => !listLine.startsWith('- ') && !listLine.startsWith('  '));
       const end = listLength === -1 ? lines.length : index + listLength;
-      const list = lines.slice(index, end);
-      const itemsCount = list.filter((item) => item.startsWith('- ')).length;
+      const listLines = lines.slice(index, end);
+      const itemsCount = listLines.filter((item) => item.startsWith('- ')).length;
+
       if (itemsCount > MAX_EXPANDED_LIST_ITEMS) {
-        result.push(
+        outputLines.push(
           '',
           '<details>',
           `<summary>Show all ${itemsCount} items</summary>`,
           '',
-          ...list,
+          ...listLines,
           '',
           '</details>',
           '',
         );
       } else {
-        result.push(...list);
+        outputLines.push(...listLines);
       }
 
       index = end;
     } else {
-      result.push(line);
+      outputLines.push(line);
       index += 1;
     }
   }
 
-  return result;
+  return outputLines;
 };
+
+// The inputs are short Markdown snippets from the package source
+// eslint-disable-next-line sonar/super-linear-regex -- See above
+const INLINE_LINK_SPLIT_REGEX = /(!?\[[^\]]*\]\([^)]*\))/;
+const CODE_SPAN_REGEX = /`+[^`]*`+/g;
+const SINGLE_CODE_SPAN_REGEX = /^`([^`]+)`$/;
+
+const HTML_CODE_REGEX = /<code>(.*?)<\/code>/g;
+const LINK_TAG_REGEX = /\{@link(?:code|plain)? ([^\s|}]+)(?:[ |]([^}]*))?\}/g;
+const CODE_SPAN_SPLIT_REGEX = /(`+[^`]*`+)/;
+
+// Not followed by `:`, which would make it an autolink like `<https://example.com>`
+const HTML_TAG_START_REGEX = /<\/?([a-z][\d\-a-z]*)(?![\w\-:])/gi;
+const HEADING_LINE_REGEX = /^(#{1,6})(?=\s)/;
 
 /**
  * Wraps the code spans of a line that are not inside a link in the links `linkCodeSpan` gives.
  * For a code span at the end of the line, the text following it is the next line
  */
 const linkCodeSpans = (line: string, nextLine: string, linkCodeSpan: CodeSpanLinker) => {
-  const segments = line.split(INLINE_LINK_SPLIT_REGEXP);
+  const segments = line.split(INLINE_LINK_SPLIT_REGEX);
   return segments
     .map((segment, segmentIndex) =>
       // Odd segments are links
       segmentIndex % 2 === 1
         ? segment
-        : segment.replaceAll(CODE_SPAN_REGEXP, (span, offset: number) => {
-            const code = span.match(SINGLE_CODE_SPAN_REGEXP)?.[1];
+        : segment.replaceAll(CODE_SPAN_REGEX, (span, offset: number) => {
+            const code = span.match(SINGLE_CODE_SPAN_REGEX)?.[1];
             const rest = segment.slice(offset + span.length);
             const following = segmentIndex === segments.length - 1 ? `${rest}\n${nextLine}` : rest;
             const link = code == null ? null : linkCodeSpan(code, following);
+
             return link == null ? span : `[${span}](${link})`;
           }),
     )
@@ -209,7 +210,7 @@ export const jsDocMarkdown = (
   const markdown = collapseLongLists(lines).join('\n');
   const headingLevels: number[] = [];
   mapLinesOutsideCodeFences(markdown, (line) => {
-    const hashes = line.match(HEADING_LINE_REGEXP)?.[1];
+    const hashes = line.match(HEADING_LINE_REGEX)?.[1];
     if (hashes) {
       headingLevels.push(hashes.length);
     }
@@ -223,20 +224,20 @@ export const jsDocMarkdown = (
     linkCodeSpans(
       line
         // Used in JSDoc where a code span would end the comment, like `**&#47;*.vue`
-        .replaceAll(HTML_CODE_REGEXP, (_, code: string) =>
+        .replaceAll(HTML_CODE_REGEX, (_, code: string) =>
           codeSpan(decodeHtmlEntities(unescapeMarkdown(code))),
         )
-        .split(CODE_SPAN_SPLIT_REGEXP)
+        .split(CODE_SPAN_SPLIT_REGEX)
         .map((part, index) =>
           // Odd parts are code spans. A tag like `<script>` written as prose would be read as HTML
           index % 2 === 1
             ? part
-            : part.replaceAll(HTML_TAG_START_REGEXP, (match, tagName: string) =>
+            : part.replaceAll(HTML_TAG_START_REGEX, (match, tagName: string) =>
                 ALLOWED_HTML_TAGS.has(tagName.toLowerCase()) ? match : `&lt;${match.slice(1)}`,
               ),
         )
         .join('')
-        .replaceAll(LINK_TAG_REGEXP, (_, target: string, text?: string) => {
+        .replaceAll(LINK_TAG_REGEX, (_, target: string, text?: string) => {
           const link = resolveLink(target);
           const label = text?.trim();
           return link == null
@@ -245,18 +246,11 @@ export const jsDocMarkdown = (
         }),
       allLines[lineIndex + 1] || '',
       linkCodeSpan,
-    ).replace(HEADING_LINE_REGEXP, (hashes) =>
+    ).replace(HEADING_LINE_REGEX, (hashes) =>
       '#'.repeat(Math.min(6, hashes.length + headingShift)),
     ),
   ).trim();
 };
-
-// A `//` at the start or after a space, so that the `//` of a URL is not taken for a comment
-const DEFAULT_COMMENT_REGEXP = /(?:^|\s)\/\/\s*/;
-const CONDITION_PREFIX_REGEXP = /^if\s+/;
-const BOOLEAN_OPPOSITES: Readonly<Record<string, string>> = {true: 'false', false: 'true'};
-const LITERAL_REGEXP =
-  /^(?:'[^']*'|"[^"]*"|`[^`]*`|-?\d[\d._]*|true|false|null|undefined|\[.*\]|\{.*\})$/s;
 
 /**
  * One `@default` tag: `<value>`, `<value> // if <condition>`, `// <description>` or a code block
@@ -266,13 +260,22 @@ export type DefaultTag =
   | {kind: 'description'; markdown: string}
   | {kind: 'block'; markdown: string};
 
+const hasCodeFence = (text: string) => text.split('\n').some((line) => FENCE_LINE_REGEX.test(line));
+
+// A `//` at the start or after a space, so that the `//` of a URL is not taken for a comment
+const DEFAULT_COMMENT_REGEX = /(?:^|\s)\/\/\s*/;
+const CONDITION_PREFIX_REGEX = /^if\s+/;
+
+const LITERAL_REGEX =
+  /^(?:'[^']*'|"[^"]*"|`[^`]*`|-?\d[\d._]*|true|false|null|undefined|\[.*\]|\{.*\})$/s;
+
 const parseDefaultTag = (text: string, context: MarkdownContext, where: string): DefaultTag => {
   const trimmed = text.trim();
   if (hasCodeFence(trimmed)) {
     return {kind: 'block', markdown: jsDocMarkdown(trimmed.split('\n'), context)};
   }
 
-  const commentMatch = trimmed.match(DEFAULT_COMMENT_REGEXP);
+  const commentMatch = trimmed.match(DEFAULT_COMMENT_REGEX);
   const valueText = (commentMatch ? trimmed.slice(0, commentMatch.index) : trimmed)
     .replaceAll('\n', ' ')
     .trim();
@@ -291,13 +294,13 @@ const parseDefaultTag = (text: string, context: MarkdownContext, where: string):
     return {kind: 'description', markdown: comment};
   }
 
-  if (!LITERAL_REGEXP.test(valueText)) {
+  if (!LITERAL_REGEX.test(valueText)) {
     throw new Error(
       `${where}: \`@default ${trimmed}\` is not a value, write a description as \`@default // ...\``,
     );
   }
 
-  if (comment != null && !CONDITION_PREFIX_REGEXP.test(comment)) {
+  if (comment != null && !CONDITION_PREFIX_REGEX.test(comment)) {
     throw new Error(
       `${where}: the comment of \`@default ${trimmed}\` must be a condition starting with \`if\``,
     );
@@ -306,7 +309,7 @@ const parseDefaultTag = (text: string, context: MarkdownContext, where: string):
   return {
     kind: 'value',
     value: valueText,
-    condition: comment?.replace(CONDITION_PREFIX_REGEXP, '') ?? null,
+    condition: comment?.replace(CONDITION_PREFIX_REGEX, '') ?? null,
   };
 };
 
@@ -334,6 +337,8 @@ export const parseDefaultTags = (
 
   return tags;
 };
+
+const BOOLEAN_OPPOSITES: Readonly<Record<string, string>> = {true: 'false', false: 'true'};
 
 /**
  * The `@default` tags as Markdown: values become code, descriptions stay prose
@@ -367,7 +372,9 @@ export const renderDefaultValue = (tags: readonly DefaultTag[]): string => {
 export const renderExample = (text: string, context: MarkdownContext) =>
   hasCodeFence(text) ? jsDocMarkdown(text.split('\n'), context) : codeBlock(text);
 
+const URL_REGEX = /^https?:\/\/\S+$/;
+
 export const renderSeeAlso = (text: string, context: MarkdownContext) =>
-  URL_REGEXP.test(text.trim())
+  URL_REGEX.test(text.trim())
     ? `<${text.trim()}>`
     : jsDocMarkdown(text.split('\n'), context).replaceAll('\n', ' ');

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  dupKeysJson: 'dup-keys.json',
-} as const;
-
 describe('basic tests', () => {
   it('creates `json/json` eslint config and loads `json` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('json');
@@ -56,6 +52,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  dupKeysJson: 'dup-keys.json',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('json');

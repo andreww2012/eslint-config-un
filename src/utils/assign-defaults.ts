@@ -68,7 +68,7 @@ export const assignDefaults = <Source, const Defaults extends AssignDefaultsInpu
           >;
         };
 
-  const result: Record<PropertyKey, unknown> = {...defaults};
+  const merged: Record<PropertyKey, unknown> = {...defaults};
 
   if (isObject(source)) {
     Object.keys(source).forEach((key) => {
@@ -78,13 +78,13 @@ export const assignDefaults = <Source, const Defaults extends AssignDefaultsInpu
 
       const value: unknown = Reflect.get(source, key);
       if (value != null) {
-        result[key] = Array.isArray(value) ? [...castToSafe<readonly unknown[]>(value)] : value;
+        merged[key] = Array.isArray(value) ? [...castToSafe<readonly unknown[]>(value)] : value;
       }
     });
   }
 
   // eslint-disable-next-line un/no-type-assertion -- The loop above builds this very shape
-  return result as Prettify<
+  return merged as Prettify<
     [SourceObjectShape<Source>] extends [never]
       ? Defaults
       : MergeShallow<

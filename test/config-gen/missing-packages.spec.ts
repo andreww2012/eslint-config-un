@@ -14,9 +14,23 @@ vi.mock(import('package-manager-detector/detect'), async (importOriginal) => {
   };
 });
 
-const ESCAPE_CHARACTER = '\u{1B}';
+let processOutput: ReturnType<typeof spyOnProcessOutput>;
+
+beforeEach(() => {
+  processOutput = spyOnProcessOutput();
+});
 
 const mockedPackageNames: string[] = [];
+
+afterEach(() => {
+  mockedPackageNames.forEach((packageName) => {
+    vi.doUnmock(packageName);
+  });
+  mockedPackageNames.length = 0;
+  vi.resetModules();
+});
+
+const ESCAPE_CHARACTER = '\u{1B}';
 
 /**
  * Makes importing `packageName` fail as if it were not installed
@@ -33,27 +47,12 @@ const mockUnresolvablePackage = (packageName: string, blamedPackageName = packag
   mockedPackageNames.push(packageName);
 };
 
-let processOutput: ReturnType<typeof spyOnProcessOutput>;
-
 const stderrOutput = () => processOutput.getStderrOutput();
-
-beforeEach(() => {
-  processOutput = spyOnProcessOutput();
-});
-
-afterEach(() => {
-  mockedPackageNames.forEach((packageName) => {
-    vi.doUnmock(packageName);
-  });
-  mockedPackageNames.length = 0;
-  vi.resetModules();
-});
 
 const DE_MORGAN_PACKAGE = 'eslint-plugin-de-morgan';
 const CASE_POLICE_PACKAGE = 'eslint-plugin-case-police';
 const VUE_PARSER_PACKAGE = 'vue-eslint-parser';
 const SVELTE_PLUGIN_PACKAGE = 'eslint-plugin-svelte';
-const MERGE_PROCESSORS_PACKAGE = 'eslint-merge-processors';
 const JSON_PLUGIN_PACKAGE = '@eslint/json';
 const IMPORT_INTEGRITY_PACKAGE = 'import-integrity-lint';
 
@@ -72,7 +71,7 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
     expect(output).toContain('Plugin listed in optional peer dependencies was used');
   });
 
-  it('names the config that asked for the package', async () => {
+  it('names the config that requested the package', async () => {
     mockUnresolvablePackage(DE_MORGAN_PACKAGE);
 
     await computeEslintConfig('deMorgan');
@@ -80,7 +79,7 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
     expect(stderrOutput()).toContain('deMorgan config');
   });
 
-  it('names every config that asked for the package', async () => {
+  it('names every config that requested the package', async () => {
     mockUnresolvablePackage(JSON_PLUGIN_PACKAGE);
 
     await computeEslintConfig({json: true, ava: true});
@@ -88,7 +87,7 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
     expect(stderrOutput()).toContain('ava, json configs');
   });
 
-  it('names the root option that asked for the package', async () => {
+  it('names the root option that requested the package', async () => {
     mockUnresolvablePackage(DE_MORGAN_PACKAGE);
 
     await computeEslintConfig(
@@ -99,7 +98,7 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
     expect(stderrOutput()).toContain('extraConfigs option');
   });
 
-  it('names every root option that asked for the package', async () => {
+  it('names every root option that requested the package', async () => {
     mockUnresolvablePackage(IMPORT_INTEGRITY_PACKAGE);
 
     await computeEslintConfig('import', {
@@ -109,7 +108,7 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
     expect(stderrOutput()).toContain('loadPluginsOnDemand, useImportIntegrity options');
   });
 
-  it('names both the configs and the options that asked for the package', async () => {
+  it('names both the configs and the options that requested the package', async () => {
     mockUnresolvablePackage(DE_MORGAN_PACKAGE);
 
     await computeEslintConfig('deMorgan', {
@@ -315,6 +314,8 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
   });
 });
 
+const MERGE_PROCESSORS_PACKAGE = 'eslint-merge-processors';
+
 describe('a package that is not an optional peer dependency cannot be loaded', () => {
   it('rethrows the error instead of reporting it', async () => {
     addInstalledPackages({vue: '3.5.0'});
@@ -341,7 +342,7 @@ describe('an installed plugin does not satisfy the supported version range', () 
     expect(output).toContain(DE_MORGAN_PACKAGE);
   });
 
-  it('names the config that asked for the package', async () => {
+  it('names the config that requested the package', async () => {
     await computeEslintConfig('deMorgan');
 
     expect(stderrOutput()).toContain('deMorgan config');

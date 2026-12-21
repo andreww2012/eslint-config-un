@@ -49,8 +49,7 @@ Declare the corresponding array using `allUnionMembers` helper.
 In the public options API, never use a lone `true` or `false` in a union - use `boolean` instead.
 
 Check new or changed links with lychee as [CI](./.github/workflows/ci.yml) does (local report: `.lychee.report.md`).
-Write URLs without a trailing slash.
-If lychee reports a missing one, adjust its config instead of the URL.
+If lychee reports a redirect to the same URL with `www.` or a trailing slash, adjust its config instead of the URL.
 
 Reference rules by their "full name": `<default un plugin prefix>/<rule-name>`, i.e. `unicorn/prefer-dispose`, not just `prefer-dispose`.
 When referencing rule names in the docs or in your output, always wrap each in a link to the rule's docs page if it's available and possible to do.

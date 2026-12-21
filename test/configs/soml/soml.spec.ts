@@ -1,12 +1,5 @@
 import {GLOB_SOML} from '../../../src/constants';
 
-const FIXTURES = {
-  quotedKey: 'quoted-key.soml',
-  placeholderValue: 'placeholder-value.soml',
-  codeBlockWithQuotedKeyAndPlaceholderMd: 'soml-code-block-with-quoted-key-and-placeholder.md',
-  mixedKeysAndStringValues: 'mixed-keys-and-string-values.soml',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'soml-lang': '0.0.5'});
 });
@@ -99,6 +92,13 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  quotedKey: 'quoted-key.soml',
+  placeholderValue: 'placeholder-value.soml',
+  codeBlockWithQuotedKeyAndPlaceholderMd: 'soml-code-block-with-quoted-key-and-placeholder.md',
+  mixedKeysAndStringValues: 'mixed-keys-and-string-values.soml',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

@@ -54,14 +54,14 @@ The inferred type of 'default' cannot be named without a reference to './node_mo
 ```
 
 You get it when exporting the value returned by `eslintConfig()` in your ESLint config file.
-It means TypeScript compiles that file with the [`declaration: true` flag](https://www.typescriptlang.org/tsconfig#declaration), but cannot reach a file it needs to infer the type of the returned value.
+It means TypeScript compiles that file with the [`declaration: true` flag](https://typescriptlang.org/tsconfig#declaration), but cannot reach a file it needs to infer the type of the returned value.
 
 Here are the possible fixes.
 
 ### Do not set `declaration: true` for the ESLint config file
 
 Your ESLint config file may be included in the TypeScript project by mistake.
-It may also be included in a [`composite`](https://www.typescriptlang.org/tsconfig#composite) project, which implies `declaration: true`.
+It may also be included in a [`composite`](https://typescriptlang.org/tsconfig#composite) project, which implies `declaration: true`.
 
 In that case, exclude the config file from the composite project if you can, and use one of the other fixes if you can't.
 
@@ -77,7 +77,7 @@ export default defineConfig(await eslintConfig(/* ... */));
 ### Mark the export as internal
 
 Mark the export with the `@internal` JSDoc annotation and set `stripInternal: true` in your tsconfig.
-See [the TypeScript docs](https://www.typescriptlang.org/tsconfig#stripInternal) for the details.
+See [the TypeScript docs](https://typescriptlang.org/tsconfig#stripInternal) for the details.
 
 ## Some files are linted with a different config
 

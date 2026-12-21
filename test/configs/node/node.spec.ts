@@ -1,20 +1,5 @@
 import path from 'node:path';
 
-const FIXTURES = {
-  importBuiltinNodeModuleWithoutNodeProtocol: 'import-builtin-node-module-without-node-protocol.js',
-  packageJsonWithEnginesNodeFrom14: 'package-json-engines-node-from-14',
-  packageJsonWithEnginesNodeFrom20_11: 'package-json-engines-node-from-20-11',
-  packageJsonWithEnginesNodeFrom24: 'package-json-engines-node-from-24',
-  packageJsonWithoutEnginesNode: 'package-json-without-engines-node',
-} as const;
-
-const mockUserPackageJsonPath = (fixtureDirectory: string) => {
-  vi.doMock(import('empathic/package'), () => ({
-    up: () =>
-      path.resolve(path.join(import.meta.dirname, 'fixtures', fixtureDirectory, 'package.json')),
-  }));
-};
-
 describe('basic tests', () => {
   it('creates `node` eslint config and loads `node` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('node');
@@ -22,7 +7,7 @@ describe('basic tests', () => {
     const config = configResult.getConfigByUnPostfix('node');
 
     expect(config).toBeDefined();
-    // They run in browsers
+    // The scripts in HTML and Astro files run in browsers
     expect(config?.ignores).toMatchInlineSnapshot(
       '["**/*.css", "**/*.scss", "**/*.json", "**/*.jsonc", "**/*.json5", "**/*.y?(a)ml", "**/*.toml", "**/*.soml", "**/*.{mmd,mermaid}", "**/*.sql", "**/*.md", "**/*.htm?(l)", "**/*.mdx", "**/*.{graphql,gql}", "**/*.*/+([0-9])_script-+([0-9]).?(m)js", "**/*.astro/*.ts"]',
     );
@@ -83,6 +68,21 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  importBuiltinNodeModuleWithoutNodeProtocol: 'import-builtin-node-module-without-node-protocol.js',
+  packageJsonWithEnginesNodeFrom14: 'package-json-engines-node-from-14',
+  packageJsonWithEnginesNodeFrom20_11: 'package-json-engines-node-from-20-11',
+  packageJsonWithEnginesNodeFrom24: 'package-json-engines-node-from-24',
+  packageJsonWithoutEnginesNode: 'package-json-without-engines-node',
+} as const;
+
+const mockUserPackageJsonPath = (fixtureDirectory: string) => {
+  vi.doMock(import('empathic/package'), () => ({
+    up: () =>
+      path.resolve(path.join(import.meta.dirname, 'fixtures', fixtureDirectory, 'package.json')),
+  }));
+};
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

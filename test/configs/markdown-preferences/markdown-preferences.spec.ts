@@ -2,13 +2,6 @@
 import {GLOB_MARKDOWN} from '../../../src/constants';
 import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
 
-const FIXTURES = {
-  headingWithNonSentenceCase: 'heading-non-sentence-case.md',
-  nonCanonicalCodeBlockLanguage: 'non-canonical-code-block-language.md',
-  vitepressCustomContainerWithoutSpaceInHeader:
-    'vitepress-custom-container-without-space-in-header.md',
-} as const;
-
 describe('basic tests', () => {
   it('creates `markdown-preferences` eslint config and loads `markdown-preferences` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('markdownPreferences');
@@ -91,6 +84,13 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  headingWithNonSentenceCase: 'heading-non-sentence-case.md',
+  nonCanonicalCodeBlockLanguage: 'non-canonical-code-block-language.md',
+  vitepressCustomContainerWithoutSpaceInHeader:
+    'vitepress-custom-container-without-space-in-header.md',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('markdownPreferences');

@@ -41,62 +41,6 @@ import {
   getRuleUnSeverityAndOptionsFromEntry,
 } from './index';
 
-const TS_PLUGIN_TYPE_AWARE_RULES = RULE_CATEGORIES_PER_PLUGIN.ts.typeAware;
-const TS_PLUGIN_TYPE_AWARE_RULES_SET: ReadonlySet<string> = new Set(TS_PLUGIN_TYPE_AWARE_RULES);
-
-type TypeAwareRulesWithPrefixes = Pick<
-  UnRulesConfigPartial<'ts'>,
-  `ts/${(typeof TS_PLUGIN_TYPE_AWARE_RULES)[number]}`
->;
-
-type TsPluginNoUnsafeRules =
-  | 'no-unsafe-argument'
-  | 'no-unsafe-assignment'
-  | 'no-unsafe-call'
-  | 'no-unsafe-enum-comparison'
-  | 'no-unsafe-member-access'
-  | 'no-unsafe-return'
-  | 'no-unsafe-type-assertion';
-
-const TS_PLUGIN_NO_UNSAFE_RULES_SET: ReadonlySet<string> = new Set(
-  allUnionMembers<TsPluginNoUnsafeRules>()([
-    'no-unsafe-argument',
-    'no-unsafe-assignment',
-    'no-unsafe-call',
-    'no-unsafe-enum-comparison',
-    'no-unsafe-member-access',
-    'no-unsafe-return',
-    'no-unsafe-type-assertion',
-  ] satisfies readonly GetRuleNamesInPlugin<'ts'>[]),
-);
-
-type NoUnsafeRulesWithPrefixes = Pick<UnRulesConfigPartial<'ts'>, `ts/${TsPluginNoUnsafeRules}`>;
-
-type TsconfigTopLevelKeys =
-  | 'files'
-  | 'include'
-  | 'exclude'
-  | 'compilerOptions'
-  | 'references'
-  | 'watchOptions'
-  | 'typeAcquisition'
-  | 'compileOnSave'
-  // Non-standard
-  | 'vueCompilerOptions'
-  | 'angularCompilerOptions'
-  | 'ts-node'
-  | (string & {});
-const DEFAULT_TSCONFIG_TOP_LEVEL_ORDER: readonly TsconfigTopLevelKeys[] = [
-  'extends',
-  'references',
-  'files',
-  'include',
-  'exclude',
-  'compilerOptions',
-  'vueCompilerOptions',
-  'angularCompilerOptions',
-  'ts-node',
-];
 // ⚠️ Must be sorted
 export const TSCONFIG_COMPILER_OPTIONS_KEYS = {
   typeChecking: [
@@ -225,7 +169,7 @@ export const TSCONFIG_COMPILER_OPTIONS_KEYS = {
   completeness: ['skipDefaultLibCheck', 'skipLibCheck'],
   watchOptions: ['assumeChangesOnlyAffectDirectDependencies'],
 } as const satisfies Record<string, readonly string[]>;
-type TsconfigCompilerOptionsGroups = keyof typeof TSCONFIG_COMPILER_OPTIONS_KEYS;
+
 type TsconfigCompilerOptionsKeys = ObjectValues<typeof TSCONFIG_COMPILER_OPTIONS_KEYS>[number];
 
 export const TSCONFIG_COMPILER_OPTIONS_ORDER_PRESETS = {
@@ -331,7 +275,7 @@ export const TSCONFIG_COMPILER_OPTIONS_ORDER_PRESETS = {
     'skipDefaultLibCheck',
     'skipLibCheck',
   ],
-  // Source: https://www.totaltypescript.com/tsconfig-cheat-sheet
+  // Source: https://totaltypescript.com/tsconfig-cheat-sheet
   totalTypescript: [
     /* Base Options: */
     'esModuleInterop',
@@ -361,6 +305,41 @@ export const TSCONFIG_COMPILER_OPTIONS_ORDER_PRESETS = {
   ],
 } as const satisfies Record<string, readonly TsconfigCompilerOptionsKeys[]>;
 
+type TsconfigTopLevelKeys =
+  | 'files'
+  | 'include'
+  | 'exclude'
+  | 'compilerOptions'
+  | 'references'
+  | 'watchOptions'
+  | 'typeAcquisition'
+  | 'compileOnSave'
+  // Non-standard
+  | 'vueCompilerOptions'
+  | 'angularCompilerOptions'
+  | 'ts-node'
+  | (string & {});
+
+type TsconfigCompilerOptionsGroups = keyof typeof TSCONFIG_COMPILER_OPTIONS_KEYS;
+
+type TsPluginNoUnsafeRules =
+  | 'no-unsafe-argument'
+  | 'no-unsafe-assignment'
+  | 'no-unsafe-call'
+  | 'no-unsafe-enum-comparison'
+  | 'no-unsafe-member-access'
+  | 'no-unsafe-return'
+  | 'no-unsafe-type-assertion';
+
+const TS_PLUGIN_TYPE_AWARE_RULES = RULE_CATEGORIES_PER_PLUGIN.ts.typeAware;
+
+type TypeAwareRulesWithPrefixes = Pick<
+  UnRulesConfigPartial<'ts'>,
+  `ts/${(typeof TS_PLUGIN_TYPE_AWARE_RULES)[number]}`
+>;
+
+type NoUnsafeRulesWithPrefixes = Pick<UnRulesConfigPartial<'ts'>, `ts/${TsPluginNoUnsafeRules}`>;
+
 interface SortTsconfigKeysSubConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
 > extends UnFlatConfigEntryBase<ExtraPlugins> {
@@ -388,7 +367,7 @@ interface SortTsconfigKeysSubConfigOptions<
          * - `antfu`: use
          *   [Anthony Fu's order](https://github.com/antfu/eslint-config/blob/56262ef7962ce310d29348060d8941d420f410fc/src/configs/sort.ts#L138).
          * - `totalTypescript`: use the order from
-         *   [Matt Pocock's TSConfig Cheat Sheet](https://www.totaltypescript.com/tsconfig-cheat-sheet)
+         *   [Matt Pocock's TSConfig Cheat Sheet](https://totaltypescript.com/tsconfig-cheat-sheet)
          */
         preset: keyof typeof TSCONFIG_COMPILER_OPTIONS_ORDER_PRESETS;
       }
@@ -435,7 +414,7 @@ interface SortTsconfigKeysSubConfigOptions<
 }
 
 /**
- * [TypeScript](https://www.typescriptlang.org) specific rules.
+ * [TypeScript](https://typescriptlang.org) specific rules.
  *
  * ⚠️ Note that if `files` is an empty array, `typeAware` sub-config will be disabled too, unless
  * its `files` are explicitly specified.
@@ -548,6 +527,46 @@ export interface TsEslintConfigOptions<
   >;
 }
 
+export interface TsConfigResult {
+  filesTypeAware: readonly string[];
+  ignoresTypeAware: readonly string[];
+
+  /**
+   * Where the project service is set up, which can be wider than where the type-aware rules run
+   */
+  typeAwareParsing: {
+    files: readonly string[];
+    ignores: readonly string[];
+  };
+}
+
+type NodeTestModule = typeof import('node:test');
+const TS_PLUGIN_TYPE_AWARE_RULES_SET: ReadonlySet<string> = new Set(TS_PLUGIN_TYPE_AWARE_RULES);
+
+const TS_PLUGIN_NO_UNSAFE_RULES_SET: ReadonlySet<string> = new Set(
+  allUnionMembers<TsPluginNoUnsafeRules>()([
+    'no-unsafe-argument',
+    'no-unsafe-assignment',
+    'no-unsafe-call',
+    'no-unsafe-enum-comparison',
+    'no-unsafe-member-access',
+    'no-unsafe-return',
+    'no-unsafe-type-assertion',
+  ] satisfies readonly GetRuleNamesInPlugin<'ts'>[]),
+);
+
+const DEFAULT_TSCONFIG_TOP_LEVEL_ORDER: readonly TsconfigTopLevelKeys[] = [
+  'extends',
+  'references',
+  'files',
+  'include',
+  'exclude',
+  'compilerOptions',
+  'vueCompilerOptions',
+  'angularCompilerOptions',
+  'ts-node',
+];
+
 const TS_FILES_DEFAULT = [GLOB_TS_X] as const;
 const DEFAULT_IGNORES_TYPE_AWARE = [
   GLOB_MD_X_CODE_BLOCKS,
@@ -555,7 +574,6 @@ const DEFAULT_IGNORES_TYPE_AWARE = [
   GLOB_ASTRO_CLIENT_SCRIPTS,
 ] as const;
 
-type NodeTestModule = typeof import('node:test');
 /** The test runner awaits the promises these functions return on its own */
 const NODE_TEST_PROMISE_FUNCTION_NAMES = allUnionMembers<
   {
@@ -589,19 +607,6 @@ const mergeParserOptions = (
   return merged;
 };
 
-export interface TsConfigResult {
-  filesTypeAware: readonly string[];
-  ignoresTypeAware: readonly string[];
-
-  /**
-   * Where the project service is set up, which can be wider than where the type-aware rules run
-   */
-  typeAwareParsing: {
-    files: readonly string[];
-    ignores: readonly string[];
-  };
-}
-
 export default defineUnConfig<
   TsEslintConfigOptions,
   readonly ['js', 'astro', 'vue', 'svelte'],
@@ -611,11 +616,6 @@ export default defineUnConfig<
   phase: 'late',
   needs: ['js', 'astro', 'vue', 'svelte'],
 })((context, optionsRaw, {js, astro, vue, svelte}) => {
-  const vanillaFinalFlatConfigRules = js?.finalFlatConfigRules || {};
-  const astroResolvedOptions = astro?.optionsResolved || null;
-  const vueResolvedOptions = vue?.optionsResolved || null;
-  const svelteResolvedOptions = svelte?.optionsResolved || null;
-
   const optionsResolved = assignDefaults(optionsRaw, {
     configTypeAware: true,
     configDisableNoUnsafe: false,
@@ -627,26 +627,6 @@ export default defineUnConfig<
     ].filter((value) => value !== false),
     inheritBaseRuleSeverityAndOptionsForExtensionRules: true,
   });
-  const {
-    configTypeAware,
-    configDisableNoUnsafe,
-    configSortTsconfigKeys,
-    extraFileExtensions,
-    inheritBaseRuleSeverityAndOptionsForExtensionRules: inheritFromBase,
-    allowDefaultProject,
-    extraVariableTypesToRemove,
-  } = optionsResolved;
-  const typescriptVersion =
-    optionsResolved.typescriptVersion ?? context.packagesInfo.typescript?.versions.majorAndMinor;
-
-  const extraFilesNONTypeAware: string[] = [];
-  const extraFilesTypeAware: string[] = [];
-  const extraIgnoresNONTypeAware: string[] = [];
-  const extraIgnoresTypeAware: string[] = [...DEFAULT_IGNORES_TYPE_AWARE];
-
-  const svelteTsConfig = svelteResolvedOptions?.configEnforceTypescriptInScriptSection;
-  const vueTsConfig = vueResolvedOptions?.configEnforceTypescriptInScriptSection;
-  const vueTypescriptRules = typeof vueTsConfig === 'object' ? vueTsConfig.typescriptRules : null;
 
   type ConfigsWithExtraExtensionsHandledByTs = readonly [
     language: 'astro' | 'svelte' | 'vue',
@@ -657,6 +637,18 @@ export default defineUnConfig<
       doNotTreatFilesAsTypeAware?: boolean;
     },
   ];
+
+  const vueResolvedOptions = vue?.optionsResolved || null;
+  const vueTsConfig = vueResolvedOptions?.configEnforceTypescriptInScriptSection;
+  const extraFilesNONTypeAware: string[] = [];
+  const extraFilesTypeAware: string[] = [];
+  const extraIgnoresNONTypeAware: string[] = [];
+  const extraIgnoresTypeAware: string[] = [...DEFAULT_IGNORES_TYPE_AWARE];
+  const svelteResolvedOptions = svelte?.optionsResolved || null;
+  const astroResolvedOptions = astro?.optionsResolved || null;
+  const svelteTsConfig = svelteResolvedOptions?.configEnforceTypescriptInScriptSection;
+  const vueTypescriptRules = typeof vueTsConfig === 'object' ? vueTsConfig.typescriptRules : null;
+
   (
     [
       ['astro', astroResolvedOptions],
@@ -675,19 +667,19 @@ export default defineUnConfig<
         },
       ],
     ] satisfies readonly ConfigsWithExtraExtensionsHandledByTs[] as readonly ConfigsWithExtraExtensionsHandledByTs[]
-  ).forEach(([language, config, options = {}]) => {
-    const {filesDefault = [], additionalCondition, doNotTreatFilesAsTypeAware} = options;
+  ).forEach(([language, frameworkConfig, frameworkOptions = {}]) => {
+    const {filesDefault = [], additionalCondition, doNotTreatFilesAsTypeAware} = frameworkOptions;
     if (
-      typeof config !== 'object' ||
-      !config ||
+      typeof frameworkConfig !== 'object' ||
+      !frameworkConfig ||
       additionalCondition === false ||
       context.rootOptions.parsing?.[language] === false
     ) {
       return;
     }
 
-    const extraTsFiles = resolveFilesOption(config.files, filesDefault);
-    const extraTsIgnores = resolveIgnoresOption(config.ignores, []);
+    const extraTsFiles = resolveFilesOption(frameworkConfig.files, filesDefault);
+    const extraTsIgnores = resolveIgnoresOption(frameworkConfig.ignores, []);
 
     extraFilesNONTypeAware.push(...extraTsFiles);
     if (!doNotTreatFilesAsTypeAware) {
@@ -701,25 +693,29 @@ export default defineUnConfig<
   const userFiles = resolveFilesOption(optionsResolved.files, TS_FILES_DEFAULT);
   const userIgnores = resolveIgnoresOption(optionsResolved.ignores, []);
 
-  const filesNONTypeAwareDefault = [...userFiles];
-  const filesNONTypeAware = [...filesNONTypeAwareDefault, ...extraFilesNONTypeAware];
-  const ignoresNONTypeAware = [...userIgnores, ...extraIgnoresNONTypeAware];
+  const {
+    configTypeAware,
+    configDisableNoUnsafe,
+    configSortTsconfigKeys,
+    extraFileExtensions,
+    inheritBaseRuleSeverityAndOptionsForExtensionRules: inheritFromBase,
+    allowDefaultProject,
+    extraVariableTypesToRemove,
+  } = optionsResolved;
 
+  const filesNONTypeAwareDefault = [...userFiles];
   const configTypeAwareOptions = typeof configTypeAware === 'object' ? configTypeAware : {};
+
   // Lint the same files, excluding extra non-TA ones
   const userFilesTypeAware = resolveFilesOption(
     configTypeAwareOptions.files,
     filesNONTypeAwareDefault,
   );
+
   const userIgnoresTypeAware = resolveIgnoresOption(configTypeAwareOptions.ignores, userIgnores);
-  const filesTypeAware = [...userFilesTypeAware, ...extraFilesTypeAware];
-  const ignoresTypeAware = [...userIgnoresTypeAware, ...extraIgnoresTypeAware];
 
   const parserOptionsNONTypeAware = maybeCall(optionsResolved.parserOptions, false) || {};
   const parserOptionsTypeAware = maybeCall(optionsResolved.parserOptions, true) || {};
-  // Only the type-aware layer may turn the project service on, whichever call asked for it
-  const projectServiceFromUser =
-    parserOptionsTypeAware.projectService ?? parserOptionsNONTypeAware.projectService;
 
   /** Everything the parser itself needs, which the `parsing` entry owns */
   const buildParsingParserOptions = (): TsEslintParserOptions => {
@@ -739,6 +735,14 @@ export default defineUnConfig<
         };
   };
 
+  context.requestParsing('ts', {
+    kind: 'setUpOnly',
+    languageOptions: {parserOptions: buildParsingParserOptions()},
+  });
+  // Only the type-aware layer may turn the project service on, whichever call requested it
+  const projectServiceFromUser =
+    parserOptionsTypeAware.projectService ?? parserOptionsNONTypeAware.projectService;
+
   /** Everything the project service touches, which not every parsed file can take */
   const buildTypeAwareParserOptions = (): TsEslintParserOptions => {
     const merged = mergeParserOptions(
@@ -753,10 +757,6 @@ export default defineUnConfig<
     return result.projectService == null ? {...result, projectService: {}} : result;
   };
 
-  context.requestParsing('ts', {
-    kind: 'setUpOnly',
-    languageOptions: {parserOptions: buildParsingParserOptions()},
-  });
   // No program covers code blocks, compiled Civet or framework files opted out of type-aware rules
   const typeAwareParsing = {
     files: [...TS_FILES_DEFAULT, ...extraFilesTypeAware],
@@ -786,6 +786,8 @@ export default defineUnConfig<
     });
   }
 
+  const filesNONTypeAware = [...filesNONTypeAwareDefault, ...extraFilesNONTypeAware];
+  const ignoresNONTypeAware = [...userIgnores, ...extraIgnoresNONTypeAware];
   const configBuilderNONTypeAware = context.createConfigBuilder(
     {
       ...optionsResolved,
@@ -795,6 +797,7 @@ export default defineUnConfig<
     'ts',
   );
 
+  const vanillaFinalFlatConfigRules = js?.finalFlatConfigRules || {};
   const classMethodUseThisOptions: GetRuleOptions<'ts', 'class-methods-use-this', 'all'> = [
     {
       ignoreOverrideMethods: true,
@@ -814,6 +817,27 @@ export default defineUnConfig<
     vanillaFinalFlatConfigRules['max-params'] ?? OFF,
     inheritFromBase ? undefined : [OFF],
   );
+
+  const noEmptyFunctionBaseUnEntry = getRuleUnSeverityAndOptionsFromEntry(
+    vanillaFinalFlatConfigRules['no-empty-function'] ?? ERROR,
+    inheritFromBase ? undefined : [ERROR],
+  );
+
+  const noUnusedVarsBaseUnEntry = getRuleUnSeverityAndOptionsFromEntry(
+    vanillaFinalFlatConfigRules['no-unused-vars'] ?? ERROR,
+    inheritFromBase ? undefined : [ERROR],
+  );
+
+  const noImplicitCoercionBaseUnEntry = getRuleUnSeverityAndOptionsFromEntry(
+    vanillaFinalFlatConfigRules['no-implicit-coercion'] ?? ERROR,
+  );
+  noImplicitCoercionBaseUnEntry[1][0] = {
+    ...noImplicitCoercionBaseUnEntry[1][0],
+    // Might be useful for transforming values to strings: `const test = `${someCondition ? 1 : 0}``
+    // This rule would suggest replacing template literal with `String` here, which breaks types
+    disallowTemplateShorthand: false,
+  };
+
   const maxParamsOptions: GetRuleOptions<'ts', 'max-params', 'all'> =
     maxParamsBaseUnEntry[1][0] == null
       ? []
@@ -832,10 +856,6 @@ export default defineUnConfig<
           },
         ];
 
-  const noEmptyFunctionBaseUnEntry = getRuleUnSeverityAndOptionsFromEntry(
-    vanillaFinalFlatConfigRules['no-empty-function'] ?? ERROR,
-    inheritFromBase ? undefined : [ERROR],
-  );
   const noEmptyFunctionOptions: GetRuleOptions<'ts', 'no-empty-function', 'all'> =
     noEmptyFunctionBaseUnEntry[1][0]?.allow?.length
       ? [
@@ -856,11 +876,8 @@ export default defineUnConfig<
           },
         ]
       : [];
-
-  const noUnusedVarsBaseUnEntry = getRuleUnSeverityAndOptionsFromEntry(
-    vanillaFinalFlatConfigRules['no-unused-vars'] ?? ERROR,
-    inheritFromBase ? undefined : [ERROR],
-  );
+  const typescriptVersion =
+    optionsResolved.typescriptVersion ?? context.packagesInfo.typescript?.versions.majorAndMinor;
   const noUnusedVarsOptions: GetRuleOptions<'ts', 'no-unused-vars', 'all'> =
     noUnusedVarsBaseUnEntry[1][0] == null
       ? []
@@ -872,16 +889,6 @@ export default defineUnConfig<
               : noUnusedVarsBaseUnEntry[1][0]),
           },
         ];
-
-  const noImplicitCoercionBaseUnEntry = getRuleUnSeverityAndOptionsFromEntry(
-    vanillaFinalFlatConfigRules['no-implicit-coercion'] ?? ERROR,
-  );
-  noImplicitCoercionBaseUnEntry[1][0] = {
-    ...noImplicitCoercionBaseUnEntry[1][0],
-    // Might be useful for transforming values to strings: `const test = `${someCondition ? 1 : 0}``
-    // This rule would suggest replacing template literal with `String` here, which breaks types
-    disallowTemplateShorthand: false,
-  };
 
   // Legend:
   // 🟣 - in strict
@@ -1070,6 +1077,8 @@ export default defineUnConfig<
     vanillaFinalFlatConfigRules['dot-notation'] ?? ERROR,
     inheritFromBase ? undefined : [ERROR],
   );
+  const filesTypeAware = [...userFilesTypeAware, ...extraFilesTypeAware];
+  const ignoresTypeAware = [...userIgnoresTypeAware, ...extraIgnoresTypeAware];
   const dotNotationOptions: GetRuleOptions<'ts', 'dot-notation', 'all'> =
     dotNotationBaseUnEntry[1][0] == null
       ? []

@@ -31,7 +31,7 @@ import {renderOption} from './render-options';
 
 const collator = new Intl.Collator('en');
 
-const GLOBS_EXPORT_BLOCK_REGEXP = /export\s*\{([^}]*)\}\s*from/;
+const GLOBS_EXPORT_BLOCK_REGEX = /export\s*\{([^}]*)\}\s*from/;
 const GLOBS_GROUP_SEPARATOR = '// --';
 const MAX_INLINE_JSON_LENGTH = 60;
 
@@ -124,7 +124,7 @@ export const renderRootOptionsPage = (
 
 // #region Built-in rules
 
-const IDENTIFIER_REGEXP = /^[$a-z_][\w$]*$/i;
+const IDENTIFIER_REGEX = /^[$a-z_][\w$]*$/i;
 
 /**
  * A value written the way it would be in a config file
@@ -142,7 +142,7 @@ const toJsLiteral = (value: unknown): string => {
     return `{${Object.entries(value)
       .map(
         ([key, item]) =>
-          `${IDENTIFIER_REGEXP.test(key) ? key : toJsLiteral(key)}: ${toJsLiteral(item)}`,
+          `${IDENTIFIER_REGEX.test(key) ? key : toJsLiteral(key)}: ${toJsLiteral(item)}`,
       )
       .join(', ')}}`;
   }
@@ -285,6 +285,7 @@ export const renderBuiltInRulesPage = (intro: string, linkCodeSpan: CodeSpanLink
         const typeInfo = rulesMetadata[ruleName]?.requiresTypeInfo;
         // A tuple carries the reason for the value
         const typeInfoValue = typeof typeInfo === 'object' ? typeInfo[0] : typeInfo;
+
         const badges = [
           meta.deprecated && renderBadge('Deprecated', 'deprecated'),
           meta.fixable && renderBadge('Fixable', 'fixable'),
@@ -292,11 +293,13 @@ export const renderBuiltInRulesPage = (intro: string, linkCodeSpan: CodeSpanLink
           typeInfoValue === true && TYPE_INFO_BADGES.true,
           typeInfoValue === 'optional' && TYPE_INFO_BADGES.optional,
         ].filter((badge) => typeof badge === 'string');
+
         const schemas = Array.isArray(meta.schema) ? meta.schema : arrayWithoutFalsy([meta.schema]);
         const fullName = `${prefix}/${ruleName}`;
         // A rule is not linked in its own section
         const linkOtherCodeSpan: CodeSpanLinker = (code, following) =>
           code === fullName ? null : linkCodeSpan(code, following);
+
         return [
           anchoredHeading(3, codeSpan(fullName), ruleLinkKey(fullName)),
           badges.length > 0 && badges.join(' '),
@@ -439,12 +442,10 @@ export const renderOxlintDisabledRulesPage = async (
 
 export const renderGlobsPage = async (rootDirectory: string, intro: string) => {
   const globsPath = pathe.join(rootDirectory, 'src/globs.ts');
-  const exportBlock = (await fs.readFile(globsPath, 'utf8')).match(GLOBS_EXPORT_BLOCK_REGEXP)?.[1];
+  const exportBlock = (await fs.readFile(globsPath, 'utf8')).match(GLOBS_EXPORT_BLOCK_REGEX)?.[1];
   if (exportBlock == null) {
     throw new Error('Could not find the export list of the globs entrypoint');
   }
-
-  const globValues: Readonly<Record<string, unknown>> = globs;
 
   const groups = exportBlock
     .split(GLOBS_GROUP_SEPARATOR)
@@ -456,6 +457,7 @@ export const renderGlobsPage = async (rootDirectory: string, intro: string) => {
     )
     .filter((group) => group.length > 0);
 
+  const globValues: Readonly<Record<string, unknown>> = globs;
   const exportedNames = Object.keys(globValues);
   const listedNames = groups.flat();
   if (

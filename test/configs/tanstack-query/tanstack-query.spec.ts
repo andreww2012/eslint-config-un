@@ -1,7 +1,3 @@
-const FIXTURES = {
-  mutationWrongOrder: 'mutation-wrong-order.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@tanstack/query-core': '5.0.0'});
 });
@@ -97,6 +93,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  mutationWrongOrder: 'mutation-wrong-order.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('tanstackQuery');

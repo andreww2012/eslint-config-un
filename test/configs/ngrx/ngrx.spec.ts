@@ -1,7 +1,3 @@
-const FIXTURES = {
-  actionWithoutNamespace: 'action-without-namespace.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@ngrx/store': '21.1.0'});
 });
@@ -84,6 +80,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  actionWithoutNamespace: 'action-without-namespace.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

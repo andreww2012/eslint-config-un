@@ -27,6 +27,7 @@ import {PLUGIN_PREFIXES_LIST, type PluginPrefix, pluginsLoaders} from '../loader
 import type {Falsy, MaybePromise, OmitStrict, PartialDeep} from '../types';
 import {
   type MaybeReadonlyArray,
+  allKeyed,
   arrayIncludes,
   arrayUnique,
   arrayWithoutFalsy,
@@ -135,36 +136,6 @@ const resolveConfigOptions = (configOptions: unknown): unknown => {
 };
 
 /**
- * The options of a Config or Sub-config with every Sub-config they leave unset turned on, at any
- * depth
- */
-const enableUnsetSubConfigs = (
-  options: boolean | object | undefined,
-  subConfigOptions: SubConfigOptionsTree,
-): boolean | object | undefined => {
-  if (options === false || Object.keys(subConfigOptions).length === 0) {
-    return options;
-  }
-
-  const optionsObject: Readonly<Record<string, unknown>> = isPlainObject(options) ? options : {};
-  return {
-    ...optionsObject,
-    ...Object.fromEntries(
-      Object.entries(subConfigOptions).map(([option, nestedSubConfigOptions]) => {
-        const value = optionsObject[option];
-        return [
-          option,
-          enableUnsetSubConfigs(
-            value === false || isPlainObject(value) ? value : true,
-            nestedSubConfigOptions,
-          ),
-        ];
-      }),
-    ),
-  };
-};
-
-/**
  * Turns every Config and Sub-config set to a string into the object form with only `files`
  */
 const resolveConfigsOption = <ExtraPlugins extends ExtraPluginsType>(
@@ -213,8 +184,6 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
     logger.level = 0; // Fatal and Error only
   }
 
-  const environmentDetected: Environment = isInCi ? 'ci' : isInEditor() ? 'editor' : 'default';
-
   const environmentFromEnvVar = process.env['ESLINT_CONFIG_UN_ENVIRONMENT'];
   const isEnvironmentFromEnvVarValid =
     environmentFromEnvVar != null && arrayIncludes(ENVIRONMENTS, environmentFromEnvVar);
@@ -224,6 +193,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
     );
   }
 
+  const environmentDetected: Environment = isInCi ? 'ci' : isInEditor() ? 'editor' : 'default';
   const environmentBeforeOption = isEnvironmentFromEnvVarValid
     ? environmentFromEnvVar
     : environmentDetected;
@@ -257,7 +227,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
       (environment === 'editor' || Boolean(process.env['ESLINT_CONFIG_UN_CACHE_CONFIGS'])),
   };
 
-  // Must go before anything asynchronous, as the file may change in the meantime
+  // The file must be hashed before anything asynchronous, as it may change in the meantime
   const eslintConfigFileHash = optionsResolved.cacheConfigs ? getEslintConfigFileHash() : null;
 
   const {isNuxtConfigDisabled, nuxtBuildDirectoryOption} = (() => {
@@ -272,23 +242,25 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
     };
   })();
 
-  const [
+  const {
     usedPackageManager,
     fixableRulesPerPlugin,
     nuxtAutoImports,
     gitignore,
     closestPackageJson,
-  ] = await Promise.all([
-    detectPackageManager(),
+  } = await allKeyed({
+    usedPackageManager: detectPackageManager(),
     // The file may be absent since it's generated, and its generator script
     // executes this code
-    import('../eslint-types-fixable-only.gen')
-      .then((module) => module.FIXABLE_RULES_PER_PLUGIN)
+    fixableRulesPerPlugin: import('../eslint-types-fixable-only.gen')
+      .then(({FIXABLE_RULES_PER_PLUGIN}) => FIXABLE_RULES_PER_PLUGIN)
       .catch(() => ({})),
-    isNuxtConfigDisabled ? null : resolveNuxtAutoImports({buildDir: nuxtBuildDirectoryOption}),
-    resolveGitignore(optionsResolved.gitignore),
-    readAndParseJson(packageUtils.up()),
-  ]);
+    nuxtAutoImports: isNuxtConfigDisabled
+      ? null
+      : resolveNuxtAutoImports({buildDir: nuxtBuildDirectoryOption}),
+    gitignore: resolveGitignore(optionsResolved.gitignore),
+    closestPackageJson: readAndParseJson(packageUtils.up()),
+  });
 
   debug(`Detected package manager: ${usedPackageManager?.name || '<not detected>'}`);
 
@@ -369,6 +341,36 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
 };
 
 /**
+ * The options of a Config or Sub-config with every Sub-config they leave unset turned on, at any
+ * depth
+ */
+const enableUnsetSubConfigs = (
+  options: boolean | object | undefined,
+  subConfigOptions: SubConfigOptionsTree,
+): boolean | object | undefined => {
+  if (options === false || Object.keys(subConfigOptions).length === 0) {
+    return options;
+  }
+
+  const optionsObject: Readonly<Record<string, unknown>> = isPlainObject(options) ? options : {};
+  return {
+    ...optionsObject,
+    ...Object.fromEntries(
+      Object.entries(subConfigOptions).map(([option, nestedSubConfigOptions]) => {
+        const value = optionsObject[option];
+        return [
+          option,
+          enableUnsetSubConfigs(
+            value === false || isPlainObject(value) ? value : true,
+            nestedSubConfigOptions,
+          ),
+        ];
+      }),
+    ),
+  };
+};
+
+/**
  * Sets up every enabled Config and returns the flat config entries they produce, in the cascade
  * order, without the entry registering the plugins
  */
@@ -383,25 +385,23 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
     ),
   );
 
-  const [packagesInfo, loadablePluginsRaw] = await Promise.all([
-    fetchProjectPackagesInfo(PACKAGES_TO_GET_INFO_FOR, {
+  const {packagesInfo, loadablePluginsRaw} = await allKeyed({
+    packagesInfo: fetchProjectPackagesInfo(PACKAGES_TO_GET_INFO_FOR, {
       aliases: optionsResolved.packageAliases,
       installedThrough: PACKAGES_INSTALLED_THROUGH,
     }),
-    Promise.all(
+    loadablePluginsRaw: Promise.all(
       requiredPluginPrefixes.map(async (pluginPrefix) => {
         const {packageName, module} = await pluginsLoaders[pluginPrefix](context);
         return [pluginPrefix, {packageName, isLoadable: module != null}] as const;
       }),
     ),
-  ]);
-
-  const loadablePlugins = new Map(loadablePluginsRaw);
+  });
 
   Object.assign(context.packagesInfo, packagesInfo satisfies UnConfigContext['packagesInfo']);
 
   const {
-    // Always set when the context is created, which its type does not show
+    // `extraConfigs` is always set when the context is created, which its type does not show
     extraConfigs = [],
     extraPlugins,
     ignores,
@@ -419,16 +419,20 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
     ([pluginPrefix, pluginOptions]) =>
       pluginOptions?.prefix == null ? [] : [[pluginPrefix, pluginOptions.prefix] as const],
   );
+
   const renamedPluginPrefixes = new Set<string>(
     pluginRenames.map(([pluginPrefix]) => pluginPrefix),
   );
   const newPluginPrefixes = pluginRenames.map(([, newPrefix]) => newPrefix);
+
   const occupiedPluginPrefixes = new Set<string>(
     PLUGIN_PREFIXES_LIST.filter(
       (prefix) => prefix.length === 0 || !renamedPluginPrefixes.has(prefix),
     ),
   );
+
   const badPluginRenames = new Set<string>();
+
   newPluginPrefixes.forEach((newName) => {
     if (newName === DISABLE_AUTOFIX || occupiedPluginPrefixes.has(newName)) {
       badPluginRenames.add(newName);
@@ -436,6 +440,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
 
     occupiedPluginPrefixes.add(newName);
   });
+
   if (badPluginRenames.size > 0) {
     logger.fatal(
       `Invalid plugin renames: ${Array.from(badPluginRenames, (name) => styleText('red', name || styleText('italic', '<empty string>'))).join(', ')}. New names must not clash with the default plugin prefixes, have duplicates, be empty, or equal the reserved ${stylePluginPrefix(DISABLE_AUTOFIX)} prefix. If you happen to have a duplicate new prefix, please choose a different name. If you happen to rename some plugin to one of the default prefixes, you must also rename the plugin corresponding to that prefix.`,
@@ -453,6 +458,8 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
       'Invalid extra plugin prefixes: using built-in plugin prefixes or prefixes set via the `plugins` option is forbidden',
     );
   }
+
+  const loadablePlugins = new Map(loadablePluginsRaw);
 
   const resolveManifestConfigEnablement = (configKey: keyof UnConfigs) => {
     const manifest = CONFIG_MANIFESTS[configKey];
@@ -566,9 +573,6 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
   }
 
   context.typeInfoRulesResolved.typeAwareParsing = configResults.ts?.typeAwareParsing;
-
-  const shouldMarkdownPreferencesConfigsGoAfterMarkdownConfigs =
-    configResults.markdownPreferences?.optionsResolved.extendedMarkdownSyntax === true;
 
   const rootConfigBuilder = context.createConfigBuilder({}, '');
   rootConfigBuilder
@@ -699,16 +703,19 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
       const configName = generateFlatConfigEntryName(
         `extra-config/${extraConfig.name || `unnamed${configIndex}`}`,
       );
+
       const configResolveResult = processUnOrFlatConfig(
         {...context, packageRequester: 'option:extraConfigs'},
         {...extraConfig, name: configName},
         {overrides: extraConfig.rules},
       );
+
       const extraConfigFinal: EslintFlatConfigEntry = {
         ...omit(extraConfig, ['rules']),
         ...(extraConfig.rules && {rules: configResolveResult.rules}),
         name: configName,
       };
+
       configResolveResult.removedRules.forEach((ruleName) => {
         extraConfigFinal.rules && Reflect.deleteProperty(extraConfigFinal.rules, ruleName);
       });
@@ -716,6 +723,8 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
     }),
   };
 
+  const shouldMarkdownPreferencesConfigsGoAfterMarkdownConfigs =
+    configResults.markdownPreferences?.optionsResolved.extendedMarkdownSyntax === true;
   const configsOrderResolved = shouldMarkdownPreferencesConfigsGoAfterMarkdownConfigs
     ? CONFIG_ORDER.flatMap((entry) =>
         entry === 'markdownPreferences'

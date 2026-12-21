@@ -103,20 +103,12 @@ const analyze = Effect.gen(function* () {
         return null;
       }
 
-      const statusMeta = ESLINT_PLUGIN_STATUSES_META[status.status];
-
       const downloadsPerDayAverage = mean(Object.values(info.stats || {})) || 0;
       const lastUpdated = new Date(info.metadata.time[info.metadata.version || ''] || '');
 
       const monthsSinceLastUpdated = differenceInMonths(new Date(), lastUpdated);
-      const scoreRecency = scoreMetric(monthsSinceLastUpdated, 3, 12 * 10 /* 10 years */);
-
-      const scoreDownloads = scoreMetric(downloadsPerDayAverage, 100_000, 300, {logarithmic: true});
 
       const allDirectDependencies = getActualDependencyNames(info.metadata.dependencies);
-      const scoreDependencies = scoreMetric(allDirectDependencies.length, 3, 20, {
-        logarithmic: true,
-      });
 
       const directDependenciesOtherEslintPlugins = allDirectDependencies.filter((packageName) =>
         isLikelyEslintPlugin(packageName, eslintPluginsDb),
@@ -128,6 +120,11 @@ const analyze = Effect.gen(function* () {
       const pluginInfo = info.eslintPluginInfo;
 
       const rulesCount = pluginInfo && !('error' in pluginInfo) ? pluginInfo.customRules.length : 0;
+      const scoreRecency = scoreMetric(monthsSinceLastUpdated, 3, 12 * 10 /* 10 years */);
+      const scoreDownloads = scoreMetric(downloadsPerDayAverage, 100_000, 300, {logarithmic: true});
+      const scoreDependencies = scoreMetric(allDirectDependencies.length, 3, 20, {
+        logarithmic: true,
+      });
       const scoreRulesCount = scoreMetric(rulesCount, 5, 1);
 
       let score =
@@ -144,6 +141,7 @@ const analyze = Effect.gen(function* () {
         score = 0;
       }
 
+      const statusMeta = ESLINT_PLUGIN_STATUSES_META[status.status];
       return {
         name,
         status,

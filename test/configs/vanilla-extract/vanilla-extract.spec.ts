@@ -1,9 +1,3 @@
-const FIXTURES = {
-  unorderedStyleProperties: 'unordered-style-properties.css.ts',
-  unorderedWrappedRecipeProperties: 'unordered-wrapped-recipe-properties.css.ts',
-  unorderedWrappedStyleProperties: 'unordered-wrapped-style-properties.css.ts',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@vanilla-extract/css': '1.18.0'});
 });
@@ -101,6 +95,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  unorderedStyleProperties: 'unordered-style-properties.css.ts',
+  unorderedWrappedRecipeProperties: 'unordered-wrapped-recipe-properties.css.ts',
+  unorderedWrappedStyleProperties: 'unordered-wrapped-style-properties.css.ts',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

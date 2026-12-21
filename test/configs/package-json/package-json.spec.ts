@@ -2,12 +2,6 @@ import {detect as detectPackageManager} from 'package-manager-detector/detect';
 import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
 import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
-const FIXTURES = {
-  distTagDependency: 'dist-tag-dependency/package.json',
-  packageManagerField: 'package-manager-field/package.json',
-  redundantFiles: 'redundant-files/package.json',
-} as const;
-
 const DETECTED_PACKAGE_MANAGER = {name: 'pnpm', agent: 'pnpm', version: '11.0.0'} as const;
 
 vi.mock(import('package-manager-detector/detect'));
@@ -78,6 +72,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  distTagDependency: 'dist-tag-dependency/package.json',
+  packageManagerField: 'package-manager-field/package.json',
+  redundantFiles: 'redundant-files/package.json',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('packageJson');

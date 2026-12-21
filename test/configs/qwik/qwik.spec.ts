@@ -1,7 +1,3 @@
-const FIXTURES = {
-  jsxWithClassnameProp: 'jsx-with-classname-prop.tsx',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({'@builder.io/qwik': '1.9.1'});
 });
@@ -92,6 +88,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  jsxWithClassnameProp: 'jsx-with-classname-prop.tsx',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('qwik');

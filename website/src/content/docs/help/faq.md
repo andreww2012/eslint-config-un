@@ -61,7 +61,7 @@ They are also slower.
 
 Yes.
 We strongly recommend a TypeScript config file, but `eslint.config.js` works too.
-Add the [`@ts-check` directive](https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html#ts-check) at the start of the file to keep the type checking.
+Add the [`@ts-check` directive](https://typescriptlang.org/docs/handbook/intro-to-js-ts.html#ts-check) at the start of the file to keep the type checking.
 
 ## Does it work with Prettier, oxfmt or other formatters?
 

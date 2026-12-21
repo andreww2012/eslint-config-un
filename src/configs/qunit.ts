@@ -31,8 +31,6 @@ export default defineUnConfig<QunitEslintConfigOptions>('qunit', {enabledBy: {pa
     configNoOnlyTests: false, // has `qunit/no-only` rule
   });
 
-  const {configNoOnlyTests} = optionsResolved;
-
   const configBuilder = context.createConfigBuilder(optionsResolved, 'qunit');
 
   const configFilesFallback = generateDefaultTestFiles(GLOB_JS_TS_X_EXTENSION);
@@ -95,6 +93,7 @@ export default defineUnConfig<QunitEslintConfigOptions>('qunit', {enabledBy: {pa
     .enableConfigTesterForPlugin('qunit')
     .addOverrides();
 
+  const {configNoOnlyTests} = optionsResolved;
   generateConfigNoOnlyTests(context, 'qunit', configNoOnlyTests, optionsResolved, {
     filesDefault: configFilesFallback,
   });

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  reExportAll: 're-export-all.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `barrel-files` eslint config and loads `barrel-files` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('barrelFiles');
@@ -70,6 +66,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  reExportAll: 're-export-all.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('barrelFiles');

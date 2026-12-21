@@ -13,6 +13,17 @@ import {getOxlintPluginName} from '../../src/config-un/oxlint/plugins';
 import type {EslintConfigUnOptions} from '../../src/config-un/shared';
 import {exec, jsonParseSafe, toForwardSlashes} from '../../src/utils';
 
+const toOxlintRuleName = (ruleId: string) => {
+  if (ruleId.startsWith('disable-autofix/')) {
+    return ruleId;
+  }
+
+  const prefixEnd = ruleId.indexOf('/');
+  return prefixEnd === -1
+    ? `${getOxlintPluginName('')}/${ruleId}`
+    : `${getOxlintPluginName(ruleId.slice(0, prefixEnd))}${ruleId.slice(prefixEnd)}`;
+};
+
 const FIXTURES = {
   angleBracketAssertion: 'angle-bracket-assertion.ts',
   clientScripts: 'client-scripts.astro',
@@ -57,17 +68,6 @@ interface EslintJsonOutput {
   filePath: string;
   messages: {ruleId: string | null; line: number; column: number; message: string}[];
 }
-
-const toOxlintRuleName = (ruleId: string) => {
-  if (ruleId.startsWith('disable-autofix/')) {
-    return ruleId;
-  }
-
-  const prefixEnd = ruleId.indexOf('/');
-  return prefixEnd === -1
-    ? `${getOxlintPluginName('')}/${ruleId}`
-    : `${getOxlintPluginName(ruleId.slice(0, prefixEnd))}${ruleId.slice(prefixEnd)}`;
-};
 
 /**
  * Creates a project with the given fixtures and both config files, generated with the same options,
@@ -188,14 +188,14 @@ describe('oxlint and ESLint report the same', () => {
 
     expect(eslintReports.length).toBeGreaterThan(5);
     expect(oxlintReports).toIncludeSameMembers(eslintReports);
-    // They need the parser services of `typescript-eslint`, even without type information
+    // These rules need the parser services of `typescript-eslint`, even without type information
     expect(oxlintReports).toContainEqual(
       expect.stringMatching(/^typed-module\.ts:1:1 ts\/consistent-type-imports /),
     );
     expect(oxlintReports).toContainEqual(
       expect.stringMatching(/^typed-module\.ts:16:13 ts\/naming-convention /),
     );
-    // The comments disabling them use the names the rules have in ESLint
+    // The comments disabling these reports use the names the rules have in ESLint
     expect(oxlintReports).not.toContainEqual(
       expect.stringMatching(/^mixed-violations\.js:7:\d+ eslint-js\/no-console /),
     );

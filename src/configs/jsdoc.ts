@@ -9,8 +9,6 @@ import {
   defineUnConfig,
 } from './index';
 
-type NormalizeSeeLinksRuleOptions = GetRuleOptions<'jsdoc', 'normalize-see-links'>;
-
 export interface JsdocPluginSettings {
   /**
    * Disables all rules for the comment block on which a `@private` tag (or `@access private`)
@@ -246,6 +244,8 @@ export interface JsdocPluginSettings {
   // https://github.com/gajus/eslint-plugin-jsdoc/blob/d2c60403bb55a14eadbf49fc9937caad14a29cde/docs/rules/require-param-type.md?plain=1#L17
   exemptDestructuredRootsFromChecks?: boolean;
 }
+
+type NormalizeSeeLinksRuleOptions = GetRuleOptions<'jsdoc', 'normalize-see-links'>;
 
 /**
  * [JSDoc](https://jsdoc.app) related rules.

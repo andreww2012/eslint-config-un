@@ -1,7 +1,3 @@
-const FIXTURES = {
-  sqlTemplateWithInterpolation: 'sql-template-with-interpolation/test.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `sql` eslint config and loads `sql` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('sql');
@@ -60,6 +56,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  sqlTemplateWithInterpolation: 'sql-template-with-interpolation/test.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('sql');

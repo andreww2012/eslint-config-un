@@ -1,7 +1,3 @@
-const FIXTURES = {
-  withSecret: 'with-secret.ts',
-} as const;
-
 describe('basic tests', () => {
   it('creates `no-secrets` eslint config and loads `no-secrets` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('noSecrets');
@@ -60,6 +56,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  withSecret: 'with-secret.ts',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('noSecrets');

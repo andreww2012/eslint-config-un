@@ -27,8 +27,6 @@ export default defineUnConfig<CivetEslintConfigOptions>('civet', {
 })((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
 
-  const {disableInCivetCompiledCode, prettierIncompatible} = context.ruleTraits;
-
   const configBuilder = context.createConfigBuilder(optionsResolved, 'civet');
 
   configBuilder?.addConfig([
@@ -39,6 +37,7 @@ export default defineUnConfig<CivetEslintConfigOptions>('civet', {
     },
   ]);
 
+  const {disableInCivetCompiledCode, prettierIncompatible} = context.ruleTraits;
   configBuilder
     ?.addConfig([
       'civet/compiled',

@@ -2,8 +2,8 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('react-doctor', {
   configs: ['reactDoctor'],
-  docsUrl: 'https://www.react.doctor/docs/rules',
-  ruleDocsUrl: (ruleName) => `https://www.react.doctor/docs/rules/react-doctor/${ruleName}`,
+  docsUrl: 'https://react.doctor/docs/rules',
+  ruleDocsUrl: (ruleName) => `https://react.doctor/docs/rules/react-doctor/${ruleName}`,
   // Not documented on the site yet
   ruleDocsRefs: {
     'anchor-target-exists': null,

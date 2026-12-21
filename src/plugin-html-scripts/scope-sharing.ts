@@ -36,12 +36,9 @@ interface FileState {
   hasReportedParserNotUsed: boolean;
 }
 
-// Keyed by the filename given to `preprocess`, the dirname of the virtual files of its scripts
+// The keys are the filenames given to `preprocess`, which are the dirnames of the virtual files of
+// their scripts
 const filesStates = new Map<string, FileState>();
-
-const EMPTY_GLOBALS: Readonly<ScriptGlobals> = {declared: [], through: []};
-
-const commentParser = new ConfigCommentParser();
 
 export const getScriptFilename = (index: number, isModule: boolean) =>
   `script-${index}.${isModule ? 'mjs' : 'js'}`;
@@ -134,22 +131,26 @@ const callParser = (
 };
 
 const parseWithInnerParser = (code: string, {parser, ...parserOptions}: ParseOptions) => {
-  const result = callParser(parser, code, parserOptions);
-  const {ast} = result;
+  const parseResult = callParser(parser, code, parserOptions);
+  const {ast} = parseResult;
   if (!isProgram(ast)) {
     throw new Error(`The parser of ${PLUGIN_META.name} needs an ESTree parser`);
   }
 
-  const visitorKeys = 'visitorKeys' in result ? result.visitorKeys : undefined;
-  const scopeManager = 'scopeManager' in result ? result.scopeManager : undefined;
+  const visitorKeys = 'visitorKeys' in parseResult ? parseResult.visitorKeys : undefined;
+  const scopeManager = 'scopeManager' in parseResult ? parseResult.scopeManager : undefined;
   return {
-    ...result,
+    ...parseResult,
     ast,
     scopeManager: isScopeManager(scopeManager)
       ? scopeManager
       : analyzeScope(ast, parserOptions, visitorKeys),
   } satisfies ParseResult;
 };
+
+const commentParser = new ConfigCommentParser();
+
+const EMPTY_GLOBALS: Readonly<ScriptGlobals> = {declared: [], through: []};
 
 // A parse made with the options the rule falls back to has no comments
 const getInlineGlobalNames = ({comments = []}: Partial<Pick<Eslint.AST.Program, 'comments'>>) =>
@@ -193,8 +194,8 @@ const haveSameOptions = (first: ParseOptions, second: ParseOptions) =>
   );
 
 /** Parses another script of the file ahead of time, with the options of the current one */
-const getScriptGlobals = (file: FileState, index: number, currentScript: FileScript) => {
-  const script = file.scripts[index];
+const getScriptGlobals = (fileState: FileState, index: number, currentScript: FileScript) => {
+  const script = fileState.scripts[index];
   /* v8 ignore next The index always points to a script of the file */
   if (!script) {
     return EMPTY_GLOBALS;
@@ -204,18 +205,19 @@ const getScriptGlobals = (file: FileState, index: number, currentScript: FileScr
     return script.globals;
   }
 
-  const parseOptions = file.parseOptions || {};
-  const options =
+  const parseOptions = fileState.parseOptions || {};
+  const scriptParseOptions =
     script.isModule === currentScript.isModule
       ? parseOptions
       : {...parseOptions, sourceType: script.isModule ? 'module' : 'script'};
+
   try {
     const result = parseWithInnerParser(script.code, {
-      ...options,
+      ...scriptParseOptions,
       filePath: script.filePath,
     });
     script.globals = collectGlobals(result, script.isModule);
-    script.earlyParse = {options, result};
+    script.earlyParse = {options: scriptParseOptions, result};
   } catch {
     // ESLint reports the parsing error when it lints this script
     script.globals = EMPTY_GLOBALS;
@@ -226,15 +228,15 @@ const getScriptGlobals = (file: FileState, index: number, currentScript: FileScr
 
 // Names declared or used by the scripts from `start` to `end`, parsed if needed
 const collectScriptNames = (
-  file: FileState,
+  fileState: FileState,
   {start, end}: {start: number; end: number},
   currentScript: FileScript,
   kind: keyof ScriptGlobals,
 ) =>
   new Set(
-    file.scripts
+    fileState.scripts
       .slice(start, end)
-      .flatMap((_, offset) => getScriptGlobals(file, start + offset, currentScript)[kind]),
+      .flatMap((_, offset) => getScriptGlobals(fileState, start + offset, currentScript)[kind]),
   );
 
 // Reuses (once) a parse made ahead of time with the same options
@@ -253,31 +255,32 @@ const takeEarlyParse = (script: FileScript, code: string, options: ParseOptions)
 export const parser = {
   meta: {name: `${PLUGIN_META.name}/parser`, version: PLUGIN_META.version},
 
-  parseForESLint: (code: string, options: ParseOptions = {}) => {
-    const context = getScriptContext(getFilePath(options));
+  parseForESLint: (code: string, parseOptions: ParseOptions = {}) => {
+    const context = getScriptContext(getFilePath(parseOptions));
     if (context == null) {
-      return parseWithInnerParser(code, options);
+      return parseWithInnerParser(code, parseOptions);
     }
 
     const {file, index, script} = context;
-    file.parseOptions = options;
+    file.parseOptions = parseOptions;
 
-    const result = takeEarlyParse(script, code, options) || parseWithInnerParser(code, options);
-    const globals = collectGlobals(result, script.isModule);
+    const parseResult =
+      takeEarlyParse(script, code, parseOptions) || parseWithInnerParser(code, parseOptions);
+    const globals = collectGlobals(parseResult, script.isModule);
     script.globals = globals;
 
     const declaredBefore = collectScriptNames(file, {start: 0, end: index}, script, 'declared');
     const names = [...new Set(globals.through).intersection(declaredBefore)];
     // Scope managers of parsers made for older ESLint versions may not have it
-    if (names.length > 0 && typeof result.scopeManager.addGlobals === 'function') {
-      result.scopeManager.addGlobals(names);
+    if (names.length > 0 && typeof parseResult.scopeManager.addGlobals === 'function') {
+      parseResult.scopeManager.addGlobals(names);
     }
 
-    return result;
+    return parseResult;
   },
 } satisfies Eslint.Linter.Parser;
 
-// By name, in case the plugin is loaded more than once
+// The parser is recognized by its name, in case the plugin is loaded more than once
 const isPluginParser = (configuredParser: Eslint.Linter.Parser | undefined) =>
   configuredParser?.meta?.name === parser.meta.name;
 
@@ -300,15 +303,15 @@ export const scopeSharingRule: Eslint.Rule.RuleModule = {
       return {};
     }
 
-    const {file, index, script} = scriptContext;
+    const {file: fileState, index, script} = scriptContext;
     const {languageOptions, sourceCode} = context;
     // Once per file, for the first script that could use globals of previous scripts
     const shouldReportParserNotUsed =
-      !file.hasReportedParserNotUsed &&
+      !fileState.hasReportedParserNotUsed &&
       !isPluginParser(languageOptions.parser) &&
-      file.scripts.slice(0, index).some((previous) => !previous.isModule);
+      fileState.scripts.slice(0, index).some((previous) => !previous.isModule);
     if (shouldReportParserNotUsed) {
-      file.hasReportedParserNotUsed = true;
+      fileState.hasReportedParserNotUsed = true;
     }
 
     const reportParserNotUsed = (node: Eslint.AST.Program) => {
@@ -322,7 +325,7 @@ export const scopeSharingRule: Eslint.Rule.RuleModule = {
     }
 
     // When another parser is configured, the next scripts are still shared
-    file.parseOptions ||= {
+    fileState.parseOptions ||= {
       ...languageOptions.parserOptions,
       ecmaVersion: languageOptions.ecmaVersion,
       sourceType: languageOptions.sourceType,
@@ -333,8 +336,8 @@ export const scopeSharingRule: Eslint.Rule.RuleModule = {
       Program: (node) => {
         reportParserNotUsed(node);
         collectScriptNames(
-          file,
-          {start: index + 1, end: file.scripts.length},
+          fileState,
+          {start: index + 1, end: fileState.scripts.length},
           script,
           'through',
         ).forEach((name) => {

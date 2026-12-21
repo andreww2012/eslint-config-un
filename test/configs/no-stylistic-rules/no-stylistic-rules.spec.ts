@@ -1,7 +1,3 @@
-const FIXTURES = {
-  stringConcatenation: 'string-concatenation.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `no-stylistic-rules` eslint config if set to `true`', async () => {
     const configResult = await computeEslintConfig('noStylisticRules');
@@ -67,6 +63,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  stringConcatenation: 'string-concatenation.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('noStylisticRules');

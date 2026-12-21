@@ -1,8 +1,3 @@
-const FIXTURES = {
-  notOfLogicalAndExpression: 'not-of-logical-and-expression.js',
-  notOfLogicalAndExpressionInsideHtml: 'not-of-logical-and-expression-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `de-morgan` eslint config and loads `de-morgan` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('deMorgan');
@@ -64,6 +59,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  notOfLogicalAndExpression: 'not-of-logical-and-expression.js',
+  notOfLogicalAndExpressionInsideHtml: 'not-of-logical-and-expression-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('deMorgan');

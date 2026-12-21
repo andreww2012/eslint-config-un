@@ -46,7 +46,7 @@ export interface SonarPluginSettings {
 
 /**
  * An ESLint plugin with a multitude of different rules from
- * [SonarSource](https://www.sonarsource.com).
+ * [SonarSource](https://sonarsource.com).
  *
  * 📁 Default `files`: all files
  */
@@ -138,15 +138,14 @@ export default defineUnConfig<SonarEslintConfigOptions>('sonar', {
     testsRules: false,
   });
 
-  const {enableAwsRules, enableHelmetRules, testsRules} = optionsResolved;
-
-  const awsRulesSeverity = enableAwsRules ? ERROR : OFF;
-  const helmetRulesSeverity = enableHelmetRules ? ERROR : OFF;
-  const testRulesSeverity = testsRules ? ERROR : OFF;
-
   const pluginSettings = context.getPluginSettings('sonar');
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'sonar');
+
+  const {enableAwsRules, enableHelmetRules, testsRules} = optionsResolved;
+  const awsRulesSeverity = enableAwsRules ? ERROR : OFF;
+  const helmetRulesSeverity = enableHelmetRules ? ERROR : OFF;
+  const testRulesSeverity = testsRules ? ERROR : OFF;
 
   // Legend:
   // [S1234] - Sonar rule code

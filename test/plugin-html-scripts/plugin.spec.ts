@@ -13,41 +13,8 @@ import eslintPluginHtmlScripts, {
 import {deleteFileScripts, setFileScripts} from '../../src/plugin-html-scripts/scope-sharing';
 import {invariant, pick} from '../../src/utils';
 
-const FIXTURES = {
-  crlfNewlines: 'crlf-newlines.html',
-  doubleSemicolon: 'double-semicolon.html',
-  doubleSemicolonWithBom: 'double-semicolon-with-bom.html',
-  evalWithDisableComment: 'eval-with-disable-comment.html',
-  imageWithoutAltAndScript: 'image-without-alt-and-script.html',
-  oneLineScript: 'one-line-script.html',
-  scriptStartingOnItsTagLine: 'script-starting-on-its-tag-line.html',
-  scriptWithCdataXhtml: 'script-with-cdata.xhtml',
-  scriptsWithDifferentIndentation: 'scripts-with-different-indentation.html',
-  scriptsWithFooTypes: 'scripts-with-foo-types.html',
-  scriptsWithVariousTypes: 'scripts-with-various-types.html',
-  selfClosingScriptXhtml: 'self-closing-script.xhtml',
-  severalScriptsWithConsoleLog: 'several-scripts-with-console-log.html',
-  underIndentedLine: 'under-indented-line.html',
-  variablesAcrossClassicAndModuleScripts: 'variables-across-classic-and-module-scripts.html',
-  variablesAcrossScripts: 'variables-across-scripts.html',
-} as const;
-
-const BYTE_ORDER_MARK = '\u{FEFF}';
-
 const PARSER_NOT_USED_MESSAGE =
   "The parser of eslint-plugin-un-html-scripts is not used for this script, so it doesn't see the global variables of the previous scripts. Set it in `languageOptions.parser`, and your parser in `parserOptions.parser`.";
-
-const DEFAULT_HTML_CONFIG: Readonly<Linter.Config> = {
-  files: ['**/*.html'],
-  processor: createProcessor(),
-};
-
-const DEFAULT_JS_CONFIG: Readonly<Linter.Config> = {
-  files: ['**/*.js', '**/*.mjs'],
-  rules: {
-    'no-console': 'error',
-  },
-};
 
 const SCOPE_SHARING_CONFIG: Readonly<Linter.Config> = {
   files: ['**/*.html/*.js', '**/*.html/*.mjs'],
@@ -74,6 +41,18 @@ const RECOMMENDED_CONFIGS: readonly Linter.Config[] = [
 
 const getFixturePath = (file: string) => path.join(import.meta.dirname, 'fixtures', file);
 
+const DEFAULT_HTML_CONFIG: Readonly<Linter.Config> = {
+  files: ['**/*.html'],
+  processor: createProcessor(),
+};
+
+const DEFAULT_JS_CONFIG: Readonly<Linter.Config> = {
+  files: ['**/*.js', '**/*.mjs'],
+  rules: {
+    'no-console': 'error',
+  },
+};
+
 const createESLint = (eslintOptions: eslint.ESLint.Options) =>
   new eslint.ESLint({
     baseConfig: [DEFAULT_HTML_CONFIG, DEFAULT_JS_CONFIG],
@@ -91,30 +70,8 @@ const getSingleResult = ([result]: readonly eslint.ESLint.LintResult[]) => {
 const lintFile = async (file: string, eslintOptions: eslint.ESLint.Options = {}) =>
   getSingleResult(await createESLint(eslintOptions).lintFiles([getFixturePath(file)]));
 
-// Lints the text as if it was a file of the fixtures directory
-const lintText = async (
-  text: string,
-  eslintOptions: eslint.ESLint.Options = {},
-  filename = 'virtual.html',
-) =>
-  getSingleResult(
-    await createESLint(eslintOptions).lintText(text, {filePath: getFixturePath(filename)}),
-  );
-
 const execute = async (file: string, eslintOptions?: eslint.ESLint.Options) =>
   (await lintFile(file, eslintOptions)).messages;
-
-const executeText = async (
-  text: string,
-  eslintOptions?: eslint.ESLint.Options,
-  filename?: string,
-) => (await lintText(text, eslintOptions, filename)).messages;
-
-const fixWith = (text: string, jsConfig: Linter.Config) =>
-  lintText(text, {
-    baseConfig: [DEFAULT_HTML_CONFIG, {...DEFAULT_JS_CONFIG, ...jsConfig}],
-    fix: true,
-  });
 
 const executeWithScopeSharing = (
   file: string,
@@ -140,8 +97,24 @@ const isHtmlEslintRule = (name: string) => name.startsWith('@html-eslint/');
 const pickRules = (rules: Linter.RulesRecord, isPicked: (name: string) => boolean) =>
   pick(rules, (_, name) => isPicked(name));
 
-const toLocatedMessages = (messages: readonly Linter.LintMessage[]) =>
-  messages.map(({ruleId, line, column, message}) => `${line}:${column} ${ruleId} ${message}`);
+const FIXTURES = {
+  crlfNewlines: 'crlf-newlines.html',
+  doubleSemicolon: 'double-semicolon.html',
+  doubleSemicolonWithBom: 'double-semicolon-with-bom.html',
+  evalWithDisableComment: 'eval-with-disable-comment.html',
+  imageWithoutAltAndScript: 'image-without-alt-and-script.html',
+  oneLineScript: 'one-line-script.html',
+  scriptStartingOnItsTagLine: 'script-starting-on-its-tag-line.html',
+  scriptWithCdataXhtml: 'script-with-cdata.xhtml',
+  scriptsWithDifferentIndentation: 'scripts-with-different-indentation.html',
+  scriptsWithFooTypes: 'scripts-with-foo-types.html',
+  scriptsWithVariousTypes: 'scripts-with-various-types.html',
+  selfClosingScriptXhtml: 'self-closing-script.xhtml',
+  severalScriptsWithConsoleLog: 'several-scripts-with-console-log.html',
+  underIndentedLine: 'under-indented-line.html',
+  variablesAcrossClassicAndModuleScripts: 'variables-across-classic-and-module-scripts.html',
+  variablesAcrossScripts: 'variables-across-scripts.html',
+} as const;
 
 it('should extract and remap messages', async () => {
   const messages = await execute(FIXTURES.severalScriptsWithConsoleLog);
@@ -493,6 +466,27 @@ describe('lines-around-comment and multiple scripts', () => {
   });
 });
 
+// Lints the text as if it was a file of the fixtures directory
+const lintText = async (
+  text: string,
+  eslintOptions: eslint.ESLint.Options = {},
+  filename = 'virtual.html',
+) =>
+  getSingleResult(
+    await createESLint(eslintOptions).lintText(text, {filePath: getFixturePath(filename)}),
+  );
+
+const BYTE_ORDER_MARK = '\u{FEFF}';
+
+const executeText = async (
+  text: string,
+  eslintOptions?: eslint.ESLint.Options,
+  filename?: string,
+) => (await lintText(text, eslintOptions, filename)).messages;
+
+const toLocatedMessages = (messages: readonly Linter.LintMessage[]) =>
+  messages.map(({ruleId, line, column, message}) => `${line}:${column} ${ruleId} ${message}`);
+
 describe('fix', () => {
   it('should remap fix ranges', async () => {
     const messages = await execute(FIXTURES.doubleSemicolon, {
@@ -728,17 +722,6 @@ it('should report correct eol-last message position', async () => {
 });
 
 describe('scope sharing', () => {
-  const NOT_YET_DECLARED_MESSAGES: readonly string[] = [
-    "13:7 no-undef 'varNotYetGloballyDeclared' is not defined.",
-    "14:7 no-undef 'letNotYetGloballyDeclared' is not defined.",
-    "15:7 no-undef 'functionNotYetGloballyDeclared' is not defined.",
-    "16:7 no-undef 'ClassNotYetGloballyDeclared' is not defined.",
-    "20:11 no-unused-vars 'varNotYetGloballyDeclared' is assigned a value but never used.",
-    "21:11 no-unused-vars 'letNotYetGloballyDeclared' is assigned a value but never used.",
-    "22:16 no-unused-vars 'functionNotYetGloballyDeclared' is defined but never used.",
-    "23:13 no-unused-vars 'ClassNotYetGloballyDeclared' is defined but never used.",
-  ];
-
   it('should export global variables between script scopes', async () => {
     const messages = await executeWithScopeSharing(FIXTURES.variablesAcrossScripts, {
       rules: {
@@ -786,6 +769,17 @@ describe('scope sharing', () => {
     expect(messages[3]?.line).toBe(23);
     expect(messages[3]?.message).toBe("'ClassNotYetGloballyDeclared' is defined but never used.");
   });
+
+  const NOT_YET_DECLARED_MESSAGES: readonly string[] = [
+    "13:7 no-undef 'varNotYetGloballyDeclared' is not defined.",
+    "14:7 no-undef 'letNotYetGloballyDeclared' is not defined.",
+    "15:7 no-undef 'functionNotYetGloballyDeclared' is not defined.",
+    "16:7 no-undef 'ClassNotYetGloballyDeclared' is not defined.",
+    "20:11 no-unused-vars 'varNotYetGloballyDeclared' is assigned a value but never used.",
+    "21:11 no-unused-vars 'letNotYetGloballyDeclared' is assigned a value but never used.",
+    "22:16 no-unused-vars 'functionNotYetGloballyDeclared' is defined but never used.",
+    "23:13 no-unused-vars 'ClassNotYetGloballyDeclared' is defined but never used.",
+  ];
 
   it("should not be influenced by the ECMA feature 'globalReturn'", async () => {
     const messages = await executeWithScopeSharing(FIXTURES.variablesAcrossScripts, {
@@ -1122,6 +1116,12 @@ describe('compatibility with external HTML plugins', () => {
   );
 });
 
+const fixWith = (text: string, jsConfig: Linter.Config) =>
+  lintText(text, {
+    baseConfig: [DEFAULT_HTML_CONFIG, {...DEFAULT_JS_CONFIG, ...jsConfig}],
+    fix: true,
+  });
+
 describe('remapping', () => {
   it('should remap suggestions', async () => {
     const text = '<div>\n  <script>\n    console.log(1);\n    foo();\n  </script>\n</div>\n';
@@ -1356,6 +1356,15 @@ describe('edge cases', () => {
   it('should keep the scope managers of parsers that cannot add globals', () => {
     // Like the ones of parsers made for ESLint 9, which doesn't call `addGlobals` itself
     const filename = getFixturePath('legacy-parser.html');
+    setFileScripts(
+      filename,
+      [
+        {code: 'var shared = 1', isModule: false},
+        {code: 'shared', isModule: false},
+      ],
+      0,
+    );
+
     const innerParser: Linter.Parser = {
       parseForESLint: (code: string) => {
         const result = eslintPluginHtmlScriptsParser.parseForESLint(code);
@@ -1365,14 +1374,6 @@ describe('edge cases', () => {
         return result;
       },
     };
-    setFileScripts(
-      filename,
-      [
-        {code: 'var shared = 1', isModule: false},
-        {code: 'shared', isModule: false},
-      ],
-      0,
-    );
 
     try {
       const {scopeManager} = eslintPluginHtmlScriptsParser.parseForESLint('shared', {

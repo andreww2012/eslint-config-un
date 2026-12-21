@@ -1,10 +1,5 @@
 import type {ReactPluginSettings} from '../../../src/configs/react';
 
-const FIXTURES = {
-  functionDeclarationEventHandler: 'function-declaration-event-handler.jsx',
-  multipleComponents: 'multiple-components.jsx',
-} as const;
-
 const INSTALLED_REACT_VERSION = '19.0.0';
 
 beforeEach(() => {
@@ -107,6 +102,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  functionDeclarationEventHandler: 'function-declaration-event-handler.jsx',
+  multipleComponents: 'multiple-components.jsx',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('react');

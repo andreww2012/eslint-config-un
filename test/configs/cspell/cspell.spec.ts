@@ -1,10 +1,5 @@
 import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
-const FIXTURES = {
-  withMisspelling: 'with-misspelling.js',
-  withMisspellingJson: 'with-misspelling.json',
-} as const;
-
 describe('basic tests', () => {
   it('creates `cspell` eslint config and loads `cspell` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('cspell');
@@ -63,6 +58,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  withMisspelling: 'with-misspelling.js',
+  withMisspellingJson: 'with-misspelling.json',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('cspell');

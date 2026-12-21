@@ -1,7 +1,3 @@
-const FIXTURES = {
-  namedZodImport: 'named-zod-import.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `import-zod` eslint config and loads `import-zod` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('importZod');
@@ -65,6 +61,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  namedZodImport: 'named-zod-import.js',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

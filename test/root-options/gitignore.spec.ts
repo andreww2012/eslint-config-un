@@ -4,18 +4,18 @@ import path from 'node:path';
 import type {GitignoreSourcesOptions} from 'gitignore-reader-x';
 import {resolveGitignore} from '../../src/config-un/gitignore';
 
-const FIXTURES_DIRECTORY = path.join(import.meta.dirname, '../fixtures/gitignore');
-const RECURSIVE_FIXTURES_DIRECTORY = path.join(
-  import.meta.dirname,
-  '../fixtures/gitignore-recursive',
-);
-
 const createTemporaryDirectory = async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'eslint-config-un-gitignore-spec-'));
   onTestFinished(() => fs.rm(directory, {recursive: true, force: true}));
 
   return directory;
 };
+
+const FIXTURES_DIRECTORY = path.join(import.meta.dirname, '../fixtures/gitignore');
+const RECURSIVE_FIXTURES_DIRECTORY = path.join(
+  import.meta.dirname,
+  '../fixtures/gitignore-recursive',
+);
 
 /** A repository with `$XDG_CONFIG_HOME/git/ignore`, where git looks for it by default */
 const createRepositoryWithGlobalIgnoreFile = async () => {

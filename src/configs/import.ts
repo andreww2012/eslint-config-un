@@ -27,13 +27,16 @@ import {
   defineUnConfig,
 } from './index';
 
-const TS_FILE_EXTENSIONS = ['.ts', '.cts', '.mts', '.tsx', '.ctsx', '.mtsx'] as const;
-
-const VIRTUAL_MODULE_PATTERNS = {
-  astro: ['^astro:'],
-  bun: ['^bun(:|$)'],
-  svelteKit: [String.raw`^\$(app|env)/`, String.raw`^\$service-worker$`],
-} as const satisfies Record<keyof ReturnType<typeof detectVirtualModuleProviders>, string[]>;
+/**
+ * [`eslint-plugin-import-x`](https://npmx.dev/eslint-plugin-import-x) plugin
+ * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
+ * that will be assigned directly to the `settings` flat config option with keys transformed to
+ * `import-x/<original property name in kebab case>`.
+ *
+ * Some settings are set by our config, and the settings you provide here will be merged with ours
+ * @see https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/README.md#settings
+ */
+export type {ImportSettings as ImportPluginSettings} from 'eslint-plugin-import-x';
 
 interface ExtraneousDependenciesCheckOptions {
   /**
@@ -62,17 +65,6 @@ interface ExtraneousDependenciesCheckOptions {
    */
   whitelist?: readonly string[];
 }
-
-/**
- * [`eslint-plugin-import-x`](https://npmx.dev/eslint-plugin-import-x) plugin
- * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
- * that will be assigned directly to the `settings` flat config option with keys transformed to
- * `import-x/<original property name in kebab case>`.
- *
- * Some settings are set by our config, and the settings you provide here will be merged with ours
- * @see https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/README.md#settings
- */
-export type {ImportSettings as ImportPluginSettings} from 'eslint-plugin-import-x';
 
 /**
  * An ESLint plugin to lint `import`/`export` statements.
@@ -199,6 +191,14 @@ export interface ImportEslintConfigOptions<
   noDuplicatesOptions?: GetRuleOptions<'import', 'no-duplicates'>;
 }
 
+const TS_FILE_EXTENSIONS = ['.ts', '.cts', '.mts', '.tsx', '.ctsx', '.mtsx'] as const;
+
+const VIRTUAL_MODULE_PATTERNS = {
+  astro: ['^astro:'],
+  bun: ['^bun(:|$)'],
+  svelteKit: [String.raw`^\$(app|env)/`, String.raw`^\$service-worker$`],
+} as const satisfies Record<keyof ReturnType<typeof detectVirtualModuleProviders>, string[]>;
+
 export default defineUnConfig<ImportEslintConfigOptions>(
   'import',
   true,
@@ -224,13 +224,18 @@ export default defineUnConfig<ImportEslintConfigOptions>(
     extraneousDependenciesCheck: extraneousDependenciesCheckDefault,
   });
 
-  const {
-    configAllowDefaultExport,
-    isTypescriptEnabled,
-    noDuplicatesOptions,
-    requireModuleExtensions,
-    tsResolverOptions,
-  } = optionsResolved;
+  const extraneousDependenciesCheckRaw = maybeCall(
+    optionsResolved.extraneousDependenciesCheck,
+    extraneousDependenciesDefaultIgnorePatterns,
+  );
+
+  const extraneousDependenciesCheck =
+    extraneousDependenciesCheckRaw === true ? {} : extraneousDependenciesCheckRaw;
+
+  const extraneousDependenciesCheckObject =
+    typeof extraneousDependenciesCheck === 'object' && !Array.isArray(extraneousDependenciesCheck)
+      ? {...extraneousDependenciesCheckDefault, ...extraneousDependenciesCheck}
+      : undefined;
 
   const pluginSettings = context.getPluginSettings('import');
 
@@ -241,16 +246,14 @@ export default defineUnConfig<ImportEslintConfigOptions>(
     ...arrayify(optionsResolved.importPatternsToIgnoreWhenTryingToResolve),
   ];
 
-  const extraneousDependenciesCheckRaw = maybeCall(
-    optionsResolved.extraneousDependenciesCheck,
-    extraneousDependenciesDefaultIgnorePatterns,
-  );
-  const extraneousDependenciesCheck =
-    extraneousDependenciesCheckRaw === true ? {} : extraneousDependenciesCheckRaw;
-  const extraneousDependenciesCheckObject =
-    typeof extraneousDependenciesCheck === 'object' && !Array.isArray(extraneousDependenciesCheck)
-      ? {...extraneousDependenciesCheckDefault, ...extraneousDependenciesCheck}
-      : undefined;
+  const {
+    configAllowDefaultExport,
+    isTypescriptEnabled,
+    noDuplicatesOptions,
+    requireModuleExtensions,
+    tsResolverOptions,
+  } = optionsResolved;
+
   const devDependenciesCheck = extraneousDependenciesCheckObject?.checkDevDependencies;
   const packageDirectories = arrayify(extraneousDependenciesCheckObject?.packageDir);
 

@@ -1,10 +1,5 @@
-// Same line breaks as ESLint
-const LINE_BREAK_REGEXP = /\r\n|[\n\r\u{2028}\u{2029}]/gu;
-
-interface Location {
-  line: number;
-  column: number;
-}
+// Matches the same line breaks as ESLint
+const LINE_BREAK_REGEX = /\r\n|[\n\r\u{2028}\u{2029}]/gu;
 
 export interface Range {
   start: number;
@@ -13,7 +8,7 @@ export interface Range {
 
 export const getLineStarts = (text: string) => [
   0,
-  ...Array.from(text.matchAll(LINE_BREAK_REGEXP), (match) => match.index + match[0].length),
+  ...Array.from(text.matchAll(LINE_BREAK_REGEX), (match) => match.index + match[0].length),
 ];
 
 export const indexToLocation = (index: number, lineStarts: readonly number[]) => {
@@ -31,6 +26,11 @@ export const indexToLocation = (index: number, lineStarts: readonly number[]) =>
 
   return {line: low + 1, column: index - (lineStarts[low] || 0) + 1};
 };
+
+interface Location {
+  line: number;
+  column: number;
+}
 
 /** A text with some of its ranges removed, mapping its indexes back to the original text */
 export class TransformableString {

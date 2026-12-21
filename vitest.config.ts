@@ -11,12 +11,12 @@ const exclude = [
 
 // Mocking modules or changing the environment or globals would affect the test files that run
 // after it in the same worker
-const CODE_NEEDING_ISOLATION_REGEXP =
+const CODE_NEEDING_ISOLATION_REGEX =
   /\bvi\.(?:mock|doMock|resetModules|stubEnv|stubGlobal)\(|\bglobalThis\.\w+\s*=/;
 
 const isolatedTestFiles = fs
   .globSync('test/**/*.{test,spec}.ts', {exclude})
-  .filter((filePath) => CODE_NEEDING_ISOLATION_REGEXP.test(fs.readFileSync(filePath, 'utf8')))
+  .filter((filePath) => CODE_NEEDING_ISOLATION_REGEX.test(fs.readFileSync(filePath, 'utf8')))
   // Globs only use forward slashes
   .map((filePath) => toForwardSlashes(filePath));
 

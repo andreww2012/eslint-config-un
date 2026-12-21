@@ -38,8 +38,8 @@ import type {PackageRequester, UnConfigContext} from './shared';
 // #region 🟠 Replacement requests
 
 /**
- * A request to replace a rule: the replacement, as a `replacements` option takes it, and what asks
- * for it
+ * A request to replace a rule: the replacement, as a `replacements` option takes it, and what
+ * requested it
  */
 interface RuleReplacementRequest {
   replacement: RuleReplacement<string>;
@@ -65,7 +65,7 @@ export const toReplacementRequests = (
   );
 
 /**
- * Returns what each rule of the plugin is asked to be replaced with.
+ * Returns what each rule of the plugin should be replaced with.
  * The later sources win: the replacements that are on by default, the requests of other options,
  * then the plugin's own `replacements` option
  */
@@ -76,13 +76,16 @@ const readRuleReplacementRequests = (
 ): RuleReplacementRequests => {
   const {plugins = {}} = rootOptions;
   const pluginOptions = isKeyIn(pluginPrefix, plugins) ? plugins[pluginPrefix] : undefined;
+
   const replacements =
     // eslint-disable-next-line un/no-type-assertion -- Typed `unknown` to keep the type check fast
     pluginOptions?.replacements as
       | boolean
       | Partial<Record<string, RuleReplacement<string>>>
       | undefined;
+
   const areDefaultsApplied = replacements !== false && pluginOptions?.plugin == null;
+
   return {
     ...toReplacementRequests(
       mapValues(
@@ -175,7 +178,7 @@ const resolveRuleReplacement = (
  * Works out which rules are replaced by what, and the traits all the rules end up with.
  *
  * `requestsOfOtherOptions` are the replacements that options other than
- * `plugins.<pluginName>.replacements` ask for, keyed by the plugin prefix.
+ * `plugins.<pluginName>.replacements` specify, keyed by the plugin prefix.
  * Unlike the default ones, they also apply to a plugin provided through
  * `plugins.<pluginName>.plugin`
  */

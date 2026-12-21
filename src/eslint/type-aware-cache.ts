@@ -232,6 +232,20 @@ export const enableTypeAwareCache = ({
   // The first run begins before this function is called, but lints nothing until then
   let runStartedAtMs = Date.now();
 
+  const lintResultCacheModulesExports = findLoadedModulesExports(LINT_RESULT_CACHE_MODULE_REGEX);
+  const eslintModulesExports = findLoadedModulesExports(ESLINT_CLASS_MODULE_REGEX);
+  const lintResultCachePrototypes = lintResultCacheModulesExports
+    .map((moduleExports) => getPrototype(moduleExports))
+    .filter(isLintResultCachePrototype);
+  if (lintResultCachePrototypes.length === 0) {
+    if (lintResultCacheModulesExports.length > 0 || eslintModulesExports.length > 0) {
+      throw new Error('The lint result cache of ESLint is not found or has changed');
+    }
+
+    debug('ESLint is not loaded, so there is no lint result cache to patch');
+    return;
+  }
+
   /**
    * Tells whether the file, or the directory of a missing one, has changed since the run began
    */
@@ -295,17 +309,17 @@ export const enableTypeAwareCache = ({
     const filePathsWithGlobals: string[] = [];
 
     const visitOne = (filePath: string) => {
-      const content = typescript.sys.readFile(filePath);
+      const fileContent = typescript.sys.readFile(filePath);
       const fileDependencies: string[] = [];
-      // To notice when they appear
+      // The files that don't exist are stored too, to notice when they appear
       const missingDependencies: string[] = [];
-      if (content != null && JS_TS_FILE_REGEX.test(filePath)) {
+      if (fileContent != null && JS_TS_FILE_REGEX.test(filePath)) {
         const {importedFiles, libReferenceDirectives, referencedFiles, typeReferenceDirectives} =
-          typescript.preProcessFile(content, true, true);
+          typescript.preProcessFile(fileContent, true, true);
         const importedNames = new Set(importedFiles.map(({fileName}) => fileName));
         const isJsFile = JS_FILE_REGEX.test(filePath);
         if (isJsFile) {
-          content.matchAll(JSDOC_IMPORT_REGEX).forEach(({groups}) => {
+          fileContent.matchAll(JSDOC_IMPORT_REGEX).forEach(({groups}) => {
             const importedName = groups?.['imported'] || groups?.['importedFrom'];
             if (importedName) {
               importedNames.add(importedName);
@@ -347,22 +361,22 @@ export const enableTypeAwareCache = ({
         });
 
         const hasGlobals = () => {
-          if (GLOBAL_DECLARATION_REGEX.test(content) || libReferenceDirectives.length > 0) {
+          if (GLOBAL_DECLARATION_REGEX.test(fileContent) || libReferenceDirectives.length > 0) {
             return true;
           }
 
           // Most files are clearly modules, which saves parsing them
           if (
             (isEveryFileModule && !DECLARATION_FILE_REGEX.test(filePath)) ||
-            MODULE_SYNTAX_REGEX.test(content) ||
-            (isJsFile && COMMONJS_SYNTAX_REGEX.test(content))
+            MODULE_SYNTAX_REGEX.test(fileContent) ||
+            (isJsFile && COMMONJS_SYNTAX_REGEX.test(fileContent))
           ) {
             return false;
           }
 
           const sourceFile = typescript.createSourceFile(
             filePath,
-            content,
+            fileContent,
             typescript.ScriptTarget.Latest,
           );
           // Everything that a file declares is global unless the file is a module.
@@ -385,7 +399,7 @@ export const enableTypeAwareCache = ({
       dependencies.set(filePath, fileDependencies);
       digests.set(
         filePath,
-        sha256([filePath, hashFile(filePath, content), ...missingDependencies].join('\n')),
+        sha256([filePath, hashFile(filePath, fileContent), ...missingDependencies].join('\n')),
       );
       return fileDependencies;
     };
@@ -418,22 +432,26 @@ export const enableTypeAwareCache = ({
       ...filePathsWithGlobals,
       ...dependencies.keys().filter((filePath) => parseNodeModulesPath(filePath)),
     ]);
+
     // The files added on the way are visited too
     globalFilePaths.forEach((filePath) => {
       dependencies.get(filePath)?.forEach((dependency) => {
         globalFilePaths.add(dependency);
       });
     });
+
     const hashFiles = (filePaths: Iterable<string>) =>
       sha256(
         Array.from(filePaths, (filePath) => digests.get(filePath))
           .sort()
           .join('\n'),
       );
+
     const globalHash = sha256(
       [typescript.version, ...configFileHashes, hashFiles(globalFilePaths)].join('\n'),
     );
     const everyFileHash = sha256(`${globalHash}\n${hashFiles(dependencies.keys())}`);
+
     const hashWithDependencies = createDependenciesHasher({
       dependencies,
       digests,
@@ -467,9 +485,9 @@ export const enableTypeAwareCache = ({
             // A config with errors is hashed as well, which is all that matters here
             onUnRecoverableConfigFileDiagnostic: noop,
             readFile: (filePath) => {
-              const content = typescript.sys.readFile(filePath);
-              configFileHashes.push(`${filePath}:${hashFile(filePath, content)}`);
-              return content;
+              const fileContent = typescript.sys.readFile(filePath);
+              configFileHashes.push(`${filePath}:${hashFile(filePath, fileContent)}`);
+              return fileContent;
             },
           },
           undefined,
@@ -507,17 +525,20 @@ export const enableTypeAwareCache = ({
   const getDependenciesHash = (nativeFilePath: string, parserOptions: object) => {
     const filePath = toForwardSlashes(nativeFilePath);
     const directory = path.dirname(filePath);
+
     const {configPaths, extraFileExtensions} = mapGetOrInsertComputed(
       projectOptions,
       parserOptions,
       getProjectOptions,
     );
+
     const candidateConfigPaths = arrayWithoutFalsy([
       ...configPaths,
       mapGetOrInsertComputed(nearestConfigPaths, directory, () =>
         typescript.findConfigFile(directory, (fileName) => typescript.sys.fileExists(fileName)),
       ),
     ]);
+
     const getConfig = (configPath: string) =>
       mapGetOrInsertComputed(configs, [configPath, ...extraFileExtensions].join('\n'), () =>
         loadConfig(configPath, extraFileExtensions),
@@ -525,7 +546,7 @@ export const enableTypeAwareCache = ({
 
     // The configs added on the way are checked too
     const configPathsToCheck = new Set(candidateConfigPaths);
-    const config =
+    const closestConfig =
       configPathsToCheck
         .values()
         .map((configPath) => getConfig(configPath))
@@ -535,7 +556,7 @@ export const enableTypeAwareCache = ({
           });
           return rootFilePaths.has(filePath);
         }) || getConfig(candidateConfigPaths[0] || '');
-    return config.getProject().getDependenciesHash(filePath);
+    return closestConfig.getProject().getDependenciesHash(filePath);
   };
 
   const getDependenciesHashSafe = (filePath: string, parserOptions: object) => {
@@ -554,20 +575,6 @@ export const enableTypeAwareCache = ({
     nearestConfigPaths.clear();
   };
 
-  const lintResultCacheModulesExports = findLoadedModulesExports(LINT_RESULT_CACHE_MODULE_REGEX);
-  const eslintModulesExports = findLoadedModulesExports(ESLINT_CLASS_MODULE_REGEX);
-  const lintResultCachePrototypes = lintResultCacheModulesExports
-    .map((moduleExports) => getPrototype(moduleExports))
-    .filter(isLintResultCachePrototype);
-  if (lintResultCachePrototypes.length === 0) {
-    if (lintResultCacheModulesExports.length > 0 || eslintModulesExports.length > 0) {
-      throw new Error('The lint result cache of ESLint is not found or has changed');
-    }
-
-    debug('ESLint is not loaded, so there is no lint result cache to patch');
-    return;
-  }
-
   lintResultCachePrototypes
     .filter((prototype) => !(PATCH_MARK in prototype))
     .forEach((prototype) => {
@@ -577,10 +584,10 @@ export const enableTypeAwareCache = ({
       Object.assign(prototype, {
         [PATCH_MARK]: true,
         getValidCachedLintResults(this: LintResultCache, filePath: string, config: object) {
-          const results = getValidCachedLintResults.call(this, filePath, config);
+          const cachedResults = getValidCachedLintResults.call(this, filePath, config);
           const parserOptions = getTypeAwareParserOptions(config);
-          if (!results || !parserOptions) {
-            return results;
+          if (!cachedResults || !parserOptions) {
+            return cachedResults;
           }
 
           const dependenciesHash = getDependenciesHashSafe(filePath, parserOptions);
@@ -589,7 +596,7 @@ export const enableTypeAwareCache = ({
             storedData &&
             DEPENDENCIES_HASH_KEY in storedData &&
             storedData[DEPENDENCIES_HASH_KEY] === dependenciesHash
-            ? results
+            ? cachedResults
             : null;
         },
         reconcile(this: LintResultCache) {

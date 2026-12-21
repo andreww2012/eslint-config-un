@@ -1,18 +1,5 @@
 import type {NonEmptyTuple} from '../../../src/types';
 
-const FIXTURES = {
-  arraySorting: 'array-sorting.js',
-  nestedIfWithoutElse: 'nested-if-without-else.js',
-  nestedIfWithoutElseInsideHtml: 'nested-if-without-else-inside-html.html',
-  combinedCondition: 'combined-condition.js',
-  textEncodingWithDash: 'text-encoding-with-dash.js',
-  textEncodingWithoutDash: 'text-encoding-without-dash.js',
-  booleanWithoutPrefix: 'boolean-without-prefix.js',
-  booleanRefAndBooleanVariable: 'boolean-ref-and-boolean-variable.ts',
-  globalMutation: 'global-mutation.js',
-  globalMutationInConfigFile: 'global-mutation.config.js',
-} as const;
-
 describe('basic tests', () => {
   it('creates `unicorn` eslint config and loads `unicorn` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('unicorn');
@@ -74,6 +61,19 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  arraySorting: 'array-sorting.js',
+  nestedIfWithoutElse: 'nested-if-without-else.js',
+  nestedIfWithoutElseInsideHtml: 'nested-if-without-else-inside-html.html',
+  combinedCondition: 'combined-condition.js',
+  textEncodingWithDash: 'text-encoding-with-dash.js',
+  textEncodingWithoutDash: 'text-encoding-without-dash.js',
+  booleanWithoutPrefix: 'boolean-without-prefix.js',
+  booleanRefAndBooleanVariable: 'boolean-ref-and-boolean-variable.ts',
+  globalMutation: 'global-mutation.js',
+  globalMutationInConfigFile: 'global-mutation.config.js',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('unicorn');
@@ -1001,7 +1001,6 @@ describe('options', () => {
   });
 
   describe('option: `preferNamedCharacterReferences`', () => {
-    const RULE_NAME = 'unicorn/prefer-named-character-references';
     const LANGUAGE_CONFIGS = {
       css: true,
       html: true,
@@ -1011,6 +1010,7 @@ describe('options', () => {
       toml: true,
       yaml: true,
     } as const;
+    const RULE_NAME = 'unicorn/prefer-named-character-references';
     const ESLINT_CONFIG_NAMES = [
       'unicorn',
       ...Object.keys(LANGUAGE_CONFIGS).map((name) => `unicorn/${name}`),

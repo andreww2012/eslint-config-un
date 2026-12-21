@@ -1,10 +1,6 @@
 import path from 'node:path';
 import {GLOB_CSS} from '../../../src/constants';
 
-const FIXTURES = {
-  tailwindInCssDuplicateClasses: 'tailwind-in-css-duplicate-classes.css',
-} as const;
-
 const OPTIONS = {
   un: {
     plugins: {
@@ -20,6 +16,10 @@ const OPTIONS = {
 beforeEach(() => {
   addInstalledPackages({tailwindcss: '3.4.17'});
 });
+
+const FIXTURES = {
+  tailwindInCssDuplicateClasses: 'tailwind-in-css-duplicate-classes.css',
+} as const;
 
 describe('betterTailwind: sub config `css`', () => {
   describe('basic tests', () => {

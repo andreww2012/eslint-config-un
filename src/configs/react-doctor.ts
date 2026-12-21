@@ -200,14 +200,14 @@ export interface ReactDoctorPluginSettings {
 
   /**
    * Names of the functions which check if the user is authorized, recognized by
-   * [`react-doctor/server-auth-actions`](https://www.react.doctor/docs/rules/react-doctor/server-auth-actions)
+   * [`react-doctor/server-auth-actions`](https://react.doctor/docs/rules/react-doctor/server-auth-actions)
    * in addition to the built-in ones
    */
   serverAuthFunctionNames?: readonly string[];
 
   /**
    * Globals provided at runtime that
-   * [`react-doctor/jsx-no-undef`](https://www.react.doctor/docs/rules/react-doctor/jsx-no-undef)
+   * [`react-doctor/jsx-no-undef`](https://react.doctor/docs/rules/react-doctor/jsx-no-undef)
    * must not report
    */
   runtimeGlobals?: readonly string[];
@@ -392,109 +392,6 @@ export interface ReactDoctorPluginSettings {
 
 type JsxCurlyBracePresenceMode = 'always' | 'ignore' | 'never';
 
-type PackageName = (typeof PACKAGES_TO_GET_INFO_FOR)[number];
-
-/**
- * The capabilities the React Doctor CLI detects from the presence of any of their packages
- */
-const CAPABILITIES_BY_PACKAGES = {
-  'base-ui': ['@base-ui-components/react', '@base-ui/react'],
-  expo: ['expo'],
-  i18n: [
-    '@formatjs/intl',
-    '@lingui/core',
-    '@lingui/react',
-    '@tolgee/react',
-    'i18next',
-    'next-i18next',
-    'next-intl',
-    'react-i18next',
-    'react-intl',
-    'react-intl-universal',
-    'typesafe-i18n',
-    'use-intl',
-  ],
-  mobx: ['mobx', 'mobx-react', 'mobx-react-lite'],
-  r3f: ['@react-three/fiber'],
-  // The rules only cover dialogs and tabs
-  'radix-ui': ['radix-ui', '@radix-ui/react-dialog', '@radix-ui/react-tabs'],
-  'react-aria': ['react-aria-components'],
-  // The CLI also looks for the compiler in the build tool configs
-  'react-compiler': ['babel-plugin-react-compiler', 'react-compiler-runtime'],
-  'react-router': ['react-router'],
-  'react-router-framework': ['@react-router/dev'],
-  reanimated: ['react-native-reanimated'],
-  remotion: ['remotion'],
-  ssr: [
-    'next',
-    '@remix-run/react',
-    '@tanstack/react-start',
-    'gatsby',
-    '@react-router/cloudflare',
-    '@react-router/node',
-    '@react-router/serve',
-    'vike',
-    'vite-plugin-ssr',
-  ],
-  'styled-components': ['styled-components'],
-  tailwind: ['tailwindcss'],
-  'tanstack-form': ['@tanstack/react-form'],
-  'tanstack-table': ['@tanstack/react-table'],
-  'tanstack-virtual': ['@tanstack/react-virtual'],
-  three: ['three', '@react-three/fiber'],
-  typescript: ['typescript'],
-  valtio: ['valtio'],
-  zod: ['zod'],
-  zustand: ['zustand'],
-} satisfies Readonly<Partial<Record<ReactDoctorCapability, readonly PackageName[]>>>;
-
-/**
- * The capabilities the React Doctor CLI detects from the minimum version of any of their packages
- */
-const CAPABILITIES_BY_MIN_VERSION = {
-  'expo:54': {expo: '54'},
-  'mobx-react-binding-observer-memo-guard': {'mobx-react': '7.3', 'mobx-react-lite': '3.3'},
-  'nextjs:15': {next: '15'},
-  'nextjs:16': {next: '16'},
-  'react:19.2': {react: '19.2'},
-  'react-router:6.4': {'react-router': '6.4'},
-  'react-router:6.7': {'react-router': '6.7'},
-  'react-router:6.9': {'react-router': '6.9'},
-  'react-router:6.19': {'react-router': '6.19'},
-  'react-router:7': {'react-router': '7'},
-  'react-router:7.8': {'react-router': '7.8'},
-  'react-router:7.9': {'react-router': '7.9'},
-  'react-router:7.10': {'react-router': '7.10'},
-  'react-router:7.15': {'react-router': '7.15'},
-  'react-router:8': {'react-router': '8'},
-  'reanimated:4': {'react-native-reanimated': '4'},
-  'styled-components:6': {'styled-components': '6'},
-  'tailwind:3.4': {tailwindcss: '3.4'},
-  'tailwind:4': {tailwindcss: '4'},
-  'zod:4': {zod: '4'},
-} satisfies Readonly<
-  Partial<Record<ReactDoctorCapability, Readonly<Partial<Record<PackageName, string>>>>>
->;
-
-/**
- * The React Doctor CLI adds `<name>:<version>` for every major version from the earliest one any
- * rule checks to the installed one
- */
-const CAPABILITIES_FOR_EACH_VERSION: Readonly<
-  Record<VersionedCapabilityName, Readonly<{packageName: PackageName; earliestVersion: number}>>
-> = {
-  mobx: {packageName: 'mobx', earliestVersion: 4},
-  preact: {packageName: 'preact', earliestVersion: 10},
-  r3f: {packageName: '@react-three/fiber', earliestVersion: 3},
-  react: {packageName: 'react', earliestVersion: 17},
-  remotion: {packageName: 'remotion', earliestVersion: 4},
-  three: {packageName: 'three', earliestVersion: 145},
-  valtio: {packageName: 'valtio', earliestVersion: 1},
-  zustand: {packageName: 'zustand', earliestVersion: 1},
-};
-
-const SHADCN_CONFIG_FILE_NAME = 'components.json';
-
 /**
  * A capability that a sub-config adds when it is enabled
  */
@@ -502,103 +399,6 @@ type SubConfigCapability = Extract<
   ReactDoctorCapability,
   'nextjs' | 'preact' | 'react-native' | 'tanstack-query' | 'tanstack-start'
 >;
-
-const CLIENT_ONLY_FRAMEWORKS: ReadonlySet<ReactDoctorFramework> = new Set([
-  'cra',
-  'expo',
-  'gatsby',
-  'react-native',
-  'vite',
-]);
-
-const SERVER_ACTIONS_FRAMEWORKS: ReadonlySet<ReactDoctorFramework> = new Set([
-  'nextjs',
-  'remix',
-  'tanstack-start',
-]);
-
-const SSR_FRAMEWORKS: ReadonlySet<ReactDoctorFramework> = new Set([
-  'gatsby',
-  'nextjs',
-  'remix',
-  'tanstack-start',
-]);
-
-/**
- * Detects the framework the way the React Doctor CLI does, but a framework with a sub-config only
- * counts if the sub-config is enabled
- */
-const detectFramework = (
-  {packagesInfo}: Readonly<UnConfigContext>,
-  subConfigCapabilities: ReadonlySet<SubConfigCapability>,
-): ReactDoctorFramework => {
-  const isAnyInstalled = (...packageNames: readonly PackageName[]) =>
-    packageNames.some((packageName) => packagesInfo[packageName]);
-  const isReactNative = subConfigCapabilities.has('react-native');
-
-  // In the order the CLI checks them, as it takes the first one used
-  const frameworks: readonly (readonly [framework: ReactDoctorFramework, isUsed: boolean])[] = [
-    ['nextjs', subConfigCapabilities.has('nextjs')],
-    ['tanstack-start', subConfigCapabilities.has('tanstack-start')],
-    ['remix', isAnyInstalled('@remix-run/react')],
-    ['gatsby', isAnyInstalled('gatsby')],
-    ['astro', isAnyInstalled('astro', '@astrojs/react')],
-    ['vite', isAnyInstalled('vite')],
-    ['cra', isAnyInstalled('react-scripts')],
-    ['expo', isReactNative && isAnyInstalled('expo', 'expo-router')],
-    ['react-native', isReactNative],
-    ['preact', subConfigCapabilities.has('preact') && !packagesInfo.react],
-  ];
-  return frameworks.find(([, isUsed]) => isUsed)?.[0] || 'unknown';
-};
-
-/**
- * Detects what the project uses, the way the React Doctor CLI does, as far as the framework, the
- * installed packages and files tell
- */
-const detectCapabilities = (
-  {packagesInfo}: Readonly<UnConfigContext>,
-  framework: ReactDoctorFramework,
-  subConfigCapabilities: ReadonlySet<SubConfigCapability>,
-) => {
-  const capabilities: ReactDoctorCapability[] = arrayWithoutFalsy([
-    'react',
-    framework,
-    ...subConfigCapabilities,
-    CLIENT_ONLY_FRAMEWORKS.has(framework) && 'client-only',
-    SERVER_ACTIONS_FRAMEWORKS.has(framework) && 'server-actions',
-    SSR_FRAMEWORKS.has(framework) && 'ssr',
-    packagesInfo.preact && !packagesInfo.react && 'pure-preact',
-    findUp.file(SHADCN_CONFIG_FILE_NAME) && 'shadcn',
-    ...objectEntriesUnsafe(CAPABILITIES_BY_PACKAGES).map(
-      ([capability, packageNames]) =>
-        packageNames.some((packageName) => packagesInfo[packageName]) && capability,
-    ),
-    ...objectEntriesUnsafe(CAPABILITIES_BY_MIN_VERSION).map(
-      ([capability, minimumVersions]) =>
-        objectEntriesUnsafe(minimumVersions).some(([packageName, minimumVersion]) => {
-          const fullVersion = packagesInfo[packageName]?.versions.full;
-          return fullVersion != null && isVersionAtLeast(fullVersion, minimumVersion);
-        }) && capability,
-    ),
-    ...objectEntriesUnsafe(CAPABILITIES_FOR_EACH_VERSION).flatMap(
-      ([name, {packageName, earliestVersion}]) => {
-        const versions = packagesInfo[packageName]?.versions;
-        const installedVersion =
-          (name === 'three'
-            ? // The release number of three.js is the minor version of the package
-              Number(versions?.majorAndMinor?.split('.', 2)[1])
-            : versions?.major) || 0;
-        return Array.from(
-          {length: Math.max(0, installedVersion - earliestVersion + 1)},
-          (_, i) => `${name}:${earliestVersion + i}` as const,
-        );
-      },
-    ),
-  ]);
-
-  return [...new Set(capabilities)];
-};
 
 /**
  * Rules doing nothing outside the React Doctor CLI: retired rules, and the ones scanning the whole
@@ -721,6 +521,265 @@ const isRuleSkippedInConfig = (ruleName: string, subConfigCapability: SubConfigC
 /* v8 ignore stop */
 
 /**
+ * [React Doctor](https://react.doctor) rules for correctness, performance, accessibility,
+ * security and maintainability issues in React code.
+ * About 100 of them are copies of rules from other plugins, set up like in the `jsxA11y` and
+ * `react` configs, so with those configs enabled, some problems are reported twice.
+ *
+ * Like the React Doctor CLI, this config tells the plugin what the project uses, so that the rules
+ * about a framework or a library only report if it is used.
+ * See the `capabilities` plugin setting.
+ *
+ * 📁 Default `files`: <code>**&#47;*.?([cm])[jt]s?(x)</code>
+ */
+export interface ReactDoctorEslintConfigOptions<
+  ExtraPlugins extends ExtraPluginsType = never,
+> extends UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'> {
+  /**
+   * Enables or specifies the configuration for the [Next.js](https://nextjs.org) specific rules.
+   *
+   * 📁 Default `files` and `ignores`: inherited from the parent config
+   * @default true // if `next` package is installed
+   */
+  configNextJs?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
+
+  /**
+   * Enables or specifies the configuration for the [React Native](https://reactnative.dev) and
+   * [Expo](https://expo.dev) specific rules.
+   *
+   * 📁 Default `files` and `ignores`: inherited from the parent config
+   * @default true // if `react-native` or `expo` package is installed
+   */
+  configReactNative?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
+
+  /**
+   * Enables or specifies the configuration for the
+   * [TanStack Start](https://tanstack.com/start/latest) specific rules.
+   *
+   * 📁 Default `files` and `ignores`: inherited from the parent config
+   * @default true // if `@tanstack/react-start` package is installed
+   */
+  configTanstackStart?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
+
+  /**
+   * Enables or specifies the configuration for the
+   * [TanStack Query](https://tanstack.com/query/latest) specific rules.
+   *
+   * 📁 Default `files` and `ignores`: inherited from the parent config
+   * @default true // if `@tanstack/query-core` package is installed
+   */
+  configTanstackQuery?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
+
+  /**
+   * Enables or specifies the configuration for the [Preact](https://preactjs.com) specific rules.
+   *
+   * 📁 Default `files` and `ignores`: inherited from the parent config
+   * @default true // if `preact` package is installed
+   */
+  configPreact?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
+}
+
+type PackageName = (typeof PACKAGES_TO_GET_INFO_FOR)[number];
+
+/**
+ * Detects the framework the way the React Doctor CLI does, but a framework with a sub-config only
+ * counts if the sub-config is enabled
+ */
+const detectFramework = (
+  {packagesInfo}: Readonly<UnConfigContext>,
+  subConfigCapabilities: ReadonlySet<SubConfigCapability>,
+): ReactDoctorFramework => {
+  const isAnyInstalled = (...packageNames: readonly PackageName[]) =>
+    packageNames.some((packageName) => packagesInfo[packageName]);
+  const isReactNative = subConfigCapabilities.has('react-native');
+
+  // In the order the CLI checks them, as it takes the first one used
+  const frameworks: readonly (readonly [framework: ReactDoctorFramework, isUsed: boolean])[] = [
+    ['nextjs', subConfigCapabilities.has('nextjs')],
+    ['tanstack-start', subConfigCapabilities.has('tanstack-start')],
+    ['remix', isAnyInstalled('@remix-run/react')],
+    ['gatsby', isAnyInstalled('gatsby')],
+    ['astro', isAnyInstalled('astro', '@astrojs/react')],
+    ['vite', isAnyInstalled('vite')],
+    ['cra', isAnyInstalled('react-scripts')],
+    ['expo', isReactNative && isAnyInstalled('expo', 'expo-router')],
+    ['react-native', isReactNative],
+    ['preact', subConfigCapabilities.has('preact') && !packagesInfo.react],
+  ];
+  return frameworks.find(([, isUsed]) => isUsed)?.[0] || 'unknown';
+};
+
+/**
+ * The capabilities the React Doctor CLI detects from the presence of any of their packages
+ */
+const CAPABILITIES_BY_PACKAGES = {
+  'base-ui': ['@base-ui-components/react', '@base-ui/react'],
+  expo: ['expo'],
+  i18n: [
+    '@formatjs/intl',
+    '@lingui/core',
+    '@lingui/react',
+    '@tolgee/react',
+    'i18next',
+    'next-i18next',
+    'next-intl',
+    'react-i18next',
+    'react-intl',
+    'react-intl-universal',
+    'typesafe-i18n',
+    'use-intl',
+  ],
+  mobx: ['mobx', 'mobx-react', 'mobx-react-lite'],
+  r3f: ['@react-three/fiber'],
+  // The rules only cover dialogs and tabs
+  'radix-ui': ['radix-ui', '@radix-ui/react-dialog', '@radix-ui/react-tabs'],
+  'react-aria': ['react-aria-components'],
+  // The CLI also looks for the compiler in the build tool configs
+  'react-compiler': ['babel-plugin-react-compiler', 'react-compiler-runtime'],
+  'react-router': ['react-router'],
+  'react-router-framework': ['@react-router/dev'],
+  reanimated: ['react-native-reanimated'],
+  remotion: ['remotion'],
+  ssr: [
+    'next',
+    '@remix-run/react',
+    '@tanstack/react-start',
+    'gatsby',
+    '@react-router/cloudflare',
+    '@react-router/node',
+    '@react-router/serve',
+    'vike',
+    'vite-plugin-ssr',
+  ],
+  'styled-components': ['styled-components'],
+  tailwind: ['tailwindcss'],
+  'tanstack-form': ['@tanstack/react-form'],
+  'tanstack-table': ['@tanstack/react-table'],
+  'tanstack-virtual': ['@tanstack/react-virtual'],
+  three: ['three', '@react-three/fiber'],
+  typescript: ['typescript'],
+  valtio: ['valtio'],
+  zod: ['zod'],
+  zustand: ['zustand'],
+} satisfies Readonly<Partial<Record<ReactDoctorCapability, readonly PackageName[]>>>;
+
+/**
+ * The capabilities the React Doctor CLI detects from the minimum version of any of their packages
+ */
+const CAPABILITIES_BY_MIN_VERSION = {
+  'expo:54': {expo: '54'},
+  'mobx-react-binding-observer-memo-guard': {'mobx-react': '7.3', 'mobx-react-lite': '3.3'},
+  'nextjs:15': {next: '15'},
+  'nextjs:16': {next: '16'},
+  'react:19.2': {react: '19.2'},
+  'react-router:6.4': {'react-router': '6.4'},
+  'react-router:6.7': {'react-router': '6.7'},
+  'react-router:6.9': {'react-router': '6.9'},
+  'react-router:6.19': {'react-router': '6.19'},
+  'react-router:7': {'react-router': '7'},
+  'react-router:7.8': {'react-router': '7.8'},
+  'react-router:7.9': {'react-router': '7.9'},
+  'react-router:7.10': {'react-router': '7.10'},
+  'react-router:7.15': {'react-router': '7.15'},
+  'react-router:8': {'react-router': '8'},
+  'reanimated:4': {'react-native-reanimated': '4'},
+  'styled-components:6': {'styled-components': '6'},
+  'tailwind:3.4': {tailwindcss: '3.4'},
+  'tailwind:4': {tailwindcss: '4'},
+  'zod:4': {zod: '4'},
+} satisfies Readonly<
+  Partial<Record<ReactDoctorCapability, Readonly<Partial<Record<PackageName, string>>>>>
+>;
+
+/**
+ * The React Doctor CLI adds `<name>:<version>` for every major version from the earliest one any
+ * rule checks to the installed one
+ */
+const CAPABILITIES_FOR_EACH_VERSION: Readonly<
+  Record<VersionedCapabilityName, Readonly<{packageName: PackageName; earliestVersion: number}>>
+> = {
+  mobx: {packageName: 'mobx', earliestVersion: 4},
+  preact: {packageName: 'preact', earliestVersion: 10},
+  r3f: {packageName: '@react-three/fiber', earliestVersion: 3},
+  react: {packageName: 'react', earliestVersion: 17},
+  remotion: {packageName: 'remotion', earliestVersion: 4},
+  three: {packageName: 'three', earliestVersion: 145},
+  valtio: {packageName: 'valtio', earliestVersion: 1},
+  zustand: {packageName: 'zustand', earliestVersion: 1},
+};
+
+const SHADCN_CONFIG_FILE_NAME = 'components.json';
+
+const CLIENT_ONLY_FRAMEWORKS: ReadonlySet<ReactDoctorFramework> = new Set([
+  'cra',
+  'expo',
+  'gatsby',
+  'react-native',
+  'vite',
+]);
+
+const SERVER_ACTIONS_FRAMEWORKS: ReadonlySet<ReactDoctorFramework> = new Set([
+  'nextjs',
+  'remix',
+  'tanstack-start',
+]);
+
+const SSR_FRAMEWORKS: ReadonlySet<ReactDoctorFramework> = new Set([
+  'gatsby',
+  'nextjs',
+  'remix',
+  'tanstack-start',
+]);
+
+/**
+ * Detects what the project uses, the way the React Doctor CLI does, as far as the framework, the
+ * installed packages and files tell
+ */
+const detectCapabilities = (
+  {packagesInfo}: Readonly<UnConfigContext>,
+  framework: ReactDoctorFramework,
+  subConfigCapabilities: ReadonlySet<SubConfigCapability>,
+) => {
+  const capabilities: ReactDoctorCapability[] = arrayWithoutFalsy([
+    'react',
+    framework,
+    ...subConfigCapabilities,
+    CLIENT_ONLY_FRAMEWORKS.has(framework) && 'client-only',
+    SERVER_ACTIONS_FRAMEWORKS.has(framework) && 'server-actions',
+    SSR_FRAMEWORKS.has(framework) && 'ssr',
+    packagesInfo.preact && !packagesInfo.react && 'pure-preact',
+    findUp.file(SHADCN_CONFIG_FILE_NAME) && 'shadcn',
+    ...objectEntriesUnsafe(CAPABILITIES_BY_PACKAGES).map(
+      ([capability, packageNames]) =>
+        packageNames.some((packageName) => packagesInfo[packageName]) && capability,
+    ),
+    ...objectEntriesUnsafe(CAPABILITIES_BY_MIN_VERSION).map(
+      ([capability, minimumVersions]) =>
+        objectEntriesUnsafe(minimumVersions).some(([packageName, minimumVersion]) => {
+          const fullVersion = packagesInfo[packageName]?.versions.full;
+          return fullVersion != null && isVersionAtLeast(fullVersion, minimumVersion);
+        }) && capability,
+    ),
+    ...objectEntriesUnsafe(CAPABILITIES_FOR_EACH_VERSION).flatMap(
+      ([name, {packageName, earliestVersion}]) => {
+        const versions = packagesInfo[packageName]?.versions;
+        const installedVersion =
+          (name === 'three'
+            ? // The release number of three.js is the minor version of the package
+              Number(versions?.majorAndMinor?.split('.', 2)[1])
+            : versions?.major) || 0;
+        return Array.from(
+          {length: Math.max(0, installedVersion - earliestVersion + 1)},
+          (_, i) => `${name}:${earliestVersion + i}` as const,
+        );
+      },
+    ),
+  ]);
+
+  return [...new Set(capabilities)];
+};
+
+/**
  * The options of the rules ported from other plugins, the same as the `jsxA11y` and `react` configs
  * set for the original rules
  */
@@ -791,65 +850,6 @@ const PORTED_RULES_SETTINGS = {
   stateInConstructor: {mode: 'never'},
 } satisfies ReactDoctorPluginSettings;
 
-/**
- * [React Doctor](https://www.react.doctor) rules for correctness, performance, accessibility,
- * security and maintainability issues in React code.
- * About 100 of them are copies of rules from other plugins, set up like in the `jsxA11y` and
- * `react` configs, so with those configs enabled, some problems are reported twice.
- *
- * Like the React Doctor CLI, this config tells the plugin what the project uses, so that the rules
- * about a framework or a library only report if it is used.
- * See the `capabilities` plugin setting.
- *
- * 📁 Default `files`: <code>**&#47;*.?([cm])[jt]s?(x)</code>
- */
-export interface ReactDoctorEslintConfigOptions<
-  ExtraPlugins extends ExtraPluginsType = never,
-> extends UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'> {
-  /**
-   * Enables or specifies the configuration for the [Next.js](https://nextjs.org) specific rules.
-   *
-   * 📁 Default `files` and `ignores`: inherited from the parent config
-   * @default true // if `next` package is installed
-   */
-  configNextJs?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
-
-  /**
-   * Enables or specifies the configuration for the [React Native](https://reactnative.dev) and
-   * [Expo](https://expo.dev) specific rules.
-   *
-   * 📁 Default `files` and `ignores`: inherited from the parent config
-   * @default true // if `react-native` or `expo` package is installed
-   */
-  configReactNative?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
-
-  /**
-   * Enables or specifies the configuration for the
-   * [TanStack Start](https://tanstack.com/start/latest) specific rules.
-   *
-   * 📁 Default `files` and `ignores`: inherited from the parent config
-   * @default true // if `@tanstack/react-start` package is installed
-   */
-  configTanstackStart?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
-
-  /**
-   * Enables or specifies the configuration for the
-   * [TanStack Query](https://tanstack.com/query/latest) specific rules.
-   *
-   * 📁 Default `files` and `ignores`: inherited from the parent config
-   * @default true // if `@tanstack/query-core` package is installed
-   */
-  configTanstackQuery?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
-
-  /**
-   * Enables or specifies the configuration for the [Preact](https://preactjs.com) specific rules.
-   *
-   * 📁 Default `files` and `ignores`: inherited from the parent config
-   * @default true // if `preact` package is installed
-   */
-  configPreact?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'react-doctor'>;
-}
-
 const DEFAULT_FILES = [GLOB_JS_TS_X] as const;
 
 export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
@@ -868,9 +868,6 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
 
   const {configNextJs, configReactNative, configTanstackStart, configTanstackQuery, configPreact} =
     optionsResolved;
-
-  const parentConfigFiles = resolveFilesOption(optionsResolved.files, DEFAULT_FILES);
-  const parentConfigIgnores = resolveIgnoresOption(optionsResolved.ignores, []);
 
   const subConfigCapabilities = new Set(
     objectEntriesUnsafe({
@@ -1698,6 +1695,8 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
     })
     .addOverrides();
 
+  const parentConfigFiles = resolveFilesOption(optionsResolved.files, DEFAULT_FILES);
+  const parentConfigIgnores = resolveIgnoresOption(optionsResolved.ignores, []);
   const subConfigOptions = {
     filesDefault: parentConfigFiles,
     ignoresDefault: parentConfigIgnores,

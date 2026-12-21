@@ -86,6 +86,7 @@ const createProject = async ({
     ({onFirstFileLinted} = options);
     // Otherwise the files written right before the run may count as changed during it
     await setTimeout(CLOCK_MARGIN_MS);
+
     const eslint = new ESLint({
       cache: true,
       cacheLocation: path.join(directory, '.eslintcache'),
@@ -95,6 +96,7 @@ const createProject = async ({
       overrideConfig: config,
       overrideConfigFile: true,
     });
+
     await eslint.lintFiles(['*.ts', '*.js', '*.vue']);
     return lintedFileNames.toSorted();
   };
@@ -103,8 +105,6 @@ const createProject = async ({
 };
 
 describe('type-aware cache', () => {
-  const TYPED_FILE_NAMES = ['entry.ts', 'leaf.ts', 'middle.ts', 'unrelated.ts'] as const;
-
   let project: Awaited<ReturnType<typeof createProject>>;
 
   beforeAll(async () => {
@@ -136,6 +136,8 @@ describe('type-aware cache', () => {
     await expect(project.lint()).resolves.toStrictEqual(['entry.ts', 'leaf.ts', 'middle.ts']);
     await expect(project.lint()).resolves.toStrictEqual([]);
   });
+
+  const TYPED_FILE_NAMES = ['entry.ts', 'leaf.ts', 'middle.ts', 'unrelated.ts'] as const;
 
   it('lints again the files that import each other, and the files that import them, after a change in what one of them imports', async () => {
     await project.writeFile(

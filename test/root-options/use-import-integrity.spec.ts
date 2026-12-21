@@ -2,11 +2,11 @@ import type {EslintPlugin} from '../../src/eslint/eslint-types';
 import type {ReturnTypeAwaited} from '../../src/types';
 import {filterRulesReplacedByBuiltins} from '../helpers/rule-replacements';
 
-const SETTINGS_CONFIG_NAME = 'global-setup/import-integrity';
-
 const REPLACED_RULE_NAMES = ['no-cycle', 'no-named-as-default', 'no-unresolved'] as const;
 
 type ConfigResult = ReturnTypeAwaited<typeof computeEslintConfig>;
+
+const SETTINGS_CONFIG_NAME = 'global-setup/import-integrity';
 
 const getReplacedRuleNames = (configResult: ConfigResult) =>
   filterRulesReplacedByBuiltins(configResult.getLoadedPlugin('import'), REPLACED_RULE_NAMES);

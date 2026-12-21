@@ -19,7 +19,7 @@ const INLINED_PLUGIN_WORKERS: readonly string[] = [
   'eslint-plugin-arrow-return-style-x/dist/workers/prettier-worker.mjs',
 ];
 
-const MJS_EXTENSION_REGEXP = /\.mjs$/;
+const MJS_EXTENSION_REGEX = /\.mjs$/;
 
 export default defineConfig([
   {
@@ -67,7 +67,7 @@ export default defineConfig([
   // Built one by one, so each worker is a single file with its dependencies inlined
   ...INLINED_PLUGIN_WORKERS.map((workerPath): UserConfig => ({
     entry: {
-      [path.join('node_modules', workerPath.replace(MJS_EXTENSION_REGEXP, ''))]: path.join(
+      [path.join('node_modules', workerPath.replace(MJS_EXTENSION_REGEX, ''))]: path.join(
         'node_modules',
         workerPath,
       ),

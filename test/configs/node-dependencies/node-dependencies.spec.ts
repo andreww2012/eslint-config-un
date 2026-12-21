@@ -1,10 +1,3 @@
-const FIXTURES = {
-  fourPartDependencyVersion: 'four-part-dependency-version/package.json',
-  nonAbsoluteDependencyVersion: 'non-absolute-dependency-version/package.json',
-  nonAbsoluteDevDependencyVersion: 'non-absolute-dev-dependency-version/package.json',
-  nonAbsolutePeerDependencyVersion: 'non-absolute-peer-dependency-version/package.json',
-} as const;
-
 describe('basic tests', () => {
   it('creates `node-dependencies` eslint config and loads `node-dependencies` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('nodeDependencies');
@@ -78,6 +71,13 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  fourPartDependencyVersion: 'four-part-dependency-version/package.json',
+  nonAbsoluteDependencyVersion: 'non-absolute-dependency-version/package.json',
+  nonAbsoluteDevDependencyVersion: 'non-absolute-dev-dependency-version/package.json',
+  nonAbsolutePeerDependencyVersion: 'non-absolute-peer-dependency-version/package.json',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('nodeDependencies');

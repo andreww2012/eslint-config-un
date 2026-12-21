@@ -11,75 +11,6 @@ import {
   defineUnConfig,
 } from './index';
 
-const DEFAULT_AMBIGUOUS_WORDS: readonly string[] = [
-  'click here',
-  'here',
-  'link',
-  'a link',
-  'learn more',
-];
-
-interface WordsListAndOptionalSeverity {
-  /**
-   * The words themselves
-   */
-  words: readonly string[];
-
-  /**
-   * The severity the affected rule is reported with
-   */
-  severity?: 'error' | 'warn';
-}
-
-type AltTextCheckDefaultElements = keyof OmitStrict<
-  OmitIndexSignature<GetRuleOptions<'jsx-a11y', 'alt-text'>>,
-  'elements'
->;
-const altTextCheckDefaultElements: Record<AltTextCheckDefaultElements, true> = {
-  img: true,
-  object: true,
-  area: true,
-  'input[type="image"]': true,
-};
-
-type AnchorIsValidAspectsToCheck = (GetRuleOptions<
-  'jsx-a11y',
-  'anchor-is-valid'
->['aspects'] & {})[number];
-const anchorIsValidDefaultAspectsToCheck: Partial<Record<AnchorIsValidAspectsToCheck, true>> = {
-  noHref: true,
-  invalidHref: true,
-};
-
-type PossibleTabbableRoles = (GetRuleOptions<
-  'jsx-a11y',
-  'interactive-supports-focus'
->['tabbable'] & {})[number];
-// From `recommended` config
-const defaultTabbableRoles: Partial<Record<PossibleTabbableRoles, true>> = {
-  button: true,
-  checkbox: true,
-  link: true,
-  searchbox: true,
-  spinbutton: true,
-  switch: true,
-  textbox: true,
-};
-
-const defaultHoverInHandlersRequiringOnFocus: Record<`on${string}`, true> = {
-  onMouseOver: true,
-  onMouseEnter: true,
-  onPointerOver: true,
-  onPointerEnter: true,
-};
-
-const defaultHoverOutHandlersRequiringOnBlur: Record<`on${string}`, true> = {
-  onMouseOut: true,
-  onMouseLeave: true,
-  onPointerOut: true,
-  onPointerLeave: true,
-};
-
 /**
  * [`eslint-plugin-jsx-a11y-x`](https://npmx.dev/eslint-plugin-jsx-a11y-x) plugin
  * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
@@ -117,6 +48,33 @@ export interface JsxA11yPluginSettings {
    */
   polymorphicAllowList?: readonly string[];
 }
+
+interface WordsListAndOptionalSeverity {
+  /**
+   * The words themselves
+   */
+  words: readonly string[];
+
+  /**
+   * The severity the affected rule is reported with
+   */
+  severity?: 'error' | 'warn';
+}
+
+type AltTextCheckDefaultElements = keyof OmitStrict<
+  OmitIndexSignature<GetRuleOptions<'jsx-a11y', 'alt-text'>>,
+  'elements'
+>;
+
+type AnchorIsValidAspectsToCheck = (GetRuleOptions<
+  'jsx-a11y',
+  'anchor-is-valid'
+>['aspects'] & {})[number];
+
+type PossibleTabbableRoles = (GetRuleOptions<
+  'jsx-a11y',
+  'interactive-supports-focus'
+>['tabbable'] & {})[number];
 
 /**
  * Provides accessibility rules for JSX.
@@ -343,6 +301,51 @@ export interface JsxA11yEslintConfigOptions<
   };
 }
 
+const DEFAULT_AMBIGUOUS_WORDS: readonly string[] = [
+  'click here',
+  'here',
+  'link',
+  'a link',
+  'learn more',
+];
+
+const altTextCheckDefaultElements: Record<AltTextCheckDefaultElements, true> = {
+  img: true,
+  object: true,
+  area: true,
+  'input[type="image"]': true,
+};
+
+const anchorIsValidDefaultAspectsToCheck: Partial<Record<AnchorIsValidAspectsToCheck, true>> = {
+  noHref: true,
+  invalidHref: true,
+};
+
+// From `recommended` config
+const defaultTabbableRoles: Partial<Record<PossibleTabbableRoles, true>> = {
+  button: true,
+  checkbox: true,
+  link: true,
+  searchbox: true,
+  spinbutton: true,
+  switch: true,
+  textbox: true,
+};
+
+const defaultHoverInHandlersRequiringOnFocus: Record<`on${string}`, true> = {
+  onMouseOver: true,
+  onMouseEnter: true,
+  onPointerOver: true,
+  onPointerEnter: true,
+};
+
+const defaultHoverOutHandlersRequiringOnBlur: Record<`on${string}`, true> = {
+  onMouseOut: true,
+  onMouseLeave: true,
+  onPointerOut: true,
+  onPointerLeave: true,
+};
+
 // Separate from the Config setup because other Configs reuse these rules under their own plugin
 // prefix
 export const buildJsxA11yConfigs = (
@@ -376,9 +379,14 @@ export const buildJsxA11yConfigs = (
   } = optionsResolved;
 
   const ambiguousWordsRaw = maybeCall(ambiguousWordsForAnchorText, [...DEFAULT_AMBIGUOUS_WORDS]);
-  const ambiguousWords: false | WordsListAndOptionalSeverity =
-    ambiguousWordsRaw === true ? {words: DEFAULT_AMBIGUOUS_WORDS} : ambiguousWordsRaw;
+
+  const prefix = customConfig?.prefix;
+  const prefixFinal = (prefix === 'lit' ? 'lit-a11y' : prefix) || 'jsx-a11y';
+
+  const isForLit = prefix === 'lit';
   const imageWords = imageWordsRaw === true ? undefined : imageWordsRaw;
+  const isForAstro = prefixFinal === 'astro';
+
   const anchorIsValidFinalCheckedAspects = getKeysOfTruthyValues(
     {
       ...anchorIsValidDefaultAspectsToCheck,
@@ -387,10 +395,8 @@ export const buildJsxA11yConfigs = (
     'nonEmptyArray',
   );
 
-  const prefix = customConfig?.prefix;
-  const prefixFinal = (prefix === 'lit' ? 'lit-a11y' : prefix) || 'jsx-a11y';
-  const isForAstro = prefixFinal === 'astro';
-  const isForLit = prefix === 'lit';
+  const ambiguousWords: false | WordsListAndOptionalSeverity =
+    ambiguousWordsRaw === true ? {words: DEFAULT_AMBIGUOUS_WORDS} : ambiguousWordsRaw;
 
   // `rn` means "rule name"
   const rn = <RuleName extends string>(ruleName: RuleName) =>

@@ -1,8 +1,3 @@
-const FIXTURES = {
-  unsafeProperty: 'unsafe-property.js',
-  unsafePropertyInsideHtml: 'unsafe-property-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `no-unsanitized` eslint config and loads `no-unsanitized` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('noUnsanitized');
@@ -74,6 +69,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  unsafeProperty: 'unsafe-property.js',
+  unsafePropertyInsideHtml: 'unsafe-property-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('noUnsanitized');

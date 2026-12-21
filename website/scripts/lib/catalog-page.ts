@@ -13,21 +13,19 @@ import {renderIcon} from './icons';
 import {codeSpan, frontmatter, markdownToPlainText} from './markdown';
 import {type PluginInfo, renderPluginStatusBadge} from './plugins';
 
-const CODE_SPAN_SPLIT_REGEXP = /(`+[^`]*`+)/;
-const MDX_SPECIAL_CHARACTERS_REGEXP = /[<>{}]/g;
-const QUOTE_REGEXP = /"/g;
-const WHITESPACE_REGEXP = /\s+/g;
+const CODE_SPAN_SPLIT_REGEX = /(`+[^`]*`+)/;
+const MDX_SPECIAL_CHARACTERS_REGEX = /[<>{}]/g;
+const QUOTE_REGEX = /"/g;
+const WHITESPACE_REGEX = /\s+/g;
 
 /**
  * Escapes the characters MDX would read as JSX, except inside code spans
  */
 const escapeMdx = (markdown: string) =>
   markdown
-    .split(CODE_SPAN_SPLIT_REGEXP)
+    .split(CODE_SPAN_SPLIT_REGEX)
     .map((part, index) =>
-      index % 2 === 1
-        ? part
-        : part.replaceAll(MDX_SPECIAL_CHARACTERS_REGEXP, (char) => `\\${char}`),
+      index % 2 === 1 ? part : part.replaceAll(MDX_SPECIAL_CHARACTERS_REGEX, (char) => `\\${char}`),
     )
     .join('');
 
@@ -53,8 +51,8 @@ const renderItem = (page: RenderedConfigPage, isStarred: boolean) => {
     .filter(Boolean)
     .join(' ')
     .toLowerCase()
-    .replaceAll(QUOTE_REGEXP, '')
-    .replaceAll(WHITESPACE_REGEXP, ' ');
+    .replaceAll(QUOTE_REGEX, '')
+    .replaceAll(WHITESPACE_REGEX, ' ');
   const href = `/configs/${page.slug}`;
 
   return [
@@ -91,6 +89,7 @@ const validateCatalog = (pages: readonly RenderedConfigPage[]) => {
     pages.flatMap(({key, subConfigs}) => [key, ...subConfigs.map(({path}) => `${key}/${path}`)]),
   );
   const topicKeys = TOPIC_CATEGORIES.flatMap(({configs}) => configs);
+
   const errors = [
     ...[...knownKeys]
       .filter((key) => !topicKeys.includes(key))
@@ -117,6 +116,7 @@ const validateCatalog = (pages: readonly RenderedConfigPage[]) => {
       .filter((key) => !knownIconKeys.has(key))
       .map((key) => `the icon of \`${key}\` belongs to no Config or Sub-config`),
   ];
+
   if (errors.length > 0) {
     throw new Error(`Invalid catalog:\n${errors.map((error) => `- ${error}`).join('\n')}`);
   }

@@ -72,23 +72,30 @@ export type ExtraPluginsType = Record<
   MaybeFn<MaybePromise<PluginTypedByEslintCoreOrTsEslint>>
 >;
 
-/**
- * A bag of options whose values influence the *types* of other options: `noWarnings` and the
- * entry types of the rules `plugins.<pluginName>.replacements` replaced
- */
-interface TypeAffectingOptionsType {
-  noWarnings?: boolean;
-  replacedRuleEntries?: Record<string, unknown>;
-}
+export type Environment = 'ci' | 'editor' | 'default';
+export const ENVIRONMENTS = allUnionMembers<Environment, {readonly: true}>()([
+  'ci',
+  'editor',
+  'default',
+]);
 
-// `StripWarnFromConfig` removes the `warning` (`1`/`'warn'`) severity from every severity-typed
-// surface of a config option object: `forceSeverity`, `reportUnusedDisableDirectives`,
-// `overrides`/`overridesAny` entries and the `rules` of raw flat configs (`extraConfigs`).
-// Severity surfaces only live at the top level of a config and inside nested sub-configs (which all
-// follow the `config*` key naming convention), so recursion is restricted to those keys:
-// descending into every property (huge rule-option/settings objects) would be prohibitively
-// expensive for the type checker
-type EslintSeverityNoWarn = Exclude<EslintSeverity, 1 | 'warn'>;
+/**
+ * Why a package might need to be loaded: a Config requested it, a root option did, or another
+ * package tried to load it as a dependency of its own
+ */
+export type PackageRequester =
+  // The requesters are strings, so that they can be deduplicated and stored in the cache as is
+  | `config:${ConfigKey}`
+  | `option:${Extract<keyof EslintConfigUnOptions, string>}`
+  | `package:${string}`;
+
+type ReplaceRuleEntries<RulesRecord, Entries> = RulesRecord extends object
+  ? {
+      [RuleName in keyof RulesRecord]: RuleName extends keyof Entries
+        ? Entries[RuleName]
+        : RulesRecord[RuleName];
+    }
+  : RulesRecord;
 
 type StripWarnSeverity<Severity> = Exclude<Severity, 1 | 'warn'>;
 
@@ -130,6 +137,15 @@ type StripWarnFromConfig<Config, Depth extends number = 4> = Config extends (
       }
     : Config;
 
+/**
+ * A bag of options whose values influence the *types* of other options: `noWarnings` and the
+ * entry types of the rules `plugins.<pluginName>.replacements` replaced
+ */
+interface TypeAffectingOptionsType {
+  noWarnings?: boolean;
+  replacedRuleEntries?: Record<string, unknown>;
+}
+
 type NoWarningsEnabled<TypeAffectingOptions extends TypeAffectingOptionsType> =
   TypeAffectingOptions extends {
     noWarnings: true;
@@ -137,22 +153,11 @@ type NoWarningsEnabled<TypeAffectingOptions extends TypeAffectingOptionsType> =
     ? true
     : false;
 
-type EslintSeverityWithTypeAffectingOptions<TypeAffectingOptions extends TypeAffectingOptionsType> =
-  NoWarningsEnabled<TypeAffectingOptions> extends true ? EslintSeverityNoWarn : EslintSeverity;
-
 type MaybeStripWarningSeverity<Config, TypeAffectingOptions extends TypeAffectingOptionsType> =
   NoWarningsEnabled<TypeAffectingOptions> extends true ? StripWarnFromConfig<Config> : Config;
 
 type ReplacedRuleEntriesOf<TypeAffectingOptions extends TypeAffectingOptionsType> =
   TypeAffectingOptions extends {replacedRuleEntries: infer Entries} ? Entries : never;
-
-type ReplaceRuleEntries<RulesRecord, Entries> = RulesRecord extends object
-  ? {
-      [RuleName in keyof RulesRecord]: RuleName extends keyof Entries
-        ? Entries[RuleName]
-        : RulesRecord[RuleName];
-    }
-  : RulesRecord;
 
 // Visits the same surfaces as `StripWarnFromConfig`, for the same reasons
 type ReplaceRuleEntriesInConfig<Config, Entries, Depth extends number = 4> = Config extends (
@@ -170,6 +175,18 @@ type ReplaceRuleEntriesInConfig<Config, Entries, Depth extends number = 4> = Con
             : Config[Key];
       }
     : Config;
+
+// `StripWarnFromConfig` removes the `warning` (`1`/`'warn'`) severity from every severity-typed
+// surface of a config option object: `forceSeverity`, `reportUnusedDisableDirectives`,
+// `overrides`/`overridesAny` entries and the `rules` of raw flat configs (`extraConfigs`).
+// Severity surfaces only live at the top level of a config and inside nested sub-configs (which all
+// follow the `config*` key naming convention), so recursion is restricted to those keys:
+// descending into every property (huge rule-option/settings objects) would be prohibitively
+// expensive for the type checker
+type EslintSeverityNoWarn = Exclude<EslintSeverity, 1 | 'warn'>;
+
+type EslintSeverityWithTypeAffectingOptions<TypeAffectingOptions extends TypeAffectingOptionsType> =
+  NoWarningsEnabled<TypeAffectingOptions> extends true ? EslintSeverityNoWarn : EslintSeverity;
 
 type ApplyTypeAffectingOptions<
   Config,
@@ -218,23 +235,6 @@ type ValueOrEslintConfigWithValue<Value> =
 
 type TypeInfoMode = 'standalone' | 'splitOnly' | 'asIs' | 'disabled';
 
-export type Environment = 'ci' | 'editor' | 'default';
-export const ENVIRONMENTS = allUnionMembers<Environment, {readonly: true}>()([
-  'ci',
-  'editor',
-  'default',
-]);
-
-/**
- * Why a package might need to be loaded: a Config asked for it, a root option did, or another
- * package tried to load it as a dependency of its own
- */
-export type PackageRequester =
-  // Strings, so that the requesters can be deduplicated and stored in the cache as is
-  | `config:${ConfigKey}`
-  | `option:${Extract<keyof EslintConfigUnOptions, string>}`
-  | `package:${string}`;
-
 export interface EslintConfigUnOptions<
   ExtraPlugins extends ExtraPluginsType = never,
   TypeAffectingOptions extends TypeAffectingOptionsType = TypeAffectingOptionsType,
@@ -273,7 +273,7 @@ export interface EslintConfigUnOptions<
   /**
    * The single place where every non-JS file type is taught how to be parsed.
    *
-   * Every key produces one flat config entry per dialect the enabled Configs asked for,
+   * Every key produces one flat config entry per dialect the enabled Configs requested,
    * plus one per element when the array form is used.
    *
    * Keys accept:
@@ -724,7 +724,7 @@ export interface EslintConfigUnOptions<
    *   `projectService`, is configured in the generated config.
    *   This is the default when the `ts` config is **disabled**.
    * - `splitOnly`: the split happens, but no parser is configured: the project service is expected
-   *   to come from the type-aware parsing entry the `ts` config asks for.
+   *   to come from the type-aware parsing entry the `ts` config requests.
    *   This is the default when that config is **enabled**, and is the most commonly used mode.
    * - `asIs`: no split happens; rules are left untouched in their original configs.
    *   You are responsible for making type information available to them.
@@ -745,7 +745,7 @@ export interface EslintConfigUnOptions<
    *   make `projectService` throw).
    * - `allowDefaultProject` / `parserOptions`: the default parser options for the type-aware
    *   linting `eslint-config-un` sets up (the `standalone` split configs and, as a default, the
-   *   type-aware parsing the `ts` config asks for).
+   *   type-aware parsing the `ts` config requests).
    *   `allowDefaultProject` is a shortcut for `parserOptions.projectService.allowDefaultProject`
    *   (the most common need, e.g. test files not part of any `tsconfig.json`); `parserOptions` is
    *   the full escape hatch.
@@ -755,7 +755,7 @@ export interface EslintConfigUnOptions<
    * NOTE: these are accepted regardless of `mode` (they are orthogonal to it), but they only take
    * effect where a type-aware parser is actually set up:
    * - the `standalone` split configs (i.e. only when the resolved `mode` is `standalone`);
-   * - the type-aware parsing the `ts` config asks for, whenever it is enabled, independently of
+   * - the type-aware parsing the `ts` config requests, whenever it is enabled, independently of
    *   `mode`.
    *
    * Consequently, in `asIs`/`disabled` modes they have an effect only if the `ts` config is enabled
@@ -823,7 +823,7 @@ export interface EslintConfigUnOptions<
           backend?: TypescriptNativeBackendName;
 
           /**
-           * Lets the `backend` run the external programs that a `tsconfig.json` asks for, like its
+           * Lets the `backend` run the external programs that a `tsconfig.json` specifies, like its
            * `contentMappers`, which turn the files in other languages into TypeScript code.
            * With it, JavaScript and TypeScript files get the types of the files in other languages
            * that they import.
@@ -984,15 +984,6 @@ export type ConfigsOptionResolved<ExtraPlugins extends ExtraPluginsType = never>
         : never);
 };
 
-/**
- * The root options with every Config and Sub-config set to a string turned into the object form
- */
-type EslintConfigUnOptionsResolved<ExtraPlugins extends ExtraPluginsType = never> =
-  OverrideProperties<
-    EslintConfigUnOptions<ExtraPlugins>,
-    {configs?: ConfigsOptionResolved<ExtraPlugins>}
-  >;
-
 export interface EslintConfigUnInternalOptions {
   disableAutofixForAllFixableRulesOnly?: boolean;
 
@@ -1022,6 +1013,15 @@ export interface EslintConfigUnInternalOptions {
 }
 
 export type ConfigTestMessage = string | {message: string; severity: 'error' | 'warn'};
+
+/**
+ * The root options with every Config and Sub-config set to a string turned into the object form
+ */
+type EslintConfigUnOptionsResolved<ExtraPlugins extends ExtraPluginsType = never> =
+  OverrideProperties<
+    EslintConfigUnOptions<ExtraPlugins>,
+    {configs?: ConfigsOptionResolved<ExtraPlugins>}
+  >;
 
 export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPluginsType> {
   rootOptions: EslintConfigUnOptionsResolved<ExtraPlugins>;
@@ -1091,7 +1091,7 @@ export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPl
   usedPlugins: Set<PluginPrefix | (string & {})>;
 
   /**
-   * Maps a package name to everything that asked for it, so that a package which cannot be loaded
+   * Maps a package name to everything that requested it, so that a package which cannot be loaded
    * is reported together with the reasons it was needed.
    *
    * NOTE: mutable
@@ -1110,7 +1110,7 @@ export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPl
   getPluginSettings: typeof getPluginSettings;
 
   /**
-   * Marks a plugin as used, which is also what makes it loaded, and remembers what asked for it
+   * Marks a plugin as used, which is also what makes it loaded, and remembers what requested it
    */
   registerUsedPlugin: typeof registerUsedPlugin;
 
@@ -1228,22 +1228,22 @@ export const processUnOrFlatConfig = (
     configBuilderToModify,
   }: {
     overrides?: Record<string, UnFlatConfigEntryOverridesEntry | undefined>;
-    // Not the whole builder: relating a builder to it would compare their (huge) `options` types
+    // The type isn't the whole builder, because relating a builder to it would compare their
+    // (huge) `options` types
     configBuilderToModify?: Pick<
       ConfigEntryBuilder,
       'addFlatConfig' | 'getConfig' | 'setConfigMetadataForRule'
     >;
   } = {},
 ) => {
-  const extraConfigs: SetRequired<EslintFlatConfigEntry, 'name'>[] = [];
-  const removedRules: string[] = [];
-
   if (config.language) {
     context.registerUsedPlugin(
       getRuleNameAndPluginPrefixByFullName(context, config.language).pluginPrefixCanonical,
     );
   }
 
+  const extraConfigs: SetRequired<EslintFlatConfigEntry, 'name'>[] = [];
+  const removedRules: string[] = [];
   const overridesResolved: Record<string, EslintRuleEntry> = Object.fromEntries(
     Object.entries(overrides).flatMap(([ruleNameRaw, ruleOptions]) => {
       if (ruleOptions == null) {
@@ -1255,9 +1255,6 @@ export const processUnOrFlatConfig = (
         ruleNameUnprefixed: ruleName,
         fullRuleNameWithResolvedPrefix: ruleEntryName,
       } = getRuleNameAndPluginPrefixByFullName(context, ruleNameRaw);
-      const pluginPrefix =
-        // eslint-disable-next-line un/no-type-assertion -- The prefix of an extra plugin is not a `PluginPrefix`, but is stored all the same
-        pluginPrefixCanonical as PluginPrefix;
 
       const existingRuleRecord =
         // eslint-disable-next-line un/no-type-assertion -- Anything but a regular rule entry is ignored below
@@ -1278,32 +1275,34 @@ export const processUnOrFlatConfig = (
         typeof ruleEntryRaw === 'object' &&
         'severity' in ruleEntryRaw; /* `!Array.isArray(...)` doesn't work */
 
-      const newRuleEntries: (readonly [ruleEntryName: string, ruleEntry: EslintRuleEntry])[] = [];
-
       const ruleEntryPrimary: EslintRuleEntry = isRuleEntryRawObject
         ? ruleEntryRaw.options == null
           ? ruleEntryRaw.severity
           : [ruleEntryRaw.severity, ...ruleEntryRaw.options]
         : castToWritableUnsafe(ruleEntryRaw);
-      const ruleSeverity = getRuleSeverityFromEslintRuleEntry(ruleEntryPrimary);
-
-      const disableAutofix = isRuleEntryRawObject ? ruleEntryRaw.disableAutofix : null;
 
       let configNameToInsertMetadataTo = config.name;
-      const insertMetadataFns: (() => void)[] = [];
 
+      const newRuleEntries: (readonly [ruleEntryName: string, ruleEntry: EslintRuleEntry])[] = [];
+      const disableAutofix = isRuleEntryRawObject ? ruleEntryRaw.disableAutofix : null;
       // The rule itself is only turned off when its autofix-disabled counterpart takes over
       newRuleEntries.push([ruleEntryName, disableAutofix ? OFF : ruleEntryPrimary]);
 
-      insertMetadataFns.push(() => {
-        configBuilderToModify?.setConfigMetadataForRule(configNameToInsertMetadataTo, {
-          plugin: pluginPrefix,
-          ruleName,
-          ruleEntryName,
-          severity: disableAutofix ? OFF : ruleSeverity,
-          hasEnabledDisableAutofixCounterpart: disableAutofix === true && ruleSeverity !== OFF,
-        });
-      });
+      const ruleSeverity = getRuleSeverityFromEslintRuleEntry(ruleEntryPrimary);
+      const pluginPrefix =
+        // eslint-disable-next-line un/no-type-assertion -- The prefix of an extra plugin is not a `PluginPrefix`, but is stored all the same
+        pluginPrefixCanonical as PluginPrefix;
+      const insertMetadataFns: (() => void)[] = [
+        () => {
+          configBuilderToModify?.setConfigMetadataForRule(configNameToInsertMetadataTo, {
+            plugin: pluginPrefix,
+            ruleName,
+            ruleEntryName,
+            severity: disableAutofix ? OFF : ruleSeverity,
+            hasEnabledDisableAutofixCounterpart: disableAutofix === true && ruleSeverity !== OFF,
+          });
+        },
+      ];
 
       if (disableAutofix != null) {
         const ruleNameWithDisableAutofixPrefix = `${DISABLE_AUTOFIX_WITH_SLASH}${ruleEntryName}`;
@@ -1377,7 +1376,8 @@ export const processUnOrFlatConfig = (
   );
 
   if (configBuilderToModify) {
-    // Not `||=`: its result type compares the two huge `rules` types of the union, taking seconds
+    // `||=` is not used, because its result type compares the two huge `rules` types of the union,
+    // taking seconds
     if (!config.rules) {
       config.rules = {};
     }

@@ -1,7 +1,3 @@
-const FIXTURES = {
-  wrongTypeAssertion: 'wrong-type-assertion.ts',
-} as const;
-
 describe('basic tests', () => {
   it('creates `expect-type` eslint config and loads `expect-type` plugin by default', async () => {
     const configResult = await computeEslintConfig('expectType');
@@ -64,6 +60,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  wrongTypeAssertion: 'wrong-type-assertion.ts',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

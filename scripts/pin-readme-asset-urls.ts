@@ -7,22 +7,15 @@ import {arrayUnique, invariant} from 'utilery';
 import packageJson from '../package.json' with {type: 'json'};
 import {pluralize} from '../src/utils';
 
-const REPOSITORY_SLUG_REGEXP = /github\.com\/([^/]+\/[^./]+)/;
+const REPOSITORY_SLUG_REGEX = /github\.com\/([^/]+\/[^./]+)/;
 
-const repositorySlug = packageJson.repository.url.match(REPOSITORY_SLUG_REGEXP)?.[1];
+const repositorySlug = packageJson.repository.url.match(REPOSITORY_SLUG_REGEX)?.[1];
 invariant(
   repositorySlug != null,
   `Cannot derive a GitHub repository from \`${packageJson.repository.url}\``,
 );
 
 const README_PATH = path.join(import.meta.dirname, '../README.md');
-
-const RELATIVE_ASSETS_PREFIX = './assets/';
-
-const REFERENCED_ASSET_REGEXP = /(?<=\.\/)assets\/[^\s")\]]+/g;
-
-// Mirrors the tag changesets creates for a release
-const pinnedAssetsPrefix = `https://raw.githubusercontent.com/${repositorySlug}/${packageJson.name}@${packageJson.version}/assets/`;
 
 const {unpin: isUnpinning} = cli({
   name: 'pin-readme-asset-urls',
@@ -36,14 +29,12 @@ const {unpin: isUnpinning} = cli({
   },
 }).flags;
 
-const [searchValue, replaceValue] = isUnpinning
-  ? [pinnedAssetsPrefix, RELATIVE_ASSETS_PREFIX]
-  : [RELATIVE_ASSETS_PREFIX, pinnedAssetsPrefix];
+const REFERENCED_ASSET_REGEX = /(?<=\.\/)assets\/[^\s")\]]+/g;
 
 const readme = await fs.readFile(README_PATH, 'utf8');
 
 if (!isUnpinning) {
-  const referencedAssets = arrayUnique(readme.match(REFERENCED_ASSET_REGEXP) || []);
+  const referencedAssets = arrayUnique(readme.match(REFERENCED_ASSET_REGEX) || []);
   const trackedAssets = new Set(
     execFileSync(
       // eslint-disable-next-line sonar/no-os-command-from-path -- Safe
@@ -60,6 +51,15 @@ if (!isUnpinning) {
     );
   }
 }
+
+const RELATIVE_ASSETS_PREFIX = './assets/';
+
+// Mirrors the tag changesets creates for a release
+const pinnedAssetsPrefix = `https://raw.githubusercontent.com/${repositorySlug}/${packageJson.name}@${packageJson.version}/assets/`;
+
+const [searchValue, replaceValue] = isUnpinning
+  ? [pinnedAssetsPrefix, RELATIVE_ASSETS_PREFIX]
+  : [RELATIVE_ASSETS_PREFIX, pinnedAssetsPrefix];
 
 const replacementsCount = readme.split(searchValue).length - 1;
 if (replacementsCount > 0) {

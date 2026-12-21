@@ -25,6 +25,18 @@ export interface LitA11yPluginSettings {
   litHtmlSources?: boolean | readonly string[];
 }
 
+/**
+ * [`eslint-plugin-lit`](https://npmx.dev/eslint-plugin-lit) plugin
+ * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
+ * that will be assigned to the `lit` property of the `settings` flat config option
+ */
+export interface LitPluginSettings {
+  /**
+   * Instructs rules to recognize the following classes as sub-classes of `LitElement`
+   */
+  elementBaseClasses?: readonly string[];
+}
+
 interface A11YSubConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
     UnFlatConfigEntryBase<ExtraPlugins, 'lit-a11y'>,
@@ -38,18 +50,6 @@ interface A11YSubConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
       | 'labelAttributes'
       | 'tabbableRoles'
     > {}
-
-/**
- * [`eslint-plugin-lit`](https://npmx.dev/eslint-plugin-lit) plugin
- * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
- * that will be assigned to the `lit` property of the `settings` flat config option
- */
-export interface LitPluginSettings {
-  /**
-   * Instructs rules to recognize the following classes as sub-classes of `LitElement`
-   */
-  elementBaseClasses?: readonly string[];
-}
 
 /**
  * [Lit](https://lit.dev) specific rules.
@@ -81,8 +81,6 @@ export default defineUnConfig<LitEslintConfigOptions>('lit', {enabledBy: {packag
   const optionsResolved = assignDefaults(optionsRaw, {});
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'lit');
-
-  const {files: parentConfigFiles, ignores: parentConfigIgnores, configA11y} = optionsResolved;
 
   const pluginSettings = context.getPluginSettings('lit');
 
@@ -134,6 +132,7 @@ export default defineUnConfig<LitEslintConfigOptions>('lit', {enabledBy: {packag
     .enableConfigTesterForPlugin('lit')
     .addOverrides();
 
+  const {files: parentConfigFiles, ignores: parentConfigIgnores, configA11y} = optionsResolved;
   if (configA11y === false) {
     return;
   }

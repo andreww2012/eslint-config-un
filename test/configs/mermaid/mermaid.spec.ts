@@ -1,13 +1,5 @@
 import {GLOB_MERMAID} from '../../../src/constants';
 
-const FIXTURES = {
-  styleOfUndefinedVertex: 'style-of-undefined-vertex.mmd',
-  spacedLinkStroke: 'spaced-link-stroke.mermaid',
-  noDiagramHeader: 'no-diagram-header.mmd',
-  mermaidAndMmdCodeBlocksMd: 'mermaid-and-mmd-code-blocks.md',
-  mermaidCodeBlockMdx: 'mermaid-code-block.mdx',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({mermaid: '11.12.0'});
 });
@@ -100,6 +92,14 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  styleOfUndefinedVertex: 'style-of-undefined-vertex.mmd',
+  spacedLinkStroke: 'spaced-link-stroke.mermaid',
+  noDiagramHeader: 'no-diagram-header.mmd',
+  mermaidAndMmdCodeBlocksMd: 'mermaid-and-mmd-code-blocks.md',
+  mermaidCodeBlockMdx: 'mermaid-code-block.mdx',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

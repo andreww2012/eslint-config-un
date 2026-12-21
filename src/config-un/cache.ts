@@ -11,6 +11,7 @@ import type {EslintFlatConfigEntry} from '../eslint/eslint-types';
 import type {LoadablePackagePrefix, PackageToLoadInfo, ParserPrefix} from '../loaders';
 import type {Ms, Prettify, SetFieldType} from '../types';
 import {
+  allKeyed,
   arrayWithoutFalsy,
   attempt,
   exec,
@@ -28,13 +29,6 @@ import {
 } from '../utils';
 import type {PackageRequester, UnConfigContext} from './shared';
 
-const LOCKFILES_PER_PACKAGE_MANAGER: Readonly<
-  Partial<Record<AgentName, [lockfileName: string, packageManager: AgentName][]>>
-> = Object.groupBy(
-  Object.entries(packageManagerLockfilesReversed),
-  ([, packageManager]) => packageManager,
-);
-
 // Source: https://github.com/eslint/eslint/blob/3822e1b768bb4a64b72b73b5657737a6ee5c8afe/lib/config/config-loader.js#L43
 const ESLINT_FLAT_CONFIG_FILE_NAMES = [
   'eslint.config.js',
@@ -48,12 +42,67 @@ const ESLINT_FLAT_CONFIG_FILE_NAMES = [
 /**
  * Returns the hash of the contents the ESLint config file has at the moment of the call
  */
-// Reading it asynchronously could give the contents that are newer than the options
+// Reading the config file asynchronously could give contents that are newer than the options
 export const getEslintConfigFileHash = () => {
   const eslintConfigPath = findUp.any([...ESLINT_FLAT_CONFIG_FILE_NAMES]);
   const [, contents] = attempt(() => (eslintConfigPath ? readFileSync(eslintConfigPath) : null));
   return contents ? sha256(contents) : null;
 };
+
+/**
+ * Returns the cache directory of the project for this package, creating it if needed
+ */
+export const getCacheDirectory = () => packageUtils.cache(ourPackageJson.name, {create: true});
+
+export interface CacheDataInFs<Serialized extends boolean = true> {
+  configs: EslintFlatConfigEntry[];
+  usedPlugins: readonly string[];
+  packageRequesters: Serialized extends true
+    ? Record<string /* Package name */, readonly PackageRequester[]>
+    : ReadonlyMap<string /* Package name */, ReadonlySet<PackageRequester>>;
+  usedParsers: Serialized extends true
+    ? Partial<Record<ParserPrefix, readonly string[] /* Config names */>>
+    : ReadonlyMap<ParserPrefix, readonly string[] /* Config names */>;
+  usedPackages: Serialized extends true
+    ? Partial<
+        Record<
+          LoadablePackagePrefix,
+          readonly Prettify<
+            {configName: string} & SetFieldType<
+              PackageToLoadInfo,
+              'valueTransformFn',
+              readonly [functionSource: string, scope?: unknown] | undefined
+            >
+          >[]
+        >
+      >
+    : ReadonlyMap<
+        LoadablePackagePrefix,
+        readonly Prettify<{configName: string; path: string} & PackageToLoadInfo>[]
+      >;
+}
+
+const resolveCacheFilePath = (context: UnConfigContext): string | undefined => {
+  const cachePath = getCacheDirectory();
+  if (!cachePath) {
+    context.logger.warn('Could not determine the cache path');
+    return cachePath;
+  }
+
+  return path.join(cachePath, 'config.json');
+};
+
+interface CacheMetadata {
+  key: string;
+  date: string;
+}
+
+const LOCKFILES_PER_PACKAGE_MANAGER: Readonly<
+  Partial<Record<AgentName, [lockfileName: string, packageManager: AgentName][]>>
+> = Object.groupBy(
+  Object.entries(packageManagerLockfilesReversed),
+  ([, packageManager]) => packageManager,
+);
 
 /**
  * Serializes the options together with the values JSON can't hold, like functions
@@ -114,7 +163,7 @@ const computeCacheKey = async (context: UnConfigContext) => {
     context.nuxtAutoImports?.cacheKey || '',
     context.gitignore?.cacheKey || '',
     context.eslintConfigFileHash || '',
-    // Never repeats, so that nothing is reused
+    // Without a hash of the options, a random value keeps the cache from being reused
     serializationError == null ? sha256(serializedOptions || '') : randomUUID(),
   );
 
@@ -129,17 +178,19 @@ const computeCacheKey = async (context: UnConfigContext) => {
       : []
   ).map((lockfileName) => findUp.file(lockfileName));
 
-  const [gitHeadHashResult, ...filesToHash] = await Promise.all([
-    exec('git', ['rev-parse', 'HEAD'], {throwOnNonZeroExitCode: false}).catch((error: unknown) => {
-      context.logger.warn('Error getting git HEAD hash:', error);
-      return null;
-    }),
-    packageJsonPath && readFileSafe(packageJsonPath, true),
-    Promise.all(
+  const {gitHeadHashResult, packageJsonContent, lockfileContent} = await allKeyed({
+    gitHeadHashResult: exec('git', ['rev-parse', 'HEAD'], {throwOnNonZeroExitCode: false}).catch(
+      (error: unknown) => {
+        context.logger.warn('Error getting git HEAD hash:', error);
+        return null;
+      },
+    ),
+    packageJsonContent: packageJsonPath && readFileSafe(packageJsonPath, true),
+    lockfileContent: Promise.all(
       // eslint-disable-next-line ts/await-thenable -- Fine: some values are promises
       lockfilePaths.map((lockfilePath) => (lockfilePath ? readFileSafe(lockfilePath, true) : null)),
-    ).then((files) => files.find((file) => file != null)),
-  ]);
+    ).then((lockfileContents) => lockfileContents.find((content) => content != null)),
+  });
 
   cacheKey.push(
     gitHeadHashResult
@@ -147,7 +198,7 @@ const computeCacheKey = async (context: UnConfigContext) => {
         ? String(gitHeadHashResult.exitCode)
         : gitHeadHashResult.stdout
       : '',
-    ...filesToHash.map((file) => (file ? sha256(file) : '')),
+    ...[packageJsonContent, lockfileContent].map((content) => (content ? sha256(content) : '')),
   );
 
   return {
@@ -163,59 +214,6 @@ const getCacheKey = (context: UnConfigContext) => {
   cacheKeysPerContext.set(context, cacheKey);
   return cacheKey;
 };
-
-interface CacheMetadata {
-  key: string;
-  date: string;
-}
-
-const MAX_CACHE_VALID_MS = 3_600_000 satisfies Ms<'1h'>;
-
-const isCacheFresh = (cacheMetadata: CacheMetadata): boolean =>
-  Date.now() < new Date(cacheMetadata.date).getTime() + MAX_CACHE_VALID_MS;
-
-/**
- * Returns the cache directory of the project for this package, creating it if needed
- */
-export const getCacheDirectory = () => packageUtils.cache(ourPackageJson.name, {create: true});
-
-const resolveCacheFilePath = (context: UnConfigContext): string | undefined => {
-  const cachePath = getCacheDirectory();
-  if (!cachePath) {
-    context.logger.warn('Could not determine the cache path');
-    return cachePath;
-  }
-
-  return path.join(cachePath, 'config.json');
-};
-
-export interface CacheDataInFs<Serialized extends boolean = true> {
-  configs: EslintFlatConfigEntry[];
-  usedPlugins: readonly string[];
-  packageRequesters: Serialized extends true
-    ? Record<string /* Package name */, readonly PackageRequester[]>
-    : ReadonlyMap<string /* Package name */, ReadonlySet<PackageRequester>>;
-  usedParsers: Serialized extends true
-    ? Partial<Record<ParserPrefix, readonly string[] /* Config names */>>
-    : ReadonlyMap<ParserPrefix, readonly string[] /* Config names */>;
-  usedPackages: Serialized extends true
-    ? Partial<
-        Record<
-          LoadablePackagePrefix,
-          readonly Prettify<
-            {configName: string} & SetFieldType<
-              PackageToLoadInfo,
-              'valueTransformFn',
-              readonly [functionSource: string, scope?: unknown] | undefined
-            >
-          >[]
-        >
-      >
-    : ReadonlyMap<
-        LoadablePackagePrefix,
-        readonly Prettify<{configName: string; path: string} & PackageToLoadInfo>[]
-      >;
-}
 
 interface CacheDataStoredInFs extends CacheDataInFs, CacheMetadata {}
 
@@ -306,6 +304,8 @@ export const saveCacheToFs = async (
   }
 };
 
+const MAX_CACHE_VALID_MS = 3_600_000 satisfies Ms<'1h'>;
+
 export const restoreCacheFromFs = async (
   context: UnConfigContext,
 ): Promise<CacheDataStoredInFs | null> => {
@@ -315,10 +315,13 @@ export const restoreCacheFromFs = async (
     return null;
   }
 
-  const [{hash: cacheKey}, cachedData] = await Promise.all([
-    getCacheKey(context),
-    readAndParseJson<CacheDataStoredInFs>(cachePath),
-  ]);
+  const {
+    currentKey: {hash: cacheKey},
+    cachedData,
+  } = await allKeyed({
+    currentKey: getCacheKey(context),
+    cachedData: readAndParseJson<CacheDataStoredInFs>(cachePath),
+  });
 
   if (
     cachedData?.key === cacheKey &&
@@ -357,6 +360,9 @@ export const saveCacheToMemory = async (
 
   globalThis.eslintConfigUnResolvedConfig = {config, date, key: cacheKey.hash};
 };
+
+const isCacheFresh = (cacheMetadata: CacheMetadata): boolean =>
+  Date.now() < new Date(cacheMetadata.date).getTime() + MAX_CACHE_VALID_MS;
 
 export const restoreCacheFromMemory = async (context: UnConfigContext) => {
   const cacheKey = await getCacheKey(context);

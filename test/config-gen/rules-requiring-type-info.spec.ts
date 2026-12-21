@@ -1,14 +1,12 @@
 import {GLOB_ASTRO, GLOB_SVELTE, GLOB_TS_X, GLOB_VUE} from '../../src/constants';
 
+beforeEach(() => {
+  addInstalledPackages({astro: '5.0.0', svelte: '5.34.3', vue: '3.5.0'});
+});
+
 const FIXTURES = {
   nestedArrayMethods: 'nested-array-methods.js',
 } as const;
-
-const FRAMEWORKS = [
-  ['astro', GLOB_ASTRO],
-  ['svelte', GLOB_SVELTE],
-  ['vue', GLOB_VUE],
-] as const;
 
 const FUNCTIONAL_OPTIONS = {
   overrides: {
@@ -19,9 +17,11 @@ const FUNCTIONAL_OPTIONS = {
   },
 } as const;
 
-beforeEach(() => {
-  addInstalledPackages({astro: '5.0.0', svelte: '5.34.3', vue: '3.5.0'});
-});
+const FRAMEWORKS = [
+  ['astro', GLOB_ASTRO],
+  ['svelte', GLOB_SVELTE],
+  ['vue', GLOB_VUE],
+] as const;
 
 describe('rules requiring type information', () => {
   describe('`ts/typeAware/setup` config is disabled, but `typescript` is installed', () => {

@@ -23,9 +23,6 @@ vi.mock(import('../../src/plugins.gen'), async (importOriginal) => {
   };
 });
 
-// The files the Svelte parser parses by default
-const SVELTE_FILES: readonly string[] = ['**/*.svelte', '**/*.svelte.{js,ts}'];
-
 const ARRAY_WITH_HOLE: string[] = [];
 ARRAY_WITH_HOLE[1] = 'after the hole';
 
@@ -345,6 +342,9 @@ describe('rules requiring type information', () => {
   });
 });
 
+// The files the Svelte parser parses by default
+const SVELTE_FILES: readonly string[] = ['**/*.svelte', '**/*.svelte.{js,ts}'];
+
 describe('rules', () => {
   it('leaves out the rules disabled in oxlint', async () => {
     const {getRuleEntries} = await resolveOxlintConfig({configs: {react: true}});
@@ -353,7 +353,7 @@ describe('rules', () => {
     expect(getRuleEntries('react-js/jsx-key')).not.toStrictEqual([]);
   });
 
-  it('keeps the rules asking for the parser services of `typescript-eslint` without type information', async () => {
+  it('keeps the rules requesting the parser services of `typescript-eslint` without type information', async () => {
     const {config, getRuleEntries} = await resolveOxlintConfig({configs: {ts: true}});
 
     expect(getRuleEntries('ts/consistent-type-imports')).not.toStrictEqual([]);
@@ -377,7 +377,7 @@ describe('rules', () => {
       ruleName: 'eslint-js/no-unused-vars',
       entry: 'off',
     });
-    // But they do have the compiler macros
+    // The runes modules do have the compiler macros
     expect(getRuleEntries('eslint-js/no-undef').at(-1)).toStrictEqual({
       files: SVELTE_FILES,
       ruleName: 'eslint-js/no-undef',

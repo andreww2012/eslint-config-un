@@ -26,42 +26,10 @@ import {
   traceRulesUsingTypeInfo,
 } from './src/type-info/detect';
 
-const logger = consola.withTag('type-info-rules');
-
-const REPORT_STYLE_OPTIONS: Readonly<StyleTextOptions> = {stream: process.stdout};
-
-const require = createRequire(import.meta.url);
-
 const LOADER_CONTEXT: Readonly<ModuleLoaderContext> = {
   rootOptions: {plugins: {pandacss: PANDACSS_PLUGIN_OPTIONS}},
   missingPackages: new Map(),
 };
-
-// Their entries are derived from what the plugin itself declares, so a candidate the plugin does
-// not flag is a decision taken upstream, not a gap here
-const PREFIXES_DECLARING_TYPE_INFO_THEMSELVES: ReadonlySet<string> = new Set(
-  Object.entries(RULE_CATEGORIES_PER_PLUGIN).flatMap(([prefix, categories]) =>
-    'typeAware' in categories ? prefix : [],
-  ),
-);
-
-const CAVEAT =
-  'Every line above is a candidate, not a verdict. The probe only proves what it saw: a rule whose type-aware branch the fixture never reaches leaves no trace, one that bails out of a guarded helper looks like it degrades even when a later call would throw, and one reporting only with type information may just find nothing else to report in the fixture. The trace resolves an imported name to a file, so a helper module mixing checker-backed and AST-only exports over-reports. Read the plugin source before changing the metadata.';
-
-type Requirement = true | 'optional';
-
-interface Detection {
-  /** `null` if it is not known whether type information is required or optional */
-  requirement: Requirement | null;
-  reasons: string[];
-}
-
-interface Finding extends Detection {
-  prefix: string;
-  ruleName: string;
-  declared: Requirement | null;
-  isDetected: boolean;
-}
 
 const loadPlugins = async () => {
   const loaded = await Promise.all(
@@ -75,6 +43,8 @@ const loadPlugins = async () => {
     plugin ? {prefix, packageName, plugin} : [],
   );
 };
+
+const require = createRequire(import.meta.url);
 
 const findPackageRoot = async (packageName: string) => {
   let entry: string;
@@ -97,6 +67,36 @@ const findPackageRoot = async (packageName: string) => {
 
   return null;
 };
+
+type Requirement = true | 'optional';
+
+interface Detection {
+  /** `null` if it is not known whether type information is required or optional */
+  requirement: Requirement | null;
+  reasons: string[];
+}
+
+interface Finding extends Detection {
+  prefix: string;
+  ruleName: string;
+  declared: Requirement | null;
+  isDetected: boolean;
+}
+
+// Their entries are derived from what the plugin itself declares, so a candidate the plugin does
+// not flag is a decision taken upstream, not a gap here
+const PREFIXES_DECLARING_TYPE_INFO_THEMSELVES: ReadonlySet<string> = new Set(
+  Object.entries(RULE_CATEGORIES_PER_PLUGIN).flatMap(([prefix, categories]) =>
+    'typeAware' in categories ? prefix : [],
+  ),
+);
+
+const CAVEAT =
+  'Every line above is a candidate, not a verdict. The probe only proves what it saw: a rule whose type-aware branch the fixture never reaches leaves no trace, one that bails out of a guarded helper looks like it degrades even when a later call would throw, and one reporting only with type information may just find nothing else to report in the fixture. The trace resolves an imported name to a file, so a helper module mixing checker-backed and AST-only exports over-reports. Read the plugin source before changing the metadata.';
+
+const REPORT_STYLE_OPTIONS: Readonly<StyleTextOptions> = {stream: process.stdout};
+
+const logger = consola.withTag('type-info-rules');
 
 const report = (
   title: string,
@@ -168,7 +168,6 @@ const main = async () => {
     return;
   }
 
-  const onlyPrefixes = new Set(argv.flags.plugin.flatMap((name) => prefixesByName.get(name) || []));
   const ruleCount = sum(plugins, ({plugin}) => Object.keys(plugin.rules || {}).length);
   logger.info(
     `Loaded ${plugins.length} ${pluralize(plugins.length, 'plugin')}, ${ruleCount} ${pluralize(ruleCount, 'rule')}`,
@@ -217,12 +216,6 @@ const main = async () => {
     });
 
     typed.accessed.forEach((keys, fullRuleName) => {
-      const doesThrowWithoutTypeInfo =
-        untyped.threw.has(fullRuleName) && !typed.threw.has(fullRuleName);
-      // Not throwing proves nothing on its own, because the fixture may never take the rule down
-      // the path that asks for a type. Reaching the services in both passes is weak evidence of it
-      const doesDegradeGracefully =
-        untyped.accessed.has(fullRuleName) && !untyped.threw.has(fullRuleName);
       // Bailing out with nothing more than a warning is no better than throwing
       const signsOfSilence = untyped.threw.has(fullRuleName)
         ? []
@@ -238,6 +231,12 @@ const main = async () => {
               ? ['probe: writes to the console only without type information']
               : []),
           ];
+      const doesThrowWithoutTypeInfo =
+        untyped.threw.has(fullRuleName) && !typed.threw.has(fullRuleName);
+      // Not throwing proves nothing on its own, because the fixture may never take the rule down
+      // the path that needs a type. Reaching the services in both passes is weak evidence of it
+      const doesDegradeGracefully =
+        untyped.accessed.has(fullRuleName) && !untyped.threw.has(fullRuleName);
       const isSilentWithoutTypeInfo = signsOfSilence.length > 0;
 
       // Reading only the AST node maps is how a rule detects the TypeScript parser, not
@@ -264,6 +263,7 @@ const main = async () => {
     });
   }
 
+  const onlyPrefixes = new Set(argv.flags.plugin.flatMap((name) => prefixesByName.get(name) || []));
   if (argv.flags.trace) {
     for (const {prefix, packageName, plugin} of plugins) {
       if (onlyPrefixes.size > 0 && !onlyPrefixes.has(prefix)) {
@@ -297,6 +297,7 @@ const main = async () => {
             rejected.has(fullRuleName) || PREFIXES_DECLARING_TYPE_INFO_THEMSELVES.has(prefix);
           const detection =
             isOutOfScope && declared == null ? undefined : detections.get(fullRuleName);
+
           return declared == null && detection == null
             ? []
             : ({

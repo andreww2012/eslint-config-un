@@ -2,20 +2,6 @@ import {configKeyToSlug} from '../../src/data/slug';
 import type {CodeSpanLinker} from './jsdoc';
 import {npmxUrl} from './packages';
 
-const DEFERRED_LINK_PREFIX = '@deferred:';
-const DEFERRED_LINK_REGEXP = /@deferred:([^\s)]+)/g;
-// Other code spans of a list the code span is in, like ", `b` or the `c`"
-const LIST_REST = `${String.raw`(?:(?:,\s*|,?\s+(?:and|or)\s+)(?:the\s+)?`}\`[^\`]+\`)*`;
-const SUB_CONFIG_WORD_REGEXP = /^\s+sub-configs?\b/i;
-const RULE_WORD_REGEXP = /^\s+rules?\b/i;
-const CONFIG_WORD_REGEXP = new RegExp(String.raw`^${LIST_REST}\s+configs?\b`, 'i');
-const PACKAGE_WORDS_REGEXP = new RegExp(
-  String.raw`^${LIST_REST}\s+(?:packages?\b|(?:is|are)(?: not)? installed\b)`,
-  'i',
-);
-// Only ESLint's own rules have no prefix, and those without a dash read like ordinary words
-const SINGLE_WORD_RULE_NAME_REGEXP = /^[a-z]+$/;
-
 /**
  * What the code spans of the JSDoc can be linked to, by their full names
  */
@@ -47,15 +33,6 @@ export interface LinkTargets {
 }
 
 /**
- * Where a code span is: the Sub-configs a bare name is looked up in, in this order, and the Config
- * whose page it is on
- */
-interface CodeSpanScope {
-  subConfigScopes?: readonly string[];
-  configKey?: string;
-}
-
-/**
  * The key of the section documenting a Sub-config, by its full path
  */
 export const subConfigLinkKey = (path: string) => `sub:${path}`;
@@ -65,11 +42,27 @@ export const subConfigLinkKey = (path: string) => `sub:${path}`;
  */
 export const ruleLinkKey = (ruleName: string) => `rule:${ruleName}`;
 
+const DEFERRED_LINK_PREFIX = '@deferred:';
+
 /**
  * A link to a section of another page, which is only known once all the pages are rendered and is
  * resolved by {@link resolveDeferredLinks}
  */
 const deferredLink = (key: string) => `${DEFERRED_LINK_PREFIX}${key}`;
+
+/**
+ * Where a code span is: the Sub-configs a bare name is looked up in, in this order, and the Config
+ * whose page it is on
+ */
+interface CodeSpanScope {
+  subConfigScopes?: readonly string[];
+  configKey?: string;
+}
+
+const RULE_WORD_REGEX = /^\s+rules?\b/i;
+
+// Only ESLint's own rules have no prefix, and those without a dash read like ordinary words
+const SINGLE_WORD_RULE_NAME_REGEX = /^[a-z]+$/;
 
 /**
  * The link to the docs of the rule a code span names. A single-word name of an ESLint rule only
@@ -80,7 +73,7 @@ const getRuleLink = (
   code: string,
   following: string,
 ) => {
-  if (SINGLE_WORD_RULE_NAME_REGEXP.test(code) && !RULE_WORD_REGEXP.test(following)) {
+  if (SINGLE_WORD_RULE_NAME_REGEX.test(code) && !RULE_WORD_REGEX.test(following)) {
     return null;
   }
 
@@ -88,6 +81,8 @@ const getRuleLink = (
     ? deferredLink(ruleLinkKey(code))
     : ruleDocsUrls.get(code) || null;
 };
+
+const SUB_CONFIG_WORD_REGEX = /^\s+sub-configs?\b/i;
 
 /**
  * The link to the section of the Sub-config a code span names by its full path, or by its bare
@@ -101,12 +96,17 @@ const getSubConfigLink = (
 ) => {
   const path = [
     code,
-    ...(SUB_CONFIG_WORD_REGEXP.test(following)
+    ...(SUB_CONFIG_WORD_REGEX.test(following)
       ? subConfigScopes.map((scope) => `${scope}/${code}`)
       : []),
   ].find((candidate) => subConfigPaths.has(candidate));
   return path == null ? null : deferredLink(subConfigLinkKey(path));
 };
+
+// Other code spans of a list the code span is in, like ", `b` or the `c`"
+const LIST_REST = `${String.raw`(?:(?:,\s*|,?\s+(?:and|or)\s+)(?:the\s+)?`}\`[^\`]+\`)*`;
+
+const CONFIG_WORD_REGEX = new RegExp(String.raw`^${LIST_REST}\s+configs?\b`, 'i');
 
 /**
  * The link to the page of the Config a code span names, when the word "Config" follows it or the
@@ -118,9 +118,14 @@ const getConfigLink = (
   code: string,
   following: string,
 ) =>
-  code !== pageConfigKey && configKeys.has(code) && CONFIG_WORD_REGEXP.test(following)
+  code !== pageConfigKey && configKeys.has(code) && CONFIG_WORD_REGEX.test(following)
     ? `/configs/${configKeyToSlug(code)}`
     : null;
+
+const PACKAGE_WORDS_REGEX = new RegExp(
+  String.raw`^${LIST_REST}\s+(?:packages?\b|(?:is|are)(?: not)? installed\b)`,
+  'i',
+);
 
 /**
  * The link to the npm package a code span names. An ambiguous name only counts when the word
@@ -131,7 +136,7 @@ const getPackageLink = (
   code: string,
   following: string,
 ) =>
-  packageNames.has(code) && (!ambiguousNames.has(code) || PACKAGE_WORDS_REGEXP.test(following))
+  packageNames.has(code) && (!ambiguousNames.has(code) || PACKAGE_WORDS_REGEX.test(following))
     ? npmxUrl(code)
     : null;
 
@@ -154,11 +159,13 @@ export const createCodeSpanLinker =
     return links[0] || null;
   };
 
+const DEFERRED_LINK_REGEX = /@deferred:([^\s)]+)/g;
+
 /**
  * Replaces the links made with {@link deferredLink} with the URLs of the sections they point to
  */
 export const resolveDeferredLinks = (markdown: string, urls: ReadonlyMap<string, string>) =>
-  markdown.replaceAll(DEFERRED_LINK_REGEXP, (_, key: string) => {
+  markdown.replaceAll(DEFERRED_LINK_REGEX, (_, key: string) => {
     const url = urls.get(key);
     if (url == null) {
       throw new Error(`No page has a section for the link \`${key}\``);

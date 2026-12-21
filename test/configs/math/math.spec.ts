@@ -1,8 +1,3 @@
-const FIXTURES = {
-  fixture: 'fixture.js',
-  nanAdditionInsideHtml: 'nan-addition-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `math` eslint config and loads `math` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('math');
@@ -64,6 +59,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  fixture: 'fixture.js',
+  nanAdditionInsideHtml: 'nan-addition-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('math');

@@ -22,6 +22,35 @@ import {
   defineUnConfig,
 } from './index';
 
+/**
+ * [`eslint-plugin-jest`](https://npmx.dev/eslint-plugin-jest) plugin
+ * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
+ * that will be assigned to the `jest` property and applied to the resolved `files` and `ignores` of
+ * this config, as well as to the `typescript` and `jestExtended` sub-configs
+ */
+export interface JestPluginSettings {
+  /**
+   * Tell the plugin about any global methods you have aliased
+   * @see https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/README.md#aliased-jest-globals
+   * @example {describe: ['context']}
+   */
+  globalAliases?: Record<string, readonly string[]>;
+
+  /**
+   * Tell the plugin to treat a different package as the source of Jest globals
+   * @see https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/README.md#aliased-jestglobals
+   * @example 'bun:test'
+   */
+  globalPackage?: string;
+
+  /**
+   * Tell the plugin which version of Jest is used, if it cannot be detected automatically.
+   * A string is accepted too, so that the version can be read from the installed package
+   * @see https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/README.md#jest-version-setting
+   */
+  version?: number | string;
+}
+
 type AllJestMatchers = Prettify<keyof ReturnType<JestExpect> | keyof AsymmetricMatchers>;
 
 interface JestExtendedSubConfigOptions<
@@ -54,35 +83,6 @@ interface JestExtendedSubConfigOptions<
           boolean
         >
       >;
-}
-
-/**
- * [`eslint-plugin-jest`](https://npmx.dev/eslint-plugin-jest) plugin
- * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
- * that will be assigned to the `jest` property and applied to the resolved `files` and `ignores` of
- * this config, as well as to the `typescript` and `jestExtended` sub-configs
- */
-export interface JestPluginSettings {
-  /**
-   * Tell the plugin about any global methods you have aliased
-   * @see https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/README.md#aliased-jest-globals
-   * @example {describe: ['context']}
-   */
-  globalAliases?: Record<string, readonly string[]>;
-
-  /**
-   * Tell the plugin to treat a different package as the source of Jest globals
-   * @see https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/README.md#aliased-jestglobals
-   * @example 'bun:test'
-   */
-  globalPackage?: string;
-
-  /**
-   * Tell the plugin which version of Jest is used, if it cannot be detected automatically.
-   * A string is accepted too, so that the version can be read from the installed package
-   * @see https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/README.md#jest-version-setting
-   */
-  version?: number | string;
 }
 
 /**
@@ -272,6 +272,13 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
     paddingAround: true,
   });
 
+  const defaultJestEslintConfig: FlatConfigEntryForBuilder = {
+    languageOptions: {
+      // Yes, `globals.globals` is required
+      globals: eslintPluginJest?.environments.globals.globals,
+    },
+  };
+
   const {
     configJestExtended,
     configNoOnlyTests,
@@ -286,17 +293,7 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
   } = optionsResolved;
 
   const pluginSettings = context.getPluginSettings('jest');
-
-  const defaultJestEslintConfig: FlatConfigEntryForBuilder = {
-    languageOptions: {
-      // Yes, `globals.globals` is required
-      globals: eslintPluginJest?.environments.globals.globals,
-    },
-  };
-
   const defaultJestFiles = generateDefaultTestFiles(GLOB_JS_TS_X_EXTENSION);
-  const defaultJestTypescriptFiles = generateDefaultTestFiles(GLOB_TS_X_EXTENSION);
-
   const hasRestrictedMethods = !isEmptyValue(restrictedMethods);
   const hasRestrictedMatchers = !isEmptyValue(restrictedMatchers);
 
@@ -446,6 +443,7 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
     filesDefault: defaultJestFiles,
   });
 
+  const defaultJestTypescriptFiles = generateDefaultTestFiles(GLOB_TS_X_EXTENSION);
   const configBuilderTypescript = context.createConfigBuilder(configTypescript, 'jest');
   configBuilderTypescript
     ?.addConfig(

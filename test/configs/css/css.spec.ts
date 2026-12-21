@@ -1,11 +1,6 @@
 import {GLOB_CSS} from '../../../src/constants';
 import {packagesLoaders} from '../../../src/loaders';
 
-const FIXTURES = {
-  cssEmptyBlock: 'css-empty-block.css',
-  unocssDirectives: 'unocss-directives.css',
-} as const;
-
 describe('basic tests', () => {
   it('creates `css` eslint config and loads `css` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('css');
@@ -86,6 +81,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  cssEmptyBlock: 'css-empty-block.css',
+  unocssDirectives: 'unocss-directives.css',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('css');

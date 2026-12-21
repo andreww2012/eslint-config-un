@@ -3,8 +3,6 @@ import type {UnConfigs} from '../../src/configs';
 import {type LoadablePluginPrefix, pluginsLoaders} from '../../src/loaders';
 import {getRuleDocsUrl, readPluginMetadata} from './plugin-metadata';
 
-const versionAsIs = (version: string) => version;
-
 type GitTagResult = string | {url: string};
 
 interface PackageMeta {
@@ -66,6 +64,8 @@ export const PLUGIN_PACKAGES_META: Readonly<Record<string, PluginPackageMeta>> =
     ];
   }),
 );
+
+const versionAsIs = (version: string) => version;
 
 export const PACKAGES_META: Readonly<Record<string, PackageMeta>> = {
   ...PLUGIN_PACKAGES_META,

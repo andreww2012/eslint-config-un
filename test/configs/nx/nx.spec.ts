@@ -11,58 +11,10 @@ declare global {
 }
 /* eslint-enable vars-on-top -- The ambient globals block ends here */
 
-const FIXTURES = {
-  withUnusedDep: 'with-unused-dep/package.json',
-  withoutDeps: 'without-deps/package.json',
-  crossBoundaryImport: 'cross-boundary-import.ts',
-  localImport: 'local-import.ts',
-  emptyGeneratorsList: 'libs/b/generators.json',
-} as const;
-
 const PROJECT_B_ROOT = pathe.relative(
   process.cwd(),
   path.join(import.meta.dirname, 'fixtures/libs/b'),
 );
-
-const MOCK_PROJECT_GRAPH = {
-  nodes: {
-    'test-project': {
-      name: 'test-project',
-      type: 'lib',
-      data: {
-        root: '.',
-        sourceRoot: 'src',
-        targets: {
-          build: {
-            executor: '@nx/js:tsc',
-            options: {},
-          },
-        },
-        tags: [],
-      },
-    },
-    'project-b': {
-      name: 'project-b',
-      type: 'lib',
-      data: {
-        root: PROJECT_B_ROOT,
-        sourceRoot: 'libs/b/src',
-        targets: {},
-        tags: [],
-      },
-    },
-  },
-  externalNodes: {},
-  dependencies: {
-    'test-project': [],
-    'project-b': [],
-  },
-} as const;
-
-const MOCK_PROJECT_ROOT_MAPPINGS: ReadonlyMap<string, string> = new Map([
-  ['.', 'test-project'],
-  [PROJECT_B_ROOT, 'project-b'],
-]);
 
 let originalProcessArgv1: string;
 
@@ -163,6 +115,54 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  withUnusedDep: 'with-unused-dep/package.json',
+  withoutDeps: 'without-deps/package.json',
+  crossBoundaryImport: 'cross-boundary-import.ts',
+  localImport: 'local-import.ts',
+  emptyGeneratorsList: 'libs/b/generators.json',
+} as const;
+
+const MOCK_PROJECT_GRAPH = {
+  nodes: {
+    'test-project': {
+      name: 'test-project',
+      type: 'lib',
+      data: {
+        root: '.',
+        sourceRoot: 'src',
+        targets: {
+          build: {
+            executor: '@nx/js:tsc',
+            options: {},
+          },
+        },
+        tags: [],
+      },
+    },
+    'project-b': {
+      name: 'project-b',
+      type: 'lib',
+      data: {
+        root: PROJECT_B_ROOT,
+        sourceRoot: 'libs/b/src',
+        targets: {},
+        tags: [],
+      },
+    },
+  },
+  externalNodes: {},
+  dependencies: {
+    'test-project': [],
+    'project-b': [],
+  },
+} as const;
+
+const MOCK_PROJECT_ROOT_MAPPINGS: ReadonlyMap<string, string> = new Map([
+  ['.', 'test-project'],
+  [PROJECT_B_ROOT, 'project-b'],
+]);
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('nx');

@@ -20,7 +20,7 @@ export default definePluginMetadata('eslint-react', {
     'dom-no-missing-iframe-sandbox': {disableInCodeBlocks: 'runtimeOnly'},
     'dom-no-unsafe-target-blank': {disableInCodeBlocks: 'runtimeOnly'},
     'jsx-no-key-after-spread': {
-      requiresTypeInfo: [false, 'only reads the `jsx` compiler options, never asks about a type'],
+      requiresTypeInfo: [false, 'only reads the `jsx` compiler options, never checks a type'],
       disableInCodeBlocks: 'performance',
       disableInOxlint: [
         'typedFiles',
@@ -28,7 +28,7 @@ export default definePluginMetadata('eslint-react', {
       ],
     },
     'jsx-no-useless-fragment': {
-      requiresTypeInfo: [false, 'only reads the `jsx` compiler options, never asks about a type'],
+      requiresTypeInfo: [false, 'only reads the `jsx` compiler options, never checks a type'],
     },
     'naming-convention-context-name': {stylistic: true},
     'naming-convention-id-name': {stylistic: true},

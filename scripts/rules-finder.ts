@@ -31,7 +31,7 @@ const NPM_PACKAGE_NAME_REGEX = /^(?:@[*\-0-9a-z~][*\-.0-9_a-z~]*\/)?[*\-0-9a-z~]
 const DEFAULT_CONCURRENCY = 100;
 const DEFAULT_BATCH_SIZE = 100;
 
-const isStringRegexpValid = (regexp: string) => {
+const isStringRegexValid = (regexp: string) => {
   try {
     // eslint-disable-next-line no-new -- Required
     new RegExp(regexp);
@@ -99,7 +99,6 @@ const main = () => {
     },
   });
 
-  const {package: packageName} = argv._;
   const {
     range: packageVersionsRange,
     overwrite: overwriteIfExists,
@@ -115,7 +114,7 @@ const main = () => {
   const errors: string[] = [];
 
   const invalidIgnoredPrereleaseRegexStrings = ignorePrereleaseRegexStrings.filter(
-    (regexp) => !isStringRegexpValid(regexp),
+    (regexp) => !isStringRegexValid(regexp),
   );
   if (invalidIgnoredPrereleaseRegexStrings.length > 0) {
     errors.push(
@@ -123,6 +122,7 @@ const main = () => {
     );
   }
 
+  const {package: packageName} = argv._;
   if (!NPM_PACKAGE_NAME_REGEX.test(packageName)) {
     errors.push(`Invalid package name: ${packageName}`);
   }
@@ -138,6 +138,21 @@ const main = () => {
 
   const invalidPackageNamesToOverride: string[] = [];
   const invalidPackageOverrides: string[] = [];
+  if (invalidPackageNamesToOverride.length > 0) {
+    errors.push(`Invalid package names to override: ${invalidPackageNamesToOverride.join(', ')}`);
+  }
+
+  if (invalidPackageOverrides.length > 0) {
+    errors.push(`Invalid package overrides: ${invalidPackageOverrides.join(', ')}`);
+  }
+
+  if (errors.length > 0) {
+    errors.forEach((error) => {
+      logger.error(error);
+    });
+    return null;
+  }
+
   const overridePackages = overridePackagesRaw.map((packageNameAndMaybeOverride) => {
     const [packageNameToOverride = '', override] = packageNameAndMaybeOverride
       .split('|')
@@ -155,20 +170,6 @@ const main = () => {
       override,
     };
   });
-  if (invalidPackageNamesToOverride.length > 0) {
-    errors.push(`Invalid package names to override: ${invalidPackageNamesToOverride.join(', ')}`);
-  }
-
-  if (invalidPackageOverrides.length > 0) {
-    errors.push(`Invalid package overrides: ${invalidPackageOverrides.join(', ')}`);
-  }
-
-  if (errors.length > 0) {
-    errors.forEach((error) => {
-      logger.error(error);
-    });
-    return null;
-  }
 
   const ignorePrereleaseRegexes = ignorePrereleaseRegexStrings.map((regexString) => {
     if (unescapeRegexes) {
@@ -191,6 +192,12 @@ const main = () => {
     batchSize,
   };
 };
+
+const mainResult = main();
+
+if (!mainResult) {
+  process.exit(1);
+}
 
 const NpmPackageInfoZod = z.union([
   z.object({
@@ -227,11 +234,11 @@ const PNPM_INSTALL_NOISE_LINE_REGEX = /^(?:Progress: |\s+WARN\s+)/;
 const SLASH_REGEX = /\//g;
 
 const mergeRulesPresenceResults = (
-  results: readonly ReturnType<typeof generateEslintPluginsRulesPresence>[],
+  rulesPresences: readonly ReturnType<typeof generateEslintPluginsRulesPresence>[],
 ): ReturnType<typeof generateEslintPluginsRulesPresence> => {
   const ruleMap = new Map<string, {versions: string[]; deprecatedVersions: string[]}>();
 
-  results.forEach(({rules}) => {
+  rulesPresences.forEach(({rules}) => {
     rules.forEach(({ruleName, versions, deprecatedVersions}) => {
       const existing = mapGetOrInsertComputed(ruleMap, ruleName, () => ({
         versions: [],
@@ -254,7 +261,7 @@ const mergeRulesPresenceResults = (
         deprecatedVersions,
       };
     }),
-    errors: results.flatMap(({errors}) => errors),
+    errors: rulesPresences.flatMap(({errors}) => errors),
   };
 };
 
@@ -330,21 +337,6 @@ const run = async ({
     `${allVersions.length} ${pluralize(allVersions.length, 'version')} found${ignoredVersionsCount > 0 ? `, ${ignoredVersionsCount} ignored (${versionsIgnoredByRange.length} by range, ${versionsIgnoredByPrereleaseRegexes.length} by prerelease regexes)` : ''}`,
   );
 
-  const generatedPackageJson: PackageJson = {
-    name: `${packageName}--rules-finder`,
-    version: '',
-    type: 'module',
-    dependencies: {
-      'p-queue': '9.1.2',
-      ...Object.fromEntries(
-        versionsSorted.map(({version}) => [
-          `${packageName}-${version}`,
-          `npm:${packageName}@${version}`,
-        ]),
-      ),
-    },
-  };
-
   const pnpmOverrides: Record<string, string> = {
     ...Object.fromEntries(
       KNOWN_NPM_PACKAGES_REQUIRING_OVERRIDE.map((missingPackage) =>
@@ -361,6 +353,20 @@ const run = async ({
     ),
   };
 
+  const generatedPackageJson: PackageJson = {
+    name: `${packageName}--rules-finder`,
+    version: '',
+    type: 'module',
+    dependencies: {
+      'p-queue': '9.1.2',
+      ...Object.fromEntries(
+        versionsSorted.map(({version}) => [
+          `${packageName}-${version}`,
+          `npm:${packageName}@${version}`,
+        ]),
+      ),
+    },
+  };
   // Written even when no overrides are needed, so that it anchors the workspace root for the temp
   // project. Without it, pnpm would walk up and pick up the workspace settings of this repository
   const pnpmWorkspaceYamlContent = yamlStringify(
@@ -415,9 +421,9 @@ const run = async ({
     }
   }
 
-  const batches = arrayChunks(versionsSorted, batchSize);
-
   const extraDepth = iterableCount(packageName.matchAll(SLASH_REGEX));
+
+  const batches = arrayChunks(versionsSorted, batchSize);
 
   const generateRunnerScriptSource = (allBatches: readonly (typeof versionsSorted)[]) => `
 import {createRequire} from 'module';
@@ -516,6 +522,7 @@ toStdout(JSON.stringify(generateEslintPluginsRulesPresence(modules), null, 2));
     versionsIgnoredByPrereleaseRegexes.length > 0 ||
     pluginLoadingErrors.length > 0;
 
+  const latestVersion = npmPackageInfo['dist-tags'].latest;
   const issuesContents: string = hasIssues
     ? [
         ...(versionsIgnoredByRange.length > 0
@@ -547,7 +554,6 @@ toStdout(JSON.stringify(generateEslintPluginsRulesPresence(modules), null, 2));
       ].join('\n')
     : 'No issues found 🎉\n';
 
-  const latestVersion = npmPackageInfo['dist-tags'].latest;
   const generateOverview = (sort: 'ruleName' | 'version'): string => {
     const sortedRules =
       sort === 'version'
@@ -627,12 +633,6 @@ toStdout(JSON.stringify(generateEslintPluginsRulesPresence(modules), null, 2));
 
   return true;
 };
-
-const mainResult = main();
-
-if (!mainResult) {
-  process.exit(1);
-}
 
 const result = await run(mainResult);
 

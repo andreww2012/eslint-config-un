@@ -1,8 +1,3 @@
-const FIXTURES = {
-  doubleNegation: 'double-negation.ts',
-  explicitAny: 'explicit-any.ts',
-} as const;
-
 const MAIN_TS_ESLINT_CONFIGS = ['ts/non-type-aware/rules', 'ts/type-aware/rules'] as const;
 
 beforeEach(() => {
@@ -87,6 +82,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  doubleNegation: 'double-negation.ts',
+  explicitAny: 'explicit-any.ts',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

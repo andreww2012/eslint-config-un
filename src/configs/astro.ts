@@ -65,16 +65,12 @@ export default defineUnConfig<AstroEslintConfigOptions, readonly [], AstroConfig
 
   // The A11Y rules expose the schemas of the rules they wrap only if the wrapped plugin was loaded
   const testJsxA11yRuleSchema = eslintPluginAstro?.rules['jsx-a11y/alt-text']?.meta?.schema;
-  const isJsxA11yPluginLoaded =
-    Array.isArray(testJsxA11yRuleSchema) && testJsxA11yRuleSchema.length > 0;
 
   const optionsResolved = assignDefaults(optionsRaw, {
     configJsxA11y: true,
   });
   // Must be assigned to options for `ts` config
   optionsResolved.files = resolveFilesOption(optionsResolved.files, DEFAULT_ASTRO_FILES);
-
-  const {files: parentConfigFiles, ignores: parentConfigIgnores, configJsxA11y} = optionsResolved;
 
   const isTsConfigEnabled = context.configsMeta.ts.enabled;
 
@@ -155,6 +151,9 @@ export default defineUnConfig<AstroEslintConfigOptions, readonly [], AstroConfig
     );
   }
 
+  const isJsxA11yPluginLoaded =
+    Array.isArray(testJsxA11yRuleSchema) && testJsxA11yRuleSchema.length > 0;
+  const {files: parentConfigFiles, ignores: parentConfigIgnores, configJsxA11y} = optionsResolved;
   if (configJsxA11y !== false && isJsxA11yPluginLoaded) {
     const {buildJsxA11yConfigs} = await import('./jsx-a11y');
     buildJsxA11yConfigs(context, undefined, {

@@ -12,40 +12,8 @@ export const COMPONENT_LANGUAGES: readonly ParsingLanguages[] = ['vue', 'svelte'
  */
 export const COMPONENT_FILES = `**/*.{${COMPONENT_LANGUAGES.join(',')}}`;
 
-/**
- * The extensions of the files oxlint lints: JavaScript and TypeScript, and the components
- */
-const LINTED_EXTENSIONS: ReadonlySet<string> = new Set([
-  'js',
-  'mjs',
-  'cjs',
-  'jsx',
-  'ts',
-  'mts',
-  'cts',
-  'tsx',
-  ...COMPONENT_LANGUAGES,
-]);
-
-// The extensions of the files ESLint lints even when no `files` pattern names them
-const EXTENSIONS_LINTED_BY_DEFAULT: ReadonlySet<string> = new Set(['js', 'mjs', 'cjs']);
-
-// The only components whose scripts in the template a processor makes files of
-const COMPONENTS_WITH_CLIENT_SCRIPTS_EXTENSION: ParsingLanguages = 'astro';
-const CLIENT_SCRIPTS_EXTENSION = 'ts';
-
-// The `files` patterns that do not make ESLint lint the files they match
-const ESLINT_UNIVERSAL_PATTERN_REGEX = /^\*$|^!|\/\*{1,2}$/;
-const WILDCARD_REGEX = /[*?[]/;
-const LITERAL_EXTENSION_REGEX = /\.([^*.?[\]{}]+)$/;
-const EXTENSION_REGEX = /\.[^.]+$/;
-const TRAILING_SLASH_REGEX = /\/$/;
-const INNERMOST_BRACES_REGEX = /\{([^{}]*)\}/;
-const SIMPLE_CHARACTER_CLASS_REGEX = /\[([\da-z]+)\]/gi;
 const INNERMOST_EXTGLOB_WITH_BRACES_COUNTERPART_REGEX = /([?@])\(([^()]*)\)/g;
-const INNERMOST_EXTGLOB_REGEX = /[!*+?@]\([^()]*\)/g;
 const EXTGLOB_START_REGEX = /[!*+?@]\(/;
-const NEGATED_PATTERN_PREFIX = '!';
 
 /**
  * Turns the extglobs that list alternatives into braces, which oxlint supports: `?(x)` becomes
@@ -66,6 +34,8 @@ export const convertExtglobs = (pattern: string): string | null => {
   return EXTGLOB_START_REGEX.test(converted) ? null : converted;
 };
 
+const INNERMOST_BRACES_REGEX = /\{([^{}]*)\}/;
+
 /**
  * Returns every alternative of the braces in the pattern, `a.{js,ts}` giving `a.js` and `a.ts`
  */
@@ -84,6 +54,8 @@ export const expandBraces = (pattern: string): string[] => {
   );
 };
 
+const SIMPLE_CHARACTER_CLASS_REGEX = /\[([\da-z]+)\]/gi;
+
 /**
  * Returns every alternative of the braces and of the character classes listing plain characters,
  * `a.{[cm]js,ts}` giving `a.cjs`, `a.mjs` and `a.ts`
@@ -95,6 +67,25 @@ const expandAlternatives = (pattern: string) =>
       (_match, characters: string) => `{${characters.split('').join(',')}}`,
     ),
   );
+
+/**
+ * The extensions of the files oxlint lints: JavaScript and TypeScript, and the components
+ */
+const LINTED_EXTENSIONS: ReadonlySet<string> = new Set([
+  'js',
+  'mjs',
+  'cjs',
+  'jsx',
+  'ts',
+  'mts',
+  'cts',
+  'tsx',
+  ...COMPONENT_LANGUAGES,
+]);
+
+const WILDCARD_REGEX = /[*?[]/;
+const LITERAL_EXTENSION_REGEX = /\.([^*.?[\]{}]+)$/;
+const EXTENSION_REGEX = /\.[^.]+$/;
 
 /**
  * Whether a pattern without alternatives may match a file whose extension is one oxlint lints
@@ -117,6 +108,14 @@ const mayMatchLintedFile = (pattern: string) => {
     : LINTED_EXTENSIONS.has(literalExtension);
 };
 
+const INNERMOST_EXTGLOB_REGEX = /[!*+?@]\([^()]*\)/g;
+
+// The extensions of the files ESLint lints even when no `files` pattern names them
+const EXTENSIONS_LINTED_BY_DEFAULT: ReadonlySet<string> = new Set(['js', 'mjs', 'cjs']);
+
+// The `files` patterns that do not make ESLint lint the files they match
+const ESLINT_UNIVERSAL_PATTERN_REGEX = /^\*$|^!|\/\*{1,2}$/;
+
 /**
  * Replaces every extglob with `*`, which matches everything it matches
  */
@@ -124,14 +123,6 @@ const widenExtglobs = (pattern: string): string => {
   const widened = pattern.replaceAll(INNERMOST_EXTGLOB_REGEX, '*');
   return widened === pattern ? pattern : widenExtglobs(widened);
 };
-
-/**
- * Whether a pattern, extglobs included, may match a file oxlint lints
- */
-const mayPatternMatchLintedFile = (pattern: string) =>
-  expandAlternatives(convertExtglobs(pattern) || widenExtglobs(pattern)).some((alternative) =>
-    mayMatchLintedFile(alternative),
-  );
 
 /**
  * Returns the patterns of the files oxlint lints on its own, while ESLint does not, as no `files`
@@ -156,12 +147,20 @@ export const getPatternsOfFilesEslintSkips = (files: readonly MaybeReadonlyArray
         .map((extension) => `**/*.${extension}`);
 };
 
+const NEGATED_PATTERN_PREFIX = '!';
+
+const TRAILING_SLASH_REGEX = /\/$/;
+
 /**
  * Makes a pattern without a slash match at the root only, as in ESLint, where oxlint would match it
  * at any depth
  */
 const anchorPattern = (pattern: string, anchor: string) =>
   pattern.replace(TRAILING_SLASH_REGEX, '').includes('/') ? pattern : `${anchor}${pattern}`;
+
+// The only components whose scripts in the template a processor makes files of
+const COMPONENTS_WITH_CLIENT_SCRIPTS_EXTENSION: ParsingLanguages = 'astro';
+const CLIENT_SCRIPTS_EXTENSION = 'ts';
 
 /**
  * Returns the pattern of the components whose client scripts a pattern without alternatives may
@@ -170,15 +169,19 @@ const anchorPattern = (pattern: string, anchor: string) =>
 const getPatternOfClientScriptsOwners = (pattern: string) => {
   const segments = pattern.split('/');
   const name = segments.pop() || '';
+
   const ownerIndex = segments.findIndex(
     (segment) =>
       LITERAL_EXTENSION_REGEX.exec(segment)?.[1] === COMPONENTS_WITH_CLIENT_SCRIPTS_EXTENSION,
   );
+
   const literalExtension = LITERAL_EXTENSION_REGEX.exec(name)?.[1];
+
   const mayNameClientScript =
     literalExtension == null
       ? WILDCARD_REGEX.test(name)
       : literalExtension === CLIENT_SCRIPTS_EXTENSION;
+
   return ownerIndex !== -1 && mayNameClientScript
     ? segments.slice(0, ownerIndex + 1).join('/')
     : null;
@@ -264,6 +267,14 @@ const intersectPatterns = (left: string, right: string) => {
 
   return narrowParts.directory == null ? basename : `${narrowParts.directory}/${basename}`;
 };
+
+/**
+ * Whether a pattern, extglobs included, may match a file oxlint lints
+ */
+const mayPatternMatchLintedFile = (pattern: string) =>
+  expandAlternatives(convertExtglobs(pattern) || widenExtglobs(pattern)).some((alternative) =>
+    mayMatchLintedFile(alternative),
+  );
 
 /**
  * Intersects every alternative of a pattern with every alternative of another one, leaving out the

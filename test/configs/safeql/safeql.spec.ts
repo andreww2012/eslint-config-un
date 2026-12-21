@@ -1,7 +1,3 @@
-const FIXTURES = {
-  sqlTaggedQuery: 'sql-tagged-query.ts',
-} as const;
-
 const unreachableConnection = {
   databaseUrl: 'postgres://postgres:postgres@127.0.0.1:1/postgres',
   targets: [{tag: 'sql'}],
@@ -91,6 +87,10 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  sqlTaggedQuery: 'sql-tagged-query.ts',
+} as const;
 
 describe('rules', () => {
   it('correctly sets severities by default', async () => {

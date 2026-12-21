@@ -1,8 +1,3 @@
-const FIXTURES = {
-  evalWithExpression: 'eval-with-expression.js',
-  evalWithExpressionInsideHtml: 'eval-with-expression-inside-html.html',
-} as const;
-
 describe('basic tests', () => {
   it('creates `security` eslint config and loads `security` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('security');
@@ -64,6 +59,11 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  evalWithExpression: 'eval-with-expression.js',
+  evalWithExpressionInsideHtml: 'eval-with-expression-inside-html.html',
+} as const;
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('security');

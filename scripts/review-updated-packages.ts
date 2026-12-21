@@ -5,6 +5,7 @@ import {writeChangeset} from '@changesets/write';
 import {cli} from 'cleye';
 import {exec} from 'tinyexec';
 import {
+  allKeyed,
   arrayWithoutFalsy,
   jsonParseSafe,
   mapValues,
@@ -24,12 +25,6 @@ import {PACKAGES_META, PLUGIN_PACKAGES_META} from './shared/packages-meta';
 
 // =============================================================================
 
-const REPO_ROOT_PATH = path.resolve(import.meta.dirname, '..');
-const CHANGESETS_DIRECTORY_PATH = path.join(REPO_ROOT_PATH, '.changeset');
-const SAMPLE_RULE_NAME = 'SAMPLE-RULE-NAME';
-const PNPM_WORKSPACE_FILE_NAME = 'pnpm-workspace.yaml';
-const CATALOG_PROTOCOL = 'catalog:';
-
 const readFileBeforeUncommittedChanges = async (fileName: string) => {
   try {
     return (await exec('git', ['--no-pager', 'show', `HEAD:${fileName}`])).stdout;
@@ -44,6 +39,8 @@ const readRootPackageJsonBeforeUncommittedChanges = async () => {
 };
 
 const CatalogZod = z.record(z.string(), z.string());
+const CATALOG_PROTOCOL = 'catalog:';
+
 const PnpmWorkspaceCatalogsZod = z.object({
   catalog: z.optional(CatalogZod),
   catalogs: z.optional(z.record(z.string(), CatalogZod)),
@@ -71,14 +68,7 @@ const resolveCatalogSpecifiers = (
   });
 };
 
-// Only the needed field is validated: a full `package.json` schema models plenty of valid fields
-// too narrowly, for example `devEngines.packageManager.onFail: download`, which is a pnpm extension
-const DependencyRepositoryZod = z.optional(z.union([z.string(), z.object({url: z.string()})]));
-
-const GITHUB_REPO_SHORTHAND_REGEXP = /^[\w-]+\/[\w\-.]+$/;
-const SSH_LIKE_REPO_URL_REGEXP = /^git@github.com:([\w-]+\/[\w\-.]+)\.git?$/;
-const GIT_URL_PROTOCOL_PREFIX_REGEXP = /^git\+/;
-const GIT_URL_SUFFIX_REGEXP = /\.git$/;
+const REPO_ROOT_PATH = path.resolve(import.meta.dirname, '..');
 
 // `fetchPackageInfo` locates `package.json` by resolving the package as a module, which fails for
 // bin-only packages like `@eslint/config-inspector`
@@ -91,6 +81,17 @@ const readDependencyPackageJson = async (dependency: string) => {
     ))
   );
 };
+
+const PNPM_WORKSPACE_FILE_NAME = 'pnpm-workspace.yaml';
+
+// Only the needed field is validated: a full `package.json` schema models plenty of valid fields
+// too narrowly, for example `devEngines.packageManager.onFail: download`, which is a pnpm extension
+const DependencyRepositoryZod = z.optional(z.union([z.string(), z.object({url: z.string()})]));
+
+const GITHUB_REPO_SHORTHAND_REGEX = /^[\w-]+\/[\w\-.]+$/;
+const SSH_LIKE_REPO_URL_REGEX = /^git@github.com:([\w-]+\/[\w\-.]+)\.git?$/;
+const GIT_URL_PROTOCOL_PREFIX_REGEX = /^git\+/;
+const GIT_URL_SUFFIX_REGEX = /\.git$/;
 
 const getDependencyRepoUrl = async (dependency: string) => {
   const dependencyPackageJson = await readDependencyPackageJson(dependency);
@@ -137,7 +138,7 @@ const getDependencyRepoUrl = async (dependency: string) => {
 
   if (!gitHubRepoPath) {
     // https://github.com/vercel/next.js/blob/v15.4.6/packages/eslint-plugin-next/package.json
-    const isGitHubRepoHostname = GITHUB_REPO_SHORTHAND_REGEXP.test(repoUrl);
+    const isGitHubRepoHostname = GITHUB_REPO_SHORTHAND_REGEX.test(repoUrl);
     if (isGitHubRepoHostname) {
       gitHubRepoPath = repoUrl;
     }
@@ -145,7 +146,7 @@ const getDependencyRepoUrl = async (dependency: string) => {
 
   if (!gitHubRepoPath) {
     // https://github.com/ember-tooling/ember-eslint-parser/blob/v0.5.11-ember-eslint-parser/package.json
-    const sshLikeUrlMatch = repoUrl.match(SSH_LIKE_REPO_URL_REGEXP);
+    const sshLikeUrlMatch = repoUrl.match(SSH_LIKE_REPO_URL_REGEX);
     if (sshLikeUrlMatch) {
       gitHubRepoPath = sshLikeUrlMatch[1];
     }
@@ -161,18 +162,18 @@ const getDependencyRepoUrl = async (dependency: string) => {
 
   // Non-https protocol is used: https://github.com/webpack/enhanced-resolve/blob/v5.18.3/package.json
   return `https://github.com/${gitHubRepoPath}`
-    .replace(GIT_URL_PROTOCOL_PREFIX_REGEXP, '')
-    .replace(GIT_URL_SUFFIX_REGEXP, '');
+    .replace(GIT_URL_PROTOCOL_PREFIX_REGEX, '')
+    .replace(GIT_URL_SUFFIX_REGEX, '');
 };
 
 const main = async () => {
   const packageJsonParseResult = PackageJsonZod.safeParse(ourPackageJson);
-  const [packageJsonBeforeChangesParseResult, pnpmWorkspaceYaml, pnpmWorkspaceYamlBeforeChanges] =
-    await Promise.all([
-      readRootPackageJsonBeforeUncommittedChanges(),
-      fs.readFile(path.join(REPO_ROOT_PATH, PNPM_WORKSPACE_FILE_NAME), 'utf8'),
-      readFileBeforeUncommittedChanges(PNPM_WORKSPACE_FILE_NAME),
-    ]);
+  const {packageJsonBeforeChangesParseResult, pnpmWorkspaceYaml, pnpmWorkspaceYamlBeforeChanges} =
+    await allKeyed({
+      packageJsonBeforeChangesParseResult: readRootPackageJsonBeforeUncommittedChanges(),
+      pnpmWorkspaceYaml: fs.readFile(path.join(REPO_ROOT_PATH, PNPM_WORKSPACE_FILE_NAME), 'utf8'),
+      pnpmWorkspaceYamlBeforeChanges: readFileBeforeUncommittedChanges(PNPM_WORKSPACE_FILE_NAME),
+    });
 
   if (!packageJsonParseResult.success) {
     console.error('Failed to parse package.json', packageJsonParseResult.error);
@@ -188,13 +189,13 @@ const main = async () => {
   }
 
   const packageJson = packageJsonParseResult.data;
-  const packageJsonBeforeChanges = packageJsonBeforeChangesParseResult.data;
 
   const currentDependencies = resolveCatalogSpecifiers(
     {...packageJson.dependencies, ...packageJson.devDependencies},
     pnpmWorkspaceYaml,
   );
 
+  const packageJsonBeforeChanges = packageJsonBeforeChangesParseResult.data;
   const dependenciesBeforeChanges = resolveCatalogSpecifiers(
     {...packageJsonBeforeChanges.dependencies, ...packageJsonBeforeChanges.devDependencies},
     pnpmWorkspaceYamlBeforeChanges,
@@ -205,7 +206,7 @@ const main = async () => {
       dependency in dependenciesBeforeChanges && version !== dependenciesBeforeChanges[dependency],
   );
 
-  const result = await Promise.all(
+  const updatedDependencies = await Promise.all(
     changedDependencies.map(async ([dependency, newVersion]) => {
       const repoUrl = (await getDependencyRepoUrl(dependency)) || null;
       const oldVersion =
@@ -231,8 +232,10 @@ const main = async () => {
     }),
   );
 
-  return result;
+  return updatedDependencies;
 };
+
+const CHANGESETS_DIRECTORY_PATH = path.join(REPO_ROOT_PATH, '.changeset');
 
 const ChangesetFrontmatterZod = z
   .record(z.string(), z.enum(['major', 'minor', 'patch', 'none']))
@@ -260,9 +263,6 @@ const readUnreleasedChangesets = async () => {
 
   return changesets.filter((changeset) => changeset != null);
 };
-
-type Changeset = Awaited<ReturnType<typeof readUnreleasedChangesets>>[number];
-type UpdatedDependencyInfo = Awaited<ReturnType<typeof main>>[number];
 
 const getCompareDiffUrl = (
   dependency: string,
@@ -294,27 +294,32 @@ const getCompareDiffUrl = (
   return `${repoUrl}/compare/${oldTagResult}...${newTagResult}`;
 };
 
-const INLINE_CODE_SPANS_REGEXP = /`[^\n`]+`/g;
-const ESCAPED_BRACES_REGEXP = /\\\{([^{}]+)\\\}/g;
+const INLINE_CODE_SPANS_REGEX = /`[^\n`]+`/g;
+const ESCAPED_BRACES_REGEX = /\\\{([^{}]+)\\\}/g;
 
 // Package names are often "compressed" when several of them are updated at once:
 // `@angular-eslint/*`, `@tsrx/eslint-{plugin,parser}`
 const isDependencyMentionedIn = (changesetSummary: string, dependency: string) =>
-  (changesetSummary.match(INLINE_CODE_SPANS_REGEXP) || []).some((codeSpan) => {
+  (changesetSummary.match(INLINE_CODE_SPANS_REGEX) || []).some((codeSpan) => {
     const pattern = regexEscape(codeSpan.slice(1, -1), {onlySyntaxCharacters: true})
       .replaceAll(
-        ESCAPED_BRACES_REGEXP,
+        ESCAPED_BRACES_REGEX,
         (_, alternatives: string) => `(?:${alternatives.replaceAll(',', '|')})`,
       )
       .replaceAll(String.raw`\*`, '[^/]*');
     return new RegExp(`^${pattern}$`).test(dependency);
   });
 
-const UPDATE_ENTRY_REGEXP = regexTyped(
+const UPDATE_ENTRY_REGEX = regexTyped(
   '\\[(?<dependenciesText>[^\\[\\]]+?) from v(?<fromVersion>[^\\s\\]]+) to v[^\\s\\]]+\\]\\([^\\s)]+\\)',
 );
+
+type Changeset = Awaited<ReturnType<typeof readUnreleasedChangesets>>[number];
+type UpdatedDependencyInfo = Awaited<ReturnType<typeof main>>[number];
+
 // `matchAll` would lose the typed captures
-const UPDATE_ENTRIES_REGEXP = new RegExp(UPDATE_ENTRY_REGEXP.source, 'g');
+const UPDATE_ENTRIES_REGEX = new RegExp(UPDATE_ENTRY_REGEX.source, 'g');
+
 const OUR_DEPENDENCY_NAMES: readonly string[] = Object.keys({
   ...ourPackageJson.dependencies,
   ...ourPackageJson.devDependencies,
@@ -329,8 +334,8 @@ const findChangesetEntryUpdate = (
   changesets: readonly Changeset[],
 ) => {
   const [foundEntry, ...otherFoundEntries] = changesets.flatMap((changeset) =>
-    (changeset.summary.match(UPDATE_ENTRIES_REGEXP) || []).flatMap((entry) => {
-      const groups = UPDATE_ENTRY_REGEXP.exec(entry)?.groups;
+    (changeset.summary.match(UPDATE_ENTRIES_REGEX) || []).flatMap((entry) => {
+      const groups = UPDATE_ENTRY_REGEX.exec(entry)?.groups;
       return groups && isDependencyMentionedIn(groups.dependenciesText, dependency)
         ? {changeset, entry, ...groups}
         : [];
@@ -370,6 +375,8 @@ const findChangesetEntryUpdate = (
 
   return newEntry ? {changeset, entry, newEntry} : null;
 };
+
+const SAMPLE_RULE_NAME = 'SAMPLE-RULE-NAME';
 
 // lychee is an optional external binary, and a broken link is never a reason to fail the whole run
 const checkLinksWithLychee = async (changesetPath: string) => {
@@ -413,6 +420,23 @@ const checkLinksWithLychee = async (changesetPath: string) => {
 
 // =============================================================================
 
+const {updatedDependenciesInfo, unreleasedChangesets} = await allKeyed({
+  // eslint-disable-next-line unicorn/prefer-top-level-await -- `allKeyed` awaits the promise
+  updatedDependenciesInfo: main(),
+  // eslint-disable-next-line unicorn/prefer-top-level-await -- `allKeyed` awaits the promise
+  unreleasedChangesets: readUnreleasedChangesets(),
+});
+
+const FILE_HEADER_IN_DIFF_REGEX = regexTyped('^diff --git a/(.+) b/(.+)$');
+const FILE_OR_PATH_WITH_EXTENSION_REGEX = regexTyped('^(?<path>.*)\\.(?<extension>[a-z\\d]+)$');
+
+const INLINE_SOURCE_MAP_LINE_REGEX = regexTyped(
+  '^(?<before>[-+]\\s*(?://|/\\*)[#@]\\s*sourceMappingURL=)data:\\S+?(?<after>\\s*(?:\\*/)?\\s*)$',
+);
+
+// CSS files are included, as the regex above also matches a comment wrapped into `/* */`
+const EXTENSION_WITH_INLINE_SOURCE_MAPS_REGEX = /^(?:[cm]?[jt]sx?|css)$/;
+
 const {write: shouldWriteChangesets} = cli({
   strictFlags: true,
   booleanFlagNegation: true,
@@ -424,11 +448,6 @@ const {write: shouldWriteChangesets} = cli({
     },
   },
 }).flags;
-
-const [updatedDependenciesInfo, unreleasedChangesets] = await Promise.all([
-  main(),
-  readUnreleasedChangesets(),
-]);
 
 const EXTENSIONS_TO_SKIP_IN_DIFF: ReadonlySet<string> = new Set([
   'map',
@@ -446,22 +465,13 @@ const EXTENSIONS_TO_SKIP_IN_DIFF_IF_COUNTERPART_FILE_EXISTS: Readonly<
   cts: ['ts', 'mts'],
 };
 
-const FILE_HEADER_IN_DIFF_REGEXP = regexTyped('^diff --git a/(.+) b/(.+)$');
-const FILE_OR_PATH_WITH_EXTENSION_REGEXP = regexTyped('^(?<path>.*)\\.(?<extension>[a-z\\d]+)$');
-
-// CSS, which wraps the comment into `/* */` instead of using `//`
-const EXTENSION_WITH_INLINE_SOURCE_MAPS_REGEXP = /^(?:[cm]?[jt]sx?|css)$/;
-const INLINE_SOURCE_MAP_LINE_REGEXP = regexTyped(
-  '^(?<before>[-+]\\s*(?://|/\\*)[#@]\\s*sourceMappingURL=)data:\\S+?(?<after>\\s*(?:\\*/)?\\s*)$',
-);
-
 const formatAddedOrRemovedDiffLine = (line: string, fileExtension: string | undefined) => {
   const isAddition = line.startsWith('+');
   const color = isAddition ? 'green' : 'red';
 
   const inlineSourceMapMatch =
-    fileExtension != null && EXTENSION_WITH_INLINE_SOURCE_MAPS_REGEXP.test(fileExtension)
-      ? INLINE_SOURCE_MAP_LINE_REGEXP.exec(line)
+    fileExtension != null && EXTENSION_WITH_INLINE_SOURCE_MAPS_REGEX.test(fileExtension)
+      ? INLINE_SOURCE_MAP_LINE_REGEX.exec(line)
       : null;
   if (!inlineSourceMapMatch) {
     return styleText(color, line);
@@ -474,15 +484,14 @@ const formatAddedOrRemovedDiffLine = (line: string, fileExtension: string | unde
 };
 
 for (let i = 0; i < updatedDependenciesInfo.length; i++) {
-  const updatedDependencyInfo =
-    // eslint-disable-next-line ts/no-non-null-assertion -- The loop bounds guarantee an entry exists
-    updatedDependenciesInfo[i]!;
-  const {dependency, repoUrl, oldVersion, newVersion, codeDiffResult} = updatedDependencyInfo;
-
   if (i > 0) {
     console.log();
   }
 
+  const updatedDependencyInfo =
+    // eslint-disable-next-line ts/no-non-null-assertion -- The loop bounds guarantee an entry exists
+    updatedDependenciesInfo[i]!;
+  const {dependency, repoUrl, oldVersion, newVersion, codeDiffResult} = updatedDependencyInfo;
   console.log(
     styleText('black', styleText('bgCyanBright', dependency)),
     `${styleText('gray', oldVersion)} → ${styleText('green', newVersion)}`,
@@ -505,14 +514,14 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
   const lines = codeDiffResult.stdout.trim().split('\n');
   const filesInDiff = lines
     .map((line) => {
-      const match = FILE_HEADER_IN_DIFF_REGEXP.exec(line);
+      const match = FILE_HEADER_IN_DIFF_REGEX.exec(line);
       if (!match) {
         return null;
       }
 
       const [, oldPath, newPath] = match;
-      const oldPathExtensionMatch = FILE_OR_PATH_WITH_EXTENSION_REGEXP.exec(oldPath);
-      const newPathExtensionMatch = FILE_OR_PATH_WITH_EXTENSION_REGEXP.exec(newPath);
+      const oldPathExtensionMatch = FILE_OR_PATH_WITH_EXTENSION_REGEX.exec(oldPath);
+      const newPathExtensionMatch = FILE_OR_PATH_WITH_EXTENSION_REGEX.exec(newPath);
       return {
         oldPath: {
           full: oldPath,
@@ -543,11 +552,11 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
             : line.startsWith(' ')
               ? line
               : ((isDiffHeader = true), styleText('magentaBright', line));
-    const fileHeaderMatch = FILE_HEADER_IN_DIFF_REGEXP.exec(line);
+    const fileHeaderMatch = FILE_HEADER_IN_DIFF_REGEX.exec(line);
     if (fileHeaderMatch) {
       // eslint-disable-next-line sonar/no-redundant-assignments -- Each file header must reset the diff state
       isDiffHeader = true;
-      const extensionMatch = FILE_OR_PATH_WITH_EXTENSION_REGEXP.exec(fileHeaderMatch[1]);
+      const extensionMatch = FILE_OR_PATH_WITH_EXTENSION_REGEX.exec(fileHeaderMatch[1]);
       lastFileExtension = extensionMatch?.groups.extension;
       if (extensionMatch) {
         const {extension, path: filePathExtensionLess} = extensionMatch.groups;
@@ -582,8 +591,6 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
 
   const packageMeta = PACKAGES_META[dependency];
 
-  const mainUnConfigNames = packageMeta?.configs.join(', ') || 'deps';
-
   if (repoUrl == null) {
     console.log(styleText('yellow', 'Failed to determine the repository URL'));
   } else {
@@ -594,6 +601,7 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
   }
 
   console.log(styleText('underline', 'For commit message:'));
+  const mainUnConfigNames = packageMeta?.configs.join(', ') || 'deps';
   console.log(`chore(${mainUnConfigNames}): update \`${dependency}\` to v${newVersion}`);
   console.log(
     `feat(${mainUnConfigNames}): update \`${dependency}\` to v${newVersion} and enable ___INSERT-CHANGES___`,
@@ -603,14 +611,16 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
   const sampleRuleNameWithPrefix = arrayWithoutFalsy([pluginPrefix, SAMPLE_RULE_NAME]).join('/');
   const ruleDocsUrl = packageMeta?.ruleDocsUrl?.(SAMPLE_RULE_NAME);
 
+  const updateDescription = `\`${dependency}\` from v${oldVersion} to v${newVersion}`;
+  const compareDiffUrl = repoUrl && getCompareDiffUrl(dependency, repoUrl, oldVersion, newVersion);
+
+  console.log(styleText('underline', 'For changelog:'));
+  const changelogEntry = `${mainUnConfigNames}: updated ${compareDiffUrl ? `[${updateDescription}](${compareDiffUrl})` : updateDescription}`;
+  console.log(changelogEntry);
+
   const ruleDocsUrlForMd = ruleDocsUrl
     ? `[\`${sampleRuleNameWithPrefix}\`](${ruleDocsUrl})`
     : `\`${sampleRuleNameWithPrefix}\``;
-
-  const updateDescription = `\`${dependency}\` from v${oldVersion} to v${newVersion}`;
-  const compareDiffUrl = repoUrl && getCompareDiffUrl(dependency, repoUrl, oldVersion, newVersion);
-  const changelogEntry = `${mainUnConfigNames}: updated ${compareDiffUrl ? `[${updateDescription}](${compareDiffUrl})` : updateDescription}`;
-
   const changelogEntryOptions =
     pluginPrefix == null
       ? ''
@@ -625,10 +635,6 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
 - ❌ \`${sampleRuleNameWithPrefix}\` rule was removed
 - ⚠️ ${ruleDocsUrlForMd} rule was disabled because it got deprecated
 - 🔄 \`${sampleRuleNameWithPrefix}\` was renamed to ${ruleDocsUrlForMd}`;
-
-  console.log(styleText('underline', 'For changelog:'));
-  console.log(changelogEntry);
-
   if (changelogEntryOptions) {
     console.log(changelogEntryOptions);
   }
@@ -657,17 +663,21 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
       console.log(styleText('green', `✔ ${changesetRelativePath} already includes this update`));
     } else {
       const changesetPath = path.join(REPO_ROOT_PATH, changesetRelativePath);
+
       await fs.writeFile(
         changesetPath,
         (await fs.readFile(changesetPath, 'utf8')).replace(entry, () => newEntry),
       );
+
       changeset.summary = changeset.summary.replace(entry, () => newEntry);
+
       console.log(
         styleText(
           'black',
           styleText('bgGreenBright', ` ✔ Updated the changeset: ${changesetRelativePath} `),
         ),
       );
+
       console.log(`  ${styleText('red', `- ${entry}`)}`);
       console.log(`  ${styleText('green', `+ ${newEntry}`)}`);
 

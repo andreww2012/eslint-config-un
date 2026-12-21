@@ -7,7 +7,7 @@ import {
 } from './index';
 
 /**
- * [Remotion](https://www.remotion.dev) specific rules.
+ * [Remotion](https://remotion.dev) specific rules.
  *
  * 📁 Default `files`: <code>**&#47;*.?([cm])[jt]s?(x)</code>
  */

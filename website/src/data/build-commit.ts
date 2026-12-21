@@ -1,9 +1,6 @@
 import {execFileSync} from 'node:child_process';
 import {REPOSITORY_URL} from './repository';
 
-const COMMIT_HASH_REGEXP = /^[\da-f]{40}$/;
-const SHORT_HASH_LENGTH = 7;
-
 const git = (...arguments_: readonly string[]) => {
   try {
     return execFileSync(
@@ -17,6 +14,10 @@ const git = (...arguments_: readonly string[]) => {
     return '';
   }
 };
+
+const COMMIT_HASH_REGEX = /^[\da-f]{40}$/;
+
+const SHORT_HASH_LENGTH = 7;
 
 const describeCommit = (hash: string) => {
   const [tag] = git('tag', '--points-at', hash, '--sort=-version:refname').split('\n', 1);
@@ -38,4 +39,4 @@ const hash = process.env.WEBSITE_COMMIT_HASH || git('rev-parse', 'HEAD');
  * The commit the site is built from, with the newest of its tags.
  * `undefined` if the commit is not known.
  */
-export const buildCommit = COMMIT_HASH_REGEXP.test(hash) ? describeCommit(hash) : undefined;
+export const buildCommit = COMMIT_HASH_REGEX.test(hash) ? describeCommit(hash) : undefined;

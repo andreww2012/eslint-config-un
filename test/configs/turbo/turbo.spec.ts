@@ -1,15 +1,9 @@
 import path from 'node:path';
 import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
 
-const FIXTURES = {
-  processEnvAccess: 'process-env-access.js',
-} as const;
-
 beforeEach(() => {
   addInstalledPackages({turbo: '2.5.4'});
 });
-
-const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
 
 describe('basic tests', () => {
   it('creates `turbo` eslint config and loads `turbo` plugin if set to `true`', async () => {
@@ -87,6 +81,12 @@ describe('basic tests', () => {
     });
   });
 });
+
+const FIXTURES = {
+  processEnvAccess: 'process-env-access.js',
+} as const;
+
+const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('turbo');
