@@ -254,6 +254,7 @@ describe('options', () => {
       ['astro', 'astro'],
       ['@types/bun', 'bun'],
       ['bun-types', 'bun'],
+      ['@sveltejs/kit', 'sveltekit'],
     ] as const)(
       'allows the modules of the detected tool in `import-integrity/no-builtin-modules` rule when `%s` is installed',
       async (packageName, provider) => {
@@ -293,8 +294,8 @@ describe('options', () => {
     });
 
     it.each([
-      ['every built-in module', 'option is not set', undefined, [1, 2, 3, 4]],
-      ['the modules of other providers', 'some providers are allowed', ['bun', 'node'], [2, 4]],
+      ['every built-in module', 'option is not set', undefined, [1, 2, 3, 4, 5]],
+      ['the modules of other providers', 'some providers are allowed', ['bun', 'node'], [2, 4, 5]],
     ] as const)(
       '`import-integrity/no-builtin-modules` rule fires on %s when %s',
       async (_modules, _condition, allowedBuiltinModuleProviders, lines) => {

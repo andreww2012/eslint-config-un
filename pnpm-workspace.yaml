@@ -19,6 +19,7 @@ minimumReleaseAgeExclude: # []
   - '@ts-safeql/eslint-plugin@6.1.0'
   - '@ts-safeql/plugin-utils@6.1.0'
   - eslint-plugin-effector@0.20.1
+  - import-integrity-lint@3.1.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade

@@ -2,7 +2,13 @@ import {withDefaultPackageRootDirectory} from '../config-un/import-integrity';
 import type {Environment} from '../config-un/shared';
 import {ERROR, OFF} from '../constants';
 import type {Prettify} from '../types';
-import {type MaybeReadonlyArray, arrayUnique, arrayify, isNonEmptyArray} from '../utils';
+import {
+  type MaybeReadonlyArray,
+  arrayUnique,
+  arrayify,
+  isNonEmptyArray,
+  objectEntriesUnsafe,
+} from '../utils';
 import {detectVirtualModuleProviders} from './shared';
 import {
   type ExtraPluginsType,
@@ -65,7 +71,7 @@ interface ImportIntegrityPackagePluginSettings {
    *
    * Example: frontend frameworks' pages & layouts.
    *
-   * Defaults to Next.js values if it's detected
+   * Defaults to Next.js or SvelteKit values if either is detected
    * @see https://nebrius.github.io/import-integrity-lint/configuration/package-level-options.html#externallyimportedfiles
    */
   externallyImportedFiles?: readonly string[];
@@ -154,7 +160,8 @@ export interface ImportIntegrityEslintConfigOptions<
   /**
    * Providers of the built-in modules that can be imported.
    * A provider is `node` for the modules of Node.js, with or without the `node:` prefix, `bun` for
-   * `bun` and `bun:*`, and otherwise what the module name has before the colon, like `cloudflare`
+   * `bun` and `bun:*`, `sveltekit` for the modules whose name starts with `$`, like
+   * `$app/navigation`, and otherwise what the module name has before the colon, like `cloudflare`
    * for `cloudflare:workers` or `virtual` for `virtual:pwa-register`.
    *
    * The built-in modules of all other providers, including Node.js, are reported.
@@ -162,6 +169,7 @@ export interface ImportIntegrityEslintConfigOptions<
    * The providers of these tools are always allowed, if the tool is detected:
    * - Astro (`astro` is installed): `astro`
    * - Bun (`bun` is the package manager, or `@types/bun` or `bun-types` is installed): `bun`
+   * - SvelteKit (`@sveltejs/kit` is installed): `sveltekit`
    *
    * Affected rule:
    * - [`import-integrity/no-builtin-modules`](https://nebrius.github.io/import-integrity-lint/rules/no-builtin-modules)
@@ -180,6 +188,12 @@ export interface ImportIntegrityEslintConfigOptions<
   restrictImports?: GetRuleOptions<'import-integrity', 'no-restricted-imports'>;
 }
 
+const BUILTIN_MODULE_PROVIDERS = {
+  astro: 'astro',
+  bun: 'bun',
+  svelteKit: 'sveltekit',
+} as const satisfies Record<keyof ReturnType<typeof detectVirtualModuleProviders>, string>;
+
 const MODE_PER_ENVIRONMENT: Readonly<
   Record<Exclude<Environment, 'default'>, ImportIntegrityPluginSettings['mode']>
 > = {
@@ -195,9 +209,10 @@ export default defineUnConfig<ImportIntegrityEslintConfigOptions>(
 
   const {restrictImports} = optionsResolved;
 
-  const detectedProviders = detectVirtualModuleProviders(context);
   const allowedBuiltinModuleProviders = arrayUnique([
-    ...(['astro', 'bun'] as const).filter((provider) => detectedProviders[provider]),
+    ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).flatMap(([tool, isUsed]) =>
+      isUsed ? BUILTIN_MODULE_PROVIDERS[tool] : [],
+    ),
     ...arrayify(optionsResolved.allowedBuiltinModuleProviders),
   ]);
 
