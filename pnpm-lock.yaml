@@ -294,8 +294,8 @@ importers:
         specifier: 3.4.2
         version: 3.4.2
       console-table-printer:
-        specifier: 2.16.1
-        version: 2.16.1
+        specifier: 2.16.4
+        version: 2.16.4
       css-selector-parser:
         specifier: catalog:html-scripts
         version: 3.3.0
@@ -7782,8 +7782,8 @@ packages:
     resolution: {integrity: sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==}
     engines: {node: ^14.18.0 || >=16.10.0}
 
-  console-table-printer@2.16.1:
-    resolution: {integrity: sha512-Sc9FRJ4O9xKGNrvulNdPfK5SyBcZ6lcaRnDE4AQ/uw6IDtjHhsqyzzqcnMikjyGaiOOF2tNOKoBhbVjRvFy9Lw==}
+  console-table-printer@2.16.4:
+    resolution: {integrity: sha512-CeYy+r4NpYf+3NujbD8RiQwHv5PR0/+T+nZ4arYum8xfep0S8Xce1W341yL+BWU0JjRNjNw6z0bXyCcYMVPxMA==}
 
   content-tag@4.3.0:
     resolution: {integrity: sha512-SJEtsq8d2OyV/uzv0L48yEbsAL62HOfHg+t2pq3c86Xess39ujW+Uf/zO0Lec4Ny0wwbcxCLPcs99ZYA/Fv1QQ==}
@@ -12597,8 +12597,8 @@ packages:
     resolution: {integrity: sha512-cqZBK+fihTxHqnmJqNwu8yA/0ZHywi98QpfPgNJco/1TGpTdjWHUGLgGofKO9rYIdUjbrSH7pGxpmX5N4PjMbw==}
     engines: {node: '>= 20.19'}
 
-  simple-wcswidth@1.1.2:
-    resolution: {integrity: sha512-j7piyCjAeTDSjzTSQ7DokZtMNwNlEAyxqSZeCS+CXH7fJ4jx3FuJ/mTW3mE+6JLs4VJBbcll0Kjn+KXI5t21Iw==}
+  simple-wcswidth@1.2.0:
+    resolution: {integrity: sha512-QzUC2MdeVEa7d2BLoYAsjv8j/+dmMWvNVw4qKcM3CsxCyM2X2aW3pz/4MM4L+bcQ+2H5h7CwB3CoVi3+kASxsw==}
 
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
@@ -21004,9 +21004,9 @@ snapshots:
 
   consola@3.4.2: {}
 
-  console-table-printer@2.16.1:
+  console-table-printer@2.16.4:
     dependencies:
-      simple-wcswidth: 1.1.2
+      simple-wcswidth: 1.2.0
 
   content-tag@4.3.0: {}
 
@@ -27246,7 +27246,7 @@ snapshots:
 
   simple-html-tokenizer@1.0.1: {}
 
-  simple-wcswidth@1.1.2: {}
+  simple-wcswidth@1.2.0: {}
 
   sirv@3.0.2:
     dependencies:
