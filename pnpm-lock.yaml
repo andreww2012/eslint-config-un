@@ -607,8 +607,8 @@ importers:
         specifier: 0.1.0
         version: 0.1.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       '@ts-safeql/eslint-plugin':
-        specifier: 6.0.0
-        version: 6.0.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
+        specifier: 6.1.0
+        version: 6.1.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       '@tsrx/eslint-parser':
         specifier: 0.7.28
         version: 0.7.28(@typescript-eslint/types@8.76.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -5956,15 +5956,15 @@ packages:
   '@thepassle/axobject-query@4.0.0':
     resolution: {integrity: sha512-/LHo+2jOdxs2WtbGocr3/lDSzsnjgCV6DSoBf4Y1Q0D24Hu67NPWuneoJimfHu5auqqSWi1fAvtln2013VxVqg==}
 
-  '@ts-safeql/eslint-plugin@6.0.0':
-    resolution: {integrity: sha512-qDDKSiegeSVuqKvgswXy2zYV5o6eWM5V89Dzh7P1M9WlIaALTPCWVRfXGAFihLino72BUXagLCxdM+pspmllpA==}
+  '@ts-safeql/eslint-plugin@6.1.0':
+    resolution: {integrity: sha512-31HTAumumjmwhcehuRiFdveNieVL6REDIOrSemRUkYkBkEuLDdyupJIq0FuV2HFNnaP4Egh4bFcqeu2SrawR+w==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@typescript-eslint/utils': '>=8.0.0'
       eslint: ^9.0.0 || ^10.0.0
 
-  '@ts-safeql/plugin-utils@6.0.0':
-    resolution: {integrity: sha512-d+5GCGEYRxxA59YsyHyzEVoUSQ07CIvhbxIg6KyN++8Yrb+0EEV/nqYXUfzhWtmrBV2HPp4xpbOfBv6YPotVEw==}
+  '@ts-safeql/plugin-utils@6.1.0':
+    resolution: {integrity: sha512-KbvH6A2QJA/TPOBrfjG6ie22yWwGLCuVLSYsKh0PvGBOT1P4BsSCFNbzQFmFbu0I3ULpkWIpPocypdiv/P0ZDA==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@typescript-eslint/utils': ^8.0.0
@@ -19033,9 +19033,9 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  '@ts-safeql/eslint-plugin@6.0.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)':
+  '@ts-safeql/eslint-plugin@6.1.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)':
     dependencies:
-      '@ts-safeql/plugin-utils': 6.0.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)
+      '@ts-safeql/plugin-utils': 6.1.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)
       '@typescript-eslint/utils': 8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       postgres: 3.4.11
@@ -19046,7 +19046,7 @@ snapshots:
       - tsrs
       - typescript
 
-  '@ts-safeql/plugin-utils@6.0.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)':
+  '@ts-safeql/plugin-utils@6.1.0(@typescript-eslint/utils@8.76.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)':
     dependencies:
       '@typescript-eslint/typescript-estree': 8.76.0(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)
       postgres: 3.4.11
