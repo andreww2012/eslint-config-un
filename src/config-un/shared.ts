@@ -561,16 +561,16 @@ export interface EslintConfigUnOptions<
    * autofixable, except for the ones set to `false` in `rules`.
    *
    * `rules` object will be merged with the default value, which disables autofix for these rules:
-   * - [`case-police/string-check`](https://github.com/made-in-common/case-police/blob/HEAD/README.md)
-   * - [`e18e/prefer-array-at`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
-   * - [`e18e/prefer-array-from-map`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
-   * - [`e18e/prefer-array-some`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
-   * - [`e18e/prefer-array-to-reversed`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
-   * - [`e18e/prefer-array-to-sorted`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
-   * - [`e18e/prefer-includes-over-regex-test`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
-   * - [`e18e/prefer-nullish-coalescing`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
-   * - [`e18e/prefer-spread-syntax`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
-   * - [`e18e/prefer-timer-args`](https://github.com/e18e/eslint-plugin/blob/HEAD/README.md)
+   * - `case-police/string-check`
+   * - `e18e/prefer-array-at`
+   * - `e18e/prefer-array-from-map`
+   * - `e18e/prefer-array-some`
+   * - `e18e/prefer-array-to-reversed`
+   * - `e18e/prefer-array-to-sorted`
+   * - `e18e/prefer-includes-over-regex-test`
+   * - `e18e/prefer-nullish-coalescing`
+   * - `e18e/prefer-spread-syntax`
+   * - `e18e/prefer-timer-args`
    * - [`github-actions/action-name-casing`](https://eslint-plugin-github-action.ntnyq.com/rules/action-name-casing.html)
    * - [`html/head-order`](https://html-eslint.org/docs/rules/head-order)
    * - [`jest/prefer-lowercase-title`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/prefer-lowercase-title.md)
@@ -597,7 +597,7 @@ export interface EslintConfigUnOptions<
    * - [`playwright/valid-title`](https://github.com/mskelton/eslint-plugin-playwright/blob/HEAD/docs/rules/valid-title.md)
    * - [`postgresql/consistent-current-timestamp-over-now`](https://baseballyama.github.io/eslint-plugin-postgresql/rules/consistent-current-timestamp-over-now)
    * - [`promise/prefer-catch`](https://github.com/eslint-community/eslint-plugin-promise/blob/HEAD/docs/rules/prefer-catch.md)
-   * - [`react-native/no-deep-imports`](https://github.com/react/react-native/blob/HEAD/packages/eslint-plugin-react-native/README.md)
+   * - `react-native/no-deep-imports`
    * - [`react/function-component-definition`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/function-component-definition.md)
    * - [`ts/method-signature-style`](https://typescript-eslint.io/rules/method-signature-style)
    * - [`ts/no-unnecessary-type-arguments`](https://typescript-eslint.io/rules/no-unnecessary-type-arguments)
@@ -891,8 +891,8 @@ export interface EslintConfigUnOptions<
   // #region 🟠 OTHER OPTIONS
 
   /**
-   * `eslint-config-un` checks the presence and versions of certain packages (like `vue`,
-   * `typescript` or `prettier`) to decide whether certain configs, sub-configs or rules should be
+   * `eslint-config-un` checks the presence and versions of certain packages (like the `vue`,
+   * `typescript` or `prettier` packages) to decide whether certain configs, sub-configs or rules should be
    * enabled by default.
    *
    * A package declared under a different name, for example with an

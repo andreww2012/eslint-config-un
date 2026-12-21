@@ -1,0 +1,138 @@
+---
+// A script in the head marks the root element with the list the reader entered the page through, and
+// the styles show the matching pair only
+import {Icon} from '@astrojs/starlight/components';
+import Default from '@astrojs/starlight/components/Pagination.astro';
+import {getConfigsLists} from '../configs-navigation';
+import {ESSENTIALS} from '../data/catalog';
+import type {ConfigsList} from '../data/configs-list';
+
+const {dir, entry, pagination, sidebar} = Astro.locals.starlightRoute;
+const lists = entry.data.configKey == null ? null : getConfigsLists(sidebar);
+const isRtl = dir === 'rtl';
+
+interface Pair {
+  list: ConfigsList;
+  title: string;
+  prev: typeof pagination.prev;
+  next: typeof pagination.next;
+}
+
+const topicTitle = lists?.topic?.title;
+const pairs: Pair[] = [
+  ...(topicTitle == null ? [] : [{list: 'topic' as const, title: topicTitle, ...pagination}]),
+  ...(topicTitle == null || lists?.essentials == null
+    ? []
+    : [{list: 'essentials' as const, title: ESSENTIALS.title, ...lists.essentials}]),
+];
+---
+
+{pairs.length > 0 ? (
+  <div class="configs-pagination" data-has-essentials={pairs.length > 1 ? '' : undefined}>
+    {pairs.map(({list, title, prev, next}) => (
+      // eslint-disable-next-line ts/no-unsafe-return -- The type checker of the linter has no types for the markup of Astro components
+      <nav
+        aria-labelledby={`pagination-caption-${list}`}
+        class="print:hidden"
+        data-pagination-list={list}
+        dir={dir}
+      >
+        <p class="caption" id={`pagination-caption-${list}`}>
+          In {title}
+          {list === 'essentials' && <span aria-hidden="true" class="essential-star" />}
+        </p>
+        <div class="links">
+          {prev && (
+            <a href={prev.href} rel="prev">
+              <Icon name={isRtl ? 'right-arrow' : 'left-arrow'} size="1.5rem" />
+              <span>
+                {Astro.locals.t('page.previousLink')}
+                <br />
+                <span class="link-title">{prev.label}</span>
+              </span>
+            </a>
+          )}
+          {next && (
+            <a href={next.href} rel="next">
+              <Icon name={isRtl ? 'left-arrow' : 'right-arrow'} size="1.5rem" />
+              <span>
+                {Astro.locals.t('page.nextLink')}
+                <br />
+                <span class="link-title">{next.label}</span>
+              </span>
+            </a>
+          )}
+        </div>
+      </nav>
+    ))}
+  </div>
+) : (
+  <Default />
+)}
+
+<script src="./configs-list-script.ts"></script>
+
+<style>
+  /* Without the script, and until the reader enters a page through Essentials, the pair of the
+  topic shows */
+  [data-pagination-list='essentials'],
+  :global(:root[data-configs-list='essentials'])
+    [data-has-essentials]
+    [data-pagination-list='topic'] {
+    display: none;
+  }
+
+  :global(:root[data-configs-list='essentials']) [data-pagination-list='essentials'] {
+    display: block;
+  }
+
+  .caption {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-bottom: 0.5rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+
+  /* The looks of Starlight's links */
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    gap: 1rem;
+  }
+
+  a {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: var(--sl-shadow-md);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    &:hover {
+      border-color: var(--sl-color-gray-2);
+    }
+  }
+
+  [rel='next'] {
+    flex-direction: row-reverse;
+    justify-content: end;
+    text-align: end;
+  }
+
+  .link-title {
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-2xl);
+    line-height: var(--sl-line-height-headings);
+  }
+
+  a :global(svg) {
+    flex-shrink: 0;
+  }
+</style>

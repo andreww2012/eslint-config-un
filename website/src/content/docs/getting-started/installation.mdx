@@ -1,0 +1,90 @@
+---
+title: Installation
+description: Requirements, the install command and the first run of eslint-config-un.
+---
+
+import {Steps} from '@astrojs/starlight/components';
+import PackageManagerCommand from '../../../components/package-manager-command.astro';
+
+## Requirements
+
+| Tool    | Supported versions                     |
+| ------- | -------------------------------------- |
+| Node.js | `^22.23.1 \|\| ^24.18.0 \|\| >=26.4.0` |
+| ESLint  | `^10` (a peer dependency)              |
+
+## Set it up
+
+<Steps>
+
+1. Install the package together with ESLint:
+
+   <PackageManagerCommand command="{add} eslint-config-un eslint@latest" />
+
+2. Create `eslint.config.ts` in the root of your project:
+
+   ```ts
+   // eslint.config.ts
+   import {eslintConfig} from 'eslint-config-un';
+
+   export default eslintConfig({
+     // ... optional configuration ...
+   });
+   ```
+
+   ESLint needs [`jiti`](https://npmx.dev/jiti) to read a TypeScript config file, so install it too.
+
+3. Run ESLint:
+
+   <PackageManagerCommand command="{exec} eslint ." />
+
+   If some plugins are missing, you get a list of packages to install.
+   See [Plugins you install yourself](#plugins-you-install-yourself) below.
+
+</Steps>
+
+To run the same rules with oxlint, see [Using with oxlint](/guides/oxlint).
+
+:::note
+We strongly recommend a TypeScript config file.
+If you stay with JavaScript, add the [`@ts-check` directive](https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html#ts-check) at the start of the file instead.
+:::
+
+## Plugins you install yourself
+
+Commonly used plugins are direct dependencies of this package, so you don't need to install them separately.
+We aim to update these dependencies within a month of their release.
+
+Many plugins, usually the framework or library specific ones, are optional peer dependencies.
+You have to install them yourself once a config that needs them is enabled.
+For example, the [`vue`](/configs/vue) config is enabled when [`vue`](https://npmx.dev/vue) is installed, and it needs [`eslint-plugin-vue`](https://npmx.dev/eslint-plugin-vue).
+
+The simplest way to find out what is missing:
+
+1. Run ESLint with this config.
+2. Install the packages it asks for, or [disable the configs](/concepts/configs#enabling-and-disabling) you don't want.
+3. Repeat until ESLint gets past the loading stage and starts linting.
+
+Every [config page](/configs) says which plugin the config uses and whether you have to install it.
+
+:::tip
+You can replace a plugin's implementation with the [`plugins.<pluginName>.plugin` option](/concepts/plugins#replacing-a-plugin) or with your package manager's overrides.
+:::
+
+## TypeScript projects
+
+The [`ts`](/configs/ts) config is enabled when [`typescript`](https://npmx.dev/typescript) is declared in your `package.json`.
+
+:::caution
+Nuxt and Astro starters don't declare [`typescript`](https://npmx.dev/typescript).
+The [`ts`](/configs/ts) config then stays disabled, and `.ts` files fail with `Parsing error: Unexpected token :`.
+Add [`typescript`](https://npmx.dev/typescript) to `devDependencies` to fix that.
+:::
+
+Rules that need type information are enabled by default.
+Read [Type-aware linting](/guides/type-aware-linting) to learn what that means and how to turn it off.
+
+## What's next
+
+- [Your first config](/getting-started/first-config): a short tour of the most used options.
+- [Migrating an existing project](/getting-started/migration): if you already have an ESLint config.

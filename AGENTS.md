@@ -6,7 +6,13 @@ Follow them in everything you do, even when you are only answering a question.
 ## About
 
 `eslint-config-un` is an ESLint configuration generator, wrapping 100+ ESLint plugins.
-For usage examples, concepts and API documentation, see [`README.md`](./README.md).
+For usage examples, concepts and API documentation, see the `website` directory and `README.md`.
+
+## Documentation
+
+The pages of the Configs, the root options and the other reference pages are generated from the JSDoc and the metadata in `src`, so fix a wrong description there.
+
+Put the code a sample needs but readers don't into its hidden part (twoslash's cut notations), and opt a block out only with `no-twoslash` in its meta.
 
 ## Instructions
 
@@ -17,6 +23,8 @@ When you add or remove Configs or rules within them, it's a good idea to update 
 Don't typecheck with TypeScript 6, which only exists for ESLint to work.
 Use TypeScript 7 only.
 After changing types, typecheck from a clean build (an incremental one can miss errors in tests) and run the type tests through Vitest too.
+
+Until typescript-eslint's native backends reach parity with the native TypeScript backend, run ESLint how CI does, i.e. with `CI=true`.
 
 Avoid mentioning this package's name in internal comments.
 

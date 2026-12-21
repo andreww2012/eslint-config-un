@@ -414,5 +414,5 @@ export const discoverConfigs = async () => {
   );
 
   configs.sort((a, b) => a.key.localeCompare(b.key));
-  return {configs, errors};
+  return {configs, errors, program};
 };

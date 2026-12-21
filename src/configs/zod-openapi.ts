@@ -10,7 +10,7 @@ import {
  * An ESLint plugin for [`zod-openapi`](https://npmx.dev/zod-openapi).
  *
  * Note that the plugin assumes that all Zod schemas in the matched files are meant to be used with
- * `zod-openapi`, so prefer scoping this config to your API schema files via `files`/`ignores`.
+ * the `zod-openapi` package, so prefer scoping this config to your API schema files via `files`/`ignores`.
  *
  * 📁 Default `files`: all files
  */

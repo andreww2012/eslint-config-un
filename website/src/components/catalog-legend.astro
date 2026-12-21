@@ -1,0 +1,64 @@
+---
+import {ESSENTIAL_LABEL} from '../data/catalog';
+import {ENABLED_STATES, ENABLED_STATE_LABELS, type EnabledState} from '../data/enabled-states';
+
+interface Props {
+  /**
+   * The ID of the item of a marker or the star, for the links that the item describes
+   */
+  itemId?: (item: EnabledState | 'essential') => string;
+}
+
+const {itemId} = Astro.props;
+---
+
+<div class="catalog-legend-box not-content">
+  <ul aria-label="What the markers mean" class="catalog-legend">
+    {ENABLED_STATES.map((state) => (
+      // eslint-disable-next-line ts/no-unsafe-return -- The type checker of the linter has no types for the markup of Astro components
+      <li id={itemId?.(state)}>
+        <span aria-hidden="true" class="enabled-marker" data-enabled-state={state} />
+        <span>
+          {
+            // The parts of a label in backticks are code
+            ENABLED_STATE_LABELS[state]
+              .split('`')
+              // eslint-disable-next-line ts/no-unsafe-return -- As above
+              .map((part, index) => (index % 2 === 1 ? <code>{part}</code> : part))
+          }
+        </span>
+      </li>
+    ))}
+    <li id={itemId?.('essential')}>
+      <span aria-hidden="true" class="essential-star"></span>
+      {ESSENTIAL_LABEL}
+    </li>
+  </ul>
+</div>
+
+<style>
+  .catalog-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  code {
+    border-radius: 0.25rem;
+    background-color: var(--sl-color-bg-inline-code);
+    padding: 0.125rem 0.375rem;
+    font-size: 0.9em;
+    font-family: var(--__sl-font-mono);
+  }
+</style>

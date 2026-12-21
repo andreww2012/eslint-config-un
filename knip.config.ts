@@ -8,22 +8,40 @@ const config: KnipConfig = {
     // Since v6.30.0, it reports unresolved imports in the `dist` directory for some reason
     ...(fs.existsSync(path.join(import.meta.dirname, 'dist')) ? ['dist/**'] : []),
   ],
-  entry: [
-    '.ncurc.js', // cspell:disable-line
-    '.puppeteerrc.js', // cspell:disable-line
-    // Gitignored, so not discovered on their own, and they are what references every Config module
-    'src/configs/index.gen.d.ts',
-    'src/configs/manifests.gen.ts',
-    // Read by the prep script through a dynamic import, never statically
-    'src/plugins/*.ts',
-  ],
-  ignoreDependencies: [
-    'lychee-config-nick2bad4u',
-    // The `format/dprint` rule loads it by name, which tests pass in its options
-    '@dprint/markdown',
-  ],
-  vitest: {
-    config: ['vitest.config.ts', 'vitest.e2e.config.ts'],
+  workspaces: {
+    '.': {
+      entry: [
+        '.ncurc.js', // cspell:disable-line
+        '.puppeteerrc.js', // cspell:disable-line
+        // Gitignored, so not discovered on their own, and they are what references every Config
+        // module
+        'src/configs/index.gen.d.ts',
+        'src/configs/manifests.gen.ts',
+        // Read by the prep script through a dynamic import, never statically
+        'src/plugins/*.ts',
+      ],
+      ignoreDependencies: [
+        'lychee-config-nick2bad4u',
+        // The `format/dprint` rule loads it by name, which tests pass in its options
+        '@dprint/markdown',
+      ],
+      vitest: {
+        config: ['vitest.config.ts', 'vitest.e2e.config.ts'],
+      },
+    },
+    website: {
+      entry: [
+        // Imported by the catalog page, which the generator writes
+        'src/components/catalog-filter.astro',
+        // Loaded by the `src` of a `<script>` tag
+        'src/components/catalog-filter-script.ts',
+        'src/components/sticky-table-headers.ts',
+        'src/components/type-popups.ts',
+        'src/components/configs-list-script.ts',
+      ],
+      // Astro loads their files by the paths in its config
+      ignoreDependencies: ['@fontsource-variable/dm-sans', '@fontsource-variable/google-sans-code'],
+    },
   },
   tags: ['-knipignore'],
   treatConfigHintsAsErrors: true,

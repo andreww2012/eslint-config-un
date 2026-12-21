@@ -1,6 +1,6 @@
-# Makes npm-check-updates update the catalogs too
 packages:
-  - ./
+  - ./ # Makes npm-check-updates update the catalogs too
+  - website
 
 nodeLinker: hoisted
 packageImportMethod: clone-or-copy
@@ -53,6 +53,9 @@ allowBuilds:
   nx: false
   # Chrome is only downloaded upon launching the script(s) that actually use it, to save disk space
   puppeteer: false
+  # Like `esbuild`'s, only checks the platform binary package and links its executable in place of
+  # the Node.js script
+  workerd: false
 
 strictPeerDependencies: false
 
@@ -67,6 +70,13 @@ catalogs:
 
 overrides:
   eslint-plugin-arrow-return-style-x>@typescript-eslint/utils: ^8.56.0
+  # Must be the Expressive Code of Starlight, which is newer than the one it declares
+  expressive-code-twoslash>@expressive-code/core: ^0.44.0
+  expressive-code-twoslash>expressive-code: ^0.44.0
+  # Starlight still depends on `@astrojs/markdown-satteri` v0.4, which v8.2 of the MDX integration
+  # no longer accepts as a peer
+  # TODO remove once Starlight depends on `@astrojs/markdown-satteri` v0.5
+  '@astrojs/starlight>@astrojs/mdx': 8.1.6
   # TODO remove the workaround once https://github.com/pnpm/pnpm/issues/18971 is fixed
   '@typescript-eslint/typescript-estree>@typescript/native': '-'
 
@@ -96,6 +106,12 @@ overrides:
   '@tanstack/eslint-plugin-start@^0.1>eslint:peer': '>=10'
   eslint-plugin-jest-extended@^3>eslint:peer: '>=10'
   eslint-plugin-react@^7>eslint:peer: '>=10'
+
+  # Work with TypeScript 6, the version installed here
+  '@ec-ts/twoslash@1>typescript:peer': ^6
+  '@ec-ts/twoslash-vue@1>typescript:peer': ^6
+  '@ec-ts/vfs@1>typescript:peer': ^6
+  expressive-code-twoslash@^0.6>typescript:peer: ^6
 
 patchedDependencies:
   '@eslint/compat': patches/@eslint__compat.patch

@@ -70,7 +70,7 @@ const renderIndirectInstallations = (packageNamesAndMaybeRanges: readonly string
  * The part of the `@default` line that follows `// if`.
  * `null` means the Config is unconditionally enabled or disabled
  */
-const deriveEnabledByCondition = (enabledBy: ConfigEnabledBy): string | null => {
+export const deriveEnabledByCondition = (enabledBy: ConfigEnabledBy): string | null => {
   if (typeof enabledBy === 'boolean' || 'default' in enabledBy) {
     return null;
   }
@@ -125,7 +125,7 @@ const PLUGINS_BY_CONFIG_KEY: ReadonlyMap<
 /**
  * The plugin the `🧩 Main plugin` line of a Config names
  */
-const resolveMainPlugin = (configKey: string) => {
+export const resolveMainPlugin = (configKey: string) => {
   const plugins = PLUGINS_BY_CONFIG_KEY.get(configKey) || [];
   // A Config served by several plugins says which of them is the main one in the packages
   // metadata, since a manifest knows nothing about plugins

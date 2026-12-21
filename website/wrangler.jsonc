@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "eslint-config-un",
+  "compatibility_date": "2026-11-27",
+  // Cloudflare creates the DNS record and the certificate of the domain on deploy
+  "routes": [{"pattern": "eslint-config-un.dev", "custom_domain": true}],
+  // With `routes`, the `workers.dev` addresses are off by default, but the previews of pull
+  // requests are served there
+  "preview_urls": true,
+  // A static site: no Worker code, only the files Astro builds
+  "assets": {
+    "directory": "./dist",
+    // `/configs/vue` serves `configs/vue/index.html`, and `/configs/vue/` redirects to it
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  // The previews of pull requests need this block, even though they have no settings of their own
+  "previews": {},
+}

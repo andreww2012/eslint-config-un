@@ -1,0 +1,69 @@
+---
+title: Inspecting the final config
+description: How to see which Configs are enabled, how rules end up configured and what eslint-config-un decided for you.
+---
+
+import PackageManagerCommand from '../../../components/package-manager-command.astro';
+
+`eslint-config-un` makes many decisions for you: which Configs to enable, which rules to move, which autofixes to disable.
+Here is how to see them.
+
+## Debug output
+
+Run ESLint with the `DEBUG` environment variable set to `eslint-config-un`:
+
+<PackageManagerCommand command="DEBUG=eslint-config-un {exec} eslint ." />
+
+The output tells you, among other things:
+
+- which Configs are enabled;
+- which rules have their autofix disabled.
+
+The messages are printed by the [`obug` package](https://npmx.dev/obug), an alternative to [`debug`](https://npmx.dev/debug) with a compatible API.
+See its documentation for what else you can pass there.
+
+## The config inspector
+
+[`@eslint/config-inspector`](https://npmx.dev/@eslint/config-inspector) shows the final flat config in your browser:
+
+<PackageManagerCommand command="{dlx} @eslint/config-inspector" />
+
+There you can:
+
+- see every generated config item, with its name, `files` and rules;
+- search for a rule and see where it is set, with which severity and options;
+- check which config items apply to a given file.
+
+Every generated config item has a `name`, which helps to trace it back to the Config that produced it.
+
+## One file
+
+ESLint itself can print the config it would use for a file:
+
+<PackageManagerCommand command="{exec} eslint --print-config src/index.ts" />
+
+## The defaults of a rule
+
+To learn what this package sets for a rule without running anything:
+
+- hover the Config or the option in your editor: the JSDoc often lists the affected rules;
+- open the page of the Config in [the list of configs](/configs);
+- read the source: every Config lives in the [`src/configs`](https://github.com/andreww2012/eslint-config-un/tree/main/src/configs) directory.
+
+Inside an override function you also get the current values at runtime:
+
+{/* eslint-skip */}
+
+```ts
+overrides: {
+  'import/order': (severity, options) => {
+    console.log(severity, options);
+    return severity;
+  },
+},
+```
+
+## Silencing our warnings
+
+`eslint-config-un` prints warnings to the console when something looks wrong in your setup.
+Set the [`ESLINT_CONFIG_UN_DISABLE_WARNINGS`](/reference/environment-variables#eslint_config_un_disable_warnings) environment variable to hide them.

@@ -32,7 +32,7 @@ const FUNCTIONS_WITH_EACH_OR_FOR = allUnionMembers<
  * [`@vitest/eslint-plugin`](https://npmx.dev/@vitest/eslint-plugin) plugin
  * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
  * that will be assigned to the `vitest` property and applied to the resolved `files` and `ignores`
- * of this config, as well as to the `ts` sub-config
+ * of this config, as well as to the `typescript` sub-config
  */
 export interface VitestPluginSettings {
   /**

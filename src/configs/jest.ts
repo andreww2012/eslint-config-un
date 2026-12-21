@@ -28,7 +28,7 @@ interface JestExtendedSubConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
 > extends UnFlatConfigEntryBase<ExtraPlugins, 'jest-extended'> {
   /**
-   * Suggests using various `jest-extended` methods instead of some assertion forms.
+   * Suggests using various methods of the `jest-extended` package instead of some assertion forms.
    *
    * ⚠️ If specified as object, unspecified options will be treated as if they were enabled (set to
    * `true`).
@@ -60,7 +60,7 @@ interface JestExtendedSubConfigOptions<
  * [`eslint-plugin-jest`](https://npmx.dev/eslint-plugin-jest) plugin
  * [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
  * that will be assigned to the `jest` property and applied to the resolved `files` and `ignores` of
- * this config, as well as to the `ts` and `jestExtended` sub-configs
+ * this config, as well as to the `typescript` and `jestExtended` sub-configs
  */
 export interface JestPluginSettings {
   /**
@@ -97,7 +97,7 @@ export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
     UnFlatConfigEntryBase<ExtraPlugins, 'jest'>,
     NoOnlyTestsSubConfigDisabledByDefault<ExtraPlugins> {
   /**
-   * Suggests using `jest-extended` matchers instead of some assertion forms.
+   * Suggests using the matchers of the `jest-extended` package instead of some assertion forms.
    *
    * 📁 Default `files`: same as the parent config's default `files`
    *

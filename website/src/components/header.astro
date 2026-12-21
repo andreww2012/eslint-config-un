@@ -1,0 +1,105 @@
+---
+// Copied from Starlight to put the links to the sections after the search
+import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import SiteSections from './site-sections.astro';
+import SocialIcons from './social-icons.astro';
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex">
+    <SiteTitle />
+  </div>
+  <div class="sl-flex print:hidden search-group">
+    <Search />
+    <div class="sl-hidden md:sl-flex">
+      <SiteSections variant="header" />
+    </div>
+  </div>
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="sl-flex social-icons">
+      <SocialIcons />
+    </div>
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+</div>
+
+<style>
+  .header {
+    container-type: inline-size;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sl-nav-gap);
+    height: 100%;
+  }
+
+  /* The title is always shown in full, and the search takes the space that is left. Next to the logo
+  and the buttons of a narrow screen, the title gets smaller instead: its text is a bit less than
+  8em wide, and everything else in the row takes 5.75rem */
+  .title-wrapper {
+    flex-shrink: 0;
+    :global(.site-title) {
+      font-size: min(var(--sl-text-h4), calc((100cqi - 5.75rem) / 8));
+    }
+  }
+
+  .search-group {
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .right-group,
+  .social-icons {
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .social-icons::after {
+    border-inline-end: 1px solid var(--sl-color-gray-5);
+    height: 2rem;
+    content: '';
+  }
+
+  @media (min-width: 50rem) {
+    :global(:root[data-has-sidebar]) {
+      --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+    }
+
+    :global(:root:not([data-has-toc])) {
+      --__toc-width: 0rem;
+    }
+
+    .header {
+      --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+      --__main-column-fr: calc(
+        (
+            100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+              (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+              var(--sl-content-width)
+          ) /
+          2
+      );
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr) auto;
+      align-content: center;
+    }
+
+    .title-wrapper {
+      min-width: calc(
+        var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))
+      );
+    }
+
+    /* Right after the switch to this layout, the row has no room for the shortcut */
+    .search-group :global(kbd) {
+      @media (width < 58rem) {
+        display: none;
+      }
+    }
+  }
+</style>

@@ -256,6 +256,54 @@ jobs:
       - uses: $/.github/actions/prepare
       - run: pnpm check:package
 
+  website:
+    name: Website
+    needs: install
+    # A pull request from this repository builds the site in the job that publishes its preview
+    if: github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/prepare
+      - run: pnpm website:build
+
+  website-preview:
+    name: Website preview
+    needs: install
+    # Secrets are not passed to the pull requests from forks, which is why these get no preview
+    if: github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    environment:
+      name: website-preview
+      url: ${{ steps.preview.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/prepare
+      - run: pnpm website:build
+        env:
+          # The checked out commit is a temporary merge commit, not the one to show on the site
+          WEBSITE_COMMIT_HASH: ${{ github.event.pull_request.head.sha }}
+      - name: Publish the preview
+        id: preview
+        working-directory: website
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+        run: |
+          # A failed upload must fail the step, which `tee` alone would hide
+          set -o pipefail
+          pnpm exec wrangler preview --name "${PREVIEW_NAME}" --json |
+            tee "${RUNNER_TEMP}/preview.json"
+          url="$(jq -er '.preview.urls[0]' "${RUNNER_TEMP}/preview.json")"
+          echo "url=${url}" >> "$GITHUB_OUTPUT"
+
   release-main:
     name: Create release PR / Publish on merge
     needs:
@@ -271,8 +319,11 @@ jobs:
       - test
       - e2e
       - build
+      - website
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -298,3 +349,25 @@ jobs:
           publish-script: pnpm release
           pr-title: 'chore: release v${{ env.NEW_VERSION }}'
           commit-message: 'chore: release v${{ env.NEW_VERSION }}'
+
+  website-deploy:
+    name: Deploy website
+    needs: release-main
+    if: needs.release-main.outputs.published == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    environment:
+      name: website
+      url: https://eslint-config-un.dev
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # The site shows the tag of the release, and tags only come with the full history
+          fetch-depth: 0
+      - uses: $/.github/actions/prepare
+      - run: pnpm website:build
+      - run: pnpm website:deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

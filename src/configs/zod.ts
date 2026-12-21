@@ -180,8 +180,8 @@ export interface ZodEslintConfigOptions<
    *
    * By default, namespace import is enforced.
    *
-   * ⚠️ The option value will propagate to the option of the same name in `core` and `mini`
-   * sub-configs, unless explicitly overridden there.
+   * ⚠️ The option value will propagate to the option of the same name in `zod/core` and
+   * `zod/mini` sub-configs, unless explicitly overridden there.
    * `mini` sub-config gets `true` instead of `'default'`, and `core` sub-config gets `true` instead
    * of `'named'` and `'default'`.
    *

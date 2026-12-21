@@ -1,0 +1,65 @@
+---
+title: Frontend frameworks
+description: What is common to the Vue, React, Angular, Svelte, Astro and other framework configs.
+---
+
+import PackageManagerCommand from '../../../components/package-manager-command.astro';
+
+Framework Configs are enabled when the framework is installed: [`vue`](/configs/vue) for [`vue`](https://npmx.dev/vue), [`react`](/configs/react) for [`react`](https://npmx.dev/react), [`angular`](/configs/angular) for [`@angular/core`](https://npmx.dev/@angular/core), [`svelte`](/configs/svelte) for [`svelte`](https://npmx.dev/svelte), [`astro`](/configs/astro) for [`astro`](https://npmx.dev/astro) and so on.
+You only need to install their plugins.
+
+A few things are the same for all of them.
+
+## The framework version is detected
+
+We detect the version of the framework you use and enable the rules that fit that version.
+For example, rules for an API that only exists in a newer major version stay off on an older one.
+
+You can always set the version yourself through the Config's own option.
+See the page of each Config for the details.
+
+## Generate the framework types before linting
+
+Many frameworks generate TypeScript types for your project: auto-imports, routes, component props.
+Generate them before linting, like `nuxt prepare`, `astro sync` or `svelte-kit sync` do.
+
+Without them, [type-aware rules](/guides/type-aware-linting) see much of your code as `any`, and report less than they should, or the wrong things.
+
+In CI, add the command before the lint step:
+
+<PackageManagerCommand command="{exec} nuxt prepare && {exec} eslint ." />
+
+## TypeScript inside component files
+
+The [`vue/enforceTypescriptInScriptSection`](/configs/vue#enforcetypescriptinscriptsection) and [`svelte/enforceTypescriptInScriptSection`](/configs/svelte#enforcetypescriptinscriptsection) Sub-configs require `lang="ts"` in `<script>` blocks, and are enabled automatically when the [`ts`](/configs/ts) Config is enabled.
+
+In Vue, the Sub-config also decides in which `.vue` files TypeScript rules are enabled.
+If some of your component files are written in TypeScript and others in JavaScript, use the `files` and `ignores` of that Sub-config to say which are which.
+
+## HTML rules for templates
+
+Rules from the [`@html-eslint`](https://html-eslint.org) family check the markup in React, Svelte and Angular templates.
+They live in Sub-configs: [`react/html`](/configs/react#html), [`svelte/html`](/configs/svelte#html) and [`angular/template/html`](/configs/angular#html).
+
+## Accessibility
+
+Accessibility rules are separate Configs or Sub-configs, so that you can turn them off in one place:
+
+- [`jsxA11y`](/configs/jsx-a11y) for JSX;
+- [`vue/a11y`](/configs/vue#a11y) for Vue templates;
+- [`astro/jsxA11y`](/configs/astro#jsxa11y) for Astro components;
+- [`lit/a11y`](/configs/lit#a11y) for Lit templates.
+
+## Framework notes
+
+Each framework has notes of its own on its page:
+
+{/* eslint-disable case-police/string-check -- The names of the Configs */}
+
+- [`vue`](/configs/vue): TypeScript in `.vue` files, Nuxt, Pinia, [`vue-i18n`](https://npmx.dev/vue-i18n).
+- [`react`](/configs/react): the two React plugins and how to choose between their rules.
+- [`angular`](/configs/angular): supported versions and how to match the plugin version.
+- [`svelte`](/configs/svelte): SvelteKit and formatter settings.
+- [`astro`](/configs/astro), [`solid`](/configs/solid), [`qwik`](/configs/qwik), [`lit`](/configs/lit), [`ember`](/configs/ember), [`nextJs`](/configs/next-js), [`expo`](/configs/expo).
+
+{/* eslint-enable case-police/string-check -- See above */}

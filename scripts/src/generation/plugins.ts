@@ -22,7 +22,7 @@ import {
   collectRuleReplacements,
   collectRuleReplacementsOnByDefault,
   collectTrait,
-  getRuleDocsUrl,
+  getRulePageUrl,
   readPluginMetadata,
   readTrait,
   renderRuleName,
@@ -539,7 +539,8 @@ const writeAutofixDefaultsJsdoc = async (plugins: readonly DiscoveredPlugin[]) =
   )
     .map(({prefix, ruleName, fullRuleName}) => {
       const plugin = pluginsByPrefix.get(prefix);
-      return `   * - ${renderRuleName(fullRuleName, plugin && getRuleDocsUrl(plugin.metadata, ruleName))}\n`;
+      // A rule without a page of its own is not linked to the page of its whole plugin
+      return `   * - ${renderRuleName(fullRuleName, plugin && getRulePageUrl(plugin.metadata, ruleName))}\n`;
     })
     .join('');
   // The rules are listed in the JSDoc too, so that they show up on hover

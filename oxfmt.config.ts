@@ -12,6 +12,8 @@ export default defineConfig({
   ignorePatterns: [
     '*.json',
     '*.md',
+    // Would break the one sentence per line style and the indentation inside JSX components
+    'website/**/*.mdx',
     '.claude/',
     'src/eslint-types.d.ts',
     'test/**/fixtures/**',

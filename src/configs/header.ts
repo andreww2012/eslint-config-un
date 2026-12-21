@@ -12,7 +12,7 @@ import {
 /**
  * An ESLint plugin to ensure that files begin with the given comment.
  *
- * There is also an alternative config, `headers`, which is powered by
+ * There is also an alternative, the `headers` Config, which is powered by
  * [`eslint-plugin-headers`](https://npmx.dev/eslint-plugin-headers).
  *
  * 📁 Default `files`: all files

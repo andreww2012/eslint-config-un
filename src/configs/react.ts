@@ -261,7 +261,7 @@ interface ReactXSubConfigOptions<
   /**
    * Applies the rules requiring type information.
    *
-   * 📁 Default `files`: same files as the `ts` config's `typeAware` sub-config
+   * 📁 Default `files`: same files as the `ts/typeAware` sub-config
    * @default true // if `ts` config is enabled
    */
   configTypeAwareRules?:
@@ -474,40 +474,40 @@ export interface ReactEslintConfigOptions<
    * - `never`: do not use `@eslint-react/eslint-plugin` at all.
    *
    * ### The list of "double implementation" rules
-   * `@eslint-react/eslint-plugin` name(s)                   | `eslint-plugin-react` name(s)
-   * ------------------------------------------------------- | -----------------------------
-   * `no-access-state-in-setstate`                           | `no-access-state-in-setstate`
-   * `no-array-index-key`                                    | `no-array-index-key`
-   * `no-children-prop`                                      | `no-children-prop`
-   * `no-comment-textnodes`                                  | `jsx-no-comment-textnodes`
-   * `no-direct-mutation-state`                              | `no-direct-mutation-state`
-   * `no-duplicate-key`, `no-missing-key`                    | `jsx-key`
-   * `no-leaked-conditional-rendering`                       | `jsx-no-leaked-render`
-   * `no-missing-{component,context}-display-name`           | `display-name`
-   * `no-nested-component-definitions`                       | `no-unstable-nested-components`
-   * `no-redundant-should-component-update`                  | `no-redundant-should-component-update`
-   * `no-set-state-in-component-did-mount`                   | `no-did-mount-set-state`
-   * `no-set-state-in-component-did-update`                  | `no-did-update-set-state`
-   * `no-set-state-in-component-will-update`                 | `no-will-update-set-state`
-   * `no-unstable-context-value`                             | `jsx-no-constructed-context-values`
-   * `no-unstable-default-props`                             | `no-object-type-as-default-prop`
-   * `no-unused-class-component-members`                     | `no-unused-class-component-methods`
-   * `no-unused-state`                                       | `no-unused-state`
-   * `jsx-no-useless-fragment`                               | `jsx-no-useless-fragment`
-   * `prefer-destructuring-assignment`                       | `destructuring-assignment`
-   * `dom-no-dangerously-set-innerhtml`                      | `no-danger`
-   * `dom-no-dangerously-set-innerhtml-with-children`        | `no-danger-with-children`
-   * `dom-no-find-dom-node`                                  | `no-find-dom-node`
-   * `dom-no-missing-button-type`                            | `button-has-type`
-   * `dom-no-missing-iframe-sandbox`                         | `iframe-missing-sandbox`
-   * `dom-no-namespace`                                      | `no-namespace`
-   * `dom-no-render-return-value`                            | `no-render-return-value`
-   * `dom-no-script-url`                                     | `jsx-no-script-url`
-   * `dom-no-unknown-property`                               | `no-unknown-property`
-   * `dom-no-unsafe-iframe-sandbox`                          | `iframe-missing-sandbox`
-   * `dom-no-unsafe-target-blank`                            | `jsx-no-target-blank`
-   * `dom-no-void-elements-with-children`                    | `void-dom-elements-no-children`
-   * `dom-no-string-style-prop`                              | `style-prop-object`
+   *
+   * | `@eslint-react/eslint-plugin` name(s) | `eslint-plugin-react` name(s) |
+   * | --- | --- |
+   * | [`eslint-react/no-access-state-in-setstate`](https://eslint-react.xyz/docs/rules/no-access-state-in-setstate) | [`react/no-access-state-in-setstate`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-access-state-in-setstate.md) |
+   * | [`eslint-react/no-array-index-key`](https://eslint-react.xyz/docs/rules/no-array-index-key) | [`react/no-array-index-key`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-array-index-key.md) |
+   * | [`eslint-react/jsx-no-children-prop`](https://eslint-react.xyz/docs/rules/jsx-no-children-prop) | [`react/no-children-prop`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-children-prop.md) |
+   * | [`eslint-react/jsx-no-comment-textnodes`](https://eslint-react.xyz/docs/rules/jsx-no-comment-textnodes) | [`react/jsx-no-comment-textnodes`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-no-comment-textnodes.md) |
+   * | [`eslint-react/no-direct-mutation-state`](https://eslint-react.xyz/docs/rules/no-direct-mutation-state) | [`react/no-direct-mutation-state`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-direct-mutation-state.md) |
+   * | [`eslint-react/no-duplicate-key`](https://eslint-react.xyz/docs/rules/no-duplicate-key), [`eslint-react/no-missing-key`](https://eslint-react.xyz/docs/rules/no-missing-key) | [`react/jsx-key`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-key.md) |
+   * | [`eslint-react/no-leaked-conditional-rendering`](https://eslint-react.xyz/docs/rules/no-leaked-conditional-rendering) | [`react/jsx-no-leaked-render`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-no-leaked-render.md) |
+   * | [`eslint-react/no-missing-component-display-name`](https://eslint-react.xyz/docs/rules/no-missing-component-display-name), [`eslint-react/no-missing-context-display-name`](https://eslint-react.xyz/docs/rules/no-missing-context-display-name) | [`react/display-name`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/display-name.md) |
+   * | [`eslint-react/no-nested-component-definitions`](https://eslint-react.xyz/docs/rules/no-nested-component-definitions) | [`react/no-unstable-nested-components`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-unstable-nested-components.md) |
+   * | [`eslint-react/no-set-state-in-component-did-mount`](https://eslint-react.xyz/docs/rules/no-set-state-in-component-did-mount) | [`react/no-did-mount-set-state`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-did-mount-set-state.md) |
+   * | [`eslint-react/no-set-state-in-component-did-update`](https://eslint-react.xyz/docs/rules/no-set-state-in-component-did-update) | [`react/no-did-update-set-state`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-did-update-set-state.md) |
+   * | [`eslint-react/no-set-state-in-component-will-update`](https://eslint-react.xyz/docs/rules/no-set-state-in-component-will-update) | [`react/no-will-update-set-state`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-will-update-set-state.md) |
+   * | [`eslint-react/no-unsafe-component-will-mount`](https://eslint-react.xyz/docs/rules/no-unsafe-component-will-mount), [`eslint-react/no-unsafe-component-will-receive-props`](https://eslint-react.xyz/docs/rules/no-unsafe-component-will-receive-props), [`eslint-react/no-unsafe-component-will-update`](https://eslint-react.xyz/docs/rules/no-unsafe-component-will-update) | [`react/no-unsafe`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-unsafe.md) |
+   * | [`eslint-react/no-unstable-context-value`](https://eslint-react.xyz/docs/rules/no-unstable-context-value) | [`react/jsx-no-constructed-context-values`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-no-constructed-context-values.md) |
+   * | [`eslint-react/no-unstable-default-props`](https://eslint-react.xyz/docs/rules/no-unstable-default-props) | [`react/no-object-type-as-default-prop`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-object-type-as-default-prop.md) |
+   * | [`eslint-react/no-unused-class-component-members`](https://eslint-react.xyz/docs/rules/no-unused-class-component-members) | [`react/no-unused-class-component-methods`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-unused-class-component-methods.md) |
+   * | [`eslint-react/no-unused-state`](https://eslint-react.xyz/docs/rules/no-unused-state) | [`react/no-unused-state`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-unused-state.md) |
+   * | [`eslint-react/jsx-no-useless-fragment`](https://eslint-react.xyz/docs/rules/jsx-no-useless-fragment) | [`react/jsx-no-useless-fragment`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-no-useless-fragment.md) |
+   * | [`eslint-react/dom-no-dangerously-set-innerhtml`](https://eslint-react.xyz/docs/rules/dom-no-dangerously-set-innerhtml) | [`react/no-danger`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-danger.md) |
+   * | [`eslint-react/dom-no-dangerously-set-innerhtml-with-children`](https://eslint-react.xyz/docs/rules/dom-no-dangerously-set-innerhtml-with-children) | [`react/no-danger-with-children`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-danger-with-children.md) |
+   * | [`eslint-react/dom-no-find-dom-node`](https://eslint-react.xyz/docs/rules/dom-no-find-dom-node) | [`react/no-find-dom-node`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-find-dom-node.md) |
+   * | [`eslint-react/dom-no-missing-button-type`](https://eslint-react.xyz/docs/rules/dom-no-missing-button-type) | [`react/button-has-type`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/button-has-type.md) |
+   * | [`eslint-react/dom-no-missing-iframe-sandbox`](https://eslint-react.xyz/docs/rules/dom-no-missing-iframe-sandbox) | [`react/iframe-missing-sandbox`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/iframe-missing-sandbox.md) |
+   * | [`eslint-react/jsx-no-namespace`](https://eslint-react.xyz/docs/rules/jsx-no-namespace) | [`react/no-namespace`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-namespace.md) |
+   * | [`eslint-react/dom-no-render-return-value`](https://eslint-react.xyz/docs/rules/dom-no-render-return-value) | [`react/no-render-return-value`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-render-return-value.md) |
+   * | [`eslint-react/dom-no-script-url`](https://eslint-react.xyz/docs/rules/dom-no-script-url) | [`react/jsx-no-script-url`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-no-script-url.md) |
+   * | [`eslint-react/dom-no-unknown-property`](https://eslint-react.xyz/docs/rules/dom-no-unknown-property) | [`react/no-unknown-property`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-unknown-property.md) |
+   * | [`eslint-react/dom-no-unsafe-iframe-sandbox`](https://eslint-react.xyz/docs/rules/dom-no-unsafe-iframe-sandbox) | [`react/iframe-missing-sandbox`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/iframe-missing-sandbox.md) |
+   * | [`eslint-react/dom-no-unsafe-target-blank`](https://eslint-react.xyz/docs/rules/dom-no-unsafe-target-blank) | [`react/jsx-no-target-blank`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-no-target-blank.md) |
+   * | [`eslint-react/dom-no-void-elements-with-children`](https://eslint-react.xyz/docs/rules/dom-no-void-elements-with-children) | [`react/void-dom-elements-no-children`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/void-dom-elements-no-children.md) |
+   * | [`eslint-react/dom-no-string-style-prop`](https://eslint-react.xyz/docs/rules/dom-no-string-style-prop) | [`react/style-prop-object`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/style-prop-object.md) |
    * @default 'prefer'
    */
   pluginX?: 'prefer' | 'avoid' | 'only' | 'never';

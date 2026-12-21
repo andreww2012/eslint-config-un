@@ -1,0 +1,87 @@
+---
+interface Props {
+  /**
+   * `menu` shows the links as large buttons of the same width
+   */
+  variant: 'header' | 'menu';
+}
+
+const {variant} = Astro.props;
+const {topics} = Astro.locals.starlightSidebarTopics;
+const currentPath = Astro.url.pathname;
+---
+
+<nav aria-label="Sections" class:list={['site-sections', variant]}>
+  <ul>
+    {topics.map(({label, link, isCurrent}) => (
+      // eslint-disable-next-line ts/no-unsafe-return -- The type checker of the linter has no types for the markup of Astro components
+      <li>
+        <a
+          aria-current={currentPath === link ? 'page' : isCurrent ? 'true' : undefined}
+          href={link}
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    border: 1px solid transparent;
+    border-radius: 999rem;
+    padding: 0.3rem 0.9rem;
+    color: var(--sl-color-text);
+    font-weight: 600;
+    font-size: var(--sl-text-base);
+    line-height: 1.5;
+    text-decoration: none;
+  }
+
+  a:hover {
+    border-color: var(--sl-color-gray-4);
+    color: var(--sl-color-white);
+  }
+
+  /* The same colors as the primary buttons of Starlight */
+  a[aria-current] {
+    border-color: var(--sl-color-text-accent);
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    &:hover {
+      border-color: var(--un-color-accent-fill-hover);
+      background: var(--un-color-accent-fill-hover);
+    }
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+
+  .menu ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .menu a:not([aria-current]) {
+    border-color: var(--sl-color-gray-4);
+  }
+
+  .menu a {
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    font-size: var(--sl-text-lg);
+    text-align: center;
+  }
+</style>

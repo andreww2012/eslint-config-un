@@ -1,0 +1,54 @@
+<div class="catalog-filter not-content">
+  <label for="catalog-filter-input">Filter the Configs</label>
+  <input
+    aria-describedby="catalog-filter-status"
+    autocomplete="off"
+    id="catalog-filter-input"
+    placeholder="Name, description, plugin or Sub-config"
+    spellcheck="false"
+    type="search"
+  />
+  <p aria-live="polite" class="catalog-filter-status" id="catalog-filter-status" role="status"></p>
+</div>
+
+<script src="./catalog-filter-script.ts"></script>
+
+<style>
+  .catalog-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-block: 1.5rem;
+  }
+
+  .catalog-filter label {
+    font-weight: 600;
+  }
+
+  .catalog-filter input {
+    width: 100%;
+    max-width: 30rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+    font: inherit;
+  }
+
+  .catalog-filter input:hover {
+    border-color: var(--sl-color-gray-2);
+  }
+
+  .catalog-filter input:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+
+  .catalog-filter-status {
+    min-height: 1.5em;
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+</style>

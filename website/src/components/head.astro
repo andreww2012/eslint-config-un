@@ -1,0 +1,12 @@
+---
+// Italics are not preloaded, as few pages use them
+import Default from '@astrojs/starlight/components/Head.astro';
+import {Font} from 'astro:assets';
+
+const isLandingPage = Astro.locals.starlightRoute.entry.data.hero != null;
+---
+
+<Default />
+<Font cssVariable="--sl-font" preload={[{style: 'normal'}]} />
+<Font cssVariable="--sl-font-mono" preload={[{style: 'normal'}]} />
+{isLandingPage && <Font cssVariable="--un-font-display" preload />}

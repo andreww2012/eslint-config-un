@@ -32,6 +32,7 @@ export default cspellConfig({
       'defu',
       'turborepo',
       'marko',
+      'momo', // The font of the titles on the site, Momo Trust Display
       'momoa',
       'intlify',
       'csstree',
@@ -56,6 +57,9 @@ export default cspellConfig({
       'obug',
       'darraghor',
       'oxfmt',
+      'satteri', // Astro's Markdown processor
+      'twoslash', // Type information in code samples
+      'workerd', // Cloudflare's runtime
       'splattributes', // Ember
       'tsrx',
       'npmx',

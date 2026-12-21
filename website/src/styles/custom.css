@@ -1,0 +1,814 @@
+/* cspell:ignore canvastext linktext */
+
+/* Colors: the accent is the blue of the logo, its magenta and green are used in a few places */
+
+:root {
+  --sl-color-accent-low: hsl(198 60% 17%);
+  --sl-color-accent: hsl(198 85% 46%);
+  --sl-color-accent-high: hsl(198 90% 83%);
+
+  --un-color-magenta-low: hsl(318 40% 20%);
+  --un-color-magenta: hsl(318 65% 58%);
+  --un-color-magenta-high: hsl(318 85% 88%);
+  --un-color-green-low: hsl(78 45% 16%);
+  --un-color-green: hsl(78 65% 42%);
+  --un-color-green-high: hsl(78 75% 80%);
+
+  /* The star of the essential Configs */
+  --un-color-star: hsl(40 95% 55%);
+
+  /* The hover states: the background of an element without one of its own, and of an element filled
+  with the accent color. The latter moves away from the background of the page in both themes */
+  --un-color-hover: color-mix(in srgb, var(--sl-color-accent) 18%, transparent);
+  --un-color-accent-fill-hover: color-mix(
+    in srgb,
+    var(--sl-color-text-accent) 60%,
+    var(--sl-color-white)
+  );
+
+  /* The keys of the Configs, which are quieter than their names */
+  --un-color-config-key: color-mix(in srgb, var(--sl-color-gray-2), var(--sl-color-gray-3));
+  --un-color-sidebar-hover: color-mix(
+    in srgb,
+    var(--sl-color-accent) 20%,
+    var(--sl-color-bg-sidebar)
+  );
+
+  &[data-theme='light'] {
+    --sl-color-accent-low: hsl(198 75% 90%);
+    --sl-color-accent: hsl(198 92% 25%);
+    --sl-color-accent-high: hsl(198 92% 15%);
+
+    --un-color-magenta-low: hsl(318 70% 94%);
+    --un-color-magenta: hsl(318 92% 25%);
+    --un-color-magenta-high: hsl(318 92% 20%);
+    --un-color-green-low: hsl(78 70% 90%);
+    --un-color-green: hsl(78 92% 25%);
+    --un-color-green-high: hsl(78 92% 17%);
+
+    --un-color-star: hsl(28 95% 33%);
+
+    --un-color-config-key: var(--sl-color-gray-3);
+    --un-color-sidebar-hover: color-mix(
+      in srgb,
+      var(--sl-color-accent) 18%,
+      var(--sl-color-bg-sidebar)
+    );
+  }
+}
+
+html {
+  /* The place of the scrollbar stays reserved when a page can't scroll, as under the search dialog.
+  Otherwise the page would get wider and shift */
+  /* eslint-disable-next-line css/use-baseline -- Where it is not supported, the page shifts as before */
+  scrollbar-gutter: stable;
+
+  /* Links to an anchor of the current page scroll to it smoothly. A page opened at an anchor jumps
+  to it at once instead: a script sets the attribute on the first click or key press */
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-interacted] {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Links to other sites open in a new tab, which the icon after them shows, and its alternative
+text tells to screen readers. The icon is the background of an inline box holding a character
+that forbids a line break before it, so the icon never wraps alone */
+
+main a[target='_blank']::after {
+  mask: url('../assets/external-link.svg') center / 0.75em no-repeat;
+  margin-inline-start: 0.2em;
+  background-color: currentcolor;
+  padding-inline-start: 0.75em;
+  content: '\2060';
+  content: '\2060' / ' (opens in a new tab)';
+  @media (forced-colors: active) {
+    background-color: linktext;
+    forced-color-adjust: none;
+  }
+}
+
+/* A link to an npm package shows the logo of npmx, where it leads, instead */
+
+main a[target='_blank'][href^='https://npmx.dev/']::after {
+  mask-image: url('../assets/npmx.svg');
+  content: '\2060';
+  content: '\2060' / ' (npm package, opens in a new tab)';
+}
+
+.sl-markdown-content {
+  /* Text coming from the package source may hold long names and URLs */
+  p,
+  li,
+  summary {
+    overflow-wrap: anywhere;
+  }
+
+  /* The catalog filter hides items with the `hidden` attribute, which their `display` overrides */
+  [hidden]:is(.catalog-item, .catalog-section, .catalog-empty) {
+    display: none;
+  }
+
+  /* Tables: a table too wide for the column scrolls inside its own box, which Starlight sets up.
+  Words are never broken, so that the columns keep their width */
+  th,
+  td {
+    min-width: 5rem;
+    overflow-wrap: normal;
+  }
+
+  th {
+    white-space: nowrap;
+  }
+
+  td {
+    p,
+    li {
+      overflow-wrap: normal;
+    }
+
+    /* Long names, like globs and rule names, break at their own punctuation only */
+    code {
+      word-break: normal;
+    }
+  }
+
+  /* The header row of a table that fits in the column, which a script marks, stays in sight under
+  the header of the site while the table scrolls past. The header cells keep their bottom line */
+  table[data-sticky-header] {
+    overflow: visible;
+
+    > thead th {
+      position: sticky;
+      top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+      z-index: 1;
+      background: var(--sl-color-bg);
+    }
+  }
+
+  /* Linked names, like rule names, only break when they are long in a table whose last column
+  explains them: that column needs the space more. Tables of four columns and more, and tables with
+  names in their last column, have no room for that */
+  table:not(:has(th:nth-child(4))):not(:has(td:last-child > a:first-child)) {
+    --un-name-max-width: 19rem;
+
+    /* Two columns of names */
+    &:has(td:nth-child(2):not(:last-child) > a:first-child) {
+      --un-name-max-width: 11rem;
+    }
+
+    td {
+      vertical-align: top;
+
+      &:not(:last-child) a:has(> code) {
+        display: inline-block;
+        width: max-content;
+        max-width: min(var(--un-name-max-width), 40vw);
+      }
+
+      &:last-child:not(:first-child) {
+        @media (width >= 40rem) {
+          min-width: 10rem;
+        }
+      }
+    }
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    .heading-icon {
+      vertical-align: -0.1em;
+      margin-inline-end: 0.4rem;
+    }
+
+    /* Names of options and exports are long: at the full size of a heading most of them would
+    break in the middle */
+    code {
+      font-size: 0.8em;
+    }
+  }
+
+  /* The "at a glance" table of the Config pages */
+  table.at-a-glance {
+    display: table;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.5rem;
+    border-inline-start: 4px solid var(--sl-color-accent);
+    border-collapse: separate;
+    background: var(--sl-color-bg-nav);
+    width: 100%;
+    table-layout: fixed;
+    overflow: hidden;
+
+    th,
+    td {
+      vertical-align: top;
+      border-bottom: 1px solid var(--sl-color-hairline-light);
+      padding: 0.5rem 0.75rem;
+      min-width: 0;
+      text-align: start;
+    }
+
+    th {
+      width: 36%;
+      color: var(--sl-color-gray-2);
+      font-weight: 600;
+      white-space: normal;
+      @media (width >= 40rem) {
+        width: 11rem;
+      }
+    }
+
+    td {
+      overflow-wrap: anywhere;
+
+      p,
+      li,
+      code {
+        overflow-wrap: anywhere;
+      }
+
+      > :first-child {
+        margin-top: 0;
+      }
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+
+      ul {
+        padding-inline-start: 1.25rem;
+      }
+    }
+
+    tr:last-child > * {
+      border-bottom: none;
+    }
+  }
+
+  /* Catalog */
+
+  .catalog-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .catalog-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    padding: 0.75rem 1rem;
+    > p {
+      margin: 0;
+    }
+    &:hover,
+    &:focus-within {
+      border-color: var(--sl-color-accent);
+    }
+  }
+}
+
+/* Badges */
+
+.un-badge {
+  display: inline-block;
+  vertical-align: 0.1em;
+  border: 1px solid var(--un-badge-border);
+  border-radius: 0.25rem;
+  background: var(--un-badge-background);
+  padding: 0 0.4rem;
+  color: var(--un-badge-text);
+  font-size: var(--sl-text-xs);
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.un-badge-no-install,
+.un-badge-fixable {
+  --un-badge-border: var(--un-color-green);
+  --un-badge-background: var(--un-color-green-low);
+  --un-badge-text: var(--un-color-green-high);
+}
+
+.un-badge-peer {
+  --un-badge-border: var(--un-color-magenta);
+  --un-badge-background: var(--un-color-magenta-low);
+  --un-badge-text: var(--un-color-magenta-high);
+}
+
+.un-badge-type-info {
+  --un-badge-border: var(--sl-color-orange);
+  --un-badge-background: var(--sl-color-orange-low);
+  --un-badge-text: var(--sl-color-orange-high);
+}
+
+.un-badge-built-in,
+.un-badge-suggestions {
+  --un-badge-border: var(--sl-color-accent);
+  --un-badge-background: var(--sl-color-accent-low);
+  --un-badge-text: var(--sl-color-text-accent);
+}
+
+.un-badge-deprecated {
+  --un-badge-border: var(--sl-color-red);
+  --un-badge-background: var(--sl-color-red-low);
+  --un-badge-text: var(--sl-color-red-high);
+}
+
+/* Icons: some of them are dark on a transparent background, so every icon gets a light chip */
+
+.config-icon {
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: content-box;
+  box-shadow: 0 0 0 1px var(--sl-color-hairline);
+  border-radius: 0.3rem;
+  background: #fff;
+  padding: 0.15rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+}
+
+/* The icon a link to a Config or a Sub-config starts with, put there by the Markdown pipeline.
+A Config without an icon of its own gets a generic one, drawn in the color of the link */
+
+.config-link-icon {
+  display: inline-block;
+  vertical-align: -0.2em;
+  margin-inline-end: 0.25em;
+  width: 1em;
+  height: 1em;
+
+  &.config-icon {
+    padding: 0.1em;
+  }
+
+  &.config-link-icon-generic {
+    mask: url('../assets/config.svg') center / contain no-repeat;
+    background-color: currentcolor;
+    @media (forced-colors: active) {
+      background-color: linktext;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+/* A short link with an icon doesn't wrap, so that the icon stays on the line of its text */
+
+.config-link-short {
+  white-space: nowrap;
+}
+
+/* The key of a Config, shown after its name like an identifier */
+
+.config-key {
+  color: var(--un-color-config-key);
+  font-weight: 400;
+  font-size: 0.875em;
+  font-family: var(--__sl-font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* Markers of the enabled-by-default states of the Configs. Their shapes differ as well as their
+colors: a filled circle, a half-filled one, one with a dot inside and a hollow one */
+
+.enabled-marker,
+a[data-enabled-state]::before {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.05em;
+  box-sizing: border-box;
+  border: 2px solid;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentcolor var(--un-marker-fill), transparent 0);
+  width: 0.75em;
+  height: 0.75em;
+  color: var(--un-marker-color);
+  @media (forced-colors: active) {
+    color: inherit;
+    forced-color-adjust: none;
+  }
+}
+
+[data-enabled-state='on'] {
+  --un-marker-color: var(--un-color-green);
+  --un-marker-fill: 100%;
+}
+
+[data-enabled-state='auto'] {
+  --un-marker-color: var(--sl-color-accent);
+  --un-marker-fill: 50%;
+}
+
+[data-enabled-state='misc'] {
+  --un-marker-color: var(--un-color-magenta);
+}
+
+.enabled-marker[data-enabled-state='misc'],
+a[data-enabled-state='misc']::before {
+  background: radial-gradient(circle closest-side, currentcolor 40%, transparent 45%);
+}
+
+[data-enabled-state='off'] {
+  --un-marker-color: var(--sl-color-gray-3);
+  --un-marker-fill: 0%;
+}
+
+/* The star of the essential Configs, drawn like the icon of the links to other sites */
+
+.essential-star,
+a[data-essential]::after,
+details:has(a[data-in-essentials]) > summary .group-label::before,
+.catalog-section[data-category='essentials'] h2::before {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.1em;
+  mask: url('../assets/star.svg') center / contain no-repeat;
+  background-color: var(--un-color-star);
+  width: 1em;
+  height: 1em;
+  @media (forced-colors: active) {
+    background-color: canvastext;
+    forced-color-adjust: none;
+  }
+}
+
+/* Sidebar: Starlight's list of links, without the links to the sections and the footer of the
+mobile menu */
+
+/* The sidebar scrolled to its end doesn't pass the scrolling on to the page */
+.sidebar-pane {
+  /* eslint-disable-next-line css/use-baseline -- Where it is not supported, the page scrolls along as before */
+  overscroll-behavior: contain;
+}
+
+sl-sidebar-state-persist {
+  /* The hover and focus states of the links and the group headings show a background, the current
+  page keeps its own */
+  a:not([aria-current='page']):is(:hover, :focus-visible),
+  summary:is(:hover, :focus-visible) {
+    background: var(--un-color-sidebar-hover);
+    color: var(--sl-color-white);
+  }
+
+  summary {
+    border-radius: 0.25rem;
+  }
+
+  /* A Config link: the marker, the name and the key, which goes to a line of its own when it
+  doesn't fit next to the name. The link of an essential Config under its topic category ends with
+  the star. The marker and the star are centered on the first line, below the top padding */
+  a[data-enabled-state] {
+    display: flex;
+    position: relative;
+    column-gap: 0.5em;
+    flex-wrap: wrap;
+    align-items: baseline;
+    padding-inline-start: calc(var(--sl-sidebar-item-padding-inline) + 1.25em);
+
+    > * {
+      margin-inline-end: 0;
+    }
+
+    &::before {
+      position: absolute;
+      top: calc(0.3em + (1.4em - 0.75em) / 2);
+      inset-inline-start: var(--sl-sidebar-item-padding-inline);
+      content: '';
+    }
+
+    &[aria-current='page'] {
+      &::before,
+      .config-key {
+        color: inherit;
+      }
+    }
+  }
+
+  a[data-essential] {
+    padding-inline-end: calc(var(--sl-sidebar-item-padding-inline) + 1.25em);
+
+    &::after {
+      position: absolute;
+      top: calc(0.3em + (1.4em - 1em) / 2);
+      inset-inline-end: var(--sl-sidebar-item-padding-inline);
+      content: '';
+    }
+
+    &[aria-current='page']::after {
+      background-color: currentcolor;
+    }
+  }
+
+  /* The heading of the Essentials group starts with the star */
+  details:has(a[data-in-essentials]) > summary .group-label::before {
+    margin-inline-end: 0.4em;
+    content: '';
+  }
+
+  .sl-badge.config-key {
+    border: none;
+    border-radius: 0;
+    background: none;
+    padding: 0;
+    font-size: 0.875em;
+    line-height: inherit;
+  }
+}
+
+/* Catalog items, outside of the content styles */
+
+.catalog-item-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: var(--sl-text-lg);
+}
+
+/* The legend on the catalog page: the filter above it already leaves room for its status line */
+.sl-markdown-content .catalog-legend-box {
+  margin-block: 0 2.5rem;
+}
+
+/* The heading of the Essentials section starts with the star, which is only decoration there:
+the heading says what it means */
+.sl-markdown-content .catalog-section[data-category='essentials'] h2::before {
+  vertical-align: 0;
+  margin-inline-end: 0.3em;
+  width: 0.75em;
+  height: 0.75em;
+  content: '';
+}
+
+.catalog-item-title .essential-star {
+  margin-inline-start: auto;
+}
+
+.catalog-item-name {
+  display: flex;
+  column-gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  min-width: 0;
+
+  .config-key {
+    margin: 0;
+    background: none;
+    padding: 0;
+    font-size: var(--sl-text-sm);
+  }
+}
+
+.catalog-item-fact {
+  font-size: var(--sl-text-sm);
+
+  .enabled-marker {
+    margin-inline-end: 0.15rem;
+  }
+
+  .config-icon {
+    margin-inline-end: 0.2rem;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* The icon of a Sub-config stays on the line of its name */
+  .catalog-sub-config {
+    white-space: nowrap;
+  }
+}
+
+.catalog-item-label {
+  color: var(--sl-color-gray-2);
+}
+
+/* Hover states of the elements that Starlight and its search leave without one */
+
+.sl-skip-link:hover,
+.sl-link-button.primary:hover,
+sl-sidebar-state-persist a[aria-current='page']:hover {
+  border-color: var(--un-color-accent-fill-hover);
+  background-color: var(--un-color-accent-fill-hover);
+}
+
+/* A minimal button has no visible edges, so hovering shows its shape. The padding keeps that shape
+away from the text, and the margin keeps the text in its place */
+
+.sl-link-button.minimal {
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  &:hover {
+    border-color: var(--sl-color-text-accent);
+    background-color: var(--un-color-hover);
+  }
+}
+
+.site-title:hover {
+  color: var(--sl-color-white);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.sl-menu-button:hover {
+  background-color: var(--sl-color-text-accent);
+  color: var(--sl-color-text-invert);
+}
+
+mobile-starlight-toc {
+  summary:hover .toggle {
+    border-color: var(--sl-color-gray-2);
+    color: var(--sl-color-white);
+  }
+
+  a:hover {
+    background-color: var(--un-color-hover);
+  }
+}
+
+starlight-tabs [role='tab']:hover {
+  background-color: var(--un-color-hover);
+  color: var(--sl-color-white);
+}
+
+.starlight-aside__content a:hover {
+  color: var(--sl-color-white);
+}
+
+site-search {
+  /* On small screens, the button is only an icon */
+  button[data-open-modal]:hover {
+    @media (width < 50rem) {
+      color: var(--sl-color-text-accent);
+    }
+  }
+
+  button[data-close-modal]:hover {
+    color: var(--sl-color-white);
+  }
+
+  .pagefind-ui__search-input:hover:not(:focus) {
+    border-color: var(--sl-color-gray-2);
+  }
+
+  .pagefind-ui__search-clear:hover::before {
+    background-color: var(--sl-color-white);
+  }
+}
+
+/* Landing page: the title has a font of its own, which comes in a single weight, and the cards take
+the colors of the logo */
+
+.hero h1 {
+  font-weight: 400;
+  font-family: var(--un-font-display);
+}
+
+.landing-cards .card {
+  --sl-card-border: var(--sl-color-accent);
+  --sl-card-bg: var(--sl-color-accent-low);
+  &:nth-child(3n + 2) {
+    --sl-card-border: var(--un-color-magenta);
+    --sl-card-bg: var(--un-color-magenta-low);
+  }
+  &:nth-child(3n + 3) {
+    --sl-card-border: var(--un-color-green);
+    --sl-card-bg: var(--un-color-green-low);
+  }
+}
+
+/* Type popups of the code samples: the words with a popup are always underlined, with a contrast
+of at least 3:1 against the code background */
+
+.expressive-code .twoslash-hover {
+  border-bottom-color: color-mix(in srgb, var(--ec-twoSlash-hoverUnderlineCol) 70%, transparent);
+  &:hover {
+    border-bottom-color: var(--ec-twoSlash-hoverUnderlineCol);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 1px;
+    border-radius: 2px;
+  }
+}
+
+/* The popups are shown and placed by our own script, `type-popups.ts` */
+
+.expressive-code .twoslash-popup-container {
+  /* Hidden until its word is hovered or focused. The script leaves the gap between the two */
+  display: none;
+  margin-top: 0;
+
+  /* A column, whose parts shrink to fit the height the script allows, each one scrolling on its
+  own */
+  &[data-open] {
+    display: flex;
+    flex-direction: column;
+    animation: type-popup-appear 0.1s;
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  /* The arrow stays under the word when the popup moves sideways. On a popup that opens above its
+  word, it sits at the bottom, turned upside down */
+  &::before {
+    left: var(--type-popup-arrow-x, 3px);
+  }
+
+  &[data-placement^='top']::before {
+    top: auto;
+    bottom: -5px;
+    rotate: 180deg;
+  }
+
+  /* A part scrolled to its end doesn't pass the scrolling on to the page */
+  .twoslash-popup-code,
+  .twoslash-popup-docs {
+    /* eslint-disable-next-line css/use-baseline -- Where it is not supported, the page scrolls along as before */
+    overscroll-behavior: contain;
+  }
+
+  /* Every part leaves as much space above its first line and below its last one as the type does,
+  which is the padding of the part: the paragraphs, lists and code blocks inside have no margins at
+  the ends, and smaller gaps between them */
+  .twoslash-popup-docs {
+    > * {
+      margin-block: 0;
+    }
+
+    /* The docs start and end with an empty paragraph */
+    > p:empty {
+      display: none;
+    }
+
+    > :not(:empty) ~ * {
+      margin-top: 0.5em;
+    }
+
+    /* Inline code is no taller than its line */
+    :not(pre) > code {
+      line-height: 1.2;
+    }
+  }
+
+  /* The tags are short, so they give away the least space. Their padding can't be changed, so the
+  margins of the first and the last tag take its place */
+  .twoslash-popup-docs-tags {
+    flex-shrink: 0.25;
+
+    > :not(:empty) ~ * {
+      margin-top: 0.25em;
+    }
+
+    > :first-child {
+      margin-top: 6px;
+    }
+
+    > :last-child {
+      margin-bottom: 6px;
+    }
+  }
+
+  /* The name of a tag, like `@see`, stays whole next to a long value */
+  .twoslash-popup-docs-tag-name {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* The links look like the links of the pages */
+  a:any-link {
+    color: var(--sl-color-text-accent);
+    &:hover {
+      color: var(--sl-color-white);
+    }
+  }
+}
+
+/* The plugin of the popups marks the padding of inline code as important, and its styles are in
+a cascade layer of Starlight. There, only an important rule of an earlier layer wins over it */
+
+@layer starlight.base {
+  .expressive-code .twoslash-popup-docs :not(pre) > code {
+    /* eslint-disable-next-line css/no-important -- See above */
+    padding: 0 0.25em !important;
+  }
+}
+
+@keyframes type-popup-appear {
+  from {
+    opacity: 0;
+  }
+}

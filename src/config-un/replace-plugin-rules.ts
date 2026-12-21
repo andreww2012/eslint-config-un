@@ -10,7 +10,7 @@ import {once} from '../utils';
  * The documentation link of every rule that is put in place of another one by a built-in
  * replacement
  */
-export const BUILTIN_RULE_REPLACEMENTS_DOCS_URL = `${ourPackageJson.homepage}#built-in-replacements`;
+export const BUILTIN_RULE_REPLACEMENTS_DOCS_URL = `${ourPackageJson.homepage}/guides/replacing-rules#built-in-replacements`;
 
 /**
  * Added to the end of the version of a plugin whose rules were replaced, followed by the list of

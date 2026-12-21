@@ -1,0 +1,14 @@
+# Written by `scripts/generate.ts`
+/public/config-icons/
+/src/assets/eslint-config-un.svg
+/src/content/docs/configs/
+/src/content/docs/reference/built-in-rules.md
+/src/content/docs/reference/globs.md
+/src/content/docs/reference/oxlint-disabled-rules.md
+/src/content/docs/reference/plugin-prefixes.md
+/src/content/docs/reference/root-options.md
+/src/data/config-enabled-states.json
+/src/data/config-link-icons.json
+
+# Written by `wrangler`
+/.wrangler/

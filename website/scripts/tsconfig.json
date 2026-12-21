@@ -1,0 +1,14 @@
+{
+  // The generator runs in Node.js and imports the package source, so it is checked like it
+  "extends": "../../tsconfig.json",
+  "files": ["../../type-decls.d.ts"],
+  "include": ["."],
+  "compilerOptions": {
+    "plugins": [],
+    "rootDir": "../..",
+    "composite": false,
+    "declaration": false,
+    "emitDeclarationOnly": false,
+    "noEmit": true
+  }
+}

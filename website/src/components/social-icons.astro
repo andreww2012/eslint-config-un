@@ -1,0 +1,21 @@
+---
+// Replaces Starlight's links, which can't open in a new tab
+import {Icon} from '@astrojs/starlight/components';
+import {REPOSITORY_URL} from '../data/repository';
+---
+
+<a class="sl-flex" href={REPOSITORY_URL} rel="me noopener" target="_blank">
+  <span class="sr-only">GitHub (opens in a new tab)</span>
+  <Icon name="github" />
+</a>
+
+<style>
+  a {
+    margin: -0.5em;
+    padding: 0.5em;
+    color: var(--sl-color-text-accent);
+    &:hover {
+      color: var(--sl-color-white);
+    }
+  }
+</style>

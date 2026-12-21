@@ -161,7 +161,8 @@ Two judgment calls the contract cannot spell out:
 
 ### Step 5: Documentation
 
-Document the addition of a new Config and plugin in `README.md`.
+The page of a new Config is generated from the JSDoc of its options, so make that JSDoc complete.
+Add the Config to a category of the catalog in the `website` directory: the site build fails for a Config missing there.
 Do NOT add a config logo if it doesn't exist.
 
 ### Step 6: Testing

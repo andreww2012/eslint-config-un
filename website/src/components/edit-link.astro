@@ -1,0 +1,25 @@
+---
+// Copied from Starlight to open the link in a new tab
+import {Icon} from '@astrojs/starlight/components';
+
+const {editUrl} = Astro.locals.starlightRoute;
+---
+
+{editUrl && (
+  <a class="sl-flex print:hidden" href={editUrl} rel="noopener" target="_blank">
+    <Icon name="pencil" size="1.2em" />
+    {Astro.locals.t('page.editLink')}
+  </a>
+)}
+
+<style>
+  a {
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+    &:hover {
+      color: var(--sl-color-white);
+    }
+  }
+</style>

@@ -1,0 +1,148 @@
+---
+title: CI, editors and offline mode
+description: How eslint-config-un behaves in CI and in editors, how config caching and offline mode work, and why the result should stay the same everywhere.
+---
+
+import PackageManagerCommand from '../../../components/package-manager-command.astro';
+
+The same config runs in several places: in your terminal, in your editor on every keystroke, and in CI.
+`eslint-config-un` knows where it runs and can adapt to that.
+
+:::caution
+Use everything on this page with care.
+The set of enabled rules should differ between runs as little as possible, see [why](#keep-the-runs-the-same).
+:::
+
+## The environment
+
+The environment is one of three values:
+
+| Value     | Meaning                                 |
+| --------- | --------------------------------------- |
+| `ci`      | ESLint runs in CI                       |
+| `editor`  | ESLint runs inside an editor            |
+| `default` | Neither of those, usually your terminal |
+
+By default it is detected by the [`ci-info`](https://npmx.dev/ci-info) and [`is-in-editor`](https://npmx.dev/is-in-editor) packages.
+If both report a match, `ci` wins.
+
+The environment affects a few defaults:
+
+- [config caching](#config-caching) is enabled in `editor`;
+- the [`fileProgress`](/configs/file-progress) Config hides the progress output unless the environment is `default`;
+- the [`importIntegrity`](/configs/import-integrity) Config sets its plugin's `mode` to `editor` in `editor` and to `one-shot` in `ci`.
+
+### Setting it yourself
+
+Use the [`environment`](/reference/root-options#environment) root option:
+
+```ts
+import {eslintConfig} from 'eslint-config-un';
+
+export default eslintConfig({
+  environment: 'ci',
+});
+```
+
+The function form receives the detected environment and can return a nullish value to keep it:
+
+```ts
+export default eslintConfig({
+  environment: (detected) => (process.env.MY_IDE ? 'editor' : null),
+});
+```
+
+The environment can also be set through the [`ESLINT_CONFIG_UN_ENVIRONMENT`](/reference/environment-variables#eslint_config_un_environment) environment variable.
+The value passed to the option wins.
+
+### Checking it in your config
+
+Two exports tell you where the process is *likely* running:
+
+- `isInCi`: a boolean constant, from the [`ci-info`](https://npmx.dev/ci-info) package;
+- `isInEditor()`: a function, from the [`is-in-editor`](https://npmx.dev/is-in-editor) package.
+
+```ts
+import {eslintConfig, isInEditor} from 'eslint-config-un';
+
+export default eslintConfig({
+  configs: {
+    // Only run these rules in the terminal and in CI
+    sonar: !isInEditor(),
+  },
+});
+```
+
+## Offline mode
+
+Some rules make network requests, such as [`markdown-links/no-dead-urls`](https://ota-meshi.github.io/eslint-plugin-markdown-links/rules/no-dead-urls.html).
+Offline mode turns all of them off, temporarily or not.
+
+Turn it on with the [`offlineMode`](/reference/root-options#offlinemode) root option, or by setting the [`ESLINT_CONFIG_UN_OFFLINE_MODE`](/reference/environment-variables#eslint_config_un_offline_mode) environment variable to a non-empty string:
+
+<PackageManagerCommand command="ESLINT_CONFIG_UN_OFFLINE_MODE=1 {exec} eslint ." />
+
+The value passed to the option wins over the variable.
+
+## Config caching
+
+Building the config takes some time: packages are detected, Configs are resolved, plugins are loaded.
+In an editor this would repeat again and again, so the result can be cached.
+
+Caching is controlled by the [`cacheConfigs`](/reference/root-options#cacheconfigs) root option.
+It is on by default when the resolved environment is `editor`.
+It can also be enabled by setting the [`ESLINT_CONFIG_UN_CACHE_CONFIGS`](/reference/environment-variables#eslint_config_un_cache_configs) environment variable to a non-empty string.
+
+There are two layers of caching:
+
+- **In memory.**
+  The cache is kept in a global variable.
+  When that variable survives between runs of the editor's ESLint process, as it does at least in VS Code, it is used instead of the file system cache.
+  This layer is very fast.
+- **In the file system.**
+  The cache is written to `node_modules/.cache/eslint-config-un/config.json`.
+  Here caching can fail if the config contains values that cannot be serialized, such as functions.
+
+Either way, the cache is considered fresh for one hour, unless one of these changes:
+
+- the current git revision (`git rev-parse HEAD`), or the ignore patterns coming from your `.gitignore` files;
+- the contents of `package.json` or of the lockfile, or the package manager itself;
+- the contents of the ESLint config file;
+- the options passed to `eslintConfig()`, with functions compared by their code;
+- the Node.js version;
+- the resolved environment or the offline mode;
+- the Nuxt auto-imports data, if your project has any.
+
+If your editor shows outdated results after a change that is not on this list, restart its ESLint server or delete the cache file.
+
+## Keep the runs the same
+
+The config is built every time ESLint starts, and some of the things it is built from are outside of your config file:
+
+- **The environment**: you can switch rules on and off depending on it, and we use it for a few defaults of our own.
+- **Offline mode**: the rules that make network requests are turned off.
+- **The installed packages**: a Config needs its packages installed, and the detected framework version decides which of its rules are on.
+  An install without dev dependencies changes the result, since a [declared](/concepts/package-detection) package that isn't installed doesn't count.
+- **Config caching**: an earlier config is reused for up to an hour, and not every input is part of the cache key.
+
+`eslint-disable` comments suffer from this the most.
+A comment for a rule that is off in the current run is reported as *Unused eslint-disable directive*, and `--fix` deletes it.
+Many editors run `--fix` on save, so the report the comment was written for comes back in the next run where the rule is on.
+
+If the plugin is not loaded at all, you get an error instead: *Definition for rule ... was not found*.
+See [Loading on demand](/concepts/plugins#loading-on-demand).
+
+So keep these differences as small as you can.
+Where you do want them:
+
+- turn the report off in the runs with fewer rules;
+- add `--fix-type problem,suggestion,layout` to your `--fix` commands, so they don't delete such comments.
+  Editors rarely let you choose the fix types.
+
+```ts
+import {eslintConfig, isInEditor} from 'eslint-config-un';
+
+export default eslintConfig({
+  linterOptionsReportUnusedDisableDirectives: isInEditor() ? 0 : 2,
+});
+```

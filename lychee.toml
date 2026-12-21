@@ -57,7 +57,16 @@ remap = [
   # Extra trailing slash + www
   '^https://jsboundaries\.dev/(.*)/?(#[^/]*)?$ https://www.jsboundaries.dev/$1/$2',
 ]
+# Root-relative links (`/configs/vue`) are the pages of the docs site, which its build already
+# checks. They are resolved against this directory, which does not exist, and excluded below
+root_dir = "website/.site-root"
 exclude = [
+  # See `root_dir`
+  '^file://.*/website/\.site-root/',
+
+  # The docs site, which is not deployed yet. This exclude goes away once the site is live
+  '^https://eslint-config-un\.dev(?:/|$)',
+
   # Fragments exist in the served HTML but this SSG host intermittently drops
   # page content under the concurrent load of a full run, so lychee reports them
   # as missing. Verified present when the URLs are checked in isolation

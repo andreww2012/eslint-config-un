@@ -1,0 +1,37 @@
+---
+// The tabs of all such commands on all pages switch together, and the choice is remembered
+import {Code, TabItem, Tabs} from '@astrojs/starlight/components';
+
+interface Props {
+  /**
+   * The command, with these placeholders: `{add}` adds dev dependencies, `{exec}` runs a binary
+   * of an installed package, and `{dlx}` runs a package without installing it
+   */
+  command: string;
+}
+
+const PLACEHOLDER_REGEXP = /\{(add|dlx|exec)\}/g;
+
+const PACKAGE_MANAGERS = [
+  {name: 'pnpm', add: 'pnpm add -D', exec: 'pnpm exec', dlx: 'pnpm dlx'},
+  {name: 'npm', add: 'npm i -D', exec: 'npx', dlx: 'npx'},
+  {name: 'yarn', add: 'yarn add -D', exec: 'yarn', dlx: 'yarn dlx'},
+] as const;
+
+const {command} = Astro.props;
+---
+
+<Tabs syncKey="package-manager">
+  {PACKAGE_MANAGERS.map((packageManager) => (
+    // eslint-disable-next-line ts/no-unsafe-return -- The type checker of the linter has no types for the markup of Astro components
+    <TabItem label={packageManager.name}>
+      <Code
+        code={command.replaceAll(
+          PLACEHOLDER_REGEXP,
+          (_, placeholder: 'add' | 'dlx' | 'exec') => packageManager[placeholder],
+        )}
+        lang="sh"
+      />
+    </TabItem>
+  ))}
+</Tabs>

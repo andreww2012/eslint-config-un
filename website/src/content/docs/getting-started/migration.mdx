@@ -1,0 +1,127 @@
+---
+title: Migrating an existing project
+description: A step by step plan for moving an existing codebase to eslint-config-un.
+---
+
+import PackageManagerCommand from '../../../components/package-manager-command.astro';
+
+Moving a codebase with its own ESLint setup takes a few careful steps.
+This guide puts them in an order that keeps every change easy to review.
+
+If you use a coding agent, it can [do the migration for you](#let-an-agent-do-it).
+
+## Before you start
+
+Make sure your Node.js and ESLint versions meet the [minimum requirements](/getting-started/installation#requirements).
+
+:::caution
+Don't migrate to ESLint 10 and to `eslint-config-un` at the same time.
+Do the ESLint upgrade first.
+:::
+
+We recommend doing every step below in a separate commit, on a separate git branch.
+Split a step into several commits where that helps.
+Before each commit, run your tests, your formatter and any other linters and tools you have, to make sure nothing is broken.
+
+## Replace the dependencies
+
+1. Remove **every** ESLint-related dev dependency: plugins, parsers, [`eslint`](https://npmx.dev/eslint) itself, anything else.
+   This makes sure `eslint-config-un` resolves the plugin versions it expects, and saves you from other problems that are hard to debug.
+2. Install `eslint-config-un` following [the installation instructions](/getting-started/installation).
+
+## Move to a TypeScript config file
+
+If your config file is a `.js` one, we strongly recommend moving to `.ts`.
+At least add the `@ts-check` directive to the JavaScript file.
+
+For a TypeScript config file, install [`jiti`](https://npmx.dev/jiti) so that ESLint can read it.
+
+## Port your config
+
+Port your existing config to the closest `eslint-config-un` equivalent.
+The [config pages](/configs) and the JSDoc of the options will guide you.
+
+1. Run ESLint for the first time, without `--fix`.
+   It may print a list of packages to install.
+   Check whether you actually need those plugins: install the ones you need, and disable the configs that ask for packages you don't want.
+2. Rules in existing [ESLint configuration comments](https://eslint.org/docs/latest/use/configure/rules#use-configuration-comments) may now have a different plugin prefix, most often `ts` instead of `@typescript-eslint`.
+   Either rename them in the comments, or [change the prefixes back](/concepts/plugins#plugin-prefixes).
+   Look for `Definition for rule '<rule name>' was not found` errors.
+
+## Deal with the reports
+
+Do the following two steps in any order.
+
+### Stylistic rules
+
+Enable the stylistic rules only, and fix them automatically if you want to:
+
+```ts
+export default eslintConfig({
+  configs: {
+    noStylisticRules: {
+      enableRules: {
+        rules: true,
+        disableAllOtherRules: true,
+      },
+    },
+  },
+});
+```
+
+Run ESLint with `--fix --fix-type problem,suggestion,layout`.
+The second flag leaves out the `directive` fix type, which stops ESLint from deleting `eslint-disable` comments it considers unused.
+
+:::note
+Not every stylistic rule is fixable, and not every autofix is safe to apply blindly.
+That is why we already [disable the autofix](/guides/disabling-autofix) of a number of rules by default.
+:::
+
+Review the applied fixes carefully, and don't forget the reports that need a manual fix.
+It may help to do this in two passes: the automatic fixes first, the manual ones after.
+
+### Everything else
+
+Set `configs.noStylisticRules` to `true` to turn the purely stylistic rules off, and run ESLint with the new config.
+Don't use `--fix` here: it makes it harder to see what changed, and some autofixes are not safe to apply blindly.
+
+Go through the whole report and:
+
+- decide which rules to disable, enable or reconfigure;
+- decide which `eslint-disable` comments are no longer needed and can go;
+- if some files are not part of any tsconfig but should still be covered by type-aware rules, list them in the `allowDefaultProject` option of the [`ts`](/configs/ts) config.
+  The other way around, list the files that should be left out of type-aware linting in the `ignores` of the [`ts/typeAware`](/configs/ts#typeaware) Sub-config, or set that Sub-config to `false` to turn type-aware linting off entirely;
+- add `<!-- eslint-skip -->` before the fenced code blocks in Markdown files that fail to parse, see [Code blocks in Markdown and MDX](/guides/markdown-code-blocks);
+- deal with anything else that comes up.
+
+## Clean up
+
+Remove the [`noStylisticRules`](/configs/no-stylistic-rules) config and run ESLint once more, the way you normally would, to confirm everything works as intended.
+
+## Let an agent do it
+
+`eslint-config-un` ships an [agent skill](https://agentskills.io/home) named `migrate-to-eslint-config-un`.
+It takes a coding agent, such as Claude Code, Codex or Cursor, through the same steps as this guide, one reviewable checkpoint at a time.
+The agent asks for your decision wherever a rule has to be turned off or reconfigured.
+
+To make the skill available to your agent:
+
+- **pnpm 12.11 or newer** [links the skills](https://pnpm.io/agent-skills) that your dependencies ship.
+  Install `eslint-config-un`, then run `pnpm approve` and allow the skill.
+  The decision is saved in your `pnpm-workspace.yaml`:
+
+  ```yaml
+  permissions:
+    eslint-config-un:
+      skills: true
+  ```
+
+  pnpm links the skill into the agent skill directories in the root of your project, like `.claude/skills` or `.agents/skills`.
+  It creates such a directory only when it runs inside a coding agent.
+  If you install from a terminal, create the directory your agent reads before you install.
+
+- **Any other setup** can use the [`skills` CLI](https://npmx.dev/skills):
+
+  <PackageManagerCommand command="{dlx} skills add andreww2012/eslint-config-un" />
+
+Then ask your agent to migrate the project to `eslint-config-un`.

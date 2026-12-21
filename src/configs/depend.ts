@@ -12,7 +12,7 @@ import {
  * [The list of replacements](https://e18e.dev/docs/replacements) is kept by the e18e community.
  *
  * ⚠️ You should probably use `e18e` config, which provides functionally the same
- * `moduleReplacements` sub-config, as well as other useful rules.
+ * `e18e/moduleReplacements` sub-config, as well as other useful rules.
  *
  * 📁 Default `files`: <code>**&#47;package.json</code>
  */

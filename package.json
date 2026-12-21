@@ -7,7 +7,7 @@
     "eslint-config",
     "eslintconfig"
   ],
-  "homepage": "https://github.com/andreww2012/eslint-config-un",
+  "homepage": "https://eslint-config-un.dev",
   "bugs": {
     "url": "https://github.com/andreww2012/eslint-config-un/issues/new"
   },
@@ -36,7 +36,8 @@
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "scripts": {
     "contrib:add": "all-contributors add",
@@ -105,6 +106,10 @@
     "ch:m": "changeset add --message \"___REPLACE_ME___\" --minor eslint-config-un",
     "release": "changeset publish",
     "readme:pin-assets": "node --import tsx/esm scripts/pin-readme-asset-urls.ts",
+    "website:dev": "nr -C website dev",
+    "website:build": "nr -C website build",
+    "website:preview": "nr -C website preview",
+    "website:deploy": "nr -C website deploy",
     "prepublishOnly": "nr build && nr check:package && nr readme:pin-assets",
     "prepack": "nr build",
     "postpack": "nr readme:pin-assets --unpin"

@@ -1,0 +1,41 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import {buildCommit} from '../data/build-commit';
+import {NEW_TAB_LINK_ATTRIBUTES} from '../data/external-links';
+---
+
+<Default />
+{buildCommit && (
+  <p class="build-commit" data-pagefind-ignore>
+    Built from commit{' '}
+    <a href={buildCommit.url} {...NEW_TAB_LINK_ATTRIBUTES}>
+      <code>{buildCommit.shortHash}</code>
+    </a>
+    {buildCommit.tag && (
+      <>
+        {' ('}
+        <a href={buildCommit.tag.url} {...NEW_TAB_LINK_ATTRIBUTES}>
+          {buildCommit.tag.name}
+        </a>
+        {')'}
+      </>
+    )}
+  </p>
+)}
+
+<style>
+  .build-commit {
+    margin-top: 1.5rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: inherit;
+    &:hover {
+      color: var(--sl-color-white);
+    }
+  }
+</style>

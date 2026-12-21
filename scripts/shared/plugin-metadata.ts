@@ -22,17 +22,21 @@ export interface DiscoveredPlugin {
 }
 
 /**
- * Falls back to `docsUrl` for a rule without a page of its own, or a plugin documenting all its
+ * The docs page of a rule, unless the rule has no page of its own or the plugin documents all its
  * rules on a single page
  */
-export const getRuleDocsUrl = (metadata: PluginMetadata, ruleName: string) => {
+export const getRulePageUrl = (metadata: PluginMetadata, ruleName: string) => {
   const ruleDocsRefs: Partial<Record<string, string | null>> = metadata.ruleDocsRefs || {};
   const ref = ruleDocsRefs[ruleName];
-  return (
-    (ref !== null && metadata.ruleDocsUrl?.(ruleName, ref)) ||
-    (typeof metadata.docsUrl === 'string' ? metadata.docsUrl : metadata.docsUrl?.url)
-  );
+  return (ref !== null && metadata.ruleDocsUrl?.(ruleName, ref)) || undefined;
 };
+
+/**
+ * Falls back to `docsUrl` for a rule without a page from {@link getRulePageUrl}
+ */
+export const getRuleDocsUrl = (metadata: PluginMetadata, ruleName: string) =>
+  getRulePageUrl(metadata, ruleName) ||
+  (typeof metadata.docsUrl === 'string' ? metadata.docsUrl : metadata.docsUrl?.url);
 
 /**
  * Renders the rule name in Markdown, as a link when a URL is given

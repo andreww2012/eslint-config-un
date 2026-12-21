@@ -131,7 +131,7 @@ export interface UnicornEslintConfigOptions<
 
   /**
    * Applies the rules declaring support for CSS to CSS files.
-   * CSS-only rules of the same author are in the `unicorn` Sub-config of the `css` Config.
+   * CSS-only rules of the same author are in the `css/unicorn` Sub-config.
    *
    * ⚠️ Enabled by default only if the `css` Config is enabled, because something must teach ESLint
    * how to parse these files.

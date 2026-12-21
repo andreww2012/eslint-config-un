@@ -1,0 +1,10 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  // The generator has its own config, since it imports the package source
+  "exclude": ["dist", "scripts"],
+  "compilerOptions": {
+    // Every file is a module, like the browser scripts that Astro bundles
+    "moduleDetection": "force"
+  }
+}

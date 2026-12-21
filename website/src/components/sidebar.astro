@@ -1,0 +1,32 @@
+---
+// The links to the sections are for small screens, where the header has no room for them
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import {CONFIGS_TOPIC_LINK, sidebarLegendItemId} from '../data/configs-sidebar';
+import CatalogLegend from './catalog-legend.astro';
+import SiteSections from './site-sections.astro';
+
+const isConfigsTopic = Astro.locals.starlightSidebarTopics.topics.some(
+  ({isCurrent, link}) => isCurrent && link === CONFIGS_TOPIC_LINK,
+);
+---
+
+<div class="md:sl-hidden mobile-sections">
+  <SiteSections variant="menu" />
+</div>
+{isConfigsTopic && (
+  <div class="sidebar-legend">
+    <CatalogLegend itemId={sidebarLegendItemId} />
+  </div>
+)}
+<Default>
+  <slot />
+</Default>
+
+<style>
+  .mobile-sections,
+  .sidebar-legend {
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--sl-color-hairline-light);
+    padding-bottom: 1rem;
+  }
+</style>

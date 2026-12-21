@@ -30,7 +30,6 @@ import {PANDACSS_PLUGIN_OPTIONS} from './shared/pandacss';
 import {collectRuleReplacementsOnByDefault, readPluginMetadata} from './shared/plugin-metadata';
 import {writeBaselineArtifacts} from './src/generation/baseline';
 import {writeConfigArtifacts} from './src/generation/configs';
-import {writeReadmeArtifacts} from './src/generation/readme';
 import {RULE_CATEGORIZATIONS} from './src/rule-categorizations';
 import {addMissingRuleOptionsSchemas} from './src/set-missing-rule-options-schemas';
 
@@ -124,11 +123,6 @@ console.log(
 pluginMetadataWarnings.forEach((warning) => {
   console.warn(`  ${styleText('yellow', '⚠', {stream: process.stderr})} ${warning}`);
 });
-
-const {renamesCount} = await writeReadmeArtifacts();
-console.log(
-  `Generated the readme table of ${styleText('bold', String(renamesCount))} plugin prefix ${pluralize(renamesCount, 'rename')}`,
-);
 
 // MUST come last: generating the config artifacts imports every Config module, and several of them
 // may import the rule artifacts written above, which may not exist yet

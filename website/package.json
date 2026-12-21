@@ -1,0 +1,39 @@
+{
+  "name": "eslint-config-un-website",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node --import tsx/esm scripts/generate.ts",
+    "astro": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro",
+    "dev": "pnpm run generate && pnpm run astro dev",
+    "build": "pnpm run generate && pnpm run astro build",
+    "preview": "pnpm run astro preview",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@astrojs/markdown-satteri": "0.5.0",
+    "@astrojs/starlight": "0.43.3",
+    "@floating-ui/dom": "1.8.1",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/google-sans-code": "5.3.3",
+    "@fontsource/dm-sans": "5.3.1",
+    "@fontsource/google-sans-code": "5.3.3",
+    "@fontsource/momo-trust-display": "5.3.1",
+    "astro": "7.5.2",
+    "cross-env": "10.1.0",
+    "expressive-code-twoslash": "0.6.2",
+    "github-slugger": "2.0.0",
+    "satori": "0.67.1",
+    "satteri": "0.11.7",
+    "sharp": "0.35.6",
+    "starlight-links-validator": "0.27.2",
+    "starlight-sidebar-topics": "0.9.0",
+    "tsx": "4.23.16",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "wrangler": "4.176.0"
+  },
+  "engines": {
+    "node": "^22.23.4 || ^24.18.0 || >=26.4.0"
+  }
+}

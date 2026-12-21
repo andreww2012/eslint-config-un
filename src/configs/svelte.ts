@@ -129,7 +129,7 @@ export interface SvelteEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * Used by some rules like
    * [`svelte/valid-compile`](https://sveltejs.github.io/eslint-plugin-svelte/rules/valid-compile).
    * Will be assigned to `languageOptions.parserOptions.svelteConfig` if specified (but only if
-   * TypeScript config, `ts`, is enabled).
+   * the `ts` Config is enabled).
    *
    * The plugin docs
    * [recommend that you specify this](https://sveltejs.github.io/eslint-plugin-svelte/user-guide#type-script-project).

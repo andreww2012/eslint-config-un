@@ -94,7 +94,13 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
         extraneousDependenciesCheck: (defaultIgnorePatterns) => ({
           whitelist: [...ALWAYS_BUNDLED_DEPENDENCIES],
           checkDevDependencies: {
-            ignorePatterns: [...defaultIgnorePatterns, 'eslint-local-rules/**', 'test/**'],
+            ignorePatterns: [
+              ...defaultIgnorePatterns,
+              'eslint-local-rules/**',
+              'test/**',
+              // Never published, so everything it uses is a dev dependency
+              'website/**',
+            ],
           },
         }),
         configAllowDefaultExport: {
@@ -113,6 +119,9 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
       },
       jsxA11y: false,
       lockfile: {
+        configPackageJson: {
+          ignores: ['website/package.json'],
+        },
         overrides: {
           // TODO fetch full registry metadata of every locked package, which exhausts the heap in CI
           'lockfile/binary-conflicts': 0,
@@ -131,10 +140,17 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
       markdownPreferences: {
         ignores: ['LICENSE.md'],
         enforceCasing: true,
-        wordsToPreserveCasingOf: [ourPackageJson.name, 'Description/Notes', 'Tailwind', 'JSDoc'],
+        wordsToPreserveCasingOf: [
+          ourPackageJson.name,
+          'Description/Notes',
+          'Tailwind',
+          'JSDoc',
+          'MDX',
+        ],
         casingEnforcementIgnorePatterns: [
-          '/changes/i',
-        ] /* Added by changeset CLI to CHANGELOG.md */,
+          '/changes/i', // Added by changeset CLI to CHANGELOG.md
+          "/^(?:Configs?|Config's|Sub-configs?)$/", // Capitalized on purpose when they mean our own terms
+        ],
       },
       noUnsanitized: false, // Only useful for frontend code
       nodeDependencies: {
