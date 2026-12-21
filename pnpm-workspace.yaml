@@ -30,6 +30,7 @@ minimumReleaseAgeExclude: # []
   - '@shikijs/types@4.7.0'
   - shiki@4.7.0
   - '@antfu/ni@30.7.0'
+  - svelte@5.63.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
