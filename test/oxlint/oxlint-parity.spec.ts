@@ -62,6 +62,7 @@ const toOxlintRuleName = (ruleId: string) => {
   if (ruleId.startsWith('disable-autofix/')) {
     return ruleId;
   }
+
   const prefixEnd = ruleId.indexOf('/');
   return prefixEnd === -1
     ? `${getOxlintPluginName('')}/${ruleId}`
@@ -133,6 +134,7 @@ const createProject = async (
     if (typeof output === 'string') {
       throw new TypeError(`ESLint failed: ${output}${stderr}`);
     }
+
     return output.flatMap(({filePath, messages}) =>
       messages.map(
         ({ruleId, line, column, message}) =>
@@ -140,6 +142,7 @@ const createProject = async (
       ),
     );
   };
+
   const lintWithOxlint = async (arguments_: readonly string[] = []) => {
     const {stdout, stderr} = await run(OXLINT_BIN_PATH, [
       '--config',
@@ -154,6 +157,7 @@ const createProject = async (
         `oxlint failed: ${typeof output === 'string' ? output : JSON.stringify(output)}${stderr}`,
       );
     }
+
     return output.diagnostics.map(({code, filename, message, labels}) => {
       const span = labels?.[0]?.span;
       return `${toForwardSlashes(filename)}:${span?.line}:${span?.column} ${getOxlintDiagnosticRuleId(code) || '<no rule>'} ${message}`;

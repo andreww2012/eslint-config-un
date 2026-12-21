@@ -94,6 +94,7 @@ const findPackageRoot = async (packageName: string) => {
       return directory;
     }
   }
+
   return null;
 };
 
@@ -107,6 +108,7 @@ const report = (
     console.log('  none');
     return;
   }
+
   const groups = [...Map.groupBy(findings, ({prefix}) => prefix)].sort(([left], [right]) =>
     left.localeCompare(right),
   );
@@ -165,6 +167,7 @@ const main = async () => {
     process.exitCode = 1;
     return;
   }
+
   const onlyPrefixes = new Set(argv.flags.plugin.flatMap((name) => prefixesByName.get(name) || []));
   const ruleCount = sum(plugins, ({plugin}) => Object.keys(plugin.rules || {}).length);
   logger.info(
@@ -266,11 +269,13 @@ const main = async () => {
       if (onlyPrefixes.size > 0 && !onlyPrefixes.has(prefix)) {
         continue;
       }
+
       const packageRoot = await findPackageRoot(packageName);
       const ruleDirectory = packageRoot == null ? null : await findRuleDirectory(packageRoot);
       if (packageRoot == null || ruleDirectory == null) {
         continue;
       }
+
       const knownRuleNames = new Set(Object.keys(plugin.rules || {}));
       (await traceRulesUsingTypeInfo(packageRoot, ruleDirectory)).forEach((reason, ruleName) => {
         if (knownRuleNames.has(ruleName)) {

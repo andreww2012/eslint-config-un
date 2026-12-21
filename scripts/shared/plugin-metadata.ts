@@ -53,6 +53,7 @@ export const readTrait = (traits: RuleTraits, trait: RuleTrait): TraitEntry | nu
   if (entry == null) {
     return null;
   }
+
   return typeof entry === 'object'
     ? {value: entry[0], reason: entry[1]}
     : {value: entry, reason: null};
@@ -99,6 +100,7 @@ export const collectRuleReplacements = (plugins: readonly DiscoveredPlugin[]) =>
       if (replacedBy == null) {
         return [];
       }
+
       const source = typeof replacedBy === 'string' ? replacedBy : replacedBy.rule;
       const sourcePrefix = prefixesLongestFirst.find((candidate) =>
         source.startsWith(`${candidate}/`),

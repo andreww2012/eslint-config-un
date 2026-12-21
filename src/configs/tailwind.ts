@@ -74,6 +74,7 @@ export default defineUnConfig<TailwindEslintConfigOptions>('tailwind', {
                     ...DEFAULT_PLUGIN_SETTINGS[settingKey],
                   ]);
                 }
+
                 return acc;
               },
               {},

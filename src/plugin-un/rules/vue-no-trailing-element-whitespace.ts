@@ -48,6 +48,7 @@ const joinTexts = (children: readonly ElementChild[]) =>
     } else {
       acc.push(child);
     }
+
     return acc;
   }, []);
 

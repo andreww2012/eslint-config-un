@@ -257,6 +257,7 @@ export const registerRuleReplacementSources = (
       context.registerUsedPlugin(sourceByName.pluginPrefix, requester);
       return sourceByName.pluginPrefix;
     }
+
     return [];
   });
 
@@ -276,11 +277,13 @@ const resolveRuleGetter = async (
   if (typeof source === 'object') {
     return () => source;
   }
+
   if (typeof source === 'function') {
     // Reading the original rule may load it, so only a wrapper gets it
     const rule = await (isRuleWrapper(source) ? source(plugin.rules?.[targetRuleName]) : source());
     return () => rule;
   }
+
   const sourceRules =
     sourceByName &&
     (sourceByName.pluginPrefix

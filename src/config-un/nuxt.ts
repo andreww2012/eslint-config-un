@@ -56,13 +56,16 @@ const collectNuxtComponentDirectories = (option: NuxtComponentsOption): readonly
   if (Array.isArray(option)) {
     return option.flatMap((item) => collectNuxtComponentDirectories(item));
   }
+
   if (option === true || option === undefined) {
     // Holds the `global` and `islands` ones too
     return ['components'];
   }
+
   if (typeof option === 'string') {
     return [option];
   }
+
   if (!option) {
     return [];
   }

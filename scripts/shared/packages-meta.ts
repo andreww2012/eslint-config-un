@@ -41,6 +41,7 @@ export const PLUGIN_PACKAGES_META: Readonly<Record<string, PluginPackageMeta>> =
     if (prefix === '') {
       return [];
     }
+
     const {packageName} = pluginsLoaders[prefix];
     return [
       [

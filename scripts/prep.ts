@@ -350,6 +350,7 @@ ${perPluginCodeRaw
                   `  ${styleRuleName(`${pluginName}/${ruleName}`)}: ${ruleErrors.join(', ')}`,
                 );
               }
+
               categoriesFound.forEach((category) => {
                 rulesPerCategory.get(category)?.push(ruleName);
               });
@@ -441,9 +442,11 @@ function getDiffAsPatch(a: string, b: string) {
       if (line.startsWith('+') && !line.startsWith('+++')) {
         return styleText('green', line);
       }
+
       if (line.startsWith('-') && !line.startsWith('---')) {
         return styleText('red', line);
       }
+
       return line.startsWith('@@') ? styleText('cyan', line) : line;
     });
   return patchDiff;
@@ -466,5 +469,6 @@ async function printDiffBetweenMostRecentAndCurrentRuleTypes(currentRuleTypes: s
           : getDiffAsPatch(mostRecentRuleTypes, currentRuleTypes).join('\n');
     }
   }
+
   console.log(diffString || styleText('gray', 'No most recent rule types found'));
 }

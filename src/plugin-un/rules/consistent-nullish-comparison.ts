@@ -99,11 +99,13 @@ const createLooselyNullishValuesGetter = (
     if (isIndexSignatureRead(typeInformation, expression)) {
       values.add('undefined');
     }
+
     if (
       constituents.some((constituent) => constituent.getSymbol()?.getName() === 'HTMLAllCollection')
     ) {
       values.add('document.all');
     }
+
     return values;
   };
 };

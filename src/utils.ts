@@ -186,6 +186,7 @@ export const sha256 = (input: string | Buffer) => {
   } else {
     hashInstance.update(input);
   }
+
   return hashInstance.digest('hex');
 };
 
@@ -243,6 +244,7 @@ export function getKeysOfTruthyValues<
   if (mode === 'nonEmptyArray' && result.length === 0) {
     return undefined;
   }
+
   // eslint-disable-next-line un/no-typeof-like-comparisons -- Not the `typeof` comparison
   return mode === 'object' ? Object.fromEntries(result) : result.map(([key]) => key);
 }

@@ -1374,6 +1374,7 @@ export const processUnOrFlatConfig = (
     if (!config.rules) {
       config.rules = {};
     }
+
     Object.assign(config.rules, overridesResolved);
     removedRules.forEach((removedRule) => {
       config.rules && Reflect.deleteProperty(config.rules, removedRule);

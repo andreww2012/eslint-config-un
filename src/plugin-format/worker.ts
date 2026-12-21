@@ -102,6 +102,7 @@ const loadDprintPlugin = async (source: string) => {
     if (pluginPath == null) {
       throw new Error(`\`${source}\` exports neither \`getBuffer\` nor \`getPath\``);
     }
+
     return await fs.readFile(pluginPath);
   }
 
@@ -151,6 +152,7 @@ const formatWithDprint = async (code: string, filePath: string, options: DprintO
     if (error instanceof Error && error.message.startsWith(DPRINT_UNSUPPORTED_FILE_ERROR_PREFIX)) {
       return null;
     }
+
     throw error;
   }
 };
@@ -164,6 +166,7 @@ const formatWithOxfmt = async (code: string, filePath: string, options: OxfmtOpt
     if (error.message.startsWith(OXFMT_UNSUPPORTED_FILE_ERROR_PREFIX)) {
       return null;
     }
+
     throw new Error(error.message);
   }
 
@@ -188,6 +191,7 @@ const formatWithPrettier = async (
     if (error instanceof Error && error.name === 'UndefinedParserError') {
       return null;
     }
+
     throw error;
   }
 };
@@ -197,9 +201,11 @@ const format = async (request: FormatRequest) => {
   if (request.formatter === 'dprint') {
     return await formatWithDprint(request.code, request.filePath, request.options);
   }
+
   if (request.formatter === 'oxfmt') {
     return await formatWithOxfmt(request.code, request.filePath, request.options);
   }
+
   return await formatWithPrettier(
     request.code,
     request.filePath,

@@ -62,6 +62,7 @@ const resolveCatalogSpecifiers = (
     if (!specifier.startsWith(CATALOG_PROTOCOL)) {
       return specifier;
     }
+
     const catalogName = substringAfter(specifier, CATALOG_PROTOCOL) || 'default';
     // The default catalog can be defined in either field
     const catalogVersions =
@@ -273,19 +274,23 @@ const getCompareDiffUrl = (
   if (!gitTag) {
     return `${repoUrl}/compare/v${oldVersion}...v${newVersion}`;
   }
+
   if (typeof gitTag === 'string') {
     return gitTag;
   }
+
   const newTagResult = gitTag(newVersion);
   if (typeof newTagResult === 'object') {
     return newTagResult.url;
   }
+
   const oldTagResult = gitTag(oldVersion);
   if (typeof oldTagResult === 'object') {
     throw new TypeError(
       'gitTag function for new version returned a string, but for old version returned an object',
     );
   }
+
   return `${repoUrl}/compare/${oldTagResult}...${newTagResult}`;
 };
 
@@ -387,6 +392,7 @@ const checkLinksWithLychee = async (changesetPath: string) => {
     if (exitCode !== 0) {
       console.log(`  ${styleText('red', 'Link check (lychee) failed:')}`);
     }
+
     const outputLines = `${stdout}${stderr}`
       .trim()
       .split('\n')
@@ -476,6 +482,7 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
   if (i > 0) {
     console.log();
   }
+
   console.log(
     styleText('black', styleText('bgCyanBright', dependency)),
     `${styleText('gray', oldVersion)} → ${styleText('green', newVersion)}`,
@@ -502,6 +509,7 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
       if (!match) {
         return null;
       }
+
       const [, oldPath, newPath] = match;
       const oldPathExtensionMatch = FILE_OR_PATH_WITH_EXTENSION_REGEXP.exec(oldPath);
       const newPathExtensionMatch = FILE_OR_PATH_WITH_EXTENSION_REGEXP.exec(newPath);
@@ -562,9 +570,11 @@ for (let i = 0; i < updatedDependenciesInfo.length; i++) {
         }
       }
     }
+
     if (isDiffHeader || !isDiffForLastFileSkipped) {
       console.log(`  ${formattedLine}`);
     }
+
     if (isDiffForLastFileSkipped && line.startsWith('+++ ')) {
       console.log(`  ${styleText('yellow', 'Diff for this file is not shown')}`);
     }

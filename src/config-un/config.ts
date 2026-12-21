@@ -99,6 +99,7 @@ export function createConfigBuilder<Prefix extends PluginPrefix | null>(
   ) {
     return null;
   }
+
   const configBuilder = new ConfigEntryBuilder<ExtraPluginsType, Prefix>(
     rulesPrefix,
     // TODO really needed?
@@ -120,9 +121,11 @@ const resolveConfigOptions = (configOptions: unknown): unknown => {
   if (typeof configOptions === 'string') {
     return {files: [configOptions]};
   }
+
   if (Array.isArray(configOptions)) {
     return configOptions.map((configOptionsItem) => resolveConfigOptions(configOptionsItem));
   }
+
   return isPlainObject(configOptions)
     ? mapValues(configOptions, (value, key) =>
         typeof key === 'string' && key.startsWith('config') ? resolveConfigOptions(value) : value,
@@ -141,6 +144,7 @@ const enableUnsetSubConfigs = (
   if (options === false || Object.keys(subConfigOptions).length === 0) {
     return options;
   }
+
   const optionsObject: Readonly<Record<string, unknown>> = isPlainObject(options) ? options : {};
   return {
     ...optionsObject,
@@ -218,6 +222,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
       `Ignoring ESLINT_CONFIG_UN_ENVIRONMENT environment variable: "${environmentFromEnvVar}" is not one of ${ENVIRONMENTS.join(', ')}`,
     );
   }
+
   const environmentBeforeOption = isEnvironmentFromEnvVarValid
     ? environmentFromEnvVar
     : environmentDetected;
@@ -286,6 +291,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
   if (gitignore?.error != null) {
     logger.warn(`Could not generate the ignores from the gitignore files: ${gitignore.error}`);
   }
+
   debug(`Generated gitignore ignores: ${gitignore?.ignores?.length ?? '<none>'}`);
 
   const typeInfoRulesRaw = optionsResolved.typeInfoRules;
@@ -297,6 +303,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
   if (typeInfoRulesObject?.ignores?.length) {
     typeInfoRulesResolved.ignores = typeInfoRulesObject.ignores;
   }
+
   if (typeInfoRulesObject?.parserOptions || typeInfoRulesObject?.allowDefaultProject?.length) {
     typeInfoRulesResolved.parserOptions = withAllowDefaultProject(
       typeInfoRulesObject.parserOptions || {},
@@ -421,6 +428,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
     if (newName === DISABLE_AUTOFIX || occupiedPluginPrefixes.has(newName)) {
       badPluginRenames.add(newName);
     }
+
     occupiedPluginPrefixes.add(newName);
   });
   if (badPluginRenames.size > 0) {
@@ -451,6 +459,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
     if (typeof enabledBy === 'object' && 'configDisabled' in enabledBy) {
       resolveManifestConfigEnablement(enabledBy.configDisabled);
     }
+
     context.configsMeta[configKey] = {
       enabled: getIsConfigEnabledByManifest.call(context, configKey, manifest, loadablePlugins),
     };
@@ -527,6 +536,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
     if (configKey in configResults) {
       Object.assign(configResults, {[configKey]: result});
     }
+
     return configBuilders;
   };
 
@@ -623,6 +633,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
             if (noWarnings && (result === 'warn' || result === WARNING)) {
               result = result === 'warn' ? 'error' : ERROR;
             }
+
             return result;
           })();
           const filesFinal = shouldDisableForIgnoredPaths

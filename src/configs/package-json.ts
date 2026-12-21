@@ -117,6 +117,7 @@ const isDevEnginesSupportedByPackageManager = (
   if (!supportedVersions) {
     return false;
   }
+
   const version = packageManager.version && coerce(packageManager.version);
   return !version || satisfies(version, supportedVersions);
 };

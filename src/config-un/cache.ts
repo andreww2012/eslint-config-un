@@ -131,6 +131,7 @@ const resolveCacheFilePath = (context: UnConfigContext): string | undefined => {
     context.logger.warn('Could not determine the cache path');
     return cachePath;
   }
+
   return path.join(cachePath, 'config.json');
 };
 

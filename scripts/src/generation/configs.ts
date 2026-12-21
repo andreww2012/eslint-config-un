@@ -74,21 +74,27 @@ const deriveEnabledByCondition = (enabledBy: ConfigEnabledBy): string | null => 
   if (typeof enabledBy === 'boolean' || 'default' in enabledBy) {
     return null;
   }
+
   if ('package' in enabledBy) {
     return `${renderPackageCondition(enabledBy.package)} package is installed${renderIndirectInstallations([enabledBy.package])}`;
   }
+
   if ('packages' in enabledBy) {
     return `${joinWithOr(enabledBy.packages.map(renderPackageCondition))} package is installed${renderIndirectInstallations(enabledBy.packages)}`;
   }
+
   if ('packageAbsent' in enabledBy) {
     return `${renderPackageCondition(enabledBy.packageAbsent)} package is NOT installed`;
   }
+
   if ('pathExists' in enabledBy) {
     return `\`${enabledBy.pathExists}\` directory exists`;
   }
+
   if ('packageManager' in enabledBy) {
     return `${enabledBy.packageManager} is detected as a used package manager by ${npmxLink('package-manager-detector')}`;
   }
+
   return 'configDisabled' in enabledBy
     ? `\`${enabledBy.configDisabled}\` config is **disabled**`
     : '`defaultConfigsStatus` is set to `misc-enabled`';
@@ -134,6 +140,7 @@ const resolveMainPlugin = (configKey: string) => {
           : null,
     };
   }
+
   return mainPlugins.length === 1
     ? {plugin: mainPlugins[0], error: null}
     : {
@@ -180,14 +187,17 @@ const topologicallySort = <Item>(
     if (visited.has(key)) {
       return;
     }
+
     if (inProgress.has(key)) {
       cycles.push([...trail.slice(trail.indexOf(key)), key]);
       return;
     }
+
     const item = itemsByKey.get(key);
     if (!item) {
       return;
     }
+
     inProgress.add(key);
     getDependencies(item).forEach((dependencyKey) => {
       visit(dependencyKey, [...trail, key]);
@@ -229,9 +239,11 @@ const validate = (
     if (!CONFIG_KEY_REGEXP.test(key)) {
       report(key, 'the key must be a non-empty camelCase identifier');
     }
+
     if (seenKeys.has(key)) {
       report(key, 'duplicate key (also declared in another module)');
     }
+
     seenKeys.add(key);
 
     const optionsInterfaceId = `${config.optionsInterfaceFilePath}#${optionsInterfaceName}`;
@@ -242,6 +254,7 @@ const validate = (
         `options interface \`${optionsInterfaceName}\` is already used by the \`${previousOwner}\` Config`,
       );
     }
+
     optionsInterfaceOwners.set(optionsInterfaceId, key);
 
     // The generated `UnConfigs` entry references the interface as `import('<module>').<name>`
@@ -251,21 +264,26 @@ const validate = (
         `options interface \`${optionsInterfaceName}\` must be declared in the Config module itself`,
       );
     }
+
     if (!config.isOptionsInterfaceExported) {
       report(key, `options interface \`${optionsInterfaceName}\` must be exported`);
     }
+
     if (config.prose.length === 0) {
       report(
         key,
         `options interface \`${optionsInterfaceName}\` must have a doc comment describing the Config`,
       );
     }
+
     if (config.prose.some((line) => line.startsWith('@default'))) {
       report(key, 'the `@default` tag is generated, please remove it and use `enabledBy` instead');
     }
+
     if (config.prose.some((line) => line.startsWith('⚙️ Sub config'))) {
       report(key, 'the `⚙️ Sub config(s)` line is generated, please remove it');
     }
+
     if (config.prose.some((line) => line.startsWith('🧩 Main plugin'))) {
       report(key, 'the `🧩 Main plugin` line is generated, please remove it');
     }
@@ -278,6 +296,7 @@ const validate = (
     if (manifest.requires && manifest.enabledBy == null) {
       report(key, '`requires` is only meaningful together with an explicit `enabledBy`');
     }
+
     if (
       config.manifestProperties?.length === 1 &&
       config.manifestProperties[0] === 'enabledBy' &&
@@ -288,9 +307,11 @@ const validate = (
         `the manifest only sets \`enabledBy\`, please pass \`${manifest.enabledBy}\` as the second \`defineUnConfig\` argument instead`,
       );
     }
+
     if (manifest.phase != null && !CONFIG_PHASES.includes(manifest.phase)) {
       report(key, `unknown phase \`${manifest.phase}\``);
     }
+
     if (typeof manifest.enabledBy === 'object') {
       const {text, textAddendum} = manifest.enabledBy;
       if (text != null && textAddendum != null) {
@@ -299,13 +320,16 @@ const validate = (
           '`enabledBy.text` replaces the generated text and `enabledBy.textAddendum` appends to it, please keep only one',
         );
       }
+
       if (text === deriveEnabledByCondition(manifest.enabledBy)) {
         report(key, '`enabledBy.text` repeats the generated text, please remove it');
       }
+
       if (textAddendum?.trim().length === 0) {
         report(key, '`enabledBy.textAddendum` adds nothing, please remove it');
       }
     }
+
     if (
       typeof manifest.enabledBy === 'object' &&
       'configDisabled' in manifest.enabledBy &&
@@ -316,6 +340,7 @@ const validate = (
         `\`enabledBy.configDisabled\` names an unknown Config \`${manifest.enabledBy.configDisabled}\``,
       );
     }
+
     if (manifest.requires && !config.isRequiredPluginKnown) {
       report(
         key,
@@ -330,12 +355,15 @@ const validate = (
         if (!knownKeys.has(referencedKey)) {
           report(key, `\`${property}\` names an unknown Config \`${referencedKey}\``);
         }
+
         if (referencedKey === key) {
           report(key, `\`${property}\` must not name the Config itself`);
         }
+
         if (seenReferences.has(referencedKey)) {
           report(key, `\`${property}\` lists \`${referencedKey}\` more than once`);
         }
+
         seenReferences.add(referencedKey);
       });
     });
@@ -401,6 +429,7 @@ const resolveCascadeOrder = (configs: readonly DiscoveredConfig[]) => {
     if (isCascadeAnchor(entry)) {
       return entry;
     }
+
     const configsInPhase = byKey.filter(({manifest}) => (manifest.phase || 'default') === entry);
     const keysInPhase = new Set(configsInPhase.map(({key}) => key));
     return topologicallySort(

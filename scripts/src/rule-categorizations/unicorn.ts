@@ -31,6 +31,7 @@ const categorizeUnicornRule: CategorizeRule<
         if (isKeyIn(language, UNICORN_LANGUAGES_TO_CATEGORIES)) {
           return UNICORN_LANGUAGES_TO_CATEGORIES[language];
         }
+
         errors.push(`unknown language \`${language}\``);
         return null;
       })

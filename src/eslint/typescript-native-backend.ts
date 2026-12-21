@@ -119,6 +119,7 @@ const watchParserServices = <ParserServices extends object>(parserServices: Pars
       if (activeRuleRun) {
         activeRuleRun.usesTypeInformation = true;
       }
+
       return Reflect.get(target, member, target) as unknown;
     },
   });
@@ -140,12 +141,15 @@ const watchTypeChecker = <TypeChecker extends object>(
         if (error instanceof Error) {
           failActiveRule(error.message);
         }
+
         throw error;
       }
+
       // Unlike the public methods, the internal ones are not even defined
       if (value === undefined && typeof member === 'string') {
         failActiveRule(`TypeChecker#${member} is not available on the ${backend} API.`);
       }
+
       return value;
     },
   });
@@ -172,6 +176,7 @@ const watchMissingMembers = <Sample extends object>(
             if (hasClassicValue(this)) {
               failActiveRule(`${kind}#${member} is not available on the ${backend} API.`);
             }
+
             return undefined;
           },
         });
@@ -304,10 +309,12 @@ export const createTypescriptNativeBackend = ({
         if (!program) {
           return result;
         }
+
         if (!nativePrograms.has(program)) {
           watchProgram(program, nativeOptions.filePath || '', backend);
           nativePrograms.add(program);
         }
+
         return {...result, services: watchParserServices(result.services)};
       } catch (error) {
         // Syntax errors are the same with any backend
@@ -384,6 +391,7 @@ export const createTypescriptNativeBackend = ({
             if (!(error instanceof Error) || !ruleRun.usesTypeInformation) {
               throw error;
             }
+
             // The state of the rule may be broken by now
             isSkipped = true;
             ruleRun.failureReason ??= error.message;

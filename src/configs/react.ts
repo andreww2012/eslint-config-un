@@ -701,6 +701,7 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     const name = isReactXPreferred ? nameXUnprefixed : nameOriginal;
     return [prefix, name] as const;
   };
+
   const getDoubleRuleSeverity = (severity: RuleSeverity, isXRule?: boolean) =>
     (isReactXPreferred && !isReactXEnabled) ||
     (isReactPreferred && !isReactEnabled) ||

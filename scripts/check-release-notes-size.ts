@@ -45,6 +45,7 @@ if (totalLength > MAX_RELEASE_NOTES_LENGTH) {
       `\nAll the released prerelease changesets from ${styleText('cyan', '.changeset/pre')} are included as pre mode is not active.`,
     );
   }
+
   process.exit(1);
 }
 

@@ -76,11 +76,13 @@ export const addMissingRuleOptionsSchemas = async () => {
           if (ruleImplementation.meta?.schema) {
             throw new Error(`${pluginPrefix}/${ruleId}: rule already has a schema`);
           }
+
           ruleImplementation.meta = {
             ...ruleImplementation.meta,
             schema: suggestedSchema,
           };
         }
+
         return ruleImplementation;
       }),
     };

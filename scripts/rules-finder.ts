@@ -40,6 +40,7 @@ const isStringRegexpValid = (regexp: string) => {
     if (error instanceof SyntaxError) {
       return false;
     }
+
     throw error;
   }
 };
@@ -144,9 +145,11 @@ const main = () => {
     if (!NPM_PACKAGE_NAME_REGEX.test(packageNameToOverride)) {
       invalidPackageNamesToOverride.push(packageNameToOverride);
     }
+
     if (override && !isValidRange(override)) {
       invalidPackageOverrides.push(override);
     }
+
     return {
       packageName: packageNameToOverride,
       override,
@@ -155,6 +158,7 @@ const main = () => {
   if (invalidPackageNamesToOverride.length > 0) {
     errors.push(`Invalid package names to override: ${invalidPackageNamesToOverride.join(', ')}`);
   }
+
   if (invalidPackageOverrides.length > 0) {
     errors.push(`Invalid package overrides: ${invalidPackageOverrides.join(', ')}`);
   }
@@ -171,6 +175,7 @@ const main = () => {
       // eslint-disable-next-line no-param-reassign -- Fine
       regexString = regexString.replaceAll(String.raw`\\`, '\\');
     }
+
     return new RegExp(regexString);
   });
 
@@ -300,6 +305,7 @@ const run = async ({
         versionsIgnoredByRange.push(version);
         return null;
       }
+
       const versionParsed = parseSemver(version);
       if (versionParsed) {
         const fullPrerelease = (versionParsed.prerelease || []).join('.');
@@ -308,6 +314,7 @@ const run = async ({
           return null;
         }
       }
+
       return {
         version,
         date: new Date(npmPackageInfo.time[version] || ''),

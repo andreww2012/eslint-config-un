@@ -81,6 +81,7 @@ export const findPluginPrefixOfRuleName = <Prefix extends string>(
       return candidate;
     }
   }
+
   return '';
 };
 
@@ -177,11 +178,13 @@ export const mapPluginRules = (
             /* v8 ignore next The getter returns a rule */
             mappedRule = rule && mapRule(rule, ruleName);
           }
+
           return mappedRule;
         },
       };
       return;
     }
+
     const rule = rules[ruleName];
     /* v8 ignore else Only the names of existing rules are passed */
     if (descriptor && rule) {
@@ -216,6 +219,7 @@ export const removeRuleLanguagesFromPlugin = <Plugin extends EslintPlugin>(
       if (!doesRuleDeclareLanguages(rule)) {
         return rule;
       }
+
       const meta: EslintRuleMetaWithLanguages = {...rule.meta};
       delete meta.languages;
       return {...rule, meta};

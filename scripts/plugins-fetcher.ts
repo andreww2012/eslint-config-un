@@ -184,12 +184,14 @@ const fetchPackageInfo = (packageName: string) =>
       if (result == null) {
         return result;
       }
+
       cachedInfoInitial = result;
 
       if (Date.now() - new Date(result.updatedAt).getTime() > CACHED_DATA_FRESH_FOR_MS) {
         logger.warn(`Package ${styledPackageName} info fetched, but its info is stale`);
         return null;
       }
+
       if ('error' in result) {
         const dateShouldRefetchPackageAfter = new Date(
           new Date(result.updatedAt).getTime() +
@@ -206,6 +208,7 @@ const fetchPackageInfo = (packageName: string) =>
             `Package ${styledPackageName} last time errored with error code ${styleText('red', result.error)}, but we won't attempt to re-fetch it until ${styleText('blue', dateShouldRefetchPackageAfter.toISOString())}`,
           );
         }
+
         return shouldRefetch ? null : result;
       }
 
@@ -227,6 +230,7 @@ const fetchPackageInfo = (packageName: string) =>
               return null;
             });
           }
+
           return Effect.succeed(null);
         }),
       ));

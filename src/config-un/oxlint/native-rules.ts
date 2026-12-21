@@ -59,6 +59,7 @@ const getRuleOptionsSchema = (configSchema: JSONSchema4 | null, ruleName: string
   if (!ruleSchema) {
     return null;
   }
+
   // A rule taking options also accepts an array of the severity and the options
   const {items, maxItems} =
     (ruleSchema.anyOf || [ruleSchema]).find(({type}) => type === 'array') || {};
@@ -97,6 +98,7 @@ export const createNativeRuleOptionsChecker = async () => {
     if (!optionsSchema) {
       return null;
     }
+
     try {
       resolveEslintRuleOptions({meta: {schema: optionsSchema}, create: () => ({})}, options);
       return null;

@@ -83,6 +83,7 @@ const createParser = (getNativeError?: () => Error | undefined) => {
       if (error) {
         throw error;
       }
+
       return {services: {program: isNative ? nativeProgram : classicProgram}};
     },
   };

@@ -175,6 +175,9 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
           'sonar/no-redundant-optional': 0,
         },
       },
+      stylistic: {
+        enforceBlankLineAfterBlocks: true,
+      },
       svelte: false, // Only installed for the tests
       ts: {
         configSortTsconfigKeys: {

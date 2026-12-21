@@ -102,6 +102,7 @@ const parseHtml = (
             chunk.ignore = 'none';
             return;
           }
+
           if (chunk.ignore === 'untilEnabled') {
             return;
           }
@@ -156,6 +157,7 @@ const parseHtml = (
           if (chunk.type === 'html') {
             chunk.ignore = ignore;
           }
+
           directiveComments.push({start: parser.startIndex, end: parser.endIndex + 1});
         },
 
@@ -197,6 +199,7 @@ const getTrailingSpacesLength = (text: string) => {
   while (index > 0 && SPACE_CHARACTERS.has(text[index - 1])) {
     index -= 1;
   }
+
   return text.length - index;
 };
 
@@ -300,6 +303,7 @@ export const extract = (html: string, options: ExtractOptions) => {
       if (action.range) {
         code.remove(start + action.range.start, start + action.range.end);
       }
+
       if (action.type === 'dedent') {
         if (blankTagLineStart == null && action.isFirstNonEmptyLine) {
           baseLineStart = start + action.range.end;

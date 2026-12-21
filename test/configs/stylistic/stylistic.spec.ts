@@ -6,6 +6,8 @@ const FIXTURES = {
   normalImportBlankLineSideEffectImport: 'normal-import-blank-line-side-effect-import.js',
   licenseAndBundlerAnnotationComments: 'license-and-bundler-annotation-comments.js',
   commentWithoutSpace: 'comment-without-space.js',
+  statementsDirectlyAfterBlocks: 'statements-directly-after-blocks.js',
+  classCallAndCaseClausesWithoutBlankLines: 'class-call-and-case-clauses-without-blank-lines.js',
 } as const;
 
 describe('basic tests', () => {
@@ -296,6 +298,58 @@ describe('options', () => {
 
       expect(configResult.getRuleEntry('stylistic', 'stylistic/quotes')).toMatchInlineSnapshot(
         '[2, "single", {"allowTemplateLiterals": "always", "avoidEscape": false}]',
+      );
+    });
+  });
+
+  describe('option: `enforceBlankLineAfterBlocks`', () => {
+    const RULE_NAME = 'stylistic/padding-line-between-statements';
+
+    const getReportedLines = async (
+      fixture: (typeof FIXTURES)[keyof typeof FIXTURES],
+      isOptionEnabled?: boolean,
+    ) => {
+      const results = await testEslintConfig(
+        {stylistic: {enforceBlankLineAfterBlocks: isOptionEnabled}},
+        fixture,
+        import.meta.dirname,
+      );
+      return results.flatMap(({messages}) =>
+        messages.filter(({ruleId}) => ruleId === RULE_NAME).map(({line}) => line),
+      );
+    };
+
+    it('does not require a blank line after blocks by default', async () => {
+      await expect(getReportedLines(FIXTURES.statementsDirectlyAfterBlocks)).resolves.toStrictEqual(
+        [],
+      );
+    });
+
+    it('does not require a blank line after blocks when option is `false`', async () => {
+      await expect(
+        getReportedLines(FIXTURES.statementsDirectlyAfterBlocks, false),
+      ).resolves.toStrictEqual([]);
+    });
+
+    it('requires a blank line after blocks when option is `true`', async () => {
+      await expect(
+        getReportedLines(FIXTURES.statementsDirectlyAfterBlocks, true),
+      ).resolves.toMatchInlineSnapshot('[5, 8, 11, 17, 25, 27, 30]');
+    });
+
+    it('does not require a blank line after classes and calls, and between `case` clauses when option is `true`', async () => {
+      await expect(
+        getReportedLines(FIXTURES.classCallAndCaseClausesWithoutBlankLines, true),
+      ).resolves.toStrictEqual([]);
+    });
+
+    it('keeps the options for imports in `stylistic/padding-line-between-statements` when option is `true`', async () => {
+      const configResult = await computeEslintConfig({
+        stylistic: {enforceBlankLineAfterBlocks: true},
+      });
+
+      expect(configResult.getRuleEntry('stylistic', RULE_NAME)).toMatchInlineSnapshot(
+        '[2, {"blankLine": "never", "next": "import", "prev": "import"}, {"blankLine": "any", "next": {"selector": "ImportDeclaration[specifiers.length=0]"}, "prev": "import"}, {"blankLine": "any", "next": "import", "prev": {"selector": "ImportDeclaration[specifiers.length=0]"}}, {"blankLine": "always", "next": "*", "prev": "block-like"}, {"blankLine": "any", "next": ["case", "default"], "prev": ["case", "default"]}]',
       );
     });
   });

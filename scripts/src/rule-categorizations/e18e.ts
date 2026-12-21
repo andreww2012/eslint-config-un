@@ -41,6 +41,7 @@ const parseE18eRuleCategoriesFromReadme = async () => {
       } else {
         currentCategory = null;
       }
+
       return;
     }
 

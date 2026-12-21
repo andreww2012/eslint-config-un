@@ -160,6 +160,7 @@ export const registerOxlintPlugins = async (
           }
         });
       }
+
       return {
         name: pluginName,
         specifier: pathToFileURL(modulePath).href,
@@ -214,6 +215,7 @@ const trackMissingParserServices = <ParserServices extends object>(
       if (ruleBeingCreated && typeof key === 'string' && !Reflect.has(target, key)) {
         ruleBeingCreated.readsMissingParserService = true;
       }
+
       return Reflect.get(target, key, receiver);
     },
     has: (target, key) => {
@@ -221,6 +223,7 @@ const trackMissingParserServices = <ParserServices extends object>(
       if (ruleBeingCreated && typeof key === 'string' && !hasKey) {
         ruleBeingCreated.readsMissingParserService = true;
       }
+
       return hasKey;
     },
   });
@@ -333,6 +336,7 @@ const withValidLocation = (
   if (!location) {
     return descriptor;
   }
+
   const moveIntoLine = <Position extends LineAndColumn>(position: Position) => ({
     ...position,
     column: Math.min(
@@ -424,6 +428,7 @@ const withContextChanges = (
         context.report(withSafeFixes(withValidLocation(descriptor, context.sourceCode)));
       }
     };
+
     const creation: RuleCreation | null = fileParsers.isParsedByComponentParser
       ? {readsMissingParserService: false, reports: []}
       : null;
@@ -471,6 +476,7 @@ const withContextChanges = (
           reportToOxlint(...reportArguments);
         });
       }
+
       return hasReportedMissingParser ? {} : visitor;
     } finally {
       ruleBeingCreated = ruleCreatedBefore;

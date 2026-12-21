@@ -44,6 +44,7 @@ const captchaSolverApiKey = process.env['TWO_CAPTCHA_API_KEY'] || '';
 if (!captchaSolverApiKey) {
   logger.warn('Captcha solver API key not provided');
 }
+
 const captchaSolver = new CaptchaSolver(captchaSolverApiKey);
 
 const isValidJson = (value: unknown) =>
@@ -207,15 +208,18 @@ const fetchPage = (browserPage: Page, page: number, eslintPluginsDbRef: Ref.Ref<
           logger.warn(`Got invalid package name: ${styleText('blueBright', packageName)}`);
           return null;
         }
+
         if (displayName !== packageName) {
           logger.info(
             `Display name ${styleText('red', displayName)} does not match package name: ${styleText('blueBright', packageName)}`,
           );
         }
+
         if (!isLikelyEslintPlugin(packageName, eslintPluginsDb)) {
           logger.verbose(`Likely not an ESLint plugin: ${styleText('blueBright', packageName)}`);
           return null;
         }
+
         return packageName;
       })
       .filter((value) => value != null);
@@ -271,6 +275,7 @@ const program = mainProgram.pipe(
     } else {
       logger.error('Error:', error);
     }
+
     return Effect.void;
   }),
 );

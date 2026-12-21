@@ -54,6 +54,7 @@ export class TransformableString {
       const result = text + this.#original.slice(lastEnd);
       this.#cache = {text: result, lineStarts: getLineStarts(result)};
     }
+
     return this.#cache;
   }
 
@@ -78,6 +79,7 @@ export class TransformableString {
     if ((this.#removedRanges[index]?.start ?? 0) < end) {
       throw new Error('Overlapping ranges');
     }
+
     this.#removedRanges.splice(index, 0, range);
   }
 
@@ -93,6 +95,7 @@ export class TransformableString {
       if (originalIndex < range.start) {
         break;
       }
+
       originalIndex += range.end - range.start;
     }
 

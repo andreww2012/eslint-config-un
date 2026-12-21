@@ -77,20 +77,24 @@ function getIsConfigEnabled(
     enabledBySystem ??= true;
     reason ??= 'all configs are enabled in the test mode';
   }
+
   /* v8 ignore stop */
   if (providedConfig != null) {
     enabledByUser ??= Boolean(providedConfig);
     reason ??= 'provided by the user';
   }
+
   if (defaultConfigsStatus === 'all-disabled') {
     enabledBySystem ??= false;
     reason ??= '`defaultConfigsStatus` is set to `all-disabled`';
   }
+
   if (defaultConfigsStatus === 'misc-enabled' && MISC_GROUP_CONFIGS_SET.has(configName)) {
     enabledBySystem ??= true;
     reason ??=
       '`defaultConfigsStatus` is set to `misc-enabled` and the config is in the misc group';
   }
+
   if (typeof defaultConditionOrPackageInstalled === 'boolean') {
     enabledBySystem ??= defaultConditionOrPackageInstalled;
     reason ??= `config is ${defaultConditionOrPackageInstalled ? 'enabled' : 'disabled'} by default`;
@@ -101,6 +105,7 @@ function getIsConfigEnabled(
       if (isInstalled) {
         reason ??= `package ${stylePackageName(packageToCheck.packageName)} is installed`;
       }
+
       return isInstalled;
     });
     reason ??=
@@ -142,31 +147,40 @@ const resolveEnabledByCondition = (
   if (typeof enabledBy === 'boolean') {
     return enabledBy;
   }
+
   if ('default' in enabledBy) {
     return enabledBy.default;
   }
+
   if ('package' in enabledBy) {
     return enabledBy.package;
   }
+
   if ('packages' in enabledBy) {
     return enabledBy.packages;
   }
+
   if ('packageAbsent' in enabledBy) {
     return !isPackageInstalled(context, parsePackageToCheck(enabledBy.packageAbsent));
   }
+
   if ('pathExists' in enabledBy) {
     return findUp.dir(enabledBy.pathExists) != null;
   }
+
   if ('packageManager' in enabledBy) {
     return context.meta.usedPackageManager?.name === enabledBy.packageManager;
   }
+
   if ('configDisabled' in enabledBy) {
     return !context.configsMeta[enabledBy.configDisabled].enabled;
   }
+
   if ('group' in enabledBy) {
     enabledBy.group satisfies 'misc';
     return false;
   }
+
   enabledBy satisfies never;
   return false;
 };

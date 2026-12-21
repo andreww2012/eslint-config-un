@@ -100,6 +100,7 @@ const loadFixtureParser = async (fileName: string): Promise<Linter.LanguageOptio
   if (frameworkParser == null) {
     return {parserOptions: {ecmaFeatures: {jsx: true}}};
   }
+
   const {module: parser} = await parsersLoaders[frameworkParser.parserPrefix](LOADER_CONTEXT);
   return {
     ...(parser && {parser}),
@@ -195,20 +196,24 @@ const runOxlint = async (
     if (refusedRuleId == null || rulesRefused.has(refusedRuleId)) {
       throw new Error(`oxlint exited with the code ${String(exitCode)}:\n${failure}`);
     }
+
     rulesRefused.set(
       refusedRuleId,
       failure.slice(refusedRuleMatch?.index).split('\n').slice(0, 3).join(' ').slice(0, 200),
     );
     return await runOxlint(directory, mode, rulesRefused);
   }
+
   const reports = diagnostics.flatMap(({message, code, filename, labels}) => {
     const ruleId = getOxlintDiagnosticRuleId(code);
     if (ruleId == null) {
       if (message.startsWith('Error running JS plugin')) {
         logger.error(message.slice(0, 500));
       }
+
       return [];
     }
+
     const span = labels?.[0]?.span;
     return {
       ruleId,
@@ -279,6 +284,7 @@ const runEslint = async (directory: string, ruleIdsToSkip: readonly string[]) =>
         if (fatal) {
           logger.error(`ESLint could not lint ${fileName}: ${message}`);
         }
+
         return ruleId == null ? [] : {ruleId, fileName, line, column, message};
       });
   return {
@@ -599,6 +605,7 @@ const main = async () => {
             : []),
         ];
       }
+
       const {onlyInOxlint = [], onlyInEslint = []} =
         comparisonInAllFixtures.rulesReportingDifferently.find((rule) => rule.ruleId === ruleId) ||
         {};
@@ -655,18 +662,21 @@ const main = async () => {
       );
       process.exitCode = 1;
     }
+
     if (argv.flags.strict && staleNativeRules.length > 0) {
       logger.error(
         'The rules oxlint runs as its own rules are out of date. Run the `prep` script, and name the plugin of oxlint in the metadata of the plugin a new one belongs to',
       );
       process.exitCode = 1;
     }
+
     if (argv.flags.strict && declaredRulesNotFailing.length > 0) {
       logger.error(
         `${declaredRulesNotFailing.length} ${pluralize(declaredRulesNotFailing.length, 'rule')} declared with \`disableInOxlint\` ${pluralize(declaredRulesNotFailing.length, 'lints', 'lint')} the fixtures in oxlint as in ESLint. If the rule works in oxlint now, drop the trait. Otherwise, add the code it fails on to the fixtures`,
       );
       process.exitCode = 1;
     }
+
     if (argv.flags.strict && falsePositivesInFrameworkFiles.size > 0) {
       logger.error(
         `${falsePositivesInFrameworkFiles.size} ${pluralize(falsePositivesInFrameworkFiles.size, 'rule reports', 'rules report')} in the files of the frameworks what ESLint does not. Declare each one with \`disableInOxlint: 'componentFiles'\` in its plugin metadata file, or with \`'frameworkFiles'\` when it also does in the files without a template`,

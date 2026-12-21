@@ -118,6 +118,7 @@ export const computeEslintConfig = async (
         if (Array.isArray(predicateOrList) && !predicateOrList.includes(namePrefixless)) {
           return null;
         }
+
         if (typeof predicateOrList === 'function' && !predicateOrList(namePrefixless)) {
           return null;
         }

@@ -127,6 +127,7 @@ const callParser = (
   if (!parser) {
     return {ast: espree.parse(code, normalizeEspreeOptions(parserOptions))};
   }
+
   return 'parseForESLint' in parser
     ? parser.parseForESLint(code, parserOptions)
     : {ast: parser.parse(code, parserOptions)};
@@ -198,6 +199,7 @@ const getScriptGlobals = (file: FileState, index: number, currentScript: FileScr
   if (!script) {
     return EMPTY_GLOBALS;
   }
+
   if (script.globals) {
     return script.globals;
   }
@@ -308,11 +310,13 @@ export const scopeSharingRule: Eslint.Rule.RuleModule = {
     if (shouldReportParserNotUsed) {
       file.hasReportedParserNotUsed = true;
     }
+
     const reportParserNotUsed = (node: Eslint.AST.Program) => {
       if (shouldReportParserNotUsed) {
         context.report({loc: node.loc.start, messageId: 'parserNotUsed'});
       }
     };
+
     if (script.isModule) {
       return {Program: reportParserNotUsed};
     }

@@ -39,6 +39,7 @@ const doesAttributeMatch = (
   if (!Object.hasOwn(node.attributes, name)) {
     return false;
   }
+
   if (operator == null) {
     return true;
   }
@@ -102,6 +103,7 @@ const doesSelectorMatch = (selector: AstSelector, node: TagNode): boolean =>
           if (item.argument?.type !== 'Selector') {
             throw new Error(`Unsupported pseudo-class ${item.name}`);
           }
+
           return !doesSelectorMatch(item.argument, node);
         }
         /* v8 ignore next The parser rejects the other syntax */

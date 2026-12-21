@@ -201,6 +201,7 @@ export default defineUnConfig<BetterTailwindEslintConfigOptions, readonly ['css'
       `[betterTailwind] You haven't specified \`${`plugins['better-tailwindcss'].settings.${requiredSettingsKey}` satisfies PathsBracketed<Pick<EslintConfigUnOptions, 'plugins'>>}\` root option, which is required for \`eslint-plugin-better-tailwindcss\` to work properly with Tailwind ${tailwindMajorVersion}`,
     );
   }
+
   if (tailwindMajorVersion != null && !SUPPORTED_TAILWIND_VERSIONS.has(tailwindMajorVersion)) {
     context.logger.warn(
       '[betterTailwind] The detected Tailwind version is not supported by `eslint-plugin-better-tailwindcss`',

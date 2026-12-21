@@ -69,10 +69,12 @@ export const getActualDependencyNames = (dependencies: Partial<Record<string, st
         if (originalVersion == null) {
           return null;
         }
+
         const parsedSpecifier = parseNpmPackageArgument.resolve(originalName, originalVersion);
         if (parsedSpecifier.type === 'alias') {
           return parsedSpecifier.subSpec.name;
         }
+
         if (
           parsedSpecifier.type === 'range' ||
           parsedSpecifier.type === 'tag' ||
@@ -80,6 +82,7 @@ export const getActualDependencyNames = (dependencies: Partial<Record<string, st
         ) {
           return parsedSpecifier.name;
         }
+
         return null;
       } catch {
         return null;

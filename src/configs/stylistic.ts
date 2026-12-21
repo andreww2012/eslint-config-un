@@ -33,6 +33,19 @@ export interface StylisticEslintConfigOptions<
     Parameters<(typeof eslintPluginStylistic)['configs']['customize']>[0] & {},
     'pluginName'
   >;
+
+  /**
+   * Requires a blank line after block-like statements: `if`, loops, `switch`, `try`, function
+   * declarations, variables holding a function and others that end with a block.
+   *
+   * Not required after classes and calls that take a function, like `describe(() => {...})`,
+   * and between `case` clauses.
+   *
+   * Affected rule:
+   * - [`stylistic/padding-line-between-statements`](https://eslint.style/rules/padding-line-between-statements)
+   * @default false
+   */
+  enforceBlankLineAfterBlocks?: boolean;
 }
 
 /**
@@ -40,13 +53,23 @@ export interface StylisticEslintConfigOptions<
  */
 const SIDE_EFFECTS_ONLY_IMPORT_ESLINT_SELECTOR = 'ImportDeclaration[specifiers.length=0]';
 
+const BLANK_LINE_AFTER_BLOCKS_RULE_OPTIONS: Readonly<
+  GetRuleOptions<'stylistic', 'padding-line-between-statements', 'all'>
+> = [
+  {blankLine: 'always', prev: 'block-like', next: '*'},
+  // A clause ending with a block is block-like too
+  {blankLine: 'any', prev: ['case', 'default'], next: ['case', 'default']},
+];
+
 export default defineUnConfig<StylisticEslintConfigOptions>(
   'stylistic',
   true,
 )(async (context, optionsRaw) => {
-  const optionsResolved = assignDefaults(optionsRaw, {});
+  const optionsResolved = assignDefaults(optionsRaw, {
+    enforceBlankLineAfterBlocks: false,
+  });
 
-  const {customizeOptions} = optionsResolved;
+  const {customizeOptions, enforceBlankLineAfterBlocks} = optionsResolved;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'stylistic');
 
@@ -177,6 +200,7 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
           prev: {selector: SIDE_EFFECTS_ONLY_IMPORT_ESLINT_SELECTOR},
           next: 'import',
         },
+        ...(enforceBlankLineAfterBlocks ? BLANK_LINE_AFTER_BLOCKS_RULE_OPTIONS : []),
       ]),
     ) /** @since 0.0.4 */
     .addRule(...setupRule('quote-props', OFF)) /** @since 0.0.6 */ // 🟢

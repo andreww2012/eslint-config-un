@@ -62,6 +62,7 @@ export const convertExtglobs = (pattern: string): string | null => {
   if (converted !== pattern) {
     return convertExtglobs(converted);
   }
+
   return EXTGLOB_START_REGEX.test(converted) ? null : converted;
 };
 
@@ -73,6 +74,7 @@ export const expandBraces = (pattern: string): string[] => {
   if (!braces) {
     return [pattern];
   }
+
   const before = pattern.slice(0, braces.index);
   const after = pattern.slice(braces.index + braces[0].length);
   return arrayUnique(
@@ -108,6 +110,7 @@ const mayMatchLintedFile = (pattern: string) => {
   ) {
     return false;
   }
+
   const literalExtension = LITERAL_EXTENSION_REGEX.exec(name)?.[1];
   return literalExtension == null
     ? WILDCARD_REGEX.test(name)
@@ -209,22 +212,27 @@ const intersectBasenames = (left: string, right: string) => {
   if (left === right || right === '*') {
     return left;
   }
+
   if (left === '*') {
     return right;
   }
+
   const leftExtension = LITERAL_EXTENSION_REGEX.exec(left);
   const rightExtension = LITERAL_EXTENSION_REGEX.exec(right);
   if (!leftExtension || !rightExtension) {
     return null;
   }
+
   if (leftExtension[1] !== rightExtension[1]) {
     return '';
   }
+
   const leftStem = left.slice(0, leftExtension.index);
   const rightStem = right.slice(0, rightExtension.index);
   if (leftStem === '*') {
     return right;
   }
+
   return rightStem === '*' || leftStem === rightStem ? left : null;
 };
 
@@ -236,20 +244,24 @@ const intersectPatterns = (left: string, right: string) => {
   if (left === right) {
     return left;
   }
+
   // Only a pattern matching by the name alone, at any depth, combines with any other
   const [narrow, wide] = splitBasename(right).directory === '**' ? [left, right] : [right, left];
   const wideParts = splitBasename(wide);
   if (wideParts.directory !== '**') {
     return null;
   }
+
   const narrowParts = splitBasename(narrow);
   if (narrowParts.basename === '**') {
     return `${narrow}/${wideParts.basename}`;
   }
+
   const basename = intersectBasenames(narrowParts.basename, wideParts.basename);
   if (!basename) {
     return basename;
   }
+
   return narrowParts.directory == null ? basename : `${narrowParts.directory}/${basename}`;
 };
 
@@ -282,8 +294,10 @@ export const convertFilesPatterns = (files: readonly MaybeReadonlyArray<string>[
       if (partsRaw.every((part) => mayPatternMatchLintedFile(part))) {
         unsupported.push(filesItem);
       }
+
       return [];
     }
+
     const [first = [], ...rest] = parts.map((part) => expandAlternatives(part || ''));
     const alternatives = rest.reduce<string[] | null>(
       (acc, partAlternatives) => acc && intersectAlternatives(acc, partAlternatives),
@@ -293,12 +307,14 @@ export const convertFilesPatterns = (files: readonly MaybeReadonlyArray<string>[
       unsupported.push(filesItem);
       return [];
     }
+
     const lintedAlternatives = alternatives.filter((alternative) =>
       mayMatchLintedFile(alternative),
     );
     if (lintedAlternatives.length === 0) {
       return [];
     }
+
     // The patterns oxlint would match the same files with are kept as they are, to be readable
     return typeof filesItem === 'string'
       ? anchorPattern(parts[0] || '', './')
@@ -327,12 +343,14 @@ export const convertEslintConfigEntryIgnoresPatterns = (ignores: readonly string
     ) {
       return [];
     }
+
     hasPatternToUndo = true;
     const converted = isNegated ? null : convertExtglobs(pattern);
     if (converted == null) {
       unsupported.push(pattern);
       return [];
     }
+
     return anchorPattern(converted, './');
   });
   return {patterns: arrayUnique(patterns), unsupported};
@@ -352,6 +370,7 @@ export const convertGlobalIgnoresPatterns = (ignores: readonly string[]) => {
       unsupported.push(pattern);
       return [];
     }
+
     return `${isNegated ? NEGATED_PATTERN_PREFIX : ''}${anchorPattern(converted, '/')}`;
   });
   return {patterns: arrayUnique(patterns), unsupported};

@@ -73,6 +73,7 @@ const getTokenValues = (tokenStore: TokenStore, [start, end]: TSESTree.Range) =>
     values.push(token.value);
     token = tokenStore.getTokenAfter(token);
   }
+
   return values.join(' ');
 };
 
@@ -279,6 +280,7 @@ const rule: JsRuleDefinitionWithNodes<TypeAssertion, [RuleOptions?]> = {
       const visit = (node: TypeAssertion) => {
         checkAssertion(node, tokenStore, typeInformation);
       };
+
       return {TSAsExpression: visit, TSTypeAssertion: visit};
     };
 

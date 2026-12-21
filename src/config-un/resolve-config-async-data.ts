@@ -80,6 +80,7 @@ const checkIfModuleCorrectlyLoaded = async (
       };
     }
   }
+
   return null;
 };
 
@@ -110,12 +111,14 @@ const resolveWorkspaceRootFlag = async (
   if (packageManager?.name === 'pnpm') {
     return fs.existsSync(path.join(process.cwd(), 'pnpm-workspace.yaml')) ? '-w' : null;
   }
+
   if (packageManager?.agent === 'yarn') {
     const packageJson = await readAndParseJson<{workspaces?: unknown}>(
       path.join(process.cwd(), 'package.json'),
     );
     return packageJson?.workspaces == null ? null : '-W';
   }
+
   return null;
 };
 
@@ -328,6 +331,7 @@ export const resolveConfigAsyncData = async (
         );
         return null;
       }
+
       throw error;
     }
   };
@@ -349,6 +353,7 @@ export const resolveConfigAsyncData = async (
             packagesBackingPlugins.add(packageToInstall.name);
           }
         }
+
         if (pluginPrefix) {
           const {plugins} = rootOptions;
           const isProvided =
@@ -359,6 +364,7 @@ export const resolveConfigAsyncData = async (
             `Plugin \`${stylePluginPrefix(pluginPrefix)}\` loaded${isProvided ? styleText('red', ' from the `plugins` option') : ''}, reason: ${loadPluginsOnDemand ? 'used in configs' : '`loadPluginsOnDemand` is set to `false`'}`,
           );
         }
+
         const plugin = pluginResult?.module;
         return plugin ? ([pluginPrefix, plugin] as const) : null;
       }),
@@ -453,6 +459,7 @@ export const resolveConfigAsyncData = async (
       if (packages.length === 0) {
         return;
       }
+
       const isUpdates = index === 0;
       const packageTypes = arrayWithoutFalsy(
         arrayPartition(packages, (item) => packagesBackingPlugins.has(item.name)).map(
@@ -535,6 +542,7 @@ ${renderInstallationCommand(
         );
         return Object.assign(acc, disableAutofixForAllRulesInPlugin(pluginPrefix, plugin));
       }
+
       return acc;
     }, {}),
   };

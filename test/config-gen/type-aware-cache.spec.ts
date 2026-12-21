@@ -34,6 +34,7 @@ const createProject = async ({
     await fs.mkdir(path.dirname(filePath), {recursive: true});
     await fs.writeFile(filePath, content);
   };
+
   await Promise.all(
     Object.entries(PROJECT_FILES).map(async ([name, content]) => {
       await writeFile(name, content);
@@ -46,6 +47,7 @@ const createProject = async ({
       if (context.sourceCode.text.includes(CRASH_MARK)) {
         throw new Error('Crashed');
       }
+
       lintedFileNames.push(path.basename(context.filename));
       return {};
     },

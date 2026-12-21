@@ -68,6 +68,7 @@ const withErrorsReported = (rule: EslintPluginRule): EslintPluginRule => ({
         message: `${PROBE_ERROR_MESSAGE_PREFIX}${describeError(error)}`,
       });
     };
+
     try {
       return mapEntries(rule.create(context), (key, listener) =>
         typeof listener === 'function'

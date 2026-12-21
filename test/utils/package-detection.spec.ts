@@ -180,6 +180,7 @@ describe('fetchPackageInfo', () => {
         if (issuer.endsWith('package-detection.ts')) {
           throw new Error('not declared in its dependencies');
         }
+
         return PLAIN_OBJECT_FIXTURE_PATH;
       });
       const packageDetection = await importModuleUnderPnp();

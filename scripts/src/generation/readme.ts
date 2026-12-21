@@ -149,6 +149,7 @@ export const writeReadmeArtifacts = async () => {
     if (packageName == null || !metadata.suggestedPrefix) {
       return [];
     }
+
     const [suggestedPrefix, reason] = metadata.suggestedPrefix;
     return [{packageName, suggestedPrefix, prefix, reason}];
   });

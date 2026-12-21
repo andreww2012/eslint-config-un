@@ -173,10 +173,12 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
       if (!isUnFlatConfigEntry(configItem)) {
         return configItem;
       }
+
       const result = {...configItem};
       if (result.name === PLUGINS_CONFIG_NAME) {
         delete result.plugins;
       }
+
       return result;
     });
 
@@ -195,6 +197,7 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
             if (!configName) {
               return null;
             }
+
             return {
               configName,
               path,

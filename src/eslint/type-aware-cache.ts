@@ -137,6 +137,7 @@ const createDependenciesHasher = ({
         order,
       });
     };
+
     if (!hashes.has(startFilePath)) {
       enter(startFilePath);
     }
@@ -151,6 +152,7 @@ const createDependenciesHasher = ({
         if (parentFrame) {
           parentFrame.lowestOrder = Math.min(parentFrame.lowestOrder, frame.lowestOrder);
         }
+
         // Otherwise the file belongs to the group of a file visited before it
         if (frame.lowestOrder === frame.order) {
           const group = unfinishedFilePaths.splice(unfinishedFilePaths.lastIndexOf(frame.filePath));
@@ -282,6 +284,7 @@ export const enableTypeAwareCache = ({
             }
           });
         }
+
         importedNames.forEach((importedName) => {
           const {resolvedModule} = typescript.resolveModuleName(
             importedName,
@@ -312,6 +315,7 @@ export const enableTypeAwareCache = ({
           if (GLOBAL_DECLARATION_REGEX.test(content) || libReferenceDirectives.length > 0) {
             return true;
           }
+
           // Most files are clearly modules, which saves parsing them
           if (
             (isEveryFileModule && !DECLARATION_FILE_REGEX.test(filePath)) ||
@@ -320,6 +324,7 @@ export const enableTypeAwareCache = ({
           ) {
             return false;
           }
+
           const sourceFile = typescript.createSourceFile(
             filePath,
             content,
@@ -335,11 +340,13 @@ export const enableTypeAwareCache = ({
               ))
           );
         };
+
         // Every file of an installed package is considered global anyway
         if (!parseNodeModulesPath(filePath) && hasGlobals()) {
           filePathsWithGlobals.push(filePath);
         }
       }
+
       dependencies.set(filePath, fileDependencies);
       digests.set(
         filePath,
@@ -405,6 +412,7 @@ export const enableTypeAwareCache = ({
         if (!JS_TS_FILE_REGEX.test(filePath)) {
           return everyFileHash;
         }
+
         visit(filePath);
         const hash = hashWithDependencies(filePath);
         return hash == null ? null : sha256(`${globalHash}\n${hash}`);
@@ -500,6 +508,7 @@ export const enableTypeAwareCache = ({
     if (error != null) {
       debug(`Failed to find what the types in ${filePath} depend on: ${getErrorMessage(error)}`);
     }
+
     return hash;
   };
 
@@ -519,6 +528,7 @@ export const enableTypeAwareCache = ({
     if (lintResultCacheModulesExports.length > 0 || eslintModulesExports.length > 0) {
       throw new Error('The lint result cache of ESLint is not found or has changed');
     }
+
     debug('ESLint is not loaded, so there is no lint result cache to patch');
     return;
   }
@@ -537,6 +547,7 @@ export const enableTypeAwareCache = ({
           if (!results || !parserOptions) {
             return results;
           }
+
           const dependenciesHash = getDependenciesHashSafe(filePath, parserOptions);
           const storedData = getStoredData(this, filePath);
           return dependenciesHash &&

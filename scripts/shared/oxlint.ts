@@ -91,6 +91,7 @@ export const readOxlintNativeRules = async () => {
   if (typeof rules === 'string') {
     throw new TypeError(`\`oxlint --rules\` printed something else than JSON: ${rules}`);
   }
+
   return rules;
 };
 

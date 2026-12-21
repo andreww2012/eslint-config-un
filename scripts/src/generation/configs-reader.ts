@@ -203,8 +203,10 @@ const countDefineUnConfigCalls = (sourceFile: ts.SourceFile) => {
     ) {
       count += 1;
     }
+
     ts.forEachChild(node, visit);
   };
+
   visit(sourceFile);
   return count;
 };
@@ -258,6 +260,7 @@ const collectConfigModulePaths = async (directory: string): Promise<readonly str
       if (entry.isDirectory()) {
         return await collectConfigModulePaths(fullPath);
       }
+
       const isConfigModule =
         entry.name.endsWith('.ts') &&
         !entry.name.includes('.gen.') &&
@@ -322,6 +325,7 @@ export const discoverConfigs = async () => {
         );
         return;
       }
+
       if (defineCallsCount > 1) {
         errors.push(`\`${relativePath}\`: \`defineUnConfig\` must be called exactly once`);
       }
@@ -331,6 +335,7 @@ export const discoverConfigs = async () => {
         errors.push(`\`${relativePath}\`: the first \`defineUnConfig\` argument must be a string`);
         return;
       }
+
       const key = keyArgument.text;
 
       const manifestArgument = defineCall.arguments[1];
@@ -349,6 +354,7 @@ export const discoverConfigs = async () => {
         );
         return;
       }
+
       const optionsInterfaceName = optionsTypeNode.typeName.getText();
       const optionsSymbolMaybeAlias = checker.getSymbolAtLocation(optionsTypeNode.typeName);
       const optionsSymbol =

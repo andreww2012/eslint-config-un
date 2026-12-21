@@ -742,6 +742,7 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
                   if (!this.processSfcBlocks) {
                     return null;
                   }
+
                   const processorOptions =
                     typeof this.processSfcBlocks === 'object' ? this.processSfcBlocks : {};
                   return vueBlocksProcessor({
@@ -1333,6 +1334,7 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
         rulesToSkipInConfig: (ruleName) => NUXT_CONFIG_RULES.has(ruleName),
       });
   }
+
   const configBuilderNuxtConfig = context.createConfigBuilder(
     optionsNuxtResolved.configNuxtConfig,
     'nuxt',

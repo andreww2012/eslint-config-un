@@ -506,6 +506,7 @@ export class ConfigEntryBuilder<
             ),
           );
         }
+
         Reflect.ownKeys(settings).forEach((settingKey) => {
           const value: unknown = Reflect.get(settings, settingKey);
           if (value == null || (typeof value === 'object' && Reflect.ownKeys(value).length === 0)) {
@@ -594,6 +595,7 @@ export class ConfigEntryBuilder<
         if (addedRules[plugin] && ruleNameUnprefixed in addedRules[plugin]) {
           (duplicateRules[plugin] ||= new Set()).add(ruleNameUnprefixed);
         }
+
         addedRules[plugin] = {
           ...addedRules[plugin],
           [ruleNameUnprefixed]: currentCategory,
@@ -695,6 +697,7 @@ export class ConfigEntryBuilder<
               if (this.context.fixableRulesPerPlugin[pluginPrefixCanonical]?.[ruleNameUnprefixed]) {
                 entries.push([`${DISABLE_AUTOFIX_WITH_SLASH}${ruleName}`, OFF]);
               }
+
               return entries;
             }),
           );
@@ -810,6 +813,7 @@ export class ConfigEntryBuilder<
                 if (rulesToSwapPositionsOf.size === 0) {
                   return;
                 }
+
                 const rulesToSwapNormalized = Array.from(
                   keyedBy(rulesToSwapPositionsOf, ([, rights]) => rights.at(-1) || ''),
                   ([right, [left]]) => [left, right] satisfies NonEmptyTuple<string>,
@@ -828,6 +832,7 @@ export class ConfigEntryBuilder<
             );
           });
         }
+
         /* v8 ignore stop */
         return result;
       },

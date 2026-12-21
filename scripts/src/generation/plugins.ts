@@ -83,6 +83,7 @@ const validate = (
           `${stylePluginPrefix(prefix)} has no loader, so its package name cannot be resolved`,
         );
       }
+
       // An empty list is a valid answer, an absent one means the question was never asked
       if (metadata.configs == null) {
         errors.push(`${stylePluginPrefix(prefix)} does not say which Configs it serves`);
@@ -115,11 +116,13 @@ const validate = (
         if (!entry) {
           return;
         }
+
         if (entry.value === false && !entry.reason?.trim()) {
           errors.push(
             `${styleRuleName(fullRuleName)} rejects ${styleTrait(trait)} without saying why`,
           );
         }
+
         if (entry.reason?.startsWith('TODO')) {
           warnings.push(
             `${styleRuleName(fullRuleName)}: ${styleTrait(trait)} reason is still a TODO`,
@@ -171,6 +174,7 @@ const validate = (
       if (!FIXABLE_RULES_PER_PLUGIN[prefix]?.[ruleName]) {
         errors.push(`${styleRuleName(fullRuleName)} disables autofix, but the rule is not fixable`);
       }
+
       if (!autofixDisabled.reason) {
         warnings.push(`${styleRuleName(fullRuleName)} disables autofix without saying why`);
       }
@@ -183,11 +187,13 @@ const validate = (
     if (targetPrefix.length === 0) {
       errors.push(`${styleRuleName(target)} is a rule of ESLint itself, which cannot be replaced`);
     }
+
     if (sourcePrefix == null || !RULE_NAMES_PER_PLUGIN[sourcePrefix]?.includes(sourceRuleName)) {
       errors.push(
         `${styleRuleName(target)} is replaced by ${styleRuleName(source)}, which is not a rule of any plugin`,
       );
     }
+
     if (replacedRuleNames.has(source)) {
       errors.push(
         `${styleRuleName(target)} is replaced by ${styleRuleName(source)}, which is replaced itself`,

@@ -51,6 +51,7 @@ class EslintJsonSourceCode extends TextSourceCodeBase<{
       if (parent) {
         this.#parents.set(node, parent);
       }
+
       return {selector: phase === 'enter' ? node.type : `${node.type}:exit`, node, parent};
     });
   }

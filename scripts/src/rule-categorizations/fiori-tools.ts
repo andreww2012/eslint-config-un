@@ -64,6 +64,7 @@ export const fioriToolsRuleCategorization = {
           errors: [`is not enabled by the \`${PRESET_WITH_ALL_RULES}\` preset`],
         };
       }
+
       if (targets.length > 1) {
         return {
           categories: [],
@@ -72,6 +73,7 @@ export const fioriToolsRuleCategorization = {
           ],
         };
       }
+
       return {
         categories: targets.filter((target) => target !== 'appCode'),
         errors: [],

@@ -75,6 +75,7 @@ function collectInlinedPackages(distDirectory: string): ReadonlySet<string> {
   if (!pathExistsSync(nodeModulesDirectory)) {
     return inlined;
   }
+
   fs.readdirSync(nodeModulesDirectory, {withFileTypes: true})
     .filter((entry) => entry.isDirectory())
     .forEach((entry) => {

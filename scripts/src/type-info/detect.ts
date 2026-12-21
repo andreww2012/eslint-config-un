@@ -160,12 +160,14 @@ export const probeRules = async (
         if (typeof property === 'string' && TYPE_INFO_SERVICE_KEYS.has(property)) {
           recordAccess(property);
         }
+
         return Reflect.get(target, property, receiver);
       },
       has(target, property) {
         if (typeof property === 'string' && TYPE_INFO_SERVICE_KEYS.has(property)) {
           recordAccess(property);
         }
+
         return Reflect.has(target, property);
       },
     });
@@ -208,6 +210,7 @@ export const probeRules = async (
             if (!isEmptyValue(visitor)) {
               registeredListeners.add(fullRuleName);
             }
+
             return visitor;
           },
           {},
@@ -341,6 +344,7 @@ export const findRuleDirectory = async (packageRoot: string) => {
       return directory;
     }
   }
+
   return null;
 };
 
@@ -379,6 +383,7 @@ export const traceRulesUsingTypeInfo = async (packageRoot: string, ruleDirectory
       if (target == null) {
         return [];
       }
+
       const {defaultBinding, braced} = splitImportClause(match[1] || '');
       return {
         target,
@@ -446,20 +451,24 @@ export const traceRulesUsingTypeInfo = async (packageRoot: string, ruleDirectory
     if (seen.has(key)) {
       return file;
     }
+
     seen.add(key);
 
     const reExported = reExportsOf.get(file)?.get(name);
     if (reExported) {
       return resolveExport(reExported.file, reExported.name, seen);
     }
+
     if (localExportsOf.get(file)?.has(name)) {
       return file;
     }
+
     for (const starExport of starExportsOf.get(file) || []) {
       if (localExportsOf.get(starExport)?.has(name) || reExportsOf.get(starExport)?.has(name)) {
         return resolveExport(starExport, name, seen);
       }
     }
+
     return file;
   };
 
@@ -470,9 +479,11 @@ export const traceRulesUsingTypeInfo = async (packageRoot: string, ruleDirectory
     if (known != null) {
       return known;
     }
+
     if (stack.has(key)) {
       return false;
     }
+
     stack.add(key);
 
     const definingFile = name === NAMESPACE_IMPORT_NAME ? file : resolveExport(file, name);
@@ -498,6 +509,7 @@ export const traceRulesUsingTypeInfo = async (packageRoot: string, ruleDirectory
               if (imported === NAMESPACE_IMPORT_NAME || !isAware(target, imported)) {
                 return [];
               }
+
               const definingFile = pathe.basename(resolveExport(target, imported));
               return OPAQUE_MODULE_NAMES.has(definingFile) ? [] : `${local} <- ${definingFile}`;
             }),

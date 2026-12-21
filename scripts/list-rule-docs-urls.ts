@@ -67,6 +67,7 @@ const readDependencyVersions = (lockfileText: string) =>
       if (!parsed.success) {
         return [];
       }
+
       const {dependencies, devDependencies, optionalDependencies} = parsed.data.importers['.'];
       return Object.entries({...dependencies, ...devDependencies, ...optionalDependencies}).map(
         ([packageName, {version}]) =>
@@ -94,10 +95,12 @@ const getChangedPluginPrefixes = async (ref: string): Promise<ReadonlySet<string
   if (!isCommit(ref)) {
     return ALL_PLUGIN_PREFIXES;
   }
+
   const changedFiles = new Set(git('diff', '--name-only', ref).split('\n'));
   if (!FILES_AFFECTING_ALL_URLS.isDisjointFrom(changedFiles)) {
     return ALL_PLUGIN_PREFIXES;
   }
+
   const [versionsBefore, versionsAfter] = [
     readDependencyVersions(git('show', `${ref}:${LOCKFILE}`)),
     readDependencyVersions(await fs.readFile(pathe.join(ROOT_DIRECTORY, LOCKFILE), 'utf8')),

@@ -96,6 +96,7 @@ const resolvePackageJsonPathFrom = (packageName: string, issuerDirectory: string
   if (pnpApi) {
     return resolvePackageJsonPathWithPnp(packageName, issuer);
   }
+
   const packageJsonUrl = resolvePackageJsonUrl(packageName, url.pathToFileURL(issuer).href);
   return packageJsonUrl ? url.fileURLToPath(packageJsonUrl) : null;
 };

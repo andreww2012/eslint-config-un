@@ -94,6 +94,7 @@ const createMemberRule = (
       if (!object) {
         throw new Error(`Nothing to read \`${member}\` from`);
       }
+
       Reflect.get(object, member);
       context.report({node, message});
     },

@@ -67,10 +67,12 @@ export const fetchPackageMetadata = (packageName: string) =>
           logger.error(`Package ${styledName} not found`);
           return new PackageMissingError({packageName});
         }
+
         if (error instanceof packageFetcher.VersionNotFoundError) {
           logger.error(`Version ${styledName} not found: ${error.message}`);
           return new PackageVersionNotFoundError({packageName, message: error.message});
         }
+
         logger.error(`Error fetching ${styledName} package metadata:`, error);
         return new PackageFetchUnknownError({packageName, cause: error});
       },

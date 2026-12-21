@@ -585,6 +585,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     if (!enforcePrefixForBooleanNames) {
       return [];
     }
+
     if (Array.isArray(enforcePrefixForBooleanNames)) {
       return enforcePrefixForBooleanNames;
     }

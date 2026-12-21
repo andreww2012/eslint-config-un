@@ -33,6 +33,7 @@ export const cachePerFile = <Arguments extends readonly unknown[], Value>(
     if (cachedValue !== undefined) {
       return cachedValue;
     }
+
     const value = compute(sourceCode, ...computeArguments);
     valuesPerFile.set(sourceCode.ast, value);
     return value;
@@ -60,6 +61,7 @@ const readDirectives = cachePerFile((sourceCode: Eslint.SourceCode) => {
     if (!directive || !loc) {
       return;
     }
+
     const isBlockComment = comment.type === 'Block';
     if (directive.label === 'eslint') {
       const parsed = isBlockComment ? commentParser.parseJSONLikeConfig(directive.value) : null;
@@ -70,6 +72,7 @@ const readDirectives = cachePerFile((sourceCode: Eslint.SourceCode) => {
       });
       return;
     }
+
     const ruleNames = directive.value
       .split(',')
       .map((ruleName) => ruleName.trim())
@@ -81,6 +84,7 @@ const readDirectives = cachePerFile((sourceCode: Eslint.SourceCode) => {
             getRuleDirectives(ruleName).lines.add(loc.start.line);
           });
         }
+
         break;
       }
       case 'eslint-disable-next-line': {
@@ -95,6 +99,7 @@ const readDirectives = cachePerFile((sourceCode: Eslint.SourceCode) => {
             getRuleDirectives(ruleName).ranges.push({start: loc.start});
           });
         }
+
         break;
       }
       case 'eslint-enable': {
@@ -105,6 +110,7 @@ const readDirectives = cachePerFile((sourceCode: Eslint.SourceCode) => {
             });
           });
         }
+
         break;
       }
       default:
@@ -136,6 +142,7 @@ export const isReportDisabledByComment = (
   if (!ruleDirectives || ruleDirectives.isOffInFile) {
     return ruleDirectives != null;
   }
+
   const position = loc ? ('start' in loc ? loc.start : loc) : node?.loc?.start;
   return (
     areDisableCommentsFollowed &&

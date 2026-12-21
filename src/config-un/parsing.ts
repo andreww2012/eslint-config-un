@@ -614,6 +614,7 @@ const mergeLanguageOptions = (lower: LanguageOptions, higher: LanguageOptions | 
       if (isObject(lowerValue) && isObject(higherValue)) {
         result[key] = {...lowerValue, ...higherValue};
       }
+
       return result;
     },
     {...lower, ...higher},
@@ -889,6 +890,7 @@ export const resolveParsingConfigs = (
       if ('language' in mechanism) {
         context.registerUsedPlugin(mechanism.language[0], requesters);
       }
+
       if (!hasParserAlready && 'parser' in mechanism) {
         mapGetOrInsert(context.usedParsers, mechanism.parser, []).push(config);
         context.recordPackageRequester('parser', mechanism.parser, requesters);

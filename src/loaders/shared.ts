@@ -117,6 +117,7 @@ function createModuleLoader<Module, PackageName extends string>(
       moduleLoadingMutex.release();
     }
   };
+
   result.packageName = packageName;
   return result;
 }
