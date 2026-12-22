@@ -294,6 +294,8 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     .addRule('system', ERROR) /** @since 0.0.13 */ // 🟢
     // Crashes on `statement.expression.type` (`expression` is null)
     .disableAnyRule('sonar', 'no-unused-collection')
+    // False positives in component scripts, which are compiled into a function
+    .disableAnyRule('node', 'no-top-level-await')
     .enableConfigTesterForPlugin('svelte', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => !arrayIncludes(SVELTE_SYSTEM_RULES, ruleName),

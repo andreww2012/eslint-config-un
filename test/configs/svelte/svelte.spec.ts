@@ -87,6 +87,7 @@ describe('basic tests', () => {
 const FIXTURES = {
   browserGlobals: 'browser-globals.svelte',
   counterRunesModule: 'counter.svelte.js',
+  scriptWithTopLevelAwait: 'published-package/script-with-top-level-await.svelte',
   stringLiteralInSvelteExpression: 'string-literal-in-svelte-expression.svelte',
 } as const;
 
@@ -126,6 +127,22 @@ describe('rules', async () => {
 
     expect(
       findLintMessageFromLintResults(results, FIXTURES.browserGlobals, 'no-undef'),
+    ).toBeUndefined();
+  });
+
+  it('does not report top-level `await` in a component with `node/no-top-level-await` rule', async () => {
+    const results = await testEslintConfig(
+      {svelte: true, node: true},
+      FIXTURES.scriptWithTopLevelAwait,
+      import.meta.dirname,
+    );
+
+    expect(
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.scriptWithTopLevelAwait,
+        'node/no-top-level-await',
+      ),
     ).toBeUndefined();
   });
 
