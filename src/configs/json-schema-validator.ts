@@ -103,7 +103,7 @@ export default defineUnConfig<JsonSchemaValidatorEslintConfigOptions>('jsonSchem
         },
       },
     ])
-    .addRule('no-invalid', ERROR) /** @since 0.1.0 */ // 🟢
+    .addRule('no-invalid', ERROR) // 🟢
     .enableConfigTesterForPlugin('json-schema-validator')
     .addOverrides();
 

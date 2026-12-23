@@ -27,11 +27,11 @@ export default defineUnConfig<ZodOpenapiEslintConfigOptions>('zodOpenapi', {
 
   configBuilder
     ?.addConfig('zod-openapi')
-    .addRule('prefer-meta-last', ERROR) /** @since 2.0.0-beta.0 */
-    .addRule('prefer-zod-default', ERROR) /** @since 0.0.1 */
-    .addRule('require-comment', OFF) /** @since 0.0.1 */
-    .addRule('require-example', OFF) /** @since 0.0.1 */
-    .addRule('require-meta', OFF) /** @since 2.0.0-beta.0 */
+    .addRule('prefer-meta-last', ERROR)
+    .addRule('prefer-zod-default', ERROR)
+    .addRule('require-comment', OFF)
+    .addRule('require-example', OFF)
+    .addRule('require-meta', OFF)
     .enableConfigTesterForPlugin('zod-openapi')
     .addOverrides();
 });

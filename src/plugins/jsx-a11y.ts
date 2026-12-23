@@ -4,6 +4,7 @@ export default definePluginMetadata('jsx-a11y', {
   configs: ['jsxA11y'],
   ruleDocsUrl: (ruleName) =>
     `https://github.com/eslint-community/eslint-plugin-jsx-a11y-x/blob/HEAD/docs/rules/${ruleName}.md`,
+  predecessorPackage: 'eslint-plugin-jsx-a11y',
   suggestedPrefix: [
     'jsx-a11y-x',
     'a fork meant to replace the original plugin, so it keeps the original prefix',

@@ -102,37 +102,37 @@ export default defineUnConfig<AstroEslintConfigOptions, readonly [], AstroConfig
       },
     ])
     .markCategory('Possible Errors')
-    .addRule('missing-client-only-directive-value', ERROR) /** @since 0.33.0 */ // 🟢
-    .addRule('no-conflict-set-directives', ERROR) /** @since 0.7.0 */ // 🟢
+    .addRule('missing-client-only-directive-value', ERROR) // 🟢
+    .addRule('no-conflict-set-directives', ERROR) // 🟢
     .addRule(
       'no-deprecated-astro-canonicalurl', // cspell:disable-line
       ERROR,
-    ) /** @since 0.16.0 */ // 🟢
+    ) // 🟢
     .addRule(
       'no-deprecated-astro-fetchcontent', // cspell:disable-line
       ERROR,
-    ) /** @since 0.12.0 */ // 🟢
-    .addRule('no-deprecated-astro-resolve', ERROR) /** @since 0.12.0 */ // 🟢
+    ) // 🟢
+    .addRule('no-deprecated-astro-resolve', ERROR) // 🟢
     .addRule(
       'no-deprecated-getentrybyslug', // cspell:disable-line
       ERROR,
-    ) /** @since 0.28.0 */ // 🟢
-    .addRule('no-exports-from-components', ERROR) /** @since 1.1.0 */ // 🟢
-    .addRule('no-prerender-export-outside-pages', ERROR) /** @since 1.7.0 */ // 🟢
-    .addRule('no-unused-define-vars-in-style', ERROR) /** @since 0.6.0 */ // 🟢
+    ) // 🟢
+    .addRule('no-exports-from-components', ERROR) // 🟢
+    .addRule('no-prerender-export-outside-pages', ERROR) // 🟢
+    .addRule('no-unused-define-vars-in-style', ERROR) // 🟢
     .markCategory('Security Vulnerability')
-    .addRule('no-set-html-directive', ERROR) /** @since 0.2.0 */
-    .addRule('no-unsafe-inline-scripts', ERROR) /** @since 1.4.0 */
+    .addRule('no-set-html-directive', ERROR)
+    .addRule('no-unsafe-inline-scripts', ERROR)
     .markCategory('Best Practices')
-    .addRule('no-set-text-directive', OFF) /** @since 0.2.0 */
-    .addRule('no-unused-css-selector', WARNING) /** @since 0.10.0 */
+    .addRule('no-set-text-directive', OFF)
+    .addRule('no-unused-css-selector', WARNING)
     .markCategory('Stylistic Issues')
-    .addRule('prefer-class-list-directive', ERROR) /** @since 0.4.0 */
-    .addRule('prefer-object-class-list', ERROR) /** @since 0.4.0 */
-    .addRule('prefer-split-class-list', ERROR) /** @since 0.4.0 */
-    .addRule('sort-attributes', ERROR) /** @since 1.3.0 */
+    .addRule('prefer-class-list-directive', ERROR)
+    .addRule('prefer-object-class-list', ERROR)
+    .addRule('prefer-split-class-list', ERROR)
+    .addRule('sort-attributes', ERROR)
     .markCategory('Extension Rules')
-    .addRule('semi', OFF) /** @since 0.19.0 */
+    .addRule('semi', OFF)
     .disableAnyRule('node', 'no-top-level-await') // False positives in the frontmatter, which is compiled into a function
     .enableConfigTesterForPlugin('astro', {
       /* v8 ignore next Only called in the test mode */

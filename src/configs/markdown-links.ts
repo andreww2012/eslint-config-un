@@ -131,10 +131,10 @@ export default defineUnConfig<MarkdownLinksEslintConfigOptions>(
         parseWith: ['markdown', 'commonmark'],
       },
     ])
-    .addRule('no-dead-urls', ...getCheckSeverity('deadUrls')) /** @since 0.1.0 */
-    .addRule('no-missing-fragments', ...getCheckSeverity('missingFragments')) /** @since 0.4.0 */
-    .addRule('no-missing-path', ...getCheckSeverity('missingLocalPath')) /** @since 0.2.0 */ // 🟢
-    .addRule('no-self-destination', ...getCheckSeverity('selfDestinationLinks')) /** @since 0.5.0 */ // 🟢
+    .addRule('no-dead-urls', ...getCheckSeverity('deadUrls'))
+    .addRule('no-missing-fragments', ...getCheckSeverity('missingFragments'))
+    .addRule('no-missing-path', ...getCheckSeverity('missingLocalPath')) // 🟢
+    .addRule('no-self-destination', ...getCheckSeverity('selfDestinationLinks')) // 🟢
     .enableConfigTesterForPlugin('markdown-links')
     .addOverrides();
 });

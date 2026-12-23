@@ -73,21 +73,21 @@ export default defineUnConfig<RemedaEslintConfigOptions>('remeda', {
         },
       },
     ])
-    .addRule('collection-method-value', ERROR) /** @since 1.0.0 */
-    .addRule('collection-return', ERROR) /** @since 1.0.0 */
-    .addRule('prefer-constant', jsCodeReplacementRuleSeverity) /** @since 1.0.0 */ // 🟨
-    .addRule('prefer-do-nothing', jsCodeReplacementRuleSeverity) /** @since 1.0.0 */ // 🟨
-    .addRule('prefer-filter', ERROR) /** @since 1.0.0 */
-    .addRule('prefer-find', ERROR) /** @since 1.0.0 */
-    .addRule('prefer-flat-map', ERROR) /** @since 1.0.0 */
-    .addRule('prefer-has-atleast', jsCodeReplacementRuleSeverity) /** @since 1.6.0 */ // 🟨(partially)
-    .addRule('prefer-is-empty', jsCodeReplacementRuleSeverity) /** @since 1.0.0 */ // 🟨
-    .addRule('prefer-is-nullish', jsCodeReplacementRuleSeverity) /** @since 1.0.0 */ // 🟨(partially)
-    .addRule('prefer-map', ERROR) /** @since 1.0.0 */
-    .addRule('prefer-nullish-coalescing', jsCodeReplacementRuleSeverity) /** @since 1.0.0 */ // 🟨
-    .addRule('prefer-remeda-typecheck', jsCodeReplacementRuleSeverity) /** @since 1.0.0 */ // 🟨
-    .addRule('prefer-some', ERROR) /** @since 1.0.0 */
-    .addRule('prefer-times', ERROR) /** @since 1.0.0 */
+    .addRule('collection-method-value', ERROR)
+    .addRule('collection-return', ERROR)
+    .addRule('prefer-constant', jsCodeReplacementRuleSeverity) // 🟨
+    .addRule('prefer-do-nothing', jsCodeReplacementRuleSeverity) // 🟨
+    .addRule('prefer-filter', ERROR)
+    .addRule('prefer-find', ERROR)
+    .addRule('prefer-flat-map', ERROR)
+    .addRule('prefer-has-atleast', jsCodeReplacementRuleSeverity) // 🟨(partially)
+    .addRule('prefer-is-empty', jsCodeReplacementRuleSeverity) // 🟨
+    .addRule('prefer-is-nullish', jsCodeReplacementRuleSeverity) // 🟨(partially)
+    .addRule('prefer-map', ERROR)
+    .addRule('prefer-nullish-coalescing', jsCodeReplacementRuleSeverity) // 🟨
+    .addRule('prefer-remeda-typecheck', jsCodeReplacementRuleSeverity) // 🟨
+    .addRule('prefer-some', ERROR)
+    .addRule('prefer-times', ERROR)
     .enableConfigTesterForPlugin('remeda')
     .addOverrides();
 });

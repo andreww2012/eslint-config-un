@@ -90,37 +90,32 @@ export default defineUnConfig<TomlEslintConfigOptions>('toml', {enabledBy: {grou
       },
     ])
     .markCategory('Base rules')
-    .addRule('indent', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('keys-order', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule(
-      'no-mixed-type-in-array',
-      optionsResolved.noMixedTypeInArray ? ERROR : OFF,
-    ) /** @since 0.1.0 */
+    .addRule('indent', ERROR) // 🟣
+    .addRule('keys-order', ERROR) // 🟣
+    .addRule('no-mixed-type-in-array', optionsResolved.noMixedTypeInArray ? ERROR : OFF)
     .addRule('no-non-decimal-integer', ERROR, [
       {allowHexadecimal: true, ...optionsResolved.noNonDecimalIntegerExceptions},
-    ]) /** @since 0.1.0 */
-    .addRule('no-space-dots', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-unreadable-number-separator', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('padding-line-between-pairs', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('padding-line-between-tables', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('precision-of-fractional-seconds', ERROR, [
-      {max: maxPrecisionOfFractionalSeconds},
-    ]) /** @since 0.1.0 */ // 🟣
-    .addRule('precision-of-integer', ERROR, [{maxBit: maxIntegerPrecisionBits}]) /** @since 0.1.0 */ // 🟣
-    .addRule('quoted-keys', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('tables-order', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('vue-custom-block/no-parsing-error', ERROR) /** @since 0.1.0 */ // 🟣
+    ])
+    .addRule('no-space-dots', ERROR) // 🟣
+    .addRule('no-unreadable-number-separator', ERROR) // 🟣
+    .addRule('padding-line-between-pairs', ERROR) // 🟣
+    .addRule('padding-line-between-tables', ERROR) // 🟣
+    .addRule('precision-of-fractional-seconds', ERROR, [{max: maxPrecisionOfFractionalSeconds}]) // 🟣
+    .addRule('precision-of-integer', ERROR, [{maxBit: maxIntegerPrecisionBits}]) // 🟣
+    .addRule('quoted-keys', ERROR) // 🟣
+    .addRule('tables-order', ERROR) // 🟣
+    .addRule('vue-custom-block/no-parsing-error', ERROR) // 🟣
     .markCategory('Extension rules')
-    .addRule('array-bracket-newline', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('array-bracket-spacing', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('array-element-newline', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('comma-style', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('inline-table-curly-newline', ERROR) /** @since 1.3.0 */ // 🟣
-    .addRule('inline-table-curly-spacing', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('inline-table-key-value-newline', ERROR) /** @since 1.3.0 */ // 🟣
-    .addRule('key-spacing', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('spaced-comment', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('table-bracket-spacing', ERROR) /** @since 0.1.0 */ // 🟣
+    .addRule('array-bracket-newline', ERROR) // 🟣
+    .addRule('array-bracket-spacing', ERROR) // 🟣
+    .addRule('array-element-newline', ERROR) // 🟣
+    .addRule('comma-style', ERROR) // 🟣
+    .addRule('inline-table-curly-newline', ERROR) // 🟣
+    .addRule('inline-table-curly-spacing', ERROR) // 🟣
+    .addRule('inline-table-key-value-newline', ERROR) // 🟣
+    .addRule('key-spacing', ERROR) // 🟣
+    .addRule('spaced-comment', ERROR) // 🟣
+    .addRule('table-bracket-spacing', ERROR) // 🟣
     .enableConfigTesterForPlugin('toml')
     .addOverrides();
 });

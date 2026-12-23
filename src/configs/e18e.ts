@@ -89,21 +89,21 @@ export default defineUnConfig<E18eEslintConfigOptions>('e18e', {enabledBy: {grou
   if (configModernization) {
     configBuilderModernization
       ?.addConfig('e18e/modernization')
-      .addRule('prefer-array-at', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-array-fill', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-array-to-reversed', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-array-to-sorted', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-array-to-spliced', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-exponentiation-operator', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-get-or-insert', OFF) /** @since 0.5.1 */ // 🔴
-      .addRule('prefer-includes', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-nullish-coalescing', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-object-has-own', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-spread-syntax', ERROR) /** @since 0.0.1 */
+      .addRule('prefer-array-at', ERROR)
+      .addRule('prefer-array-fill', ERROR)
+      .addRule('prefer-array-to-reversed', ERROR)
+      .addRule('prefer-array-to-sorted', ERROR)
+      .addRule('prefer-array-to-spliced', ERROR)
+      .addRule('prefer-exponentiation-operator', ERROR)
+      .addRule('prefer-get-or-insert', OFF) // 🔴
+      .addRule('prefer-includes', ERROR)
+      .addRule('prefer-nullish-coalescing', ERROR)
+      .addRule('prefer-object-has-own', ERROR)
+      .addRule('prefer-spread-syntax', ERROR)
       .addRule(
         'prefer-url-canparse', // cspell:disable-line
         ERROR,
-      ) /** @since 0.0.1 */
+      )
       .enableConfigTesterForPlugin('e18e', {
         /* v8 ignore next Only called in the test mode */
         rulesToSkipInConfig: (ruleName) => !arrayIncludes(RULE_CATEGORIES.modernization, ruleName),
@@ -135,7 +135,7 @@ export default defineUnConfig<E18eEslintConfigOptions>('e18e', {enabledBy: {grou
             ...(banDependenciesOptions?.allowed || []),
           ],
         },
-      ]) /** @since 0.0.1 */
+      ])
       .enableConfigTesterForPlugin('e18e', {
         /* v8 ignore start Only called in the test mode */
         rulesToSkipInConfig: (ruleName) =>
@@ -153,29 +153,29 @@ export default defineUnConfig<E18eEslintConfigOptions>('e18e', {enabledBy: {grou
   if (configPerformanceImprovements) {
     configBuilderPerformanceImprovements
       ?.addConfig('e18e/performance-improvements')
-      .addRule('no-delete-property', OFF) /** @since 0.5.0 */ // 🔴
-      .addRule('no-indexof-equality', ERROR) /** @since 0.0.1 */ // 🔴
-      .addRule('no-spread-in-reduce', ERROR) /** @since 0.5.0 */ // 🔴
-      .addRule('prefer-array-from-map', ERROR) /** @since 0.0.1 */
-      .addRule('prefer-array-some', ERROR) /** @since 0.1.4 */
+      .addRule('no-delete-property', OFF) // 🔴
+      .addRule('no-indexof-equality', ERROR) // 🔴
+      .addRule('no-spread-in-reduce', ERROR) // 🔴
+      .addRule('prefer-array-from-map', ERROR)
+      .addRule('prefer-array-some', ERROR)
       .addRule(
         'prefer-charcode-at-in-loop', // cspell:disable-line
         ERROR,
-      ) /** @since 0.6.0 */ // 🔴
-      .addRule('prefer-date-now', ERROR) /** @since 0.1.3 */
-      .addRule('prefer-flatmap-over-map-flat', ERROR) /** @since 0.5.1 */ // 🔴
-      .addRule('prefer-includes-over-regex-test', ERROR) /** @since 0.5.0 */ // 🔴
-      .addRule('prefer-inline-equality', ERROR) /** @since 0.2.0 */
-      .addRule('prefer-regex-test', ERROR) /** @since 0.1.3 */
+      ) // 🔴
+      .addRule('prefer-date-now', ERROR)
+      .addRule('prefer-flatmap-over-map-flat', ERROR) // 🔴
+      .addRule('prefer-includes-over-regex-test', ERROR) // 🔴
+      .addRule('prefer-inline-equality', ERROR)
+      .addRule('prefer-regex-test', ERROR)
       // Reason for disabling: equivalent operation not requiring an intermediate array either
       // requires an intermediate variable instead, or a cryptic form:
       // `haystack.slice(0, haystack.indexOf(needle) >>> 0)`
-      .addRule('prefer-slice-over-split-index', OFF) /** @since 0.6.0 */ // 🔴
-      .addRule('prefer-static-collator', ERROR) /** @since 0.5.0 */ // 🔴
-      .addRule('prefer-static-regex', ERROR) /** @since 0.2.0 */
-      .addRule('prefer-string-fromcharcode', ERROR) /** @since 0.5.0 */
-      .addRule('prefer-throw-if-no-entry', ERROR) /** @since 0.6.0 */ // 🔴
-      .addRule('prefer-timer-args', ERROR) /** @since 0.0.1 */
+      .addRule('prefer-slice-over-split-index', OFF) // 🔴
+      .addRule('prefer-static-collator', ERROR) // 🔴
+      .addRule('prefer-static-regex', ERROR)
+      .addRule('prefer-string-fromcharcode', ERROR)
+      .addRule('prefer-throw-if-no-entry', ERROR) // 🔴
+      .addRule('prefer-timer-args', ERROR)
       .enableConfigTesterForPlugin('e18e', {
         /* v8 ignore start Only called in the test mode */
         rulesToSkipInConfig: (ruleName) =>

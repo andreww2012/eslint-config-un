@@ -186,10 +186,7 @@ export default defineUnConfig<FormatEslintConfigOptions>('format', {
         },
       ])
 
-      /**
-       * dprint, oxfmt, prettier
-       * @since 1.0.0
-       */
+      // dprint, oxfmt, prettier
       .addRule(parentFormatter.formatterName, ERROR, parentFormatter.ruleOptions)
       // Config tester is not enabled: only single rule is used
       .addOverrides();

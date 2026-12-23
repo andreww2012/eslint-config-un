@@ -5,6 +5,7 @@ export default definePluginMetadata('es', {
   docsUrl: 'https://eslint-community.github.io/eslint-plugin-es-x',
   ruleDocsUrl: (ruleName) =>
     `https://eslint-community.github.io/eslint-plugin-es-x/rules/${ruleName}.html`,
+  predecessorPackage: 'eslint-plugin-es',
   suggestedPrefix: [
     'es-x',
     'a fork meant to replace the original plugin, so it keeps the original prefix',

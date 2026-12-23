@@ -112,64 +112,64 @@ export default defineUnConfig<FioriToolsEslintConfigOptions>('fioriTools', {
         ignoresDefaultMergedWithUserIgnores: true,
       },
     ])
-    .addRule('sap-bookmark-performance', ERROR) /** @since 9.0.0 */
+    .addRule('sap-bookmark-performance', ERROR)
     // Almost everything these two report is also reported by the separate rules for each browser
     // API, like `fiori-tools/sap-no-localstorage`
-    .addRule('sap-browser-api-error', OFF) /** @since 9.0.0 */ // 🔴
-    .addRule('sap-browser-api-warning', OFF) /** @since 9.0.0 */
-    .addRule('sap-concatenated-strings', ERROR) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-controller-hook-bad-callback-signature', ERROR) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-controller-hook-missing-callback-signature', ERROR) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-controller-hook-name-convention', ERROR) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-cross-application-navigation', ERROR) /** @since 9.0.0 */
+    .addRule('sap-browser-api-error', OFF) // 🔴
+    .addRule('sap-browser-api-warning', OFF)
+    .addRule('sap-concatenated-strings', ERROR) // 🔴
+    .addRule('sap-controller-hook-bad-callback-signature', ERROR) // 🔴
+    .addRule('sap-controller-hook-missing-callback-signature', ERROR) // 🔴
+    .addRule('sap-controller-hook-name-convention', ERROR) // 🔴
+    .addRule('sap-cross-application-navigation', ERROR)
     // Reports every disable directive, even the ones that explain why the rule is disabled
-    .addRule('sap-eslint-disable-count', OFF) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-forbidden-window-property', ERROR) /** @since 9.0.0 */
-    .addRule('sap-message-toast', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-absolute-component-path', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-br-on-return', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-commons-usage', ERROR) /** @since 9.0.0 */
+    .addRule('sap-eslint-disable-count', OFF) // 🔴
+    .addRule('sap-forbidden-window-property', ERROR)
+    .addRule('sap-message-toast', ERROR)
+    .addRule('sap-no-absolute-component-path', ERROR)
+    .addRule('sap-no-br-on-return', ERROR)
+    .addRule('sap-no-commons-usage', ERROR)
     // `no-console` already reports these calls, and the `js` config has an option to allow some of
     // them
-    .addRule('sap-no-console-log', OFF) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-no-core-model-usage', ERROR) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-no-dom-access', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-dom-insertion', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-dynamic-style-insertion', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-element-creation', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-encode-file-service', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-exec-command', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-global-define', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-global-event', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-global-selection', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-global-variable', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-hardcoded-color', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-hardcoded-url', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-history-manipulation', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-inner-html-access', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-inner-html-write', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-jquery-device-api', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-localhost', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-localstorage', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-location-reload', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-location-usage', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-navigator', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-override-rendering', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-override-storage-prototype', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-proprietary-browser-api', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-sessionstorage', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-ui5-prop-warning', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-ui5base-prop', ERROR) /** @since 9.0.0 */
-    .addRule('sap-no-upload', ERROR) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-not-localized', ERROR) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-timeout-usage', ERROR) /** @since 9.0.0 */
-    .addRule('sap-ui5-forms', ERROR) /** @since 9.0.0 */
-    .addRule('sap-ui5-global-eval', ERROR) /** @since 9.0.0 */
-    .addRule('sap-ui5-legacy-factories', ERROR) /** @since 9.0.0 */
-    .addRule('sap-ui5-legacy-jquerysap-usage', ERROR) /** @since 9.0.0 */
-    .addRule('sap-ui5-no-private-prop', ERROR) /** @since 9.0.0 */
-    .addRule('sap-unescaped-write', ERROR) /** @since 10.18.0 */ // 🔴
-    .addRule('sap-usage-basemastercontroller', ERROR) /** @since 9.0.0 */
+    .addRule('sap-no-console-log', OFF) // 🔴
+    .addRule('sap-no-core-model-usage', ERROR) // 🔴
+    .addRule('sap-no-dom-access', ERROR)
+    .addRule('sap-no-dom-insertion', ERROR)
+    .addRule('sap-no-dynamic-style-insertion', ERROR)
+    .addRule('sap-no-element-creation', ERROR)
+    .addRule('sap-no-encode-file-service', ERROR)
+    .addRule('sap-no-exec-command', ERROR)
+    .addRule('sap-no-global-define', ERROR)
+    .addRule('sap-no-global-event', ERROR)
+    .addRule('sap-no-global-selection', ERROR)
+    .addRule('sap-no-global-variable', ERROR)
+    .addRule('sap-no-hardcoded-color', ERROR)
+    .addRule('sap-no-hardcoded-url', ERROR)
+    .addRule('sap-no-history-manipulation', ERROR)
+    .addRule('sap-no-inner-html-access', ERROR)
+    .addRule('sap-no-inner-html-write', ERROR)
+    .addRule('sap-no-jquery-device-api', ERROR)
+    .addRule('sap-no-localhost', ERROR)
+    .addRule('sap-no-localstorage', ERROR)
+    .addRule('sap-no-location-reload', ERROR)
+    .addRule('sap-no-location-usage', ERROR)
+    .addRule('sap-no-navigator', ERROR)
+    .addRule('sap-no-override-rendering', ERROR)
+    .addRule('sap-no-override-storage-prototype', ERROR)
+    .addRule('sap-no-proprietary-browser-api', ERROR)
+    .addRule('sap-no-sessionstorage', ERROR)
+    .addRule('sap-no-ui5-prop-warning', ERROR)
+    .addRule('sap-no-ui5base-prop', ERROR)
+    .addRule('sap-no-upload', ERROR) // 🔴
+    .addRule('sap-not-localized', ERROR) // 🔴
+    .addRule('sap-timeout-usage', ERROR)
+    .addRule('sap-ui5-forms', ERROR)
+    .addRule('sap-ui5-global-eval', ERROR)
+    .addRule('sap-ui5-legacy-factories', ERROR)
+    .addRule('sap-ui5-legacy-jquerysap-usage', ERROR)
+    .addRule('sap-ui5-no-private-prop', ERROR)
+    .addRule('sap-unescaped-write', ERROR) // 🔴
+    .addRule('sap-usage-basemastercontroller', ERROR)
     .enableConfigTesterForPlugin('fiori-tools', {
       rulesToSkipInConfig: [...MANIFEST_AND_ANNOTATIONS_RULES, ...TESTS_RULES],
     })
@@ -187,7 +187,7 @@ export default defineUnConfig<FioriToolsEslintConfigOptions>('fioriTools', {
         ignoresDefaultMergedWithUserIgnores: true,
       },
     ])
-    .addRule('sap-opa5-autowait-true', ERROR) /** @since 9.0.0 */
+    .addRule('sap-opa5-autowait-true', ERROR)
     .enableConfigTesterForPlugin('fiori-tools', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => !arrayIncludes(TESTS_RULES, ruleName),
@@ -224,32 +224,32 @@ export default defineUnConfig<FioriToolsEslintConfigOptions>('fioriTools', {
     // Why these rules are warnings and not errors:
     // - most of them only check for what SAP recommends, and an app may do without it on purpose;
     // - they can't be disabled for a single line of `manifest.json`, as JSON can't have comments
-    .addRule('sap-anchor-bar-visible', WARNING) /** @since 9.7.0 */ // 🔴
-    .addRule('sap-cloud-dev-adaptation-status', WARNING) /** @since 10.8.0 */ // 🔴
-    .addRule('sap-condensed-table-layout', WARNING) /** @since 9.10.0 */ // 🔴
-    .addRule('sap-copy-to-clipboard', WARNING) /** @since 9.3.0 */ // 🔴
-    .addRule('sap-creation-mode-for-table', WARNING) /** @since 9.1.0 */ // 🔴
-    .addRule('sap-description-column-label', WARNING) /** @since 10.2.0 */ // 🔴
-    .addRule('sap-enable-export', WARNING) /** @since 9.4.0 */ // 🔴
-    .addRule('sap-enable-paste', WARNING) /** @since 9.4.0 */ // 🔴
+    .addRule('sap-anchor-bar-visible', WARNING) // 🔴
+    .addRule('sap-cloud-dev-adaptation-status', WARNING) // 🔴
+    .addRule('sap-condensed-table-layout', WARNING) // 🔴
+    .addRule('sap-copy-to-clipboard', WARNING) // 🔴
+    .addRule('sap-creation-mode-for-table', WARNING) // 🔴
+    .addRule('sap-description-column-label', WARNING) // 🔴
+    .addRule('sap-enable-export', WARNING) // 🔴
+    .addRule('sap-enable-paste', WARNING) // 🔴
     // An error, unlike the rules around it, as such a table doesn't show the grouped fields at all
-    .addRule('sap-field-group-in-table-type-restriction', ERROR) /** @since 10.12.0 */ // 🔴
-    .addRule('sap-flex-enabled', WARNING) /** @since 9.1.0 */ // 🔴
-    .addRule('sap-micro-chart-requires-navigation-entity', WARNING) /** @since 10.17.0 */ // 🔴
-    .addRule('sap-no-comma-in-section-title', WARNING) /** @since 10.15.0 */ // 🔴
-    .addRule('sap-no-data-field-intent-based-navigation', WARNING) /** @since 9.11.0 */ // 🔴
-    .addRule('sap-no-deep-collection-facets', WARNING) /** @since 10.11.0 */ // 🔴
+    .addRule('sap-field-group-in-table-type-restriction', ERROR) // 🔴
+    .addRule('sap-flex-enabled', WARNING) // 🔴
+    .addRule('sap-micro-chart-requires-navigation-entity', WARNING) // 🔴
+    .addRule('sap-no-comma-in-section-title', WARNING) // 🔴
+    .addRule('sap-no-data-field-intent-based-navigation', WARNING) // 🔴
+    .addRule('sap-no-deep-collection-facets', WARNING) // 🔴
     // An error, unlike the rules around it, as the app fails to start with such a table
-    .addRule('sap-no-inline-delete-with-multiselect', ERROR) /** @since 10.16.0 */ // 🔴
-    .addRule('sap-no-live-mode', WARNING) /** @since 10.7.1 */ // 🔴
-    .addRule('sap-no-path-hidden-on-interactive-columns', WARNING) /** @since 10.14.0 */ // 🔴
-    .addRule('sap-no-single-facet-in-collection', WARNING) /** @since 10.10.0 */ // 🔴
-    .addRule('sap-state-preservation-mode', WARNING) /** @since 9.3.1 */ // 🔴
-    .addRule('sap-strict-uom-filtering', WARNING) /** @since 9.9.0 */ // 🔴
-    .addRule('sap-table-column-vertical-alignment', WARNING) /** @since 9.5.0 */ // 🔴
-    .addRule('sap-table-personalization', WARNING) /** @since 9.8.0 */ // 🔴
-    .addRule('sap-text-arrangement-hidden', WARNING) /** @since 9.12.0 */ // 🔴
-    .addRule('sap-width-including-column-header', WARNING) /** @since 9.1.0 */ // 🔴
+    .addRule('sap-no-inline-delete-with-multiselect', ERROR) // 🔴
+    .addRule('sap-no-live-mode', WARNING) // 🔴
+    .addRule('sap-no-path-hidden-on-interactive-columns', WARNING) // 🔴
+    .addRule('sap-no-single-facet-in-collection', WARNING) // 🔴
+    .addRule('sap-state-preservation-mode', WARNING) // 🔴
+    .addRule('sap-strict-uom-filtering', WARNING) // 🔴
+    .addRule('sap-table-column-vertical-alignment', WARNING) // 🔴
+    .addRule('sap-table-personalization', WARNING) // 🔴
+    .addRule('sap-text-arrangement-hidden', WARNING) // 🔴
+    .addRule('sap-width-including-column-header', WARNING) // 🔴
     .enableConfigTesterForPlugin('fiori-tools', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => !arrayIncludes(MANIFEST_AND_ANNOTATIONS_RULES, ruleName),

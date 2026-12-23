@@ -128,9 +128,7 @@ export default defineUnConfig<CssInJsEslintConfigOptions>(
         },
       },
     ])
-    .addRule('color-hex-style', ERROR, [
-      hexColorsStyle === 'long' ? 'RRGGBB' : 'RGB',
-    ]) /** @since 0.4.0 */ // 🟣
+    .addRule('color-hex-style', ERROR, [hexColorsStyle === 'long' ? 'RRGGBB' : 'RGB']) // 🟣
     .addRule('named-color', ERROR, [
       preferNamedColors.flag ? 'always' : 'never',
       {
@@ -138,20 +136,18 @@ export default defineUnConfig<CssInJsEslintConfigOptions>(
           ignoreProperties: preferNamedColors.ignoreProperties,
         }),
       },
-    ]) /** @since 0.4.0 */ //
-    .addRule('no-dupe-properties', ERROR) /** @since 0.2.0 */ // 🟢
-    .addRule('no-invalid-color-hex', ERROR) /** @since 0.2.0 */ // 🟢
-    .addRule('no-length-zero-unit', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-number-trailing-zeros', ERROR) /** @since 0.3.0 */ // 🟣
-    .addRule('no-shorthand-property-overrides', ERROR) /** @since 0.3.0 */ // 🟢
-    .addRule('no-unknown-property', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('no-unknown-unit', ERROR) /** @since 0.2.0 */ // 🟢
-    .addRule('no-useless-color-alpha', ERROR) /** @since 0.4.0 */ // 🟢
-    .addRule('number-leading-zero', ERROR, [
-      avoidLeadingZero ? 'never' : 'always',
-    ]) /** @since 0.3.0 */ // 🟣
-    .addRule('prefer-reduce-shorthand-property-box-values', ERROR) /** @since 0.3.0 */ // 🟣
-    .addRule('property-casing', ERROR, [propertyCasing]) /** @since 0.1.0 */ // 🟣
+    ])
+    .addRule('no-dupe-properties', ERROR) // 🟢
+    .addRule('no-invalid-color-hex', ERROR) // 🟢
+    .addRule('no-length-zero-unit', ERROR) // 🟣
+    .addRule('no-number-trailing-zeros', ERROR) // 🟣
+    .addRule('no-shorthand-property-overrides', ERROR) // 🟢
+    .addRule('no-unknown-property', ERROR) // 🟢
+    .addRule('no-unknown-unit', ERROR) // 🟢
+    .addRule('no-useless-color-alpha', ERROR) // 🟢
+    .addRule('number-leading-zero', ERROR, [avoidLeadingZero ? 'never' : 'always']) // 🟣
+    .addRule('prefer-reduce-shorthand-property-box-values', ERROR) // 🟣
+    .addRule('property-casing', ERROR, [propertyCasing]) // 🟣
     .enableConfigTesterForPlugin('css-in-js')
     .addOverrides();
 });

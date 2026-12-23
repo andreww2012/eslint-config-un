@@ -55,18 +55,18 @@ export default defineUnConfig<RxAngularEslintConfigOptions>('rxAngular', {
 
   configBuilder
     ?.addConfig(['rx-angular', {filesDefault: [GLOB_JS_TS_X]}])
-    .addRule('no-explicit-change-detection-apis', ERROR) /** @since 1.0.0 */ // 🟢⚡
-    .addRule('no-rxstate-imperative-in-reactive', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-rxstate-subscriptions-outside-constructor', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-zone-critical-browser-apis', zoneCriticalRulesSeverity) /** @since 1.0.0 */ // ⚡
-    .addRule('no-zone-critical-lodash-apis', zoneCriticalRulesSeverity) /** @since 1.0.0 */ // ⚡
-    .addRule('no-zone-critical-rxjs-creation-apis', zoneCriticalRulesSeverity) /** @since 1.0.0 */ // ⚡
-    .addRule('no-zone-critical-rxjs-operators', zoneCriticalRulesSeverity) /** @since 1.0.0 */ // ⚡
-    .addRule('no-zone-critical-rxjs-schedulers', zoneCriticalRulesSeverity) /** @since 1.0.0 */ // ⚡
-    .addRule('no-zone-run-apis', reportZonePatchedApis ? ERROR : WARNING) /** @since 1.0.0 */ // 🟡⚡
-    .addRule('prefer-no-layout-sensitive-apis', ERROR) /** @since 1.0.0 */ // 🟢⚡
-    .addRule('prefer-no-lodash-clone-deep', ERROR) /** @since 1.0.0 */ // 🟢⚡
-    .addRule('prefer-no-lodash-is-equal', ERROR) /** @since 1.0.0 */ // 🟢⚡
+    .addRule('no-explicit-change-detection-apis', ERROR) // 🟢⚡
+    .addRule('no-rxstate-imperative-in-reactive', ERROR) // 🟢
+    .addRule('no-rxstate-subscriptions-outside-constructor', ERROR) // 🟢
+    .addRule('no-zone-critical-browser-apis', zoneCriticalRulesSeverity) // ⚡
+    .addRule('no-zone-critical-lodash-apis', zoneCriticalRulesSeverity) // ⚡
+    .addRule('no-zone-critical-rxjs-creation-apis', zoneCriticalRulesSeverity) // ⚡
+    .addRule('no-zone-critical-rxjs-operators', zoneCriticalRulesSeverity) // ⚡
+    .addRule('no-zone-critical-rxjs-schedulers', zoneCriticalRulesSeverity) // ⚡
+    .addRule('no-zone-run-apis', reportZonePatchedApis ? ERROR : WARNING) // 🟡⚡
+    .addRule('prefer-no-layout-sensitive-apis', ERROR) // 🟢⚡
+    .addRule('prefer-no-lodash-clone-deep', ERROR) // 🟢⚡
+    .addRule('prefer-no-lodash-is-equal', ERROR) // 🟢⚡
     .enableConfigTesterForPlugin('rx-angular')
     .addOverrides();
 });

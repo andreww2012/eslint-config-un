@@ -25,45 +25,45 @@ export default defineUnConfig<NgrxEslintConfigOptions>('ngrx', {
   configBuilder
     ?.addConfig(['ngrx', {filesDefault: [GLOB_JS_TS_X]}])
     .markCategory('Component store')
-    .addRule('avoid-combining-component-store-selectors', ERROR) /** @since 16.3.0 */
-    .addRule('avoid-mapping-component-store-selectors', ERROR) /** @since 16.3.0 */
-    .addRule('require-super-ondestroy', ERROR) /** @since 19.0.0 */
-    .addRule('updater-explicit-return-type', ERROR) /** @since 14.0.0 */
+    .addRule('avoid-combining-component-store-selectors', ERROR)
+    .addRule('avoid-mapping-component-store-selectors', ERROR)
+    .addRule('require-super-ondestroy', ERROR)
+    .addRule('updater-explicit-return-type', ERROR)
     .markCategory('Effects')
-    .addRule('avoid-cyclic-effects', ERROR) /** @since 14.0.0 */
-    .addRule('no-dispatch-in-effects', ERROR) /** @since 14.0.0 */
-    .addRule('no-effects-in-providers', ERROR) /** @since 14.0.0 */
-    .addRule('no-multiple-actions-in-effects', ERROR) /** @since 14.0.0 */
-    .addRule('prefer-action-creator-in-of-type', ERROR) /** @since 14.0.0 */
-    .addRule('prefer-effect-callback-in-block-statement', ERROR) /** @since 14.0.0 */
-    .addRule('use-effects-lifecycle-interface', ERROR) /** @since 14.0.0 */
+    .addRule('avoid-cyclic-effects', ERROR)
+    .addRule('no-dispatch-in-effects', ERROR)
+    .addRule('no-effects-in-providers', ERROR)
+    .addRule('no-multiple-actions-in-effects', ERROR)
+    .addRule('prefer-action-creator-in-of-type', ERROR)
+    .addRule('prefer-effect-callback-in-block-statement', ERROR)
+    .addRule('use-effects-lifecycle-interface', ERROR)
     .markCategory('Operators')
-    .addRule('prefer-concat-latest-from', ERROR) /** @since 14.0.0 */
+    .addRule('prefer-concat-latest-from', ERROR)
     .markCategory('Signals')
-    .addRule('enforce-type-call', ERROR) /** @since 20.0.0 */
-    .addRule('prefer-protected-state', ERROR) /** @since 18.1.0 */
-    .addRule('signal-state-no-arrays-at-root-level', ERROR) /** @since 18.0.0 */
-    .addRule('signal-store-feature-should-use-generic-type', ERROR) /** @since 18.0.2 */
-    .addRule('with-state-no-arrays-at-root-level', ERROR) /** @since 18.0.0 */
+    .addRule('enforce-type-call', ERROR)
+    .addRule('prefer-protected-state', ERROR)
+    .addRule('signal-state-no-arrays-at-root-level', ERROR)
+    .addRule('signal-store-feature-should-use-generic-type', ERROR)
+    .addRule('with-state-no-arrays-at-root-level', ERROR)
     .markCategory('Store')
-    .addRule('avoid-combining-selectors', ERROR) /** @since 14.0.0 */
-    .addRule('avoid-dispatching-multiple-actions-sequentially', ERROR) /** @since 14.0.0 */
-    .addRule('avoid-duplicate-actions-in-reducer', ERROR) /** @since 14.0.0 */
-    .addRule('avoid-mapping-selectors', ERROR) /** @since 14.0.0 */
-    .addRule('good-action-hygiene', ERROR) /** @since 14.0.0 */
-    .addRule('no-multiple-global-stores', ERROR) /** @since 14.0.0 */
-    .addRule('no-reducer-in-key-names', ERROR) /** @since 14.0.0 */
-    .addRule('no-store-subscription', ERROR) /** @since 14.0.0 */
-    .addRule('no-typed-global-store', ERROR) /** @since 14.0.0 */
-    .addRule('on-function-explicit-return-type', ERROR) /** @since 14.0.0 */
-    .addRule('prefer-action-creator', ERROR) /** @since 14.0.0 */
-    .addRule('prefer-action-creator-in-dispatch', ERROR) /** @since 14.0.0 */
-    .addRule('prefer-inline-action-props', ERROR) /** @since 14.0.0 */
-    .addRule('prefer-one-generic-in-create-for-feature-selector', ERROR) /** @since 14.0.0 */
-    .addRule('prefer-selector-in-select', ERROR) /** @since 14.0.0 */
-    .addRule('prefix-selectors-with-select', ERROR) /** @since 14.0.0 */
-    .addRule('select-style', ERROR) /** @since 14.0.0 */
-    .addRule('use-consistent-global-store-name', ERROR) /** @since 14.0.0 */
+    .addRule('avoid-combining-selectors', ERROR)
+    .addRule('avoid-dispatching-multiple-actions-sequentially', ERROR)
+    .addRule('avoid-duplicate-actions-in-reducer', ERROR)
+    .addRule('avoid-mapping-selectors', ERROR)
+    .addRule('good-action-hygiene', ERROR)
+    .addRule('no-multiple-global-stores', ERROR)
+    .addRule('no-reducer-in-key-names', ERROR)
+    .addRule('no-store-subscription', ERROR)
+    .addRule('no-typed-global-store', ERROR)
+    .addRule('on-function-explicit-return-type', ERROR)
+    .addRule('prefer-action-creator', ERROR)
+    .addRule('prefer-action-creator-in-dispatch', ERROR)
+    .addRule('prefer-inline-action-props', ERROR)
+    .addRule('prefer-one-generic-in-create-for-feature-selector', ERROR)
+    .addRule('prefer-selector-in-select', ERROR)
+    .addRule('prefix-selectors-with-select', ERROR)
+    .addRule('select-style', ERROR)
+    .addRule('use-consistent-global-store-name', ERROR)
     .enableConfigTesterForPlugin('ngrx')
     .addOverrides();
 });

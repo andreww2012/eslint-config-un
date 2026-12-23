@@ -28,7 +28,7 @@ export default defineUnConfig<UnnecessaryAbstractionsEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('unnecessary-abstractions')
-    .addRule('no-ternary-wrappers', ERROR) /** @since 0.1.0 */
+    .addRule('no-ternary-wrappers', ERROR)
     .enableConfigTesterForPlugin('unnecessary-abstractions')
     .addOverrides();
 });

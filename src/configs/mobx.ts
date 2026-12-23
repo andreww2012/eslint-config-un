@@ -29,8 +29,8 @@ export default defineUnConfig<MobxEslintConfigOptions>('mobx', {enabledBy: {pack
 
   configBuilder
     ?.addConfig(['mobx', {filesDefault: [GLOB_JS_TS_X]}])
-    .addRule('exhaustive-make-observable', OFF) /** @since 0.0.2 */ // 🟡
-    .addRule('unconditional-make-observable', ERROR) /** @since 0.0.2 */ // 🟢
+    .addRule('exhaustive-make-observable', OFF) // 🟡
+    .addRule('unconditional-make-observable', ERROR) // 🟢
     .enableConfigTesterForPlugin('mobx')
     .addOverrides();
 });

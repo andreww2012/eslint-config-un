@@ -85,7 +85,7 @@ export default defineUnConfig<CompatEslintConfigOptions>(
         },
       },
     ])
-    .addRule('compat', ERROR) /** @since 0.0.4 */
+    .addRule('compat', ERROR)
     .enableConfigTesterForPlugin('compat')
     .addOverrides();
 });

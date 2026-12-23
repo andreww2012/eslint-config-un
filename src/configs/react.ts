@@ -764,14 +764,14 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
       ],
       extraFlatConfigForReactOriginal,
     )
-    .addRule('boolean-prop-naming', OFF) /** @since 7.2.0 */
-    .addRule('default-props-match-prop-types', ERROR) /** @since 7.1.0 */
-    .addRule('destructuring-assignment', OFF) /** @since 7.5.0 */
+    .addRule('boolean-prop-naming', OFF)
+    .addRule('default-props-match-prop-types', ERROR)
+    .addRule('destructuring-assignment', OFF)
     .addRule(
       'display-name',
       getDoubleRuleSeverity(NO_MISSING_COMPONENT_OR_CONTEXT_DISPLAY_NAME_SEVERITY, false),
-    ) /** @since 1.1.0 */ // 🟢
-    .addRule('forbid-component-props', OFF) /** @since 6.1.0 */
+    ) // 🟢
+    .addRule('forbid-component-props', OFF)
     .addRule('forbid-elements', ERROR, [
       {
         forbid: Object.entries({
@@ -787,17 +787,17 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
           )
           .filter((value) => value != null),
       },
-    ]) /** @since 6.10.0 */
-    .addRule('forbid-foreign-prop-types', isMinVersion19 ? OFF : ERROR) /** @since 6.10.0 */ // propTypes only rule
-    .addRule('forbid-prop-types', OFF) /** @since 3.5.0 */ // propTypes only rule
-    .addRule('forward-ref-uses-ref', ERROR) /** @since 7.36.0 */
+    ])
+    .addRule('forbid-foreign-prop-types', isMinVersion19 ? OFF : ERROR) // propTypes only rule
+    .addRule('forbid-prop-types', OFF) // propTypes only rule
+    .addRule('forward-ref-uses-ref', ERROR)
     .addRule('function-component-definition', ERROR, [
       {
         namedComponents: 'arrow-function',
         unnamedComponents: 'arrow-function',
       },
-    ]) /** @since 7.18.0 */
-    .addRule('hook-use-state', ERROR, [{allowDestructuredState: true}]) /** @since 7.29.0 */
+    ])
+    .addRule('hook-use-state', ERROR, [{allowDestructuredState: true}])
     .addRule(
       'jsx-boolean-value',
       shorthandBoolean === 'prefer-error' || shorthandBoolean === 'avoid-error'
@@ -806,23 +806,23 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
           ? WARNING
           : OFF,
       [shorthandBoolean === 'prefer-error' || shorthandBoolean === 'prefer' ? 'never' : 'always'],
-    ) /** @since 2.1.0 */
-    .addRule('jsx-child-element-spacing', OFF) /** @since 7.6.0 */
-    .addRule('jsx-closing-bracket-location', OFF) /** @since 3.3.0 */
-    .addRule('jsx-closing-tag-location', OFF) /** @since 7.1.0 */
+    )
+    .addRule('jsx-child-element-spacing', OFF)
+    .addRule('jsx-closing-bracket-location', OFF)
+    .addRule('jsx-closing-tag-location', OFF)
     .addRule('jsx-curly-brace-presence', WARNING, [
       {props: 'never', children: 'never', propElementValues: 'always'},
-    ]) /** @since 7.4.0-rc.0 */
-    .addRule('jsx-curly-newline', OFF) /** @since 7.14.0 */
-    .addRule('jsx-curly-spacing', OFF) /** @since 2.7.0 */
-    .addRule('jsx-equals-spacing', OFF) /** @since 3.16.0 */
+    ])
+    .addRule('jsx-curly-newline', OFF)
+    .addRule('jsx-curly-spacing', OFF)
+    .addRule('jsx-equals-spacing', OFF)
     .addRule('jsx-filename-extension', WARNING, [
       {
         extensions: [...JSX_FILE_EXTENSIONS],
         ignoreFilesWithoutCode: true,
       },
-    ]) /** @since 5.2.0 */
-    .addRule('jsx-first-prop-new-line', OFF) /** @since 5.0.0 */
+    ])
+    .addRule('jsx-first-prop-new-line', OFF)
     .addRule(
       'jsx-fragments',
       shorthandFragment === 'prefer-error' || shorthandFragment === 'avoid-error'
@@ -835,20 +835,20 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
           ? 'syntax'
           : 'element',
       ],
-    ) /** @since 7.12.0 */
-    .addRule('jsx-handler-names', OFF) /** @since 3.11.0 */
-    .addRule('jsx-indent', OFF) /** @since 3.14.0 */
-    .addRule('jsx-indent-props', OFF) /** @since 3.3.0 */
+    )
+    .addRule('jsx-handler-names', OFF)
+    .addRule('jsx-indent', OFF)
+    .addRule('jsx-indent-props', OFF)
     .addRule('jsx-key', getDoubleRuleSeverity(NO_DUPLICATE_OR_MISSING_KEY_SEVERITY, true), [
       {
         checkFragmentShorthand: true,
         checkKeyMustBeforeSpread: true,
         warnOnDuplicates: true,
       },
-    ]) /** @since 3.9.0 */ // 🟢
-    .addRule('jsx-max-depth', OFF) /** @since 7.7.0 */
-    .addRule('jsx-max-props-per-line', OFF) /** @since 3.2.0 */
-    .addRule('jsx-newline', OFF) /** @since 7.22.0 */
+    ]) // 🟢
+    .addRule('jsx-max-depth', OFF)
+    .addRule('jsx-max-props-per-line', OFF)
+    .addRule('jsx-newline', OFF)
     .addRule('jsx-no-bind', ERROR, [
       {
         // Disallowing functions would require `useCallback` for every handler, though it only
@@ -859,121 +859,109 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
 
         ignoreRefs: true,
       },
-    ]) /** @since 3.7.0 */
+    ])
     .addRule(
       'jsx-no-comment-textnodes',
       getDoubleRuleSeverity(NO_COMMENT_TEXTNODES_SEVERITY, false),
-    ) /** @since 5.2.0 */ /** @aka no-comment-textnodes */ // 🟢
+    ) /** @aka no-comment-textnodes */ // 🟢
     .addRule(
       'jsx-no-constructed-context-values',
       getDoubleRuleSeverity(NO_UNSTABLE_CONTEXT_VALUE_SEVERITY, false),
-    ) /** @since 7.22.0 */
-    .addRule('jsx-no-duplicate-props', ERROR) /** @since 3.0.0 */ // 🟢
+    )
+    .addRule('jsx-no-duplicate-props', ERROR) // 🟢
     // 🤔 Has many issues like https://github.com/jsx-eslint/eslint-plugin-react/issues/3292
     .addRule(
       'jsx-no-leaked-render',
       isReactXEnabled && !isConfigXDisabled
         ? OFF
         : getDoubleRuleSeverity(NO_LEAKED_CONDITIONAL_RENDERING_SEVERITY, false),
-    ) /** @since 7.30.0 */
+    )
     // 🤔 From my understanding a rather niche rule, mostly useful in i18n apps
-    .addRule('jsx-no-literals', OFF) /** @since 3.2.0 */
-    .addRule('jsx-no-undef', ERROR) /** @since 1.6.0 */ // 🟢
+    .addRule('jsx-no-literals', OFF)
+    .addRule('jsx-no-undef', ERROR) // 🟢
     .addRule(
       'jsx-no-useless-fragment',
       getDoubleRuleSeverity(NO_USELESS_FRAGMENT_SEVERITY, false),
       [{allowExpressions: true}],
-    ) /** @since 7.15.0 */
-    .addRule('jsx-one-expression-per-line', OFF) /** @since 7.5.0 */
-    .addRule('jsx-pascal-case', WARNING, [{allowNamespace: true}]) /** @since 3.10.0 */
-    .addRule('jsx-props-no-multi-spaces', OFF) /** @since 7.9.0 */
-    .addRule('jsx-props-no-spread-multi', ERROR) /** @since 7.35.0 */
+    )
+    .addRule('jsx-one-expression-per-line', OFF)
+    .addRule('jsx-pascal-case', WARNING, [{allowNamespace: true}])
+    .addRule('jsx-props-no-multi-spaces', OFF)
+    .addRule('jsx-props-no-spread-multi', ERROR)
     .addRule('jsx-props-no-spreading', ERROR, [
       {custom: 'ignore' /* Only enforced on HTML elements */},
-    ]) /** @since 7.13.0 */
-    .addRule('jsx-sort-props', OFF) /** @since 2.0.0 */
-    .addRule('jsx-tag-spacing', OFF) /** @since 6.7.0 */
-    .addRule('jsx-uses-react', newJsxTransform ? OFF : ERROR) /** @since 1.4.0 */ // 🟢
-    .addRule('jsx-uses-vars', ERROR) /** @since 1.5.0 */ // 🟢
-    .addRule('jsx-wrap-multilines', OFF) /** @since 1.1.0 */ /** @aka wrap-multilines */
+    ])
+    .addRule('jsx-sort-props', OFF)
+    .addRule('jsx-tag-spacing', OFF)
+    .addRule('jsx-uses-react', newJsxTransform ? OFF : ERROR) // 🟢
+    .addRule('jsx-uses-vars', ERROR) // 🟢
+    .addRule('jsx-wrap-multilines', OFF) /** @aka wrap-multilines */
     .addRule(
       'no-access-state-in-setstate',
       getDoubleRuleSeverity(NO_ACCESS_STATE_IN_SETSTATE_SEVERITY, false),
-    ) /** @since 7.5.0 */
-    .addRule('no-adjacent-inline-elements', OFF) /** @since 7.18.0 */
-    .addRule(
-      'no-array-index-key',
-      getDoubleRuleSeverity(NO_ARRAY_INDEX_KEY_SEVERITY, false),
-    ) /** @since 6.8.0 */
-    .addRule('no-arrow-function-lifecycle', ERROR) /** @since 7.27.0 */
-    .addRule(
-      'no-children-prop',
-      getDoubleRuleSeverity(NO_CHILDREN_PROP_SEVERITY, false),
-    ) /** @since 6.3.0 */ // 🟢
+    )
+    .addRule('no-adjacent-inline-elements', OFF)
+    .addRule('no-array-index-key', getDoubleRuleSeverity(NO_ARRAY_INDEX_KEY_SEVERITY, false))
+    .addRule('no-arrow-function-lifecycle', ERROR)
+    .addRule('no-children-prop', getDoubleRuleSeverity(NO_CHILDREN_PROP_SEVERITY, false)) // 🟢
     // TODO
-    .addRule('no-deprecated', ERROR) /** @since 3.12.0 */ // 🟢
+    .addRule('no-deprecated', ERROR) // 🟢
     .addRule(
       'no-did-mount-set-state',
       getDoubleRuleSeverity(NO_SET_STATE_IN_COMPONENT_DID_MOUNT_SEVERITY, false),
-    ) /** @since 1.3.0 */
+    )
     .addRule(
       'no-did-update-set-state',
       getDoubleRuleSeverity(NO_SET_STATE_IN_COMPONENT_DID_UPDATE_SEVERITY, false),
-    ) /** @since 1.3.0 */
+    )
     .addRule(
       'no-direct-mutation-state',
       getDoubleRuleSeverity(NO_DIRECT_MUTATION_STATE_SEVERITY, false),
-    ) /** @since 3.5.0 */ // 🟢
-    .addRule('no-multi-comp', ERROR) /** @since 1.0.0 */
+    ) // 🟢
+    .addRule('no-multi-comp', ERROR)
     .addRule(
       'no-object-type-as-default-prop',
       getDoubleRuleSeverity(NO_UNSTABLE_DEFAULT_PROPS_SEVERITY, false),
-    ) /** @since 7.32.0 */
-    .addRule('no-redundant-should-component-update', ERROR) /** @since 7.1.0 */
-    .addRule('no-set-state', OFF) /** @since 3.3.0 */
-    .addRule('no-string-refs', ERROR, [{noTemplateLiterals: true}]) /** @since 3.13.0 */ // 🟢
-    .addRule('no-this-in-sfc', ERROR) /** @since 7.6.0 */
-    .addRule('no-typos', ERROR) /** @since 7.2.0 */
-    .addRule('no-unescaped-entities', OFF) /** @since 6.7.0 */ // 🟢
-    .addRule(
-      'no-unsafe',
-      getDoubleRuleSeverity(noUnsafeClassComponentMethodsSeverity, false),
-    ) /** @since 7.10.0 */ // 🟢(off)
+    )
+    .addRule('no-redundant-should-component-update', ERROR)
+    .addRule('no-set-state', OFF)
+    .addRule('no-string-refs', ERROR, [{noTemplateLiterals: true}]) // 🟢
+    .addRule('no-this-in-sfc', ERROR)
+    .addRule('no-typos', ERROR)
+    .addRule('no-unescaped-entities', OFF) // 🟢
+    .addRule('no-unsafe', getDoubleRuleSeverity(noUnsafeClassComponentMethodsSeverity, false)) // 🟢(off)
     .addRule(
       'no-unstable-nested-components',
       getDoubleRuleSeverity(NO_NESTED_COMPONENT_DEFINITIONS_SEVERITY, false),
       [{allowAsProps: true}],
-    ) /** @since 7.23.0 */
+    )
     .addRule(
       'no-unused-class-component-methods',
       getDoubleRuleSeverity(NO_UNUSED_CLASS_COMPONENT_MEMBERS_SEVERITY, false),
-    ) /** @since 7.27.0 */
-    .addRule('no-unused-prop-types', WARNING) /** @since 6.2.0 */
-    .addRule(
-      'no-unused-state',
-      getDoubleRuleSeverity(NO_UNUSED_STATE_SEVERITY, false),
-    ) /** @since 7.2.0 */
+    )
+    .addRule('no-unused-prop-types', WARNING)
+    .addRule('no-unused-state', getDoubleRuleSeverity(NO_UNUSED_STATE_SEVERITY, false))
     .addRule(
       'no-will-update-set-state',
       getDoubleRuleSeverity(NO_SET_STATE_IN_COMPONENT_WILL_UPDATE_SEVERITY, false),
-    ) /** @since 7.0.0-rc.0 */
-    .addRule('prefer-es6-class', ERROR) /** @since 3.6.0 */
-    .addRule('prefer-exact-props', OFF) /** @since 7.25.0 */ // propTypes only rule
-    .addRule('prefer-read-only-props', OFF) /** @since 7.13.0 */
-    .addRule('prefer-stateless-function', ERROR) /** @since 4.2.0 */
-    .addRule('prop-types', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('react-in-jsx-scope', newJsxTransform ? OFF : ERROR) /** @since 1.4.0 */ // 🟢
-    .addRule('require-default-props', OFF) /** @since 6.8.0 */
-    .addRule('require-optimization', OFF) /** @since 5.2.0 */
+    )
+    .addRule('prefer-es6-class', ERROR)
+    .addRule('prefer-exact-props', OFF) // propTypes only rule
+    .addRule('prefer-read-only-props', OFF)
+    .addRule('prefer-stateless-function', ERROR)
+    .addRule('prop-types', ERROR) // 🟢
+    .addRule('react-in-jsx-scope', newJsxTransform ? OFF : ERROR) // 🟢
+    .addRule('require-default-props', OFF)
+    .addRule('require-optimization', OFF)
     // TODO disable in ts?
-    .addRule('require-render-return', ERROR) /** @since 4.3.0 */ // 🟢
-    .addRule('self-closing-comp', OFF) /** @since 1.2.0 */
-    .addRule('sort-comp', ERROR) /** @since 2.3.0 */
-    .addRule('sort-default-props', OFF) /** @since 7.32.0 */ // propTypes only rule
-    .addRule('sort-prop-types', OFF) /** @since 4.0.0-rc.0 */ // propTypes only rule
-    .addRule('state-in-constructor', ERROR, ['never']) /** @since 7.13.0 */
-    .addRule('static-property-placement', ERROR) /** @since 7.13.0 */
-    .addRule('style-prop-object', OFF) /** @since 6.2.0 */
+    .addRule('require-render-return', ERROR) // 🟢
+    .addRule('self-closing-comp', OFF)
+    .addRule('sort-comp', ERROR)
+    .addRule('sort-default-props', OFF) // propTypes only rule
+    .addRule('sort-prop-types', OFF) // propTypes only rule
+    .addRule('state-in-constructor', ERROR, ['never'])
+    .addRule('static-property-placement', ERROR)
+    .addRule('style-prop-object', OFF)
     .enableConfigTesterForPlugin('react', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => REACT_ORIGINAL_DOM_RULES.has(ruleName),
@@ -1021,36 +1009,36 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     ])
     // Severity of react compiler rules correspond to the recommended ones from
     // https://github.com/react/react/blob/bf45a68dd35ed08860b6a70fed641dfe6d7d290d/compiler/packages/babel-plugin-react-compiler/src/CompilerError.ts#L777
-    .addRule('capitalized-calls', reactCompilerRulesSeverity) /** @since 6.1.0 */
-    .addRule('config', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('error-boundaries', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('exhaustive-deps', ERROR) /** @since 1.1.0-rc.0 */ // 🟡
-    .addRule('exhaustive-effect-dependencies', reactCompilerRulesSeverity) /** @since 6.1.0 */
-    .addRule('fbt', reactCompilerRulesSeverity) /** @since 6.1.0 */
-    .addRule('gating', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('globals', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
+    .addRule('capitalized-calls', reactCompilerRulesSeverity)
+    .addRule('config', reactCompilerRulesSeverity) // 🟢
+    .addRule('error-boundaries', reactCompilerRulesSeverity) // 🟢
+    .addRule('exhaustive-deps', ERROR) // 🟡
+    .addRule('exhaustive-effect-dependencies', reactCompilerRulesSeverity)
+    .addRule('fbt', reactCompilerRulesSeverity)
+    .addRule('gating', reactCompilerRulesSeverity) // 🟢
+    .addRule('globals', reactCompilerRulesSeverity) // 🟢
     // Almost the same as `rules-of-hooks`, see
     // https://github.com/react/react/blob/614a945d9d1031fadcf211a632cb2d7fda495a4f/compiler/packages/babel-plugin-react-compiler/src/CompilerError.ts#L840
-    .addRule('hooks', OFF) /** @since 6.1.0 */
-    .addRule('immutability', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('incompatible-library', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟡
-    .addRule('invariant', reactCompilerRulesSeverity) /** @since 6.1.0 */
-    .addRule('memo-dependencies', reactCompilerRulesSeverity) /** @since 6.1.0 */
-    .addRule('memoized-effect-dependencies', reactCompilerRulesSeverity) /** @since 6.1.0 */
-    .addRule('no-deriving-state-in-effects', reactCompilerRulesSeverity) /** @since 6.1.0 */
-    .addRule('preserve-manual-memoization', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('purity', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('refs', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('rule-suppression', reactCompilerRulesSeverity) /** @since 6.1.0 */
-    .addRule('rules-of-hooks', ERROR) /** @since 0.0.0 */ // 🟢
-    .addRule('set-state-in-effect', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('set-state-in-render', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('static-components', reactCompilerRulesSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('syntax', reactCompilerRulesSeverity) /** @since 6.1.0 */
-    .addRule('todo', OFF) /** @since 6.1.0 */
-    .addRule('unsupported-syntax', reactCompilerRulesWarnSeverity) /** @since 6.1.0 */ // 🟡
-    .addRule('use-memo', reactCompilerRulesWarnSeverity) /** @since 6.1.0 */ // 🟢
-    .addRule('void-use-memo', reactCompilerRulesSeverity) /** @since 7.0.0 */ // 🟣
+    .addRule('hooks', OFF)
+    .addRule('immutability', reactCompilerRulesSeverity) // 🟢
+    .addRule('incompatible-library', reactCompilerRulesSeverity) // 🟡
+    .addRule('invariant', reactCompilerRulesSeverity)
+    .addRule('memo-dependencies', reactCompilerRulesSeverity)
+    .addRule('memoized-effect-dependencies', reactCompilerRulesSeverity)
+    .addRule('no-deriving-state-in-effects', reactCompilerRulesSeverity)
+    .addRule('preserve-manual-memoization', reactCompilerRulesSeverity) // 🟢
+    .addRule('purity', reactCompilerRulesSeverity) // 🟢
+    .addRule('refs', reactCompilerRulesSeverity) // 🟢
+    .addRule('rule-suppression', reactCompilerRulesSeverity)
+    .addRule('rules-of-hooks', ERROR) // 🟢
+    .addRule('set-state-in-effect', reactCompilerRulesSeverity) // 🟢
+    .addRule('set-state-in-render', reactCompilerRulesSeverity) // 🟢
+    .addRule('static-components', reactCompilerRulesSeverity) // 🟢
+    .addRule('syntax', reactCompilerRulesSeverity)
+    .addRule('todo', OFF)
+    .addRule('unsupported-syntax', reactCompilerRulesWarnSeverity) // 🟡
+    .addRule('use-memo', reactCompilerRulesWarnSeverity) // 🟢
+    .addRule('void-use-memo', reactCompilerRulesSeverity) // 🟣
     .enableConfigTesterForPlugin('react-hooks')
     .addOverrides();
 
@@ -1090,118 +1078,91 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
       },
     ])
     .markCategory('X')
-    .addRule('error-boundaries', ERROR) /** @since 3.0.0-beta.0 */ // 🟢
-    .addRule('exhaustive-deps', ERROR) /** @since 3.0.0-beta.0 */ // 🟡
-    .addRule('globals', ERROR) /** @since 5.3.1-beta.0 */
-    .addRule('immutability', ERROR) /** @since 3.0.0-beta.31 */
-    .addRule(
-      'jsx-no-children-prop',
-      getDoubleRuleSeverity(NO_CHILDREN_PROP_SEVERITY, true),
-    ) /** @since 0.8.6 */ // 🔄️
-    .addRule('jsx-no-children-prop-with-children', ERROR) /** @since 4.0.0-beta.1 */ // 🟢
+    .addRule('error-boundaries', ERROR) // 🟢
+    .addRule('exhaustive-deps', ERROR) // 🟡
+    .addRule('globals', ERROR)
+    .addRule('immutability', ERROR)
+    .addRule('jsx-no-children-prop', getDoubleRuleSeverity(NO_CHILDREN_PROP_SEVERITY, true)) // 🔄️
+    .addRule('jsx-no-children-prop-with-children', ERROR) // 🟢
     .addRule(
       'jsx-no-comment-textnodes',
       getDoubleRuleSeverity(NO_COMMENT_TEXTNODES_SEVERITY, true),
-    ) /** @since 0.7.0 */ /** @aka no-comment-textnodes */ // 🟡 🔄️`jsx-no-comment-textnodes`
-    .addRule('jsx-no-key-after-spread', ERROR) /** @since 1.49.0 */ // 🟡
-    .addRule('jsx-no-leaked-dollar', ERROR) /** @since 4.2.3 */
-    .addRule('jsx-no-leaked-semicolon', ERROR) /** @since 4.2.3 */ // 🟡
-    .addRule(
-      'jsx-no-useless-fragment',
-      getDoubleRuleSeverity(NO_USELESS_FRAGMENT_SEVERITY, true),
-    ) /** @since 0.5.9 */ // 🔄️`jsx-no-useless-fragment`
+    ) /** @aka no-comment-textnodes */ // 🟡 🔄️`jsx-no-comment-textnodes`
+    .addRule('jsx-no-key-after-spread', ERROR) // 🟡
+    .addRule('jsx-no-leaked-dollar', ERROR)
+    .addRule('jsx-no-leaked-semicolon', ERROR) // 🟡
+    .addRule('jsx-no-useless-fragment', getDoubleRuleSeverity(NO_USELESS_FRAGMENT_SEVERITY, true)) // 🔄️`jsx-no-useless-fragment`
     .addRule(
       'no-access-state-in-setstate',
       getDoubleRuleSeverity(NO_ACCESS_STATE_IN_SETSTATE_SEVERITY, true),
-    ) /** @since 0.10.11-beta.2 */ // 🟢 🔄️
-    .addRule(
-      'no-array-index-key',
-      getDoubleRuleSeverity(NO_ARRAY_INDEX_KEY_SEVERITY, true),
-    ) /** @since 0.3.6 */ // 🟡 🔄️
-    .addRule('no-children-count', getSeverity(noLegacyApis.Children)) /** @since 0.8.4 */ // 🟡
-    .addRule('no-children-for-each', getSeverity(noLegacyApis.Children)) /** @since 0.8.4 */ // 🟡
-    .addRule('no-children-map', getSeverity(noLegacyApis.Children)) /** @since 0.8.4 */ // 🟡
-    .addRule('no-children-only', getSeverity(noLegacyApis.Children)) /** @since 0.8.4 */ // 🟡
-    .addRule('no-children-to-array', getSeverity(noLegacyApis.Children)) /** @since 0.8.4 */ // 🟡
-    .addRule(
-      'no-class-component',
-      getSeverity(noLegacyApis.classComponent ?? 'warn'),
-    ) /** @since 0.5.4 */
-    .addRule('no-clone-element', getSeverity(noLegacyApis.cloneElement)) /** @since 0.5.7 */ // 🟡
-    .addRule(
-      'no-component-will-mount',
-      getSeverity(noLegacyApis.componentWillMount),
-    ) /** @since 0.9.1 */ // 🟢
-    .addRule(
-      'no-component-will-receive-props',
-      getSeverity(noLegacyApis.componentWillReceiveProps),
-    ) /** @since 0.9.2 */ // 🟢
-    .addRule(
-      'no-component-will-update',
-      getSeverity(noLegacyApis.componentWillUpdate),
-    ) /** @since 0.9.2 */ // 🟢
-    .addRule('no-context-provider', ERROR) /** @since 1.19.0 */ // 🟡 🔢19.0.0
-    .addRule('no-create-ref', getSeverity(noLegacyApis.createRef)) /** @since 0.5.5 */ // 🟢
+    ) // 🟢 🔄️
+    .addRule('no-array-index-key', getDoubleRuleSeverity(NO_ARRAY_INDEX_KEY_SEVERITY, true)) // 🟡 🔄️
+    .addRule('no-children-count', getSeverity(noLegacyApis.Children)) // 🟡
+    .addRule('no-children-for-each', getSeverity(noLegacyApis.Children)) // 🟡
+    .addRule('no-children-map', getSeverity(noLegacyApis.Children)) // 🟡
+    .addRule('no-children-only', getSeverity(noLegacyApis.Children)) // 🟡
+    .addRule('no-children-to-array', getSeverity(noLegacyApis.Children)) // 🟡
+    .addRule('no-class-component', getSeverity(noLegacyApis.classComponent ?? 'warn'))
+    .addRule('no-clone-element', getSeverity(noLegacyApis.cloneElement)) // 🟡
+    .addRule('no-component-will-mount', getSeverity(noLegacyApis.componentWillMount)) // 🟢
+    .addRule('no-component-will-receive-props', getSeverity(noLegacyApis.componentWillReceiveProps)) // 🟢
+    .addRule('no-component-will-update', getSeverity(noLegacyApis.componentWillUpdate)) // 🟢
+    .addRule('no-context-provider', ERROR) // 🟡 🔢19.0.0
+    .addRule('no-create-ref', getSeverity(noLegacyApis.createRef)) // 🟢
     .addRule(
       'no-direct-mutation-state',
       getDoubleRuleSeverity(NO_DIRECT_MUTATION_STATE_SEVERITY, true),
-    ) /** @since 0.9.3 */ // 🟢 🔄️
-    .addRule(
-      'no-duplicate-key',
-      getDoubleRuleSeverity(NO_DUPLICATE_OR_MISSING_KEY_SEVERITY, true),
-    ) /** @since 0.3.6 */ // 🔄️`jsx-key` (`warnOnDuplicates` option)
+    ) // 🟢 🔄️
+    .addRule('no-duplicate-key', getDoubleRuleSeverity(NO_DUPLICATE_OR_MISSING_KEY_SEVERITY, true)) // 🔄️`jsx-key` (`warnOnDuplicates` option)
     // "In React 19, forwardRef is no longer necessary. Pass ref as a prop instead."
-    .addRule('no-forward-ref', getSeverity(noLegacyApis.forwardRef)) /** @since 1.18.0 */ // 🟡 🔢19.0.0
+    .addRule('no-forward-ref', getSeverity(noLegacyApis.forwardRef)) // 🟡 🔢19.0.0
     .addRule(
       'no-missing-component-display-name',
       getDoubleRuleSeverity(NO_MISSING_COMPONENT_OR_CONTEXT_DISPLAY_NAME_SEVERITY, true),
-    ) /** @since 0.8.8 */ // 🔄️`display-name`
+    ) // 🔄️`display-name`
     .addRule(
       'no-missing-context-display-name',
       getDoubleRuleSeverity(NO_MISSING_COMPONENT_OR_CONTEXT_DISPLAY_NAME_SEVERITY, true),
-    ) /** @since 1.27.0 */ // 🔄️`display-name` (`checkContextObjects` option)
-    .addRule(
-      'no-missing-key',
-      getDoubleRuleSeverity(NO_DUPLICATE_OR_MISSING_KEY_SEVERITY, true),
-    ) /** @since 0.3.5 */ // 🟢 🔄️`jsx-key`
-    .addRule('no-misused-capture-owner-stack', ERROR) /** @since 1.45.0 */
+    ) // 🔄️`display-name` (`checkContextObjects` option)
+    .addRule('no-missing-key', getDoubleRuleSeverity(NO_DUPLICATE_OR_MISSING_KEY_SEVERITY, true)) // 🟢 🔄️`jsx-key`
+    .addRule('no-misused-capture-owner-stack', ERROR)
     .addRule(
       'no-nested-component-definitions',
       getDoubleRuleSeverity(NO_NESTED_COMPONENT_DEFINITIONS_SEVERITY, true),
-    ) /** @since 0.3.3 */ /** @aka no-nested-components */ /** @aka no-unstable-nested-components */ // 🟢 🔄️`no-unstable-nested-components`
-    .addRule('no-nested-lazy-component-declarations', ERROR) /** @since 1.45.0 */ // 🟢
+    ) /** @aka no-nested-components */ /** @aka no-unstable-nested-components */ // 🟢 🔄️`no-unstable-nested-components`
+    .addRule('no-nested-lazy-component-declarations', ERROR) // 🟢
     .addRule(
       'no-set-state-in-component-did-mount',
       getDoubleRuleSeverity(NO_SET_STATE_IN_COMPONENT_DID_MOUNT_SEVERITY, true),
-    ) /** @since 0.9.2 */ // 🟡 🔄️`no-did-mount-set-state`
+    ) // 🟡 🔄️`no-did-mount-set-state`
     .addRule(
       'no-set-state-in-component-did-update',
       getDoubleRuleSeverity(NO_SET_STATE_IN_COMPONENT_DID_UPDATE_SEVERITY, true),
-    ) /** @since 0.9.2 */ // 🟡 🔄️`no-did-update-set-state`
+    ) // 🟡 🔄️`no-did-update-set-state`
     .addRule(
       'no-set-state-in-component-will-update',
       getDoubleRuleSeverity(NO_SET_STATE_IN_COMPONENT_WILL_UPDATE_SEVERITY, true),
-    ) /** @since 0.9.2 */ // 🟡 🔄️`no-will-update-set-state`
+    ) // 🟡 🔄️`no-will-update-set-state`
     .addRule(
       'no-unnecessary-use-prefix',
       getXRuleSeverity(OFF),
-    ) /** @since 0.8.8-beta.0 */ /** @aka no-useless-custom-hooks */ /** @aka no-redundant-custom-hook */ /** @aka ensure-custom-hooks-using-other-hooks */ // 🟡
+    ) /** @aka no-useless-custom-hooks */ /** @aka no-redundant-custom-hook */ /** @aka ensure-custom-hooks-using-other-hooks */ // 🟡
     .addRule(
       'no-unsafe-component-will-mount',
       getDoubleRuleSeverity(noUnsafeClassComponentMethodsSeverity, true),
-    ) /** @since 0.9.1 */ // 🟡 🔄️`no-unsafe`
+    ) // 🟡 🔄️`no-unsafe`
     .addRule(
       'no-unsafe-component-will-receive-props',
       getDoubleRuleSeverity(noUnsafeClassComponentMethodsSeverity, true),
-    ) /** @since 0.9.2 */ // 🟡 🔄️`no-unsafe`
+    ) // 🟡 🔄️`no-unsafe`
     .addRule(
       'no-unsafe-component-will-update',
       getDoubleRuleSeverity(noUnsafeClassComponentMethodsSeverity, true),
-    ) /** @since 0.9.2 */ // 🟡 🔄️`no-unsafe`
+    ) // 🟡 🔄️`no-unsafe`
     .addRule(
       'no-unstable-context-value',
       getDoubleRuleSeverity(NO_UNSTABLE_CONTEXT_VALUE_SEVERITY, true),
-    ) /** @since 0.3.0 */ /** @aka no-constructed-context-value */ // 🟡 🔄️`jsx-no-constructed-context-values`
+    ) /** @aka no-constructed-context-value */ // 🟡 🔄️`jsx-no-constructed-context-values`
     .addRule(
       'no-unstable-default-props',
       getDoubleRuleSeverity(NO_UNSTABLE_DEFAULT_PROPS_SEVERITY, true),
@@ -1209,37 +1170,34 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     .addRule(
       'no-unused-class-component-members',
       getDoubleRuleSeverity(NO_UNUSED_CLASS_COMPONENT_MEMBERS_SEVERITY, true),
-    ) /** @since 0.10.5-beta.0 */ // 🟡 🔄️`no-unused-class-component-methods`
-    .addRule(
-      'no-unused-state',
-      getDoubleRuleSeverity(NO_UNUSED_STATE_SEVERITY, true),
-    ) /** @since 0.10.7 */ // 🟡 🔄️
-    .addRule('no-use-context', WARNING) /** @since 1.26.0 */ // 🟡 🔢19.0.0
-    .addRule('purity', ERROR) /** @since 3.0.0-beta.1 */ // 🟡
-    .addRule('refs', ERROR) /** @since 3.0.0-beta.12 */
-    .addRule('rsc-function-definition', ERROR) /** @since 4.0.0-beta.1 */ // 🟢
-    .addRule('rules-of-hooks', ERROR) /** @since 3.0.0-beta.0 */ // 🟢
+    ) // 🟡 🔄️`no-unused-class-component-methods`
+    .addRule('no-unused-state', getDoubleRuleSeverity(NO_UNUSED_STATE_SEVERITY, true)) // 🟡 🔄️
+    .addRule('no-use-context', WARNING) // 🟡 🔢19.0.0
+    .addRule('purity', ERROR) // 🟡
+    .addRule('refs', ERROR)
+    .addRule('rsc-function-definition', ERROR) // 🟢
+    .addRule('rules-of-hooks', ERROR) // 🟢
     .addRule(
       'set-state-in-effect',
       getXRuleSeverity(WARNING),
-    ) /** @since 1.5.26 */ /** @aka no-direct-set-state-in-use-layout-effect (until 2.0.0) */ /** @aka no-direct-set-state-in-use-effect (until 3.0.0) */ // 🟡
-    .addRule('set-state-in-render', ERROR) /** @since 3.0.0-beta.0 */ // 🟢
-    .addRule('static-components', ERROR) /** @since 3.0.0-beta.29 */ // 🟢
+    ) /** @aka no-direct-set-state-in-use-layout-effect (until 2.0.0) */ /** @aka no-direct-set-state-in-use-effect (until 3.0.0) */ // 🟡
+    .addRule('set-state-in-render', ERROR) // 🟢
+    .addRule('static-components', ERROR) // 🟢
     // Experimental fork of `exhaustive-deps` which reports the same problems unless its `hooks`
     // option is set
-    .addRule('unstable-exhaustive-deps', OFF) /** @since 5.30.0 */
-    .addRule('unsupported-syntax', ERROR) /** @since 1.51.0 */ // 🟢
-    .addRule('use-memo', ERROR) /** @since 3.0.0-beta.20 */ // 🟢
-    .addRule('use-state', getXRuleSeverity(WARNING)) /** @since 0.9.6 */ // 🟡
+    .addRule('unstable-exhaustive-deps', OFF)
+    .addRule('unsupported-syntax', ERROR) // 🟢
+    .addRule('use-memo', ERROR) // 🟢
+    .addRule('use-state', getXRuleSeverity(WARNING)) // 🟡
     .markCategory('Naming Convention')
-    .addRule('naming-convention-context-name', WARNING) /** @since 1.29.0 */ // 🟡
-    .addRule('naming-convention-id-name', WARNING) /** @since 4.0.0-beta.1 */ // 🟡
-    .addRule('naming-convention-ref-name', ERROR) /** @since 2.5.0 */ // 🟡
+    .addRule('naming-convention-context-name', WARNING) // 🟡
+    .addRule('naming-convention-id-name', WARNING) // 🟡
+    .addRule('naming-convention-ref-name', ERROR) // 🟡
     .markCategory('Debug')
-    .addAnyRule('react-debug', 'function-component', OFF) /** @since 0.3.0 */
-    .addAnyRule('react-debug', 'hook', OFF) /** @since 1.13.0 */
-    .addAnyRule('react-debug', 'is-from-react', OFF) /** @since 1.10.0 */
-    .addAnyRule('react-debug', 'jsx', OFF) /** @since 1.41.0 */
+    .addAnyRule('react-debug', 'function-component', OFF)
+    .addAnyRule('react-debug', 'hook', OFF)
+    .addAnyRule('react-debug', 'is-from-react', OFF)
+    .addAnyRule('react-debug', 'jsx', OFF)
     .enableConfigTesterForPlugin('eslint-react', {
       /* v8 ignore start Only called in the test mode */
       rulesToSkipInConfig: (ruleName) =>
@@ -1264,14 +1222,14 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
         ignoresDefault: tsIgnoresTypeAware,
       },
     ])
-    .addRule('no-implicit-children', ERROR) /** @since 3.0.0-beta.76 */
-    .addRule('no-implicit-key', ERROR) /** @since 1.5.0-beta.0 */
-    .addRule('no-implicit-ref', ERROR) /** @since 3.0.0-beta.76 */
+    .addRule('no-implicit-children', ERROR)
+    .addRule('no-implicit-key', ERROR)
+    .addRule('no-implicit-ref', ERROR)
     .addRule(
       'no-leaked-conditional-rendering',
       getDoubleRuleSeverity(NO_LEAKED_CONDITIONAL_RENDERING_SEVERITY, true),
-    ) /** @since 0.3.0 */ // 🟡 🔄️`jsx-no-leaked-render` (worse)
-    .addRule('no-unused-props', WARNING) /** @since 2.0.0 */
+    ) // 🟡 🔄️`jsx-no-leaked-render` (worse)
+    .addRule('no-unused-props', WARNING)
     .enableConfigTesterForPlugin('eslint-react', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => !REACT_X_TYPE_AWARE_RULES.has(ruleName),
@@ -1310,82 +1268,82 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     .addAnyRule(
       ...getDoubleRuleName('dom-no-dangerously-set-innerhtml', 'no-danger'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.3.0 */ /** @since 2.7.0 */ // 🟡 🔄️`no-danger`
+    ) // 🟡 🔄️`no-danger`
     .addAnyRule(
       ...getDoubleRuleName(
         'dom-no-dangerously-set-innerhtml-with-children',
         'no-danger-with-children',
       ),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.3.0 */ /** @since 6.1.0 */ // 🟢 🔄️`no-danger-with-children`
+    ) // 🟢 🔄️`no-danger-with-children`
     // Deprecated API, removed in v19
     .addAnyRule(
       ...getDoubleRuleName('dom-no-find-dom-node', 'no-find-dom-node'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.8.11 */ /** @since 6.0.0-alpha.2 */ // 🟢 🔄️
-    .addRule('dom-no-flush-sync', getXRuleSeverity(ERROR)) /** @since 1.28.0 */ // 🟢
+    ) // 🟢 🔄️
+    .addRule('dom-no-flush-sync', getXRuleSeverity(ERROR)) // 🟢
     // Deprecated API, removed in v19
-    .addRule('dom-no-hydrate', getXRuleSeverity(ERROR)) /** @since 1.35.0 */ // 🟢 🔢18.0.0
+    .addRule('dom-no-hydrate', getXRuleSeverity(ERROR)) // 🟢 🔢18.0.0
     .addAnyRule(
       ...getDoubleRuleName('dom-no-missing-button-type', 'button-has-type'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.6.1 */ /** @since 7.5.0 */ // 🟡 🔄️`button-has-type`
+    ) // 🟡 🔄️`button-has-type`
     .addAnyRule(
       ...getDoubleRuleName('dom-no-missing-iframe-sandbox', 'iframe-missing-sandbox'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.6.1 */ /** @since 7.29.0 */ // 🟡 🔄️`iframe-missing-sandbox`
+    ) // 🟡 🔄️`iframe-missing-sandbox`
     .addAnyRule(
       ...getDoubleRuleName('jsx-no-namespace', 'no-namespace'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.5.5 */ /** @since 7.26.0 */ // 🟢 🔄️
+    ) // 🟢 🔄️
     // Deprecated API, removed in v19
-    .addRule('dom-no-render', getXRuleSeverity(ERROR)) /** @since 1.35.0 */ // 🟢 🔢18.0.0
+    .addRule('dom-no-render', getXRuleSeverity(ERROR)) // 🟢 🔢18.0.0
     .addAnyRule(
       ...getDoubleRuleName('dom-no-render-return-value', 'no-render-return-value'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.8.12 */ /** @since 5.2.0 */ // 🟢 🔄️
+    ) // 🟢 🔄️
     .addAnyRule(
       ...getDoubleRuleName('dom-no-script-url', 'jsx-no-script-url'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.3.8 */ /** @since 7.18.0 */ // 🟡 🔄️`jsx-no-script-url`
+    ) // 🟡 🔄️`jsx-no-script-url`
     .addAnyRule(
       ...getDoubleRuleName('dom-no-unknown-property', 'no-unknown-property'),
       getDoubleRuleSeverity(ERROR),
       [{requireDataLowercase: true}],
-    ) /** @since 1.16.1 */ /** @since 2.0.0 */ // 🔄️
+    ) // 🔄️
     .addAnyRule(
       ...getDoubleRuleName('dom-no-unsafe-iframe-sandbox', 'iframe-missing-sandbox'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.6.1 */ /** @since 7.29.0 */ // 🟡 🔄️`iframe-missing-sandbox`
+    ) // 🟡 🔄️`iframe-missing-sandbox`
     .addAnyRule(
       ...getDoubleRuleName('dom-no-unsafe-target-blank', 'jsx-no-target-blank'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 0.6.2 */ /** @since 5.1.0 */ // 🟡 🔄️`jsx-no-target-blank`
+    ) // 🟡 🔄️`jsx-no-target-blank`
     // React 19 docs: "In earlier React Canary versions, this API was part of React DOM and called
     // useFormState."
-    .addRule('dom-no-use-form-state', getXRuleSeverity(ERROR)) /** @since 1.35.0 */ // 🟢 🔢19.0.0
+    .addRule('dom-no-use-form-state', getXRuleSeverity(ERROR)) // 🟢 🔢19.0.0
     .addAnyRule(
       ...getDoubleRuleName('dom-no-string-style-prop', 'style-prop-object'),
       getDoubleRuleSeverity(OFF),
-    ) /** @since 20.0.0 */ /** @since 6.2.0 */ // 🟢 🔄️`style-prop-object`
+    ) // 🟢 🔄️`style-prop-object`
     .addAnyRule(
       ...getDoubleRuleName('dom-no-void-elements-with-children', 'void-dom-elements-no-children'),
       getDoubleRuleSeverity(ERROR),
-    ) /** @since 1.22.0 */ /** @aka no-children-in-void-dom-elements */ /** @since 6.10.0 */ // 🟢 🔄️`void-dom-elements-no-children`
+    ) /** @aka no-children-in-void-dom-elements */ // 🟢 🔄️`void-dom-elements-no-children`
     .markCategory('Web API')
-    .addRule('web-api-no-leaked-event-listener', getXRuleSeverity(ERROR)) /** @since 4.0.0-beta.1 */ // 🟡
-    .addRule('web-api-no-leaked-fetch', getXRuleSeverity(ERROR)) /** @since 1.11.0 */ // 🟡
-    .addRule('web-api-no-leaked-intersection-observer', getXRuleSeverity(ERROR)) /** @since 5.9.0 */ // 🟡
-    .addRule('web-api-no-leaked-interval', getXRuleSeverity(ERROR)) /** @since 1.11.0 */ // 🟡
-    .addRule('web-api-no-leaked-resize-observer', getXRuleSeverity(ERROR)) /** @since 1.13.0 */ // 🟡
-    .addRule('web-api-no-leaked-timeout', getXRuleSeverity(ERROR)) /** @since 1.11.0 */ // 🟡
+    .addRule('web-api-no-leaked-event-listener', getXRuleSeverity(ERROR)) // 🟡
+    .addRule('web-api-no-leaked-fetch', getXRuleSeverity(ERROR)) // 🟡
+    .addRule('web-api-no-leaked-intersection-observer', getXRuleSeverity(ERROR)) // 🟡
+    .addRule('web-api-no-leaked-interval', getXRuleSeverity(ERROR)) // 🟡
+    .addRule('web-api-no-leaked-resize-observer', getXRuleSeverity(ERROR)) // 🟡
+    .addRule('web-api-no-leaked-timeout', getXRuleSeverity(ERROR)) // 🟡
     .markCategory('DOM (eslint-plugin-react)')
     .addAnyRule('react', 'checked-requires-onchange-or-readonly', ERROR, [
       {ignoreMissingProperties: true},
-    ]) /** @since 7.34.0 */
-    .addAnyRule('react', 'forbid-dom-props', OFF) /** @since 7.6.0 */
-    .addAnyRule('react', 'no-invalid-html-attribute', ERROR) /** @since 7.27.0 */
-    .addAnyRule('react', 'no-is-mounted', ERROR) /** @since 3.12.0 */ // 🟢
+    ])
+    .addAnyRule('react', 'forbid-dom-props', OFF)
+    .addAnyRule('react', 'no-invalid-html-attribute', ERROR)
+    .addAnyRule('react', 'no-is-mounted', ERROR) // 🟢
     .addOverrides();
 
   const isRemixOrReactRouterInstalled = [...REMIX_PACKAGES, ...REACT_ROUTER_PACKAGES].some(
@@ -1412,7 +1370,7 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
         allowConstantExport: isViteInstalled,
         ...configReactRefreshOptions.options,
       },
-    ]) /** @since 0.1.0 */
+    ])
     .enableConfigTesterForPlugin('react-refresh')
     .addOverrides();
 
@@ -1428,15 +1386,15 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
         ignoresDefault: parentConfigIgnores,
       },
     ])
-    .addRule('no-adjust-state-on-prop-change', ERROR) /** @since 0.5.0 */ // 🟡 (renamed, original rules added in 0.4.5)
-    .addRule('no-chain-state-updates', ERROR) /** @since 0.3.0 */ // 🟡
-    .addRule('no-derived-state', ERROR) /** @since 0.3.0 */ // 🟡
-    .addRule('no-event-handler', ERROR) /** @since 0.3.0 */ // 🟡
-    .addRule('no-external-store-subscription', ERROR) /** @since 0.11.0 */ // 🟡
-    .addRule('no-initialize-state', ERROR) /** @since 0.3.0 */ // 🟡
-    .addRule('no-pass-data-to-parent', ERROR) /** @since 0.4.0 */ // 🟡
-    .addRule('no-pass-live-state-to-parent', ERROR) /** @since 0.3.0 */ // 🟡
-    .addRule('no-reset-all-state-on-prop-change', ERROR) /** @since 0.5.0 */ // 🟡 (renamed, original rules added in 0.3.0)
+    .addRule('no-adjust-state-on-prop-change', ERROR) // 🟡 (renamed, original rules added in 0.4.5)
+    .addRule('no-chain-state-updates', ERROR) // 🟡
+    .addRule('no-derived-state', ERROR) // 🟡
+    .addRule('no-event-handler', ERROR) // 🟡
+    .addRule('no-external-store-subscription', ERROR) // 🟡
+    .addRule('no-initialize-state', ERROR) // 🟡
+    .addRule('no-pass-data-to-parent', ERROR) // 🟡
+    .addRule('no-pass-live-state-to-parent', ERROR) // 🟡
+    .addRule('no-reset-all-state-on-prop-change', ERROR) // 🟡 (renamed, original rules added in 0.3.0)
     .enableConfigTesterForPlugin('react-you-might-not-need-an-effect')
     .addOverrides();
 
@@ -1454,22 +1412,20 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
         ignoresDefault: parentConfigIgnores,
       },
     ])
-    .addRule('classname-spacing', ERROR) /** @since 0.57.0 */ // 🟢
-    .addRule('id-naming-convention', OFF) /** @since 0.67.0 */ // 🟢
-    .addRule('no-duplicate-classname', ERROR) /** @since 0.57.0 */ // 🟢
-    .addRule('no-ineffective-attrs', ERROR) /** @since 0.56.0 */ // 🟢
-    .addRule('no-invalid-attr-value', ERROR) /** @since 0.56.0 */ // 🟢
-    .addRule('no-obsolete-attrs', ERROR) /** @since 0.56.0 */ // 🟢
-    .addRule('no-obsolete-tags', ERROR) /** @since 0.56.0 */ // 🟢
-    .addRule('no-restricted-attr-values', OFF) /** @since 0.66.0 */
-    .addRule('no-restricted-attrs', OFF) /** @since 0.66.0 */
+    .addRule('classname-spacing', ERROR) // 🟢
+    .addRule('id-naming-convention', OFF) // 🟢
+    .addRule('no-duplicate-classname', ERROR) // 🟢
+    .addRule('no-ineffective-attrs', ERROR) // 🟢
+    .addRule('no-invalid-attr-value', ERROR) // 🟢
+    .addRule('no-obsolete-attrs', ERROR) // 🟢
+    .addRule('no-obsolete-tags', ERROR) // 🟢
+    .addRule('no-restricted-attr-values', OFF)
+    .addRule('no-restricted-attrs', OFF)
     // `react/forbid-elements` covers this and respects `disallowedElements`
-    .addRule('no-restricted-tags', OFF) /** @since 0.67.0 */ // 🟢
-    .addRule('require-attrs', OFF) /** @since 0.66.0 */
-    .addRule('require-li-container', ERROR) /** @since 0.67.0 */ // 🟢
-    .addRule('use-baseline', WARNING, [
-      generateUseBaselineRuleOptions(context),
-    ]) /** @since 0.56.0 */ // 🟡
+    .addRule('no-restricted-tags', OFF) // 🟢
+    .addRule('require-attrs', OFF)
+    .addRule('require-li-container', ERROR) // 🟢
+    .addRule('use-baseline', WARNING, [generateUseBaselineRuleOptions(context)]) // 🟡
     .enableConfigTesterForPlugin('html-react')
     .addOverrides();
 });

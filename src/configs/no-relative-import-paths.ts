@@ -37,7 +37,7 @@ export default defineUnConfig<NoRelativeImportPathsEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('no-relative-import-paths')
-    .addRule('no-relative-import-paths', ERROR, options ? [options] : []) /** @since 1.0.3 */
+    .addRule('no-relative-import-paths', ERROR, options ? [options] : [])
     .enableConfigTesterForPlugin('no-relative-import-paths')
     .addOverrides();
 });

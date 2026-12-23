@@ -5,6 +5,7 @@ export default definePluginMetadata('better-tailwindcss', {
   docsUrl: 'https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/HEAD/README.md',
   ruleDocsUrl: (ruleName) =>
     `https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/HEAD/docs/rules/${ruleName}.md`,
+  predecessorPackage: 'eslint-plugin-readable-tailwind',
   rules: {
     'enforce-canonical-classes': {stylistic: true},
     'enforce-consistent-class-order': {stylistic: true},

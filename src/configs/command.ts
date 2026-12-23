@@ -25,7 +25,7 @@ export default defineUnConfig<CommandEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('command')
-    .addRule('command', ERROR) /** @since 0.0.0 */
+    .addRule('command', ERROR)
     .enableConfigTesterForPlugin('command')
     .addOverrides();
 });

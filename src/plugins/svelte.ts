@@ -7,6 +7,7 @@ export default definePluginMetadata('svelte', {
   docsUrl: 'https://sveltejs.github.io/eslint-plugin-svelte',
   ruleDocsUrl: (ruleName) => `https://sveltejs.github.io/eslint-plugin-svelte/rules/${ruleName}`,
   gitTag: (version) => `eslint-plugin-svelte@${version}`,
+  predecessorPackage: '@ota-meshi/eslint-plugin-svelte', // cspell:disable-line
   prettierLanguage: 'svelte',
   typeInfo: {extraPatterns: [GLOB_SVELTE], extraFileExtensions: ['.svelte']},
   rules: {

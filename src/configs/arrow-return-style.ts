@@ -28,8 +28,8 @@ export default defineUnConfig<ArrowReturnStyleEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('arrow-return-style')
-    .addRule('arrow-return-style', OFF) /** @since 1.0.0 */
-    .addRule('no-export-default-arrow', ERROR) /** @since 1.0.0 */
+    .addRule('arrow-return-style', OFF)
+    .addRule('no-export-default-arrow', ERROR)
     .enableConfigTesterForPlugin('arrow-return-style')
     .addOverrides();
 });

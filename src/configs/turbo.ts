@@ -44,7 +44,7 @@ export default defineUnConfig<TurboEslintConfigOptions>('turbo', {enabledBy: {pa
       'no-undeclared-env-vars',
       ERROR,
       undeclaredEnvVarsOptions ? [undeclaredEnvVarsOptions] : [],
-    ) /** @since 0.0.1 */
+    )
     .enableConfigTesterForPlugin('turbo')
     .addOverrides();
 });

@@ -3,6 +3,7 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('vue-i18n', {
   configs: ['vue'],
   ruleDocsUrl: (ruleName) => `https://eslint-plugin-vue-i18n.intlify.dev/rules/${ruleName}`,
+  predecessorPackage: 'eslint-plugin-vue-i18n',
   suggestedPrefix: ['@intlify/vue-i18n', 'more concise and convenient to use; `@` feels redundant'],
   rules: {
     'no-duplicate-keys-in-locale': {disableInCodeBlocks: 'tooStrict'},

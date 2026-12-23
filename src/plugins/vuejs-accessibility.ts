@@ -4,6 +4,7 @@ export default definePluginMetadata('vuejs-accessibility', {
   configs: ['vue'],
   ruleDocsUrl: (ruleName) =>
     `https://vue-a11y.github.io/eslint-plugin-vuejs-accessibility/rules/${ruleName}.html`,
+  predecessorPackage: 'eslint-plugin-vue-a11y',
   rules: {
     'alt-text': {disableInCodeBlocks: 'runtimeOnly'},
     'anchor-has-content': {disableInCodeBlocks: 'runtimeOnly'},

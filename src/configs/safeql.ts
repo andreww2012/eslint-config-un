@@ -44,11 +44,7 @@ export default defineUnConfig<SafeqlEslintConfigOptions>('safeql', {
 
   configBuilder
     ?.addConfig(['safeql', {filesDefault: [GLOB_TS_X]}])
-    .addRule(
-      'check-sql',
-      checkSqlOptions ? ERROR : OFF,
-      checkSqlOptions && [checkSqlOptions],
-    ) /** @since 0.0.1 */
+    .addRule('check-sql', checkSqlOptions ? ERROR : OFF, checkSqlOptions && [checkSqlOptions])
     .enableConfigTesterForPlugin('safeql')
     .addOverrides();
 });

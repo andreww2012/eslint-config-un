@@ -108,7 +108,7 @@ export default defineUnConfig<HeaderEslintConfigOptions>(
                     ] satisfies NonEmptyTuple)),
               ]
         : [],
-    ) /** @since 0.0.1 */
+    )
     .enableConfigTesterForPlugin('header')
     .addOverrides();
 });

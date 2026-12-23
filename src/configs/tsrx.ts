@@ -58,21 +58,21 @@ export default defineUnConfig<TsrxEslintConfigOptions, readonly ['js']>('tsrx', 
       ...getRuleUnSeverityAndOptionsFromEntry(
         js?.finalFlatConfigRules['no-await-in-loop'] ?? WARNING,
       ),
-    ) /** @since 0.7.0 */ // 🔴
+    ) // 🔴
     .addRule(
       'no-unreachable',
       ...getRuleUnSeverityAndOptionsFromEntry(js?.finalFlatConfigRules['no-unreachable'] ?? ERROR),
-    ) /** @since 0.7.0 */ // 🔴
+    ) // 🔴
     .addRule(
       'no-unused-vars',
       ...getRuleUnSeverityAndOptionsFromEntry(js?.finalFlatConfigRules['no-unused-vars'] ?? ERROR),
-    ) /** @since 0.7.0 */ // 🔴
+    ) // 🔴
     .addRule(
       'no-useless-assignment',
       ...getRuleUnSeverityAndOptionsFromEntry(
         js?.finalFlatConfigRules['no-useless-assignment'] ?? ERROR,
       ),
-    ) /** @since 0.7.6 */ // 🔴
+    ) // 🔴
     .disableBulkRules(CORE_RULES_REPLACED_IN_TSRX_FILES);
 
   configBuilder
@@ -83,13 +83,13 @@ export default defineUnConfig<TsrxEslintConfigOptions, readonly ['js']>('tsrx', 
         parsingIgnoresInheritedFrom: ['tsrx'],
       },
     ])
-    .addRule('control-flow-jsx', ERROR) /** @since 0.3.25 */
+    .addRule('control-flow-jsx', ERROR)
     // Replaces `react/jsx-curly-brace-presence`, which doesn't run in TSRX files
-    .addRule('jsx-curly-brace-presence', OFF) /** @since 0.7.0 */ // 🔴
+    .addRule('jsx-curly-brace-presence', OFF) // 🔴
     // TODO note: only applied to .tsrx files in the recommended config, should we do the same?:
     // https://github.com/tsrx-org/tsrx/blob/52aa4cf20a66a03878da89ad2c761c554a9e8c70/packages/eslint-plugin/src/index.ts#L51-L53
-    .addRule('require-statement-container-body', ERROR) /** @since 0.3.76 */
-    .addRule('valid-for-of-key', ERROR) /** @since 0.3.25 */
+    .addRule('require-statement-container-body', ERROR)
+    .addRule('valid-for-of-key', ERROR)
     .enableConfigTesterForPlugin('tsrx', {rulesToSkipInConfig: CORE_RULES_REPLACED_IN_TSRX_FILES})
     .addOverrides();
 });

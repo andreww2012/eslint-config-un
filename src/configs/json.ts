@@ -86,12 +86,12 @@ export default defineUnConfig<JsonEslintConfigOptions>(
           parseWith: ['json', languageName],
         },
       ])
-      .addRule('no-duplicate-keys', ERROR) /** @since 0.1.0 */
-      .addRule('no-empty-keys', ERROR) /** @since 0.1.0 */
-      .addRule('no-unnormalized-keys', ERROR) /** @since 0.8.0 */
-      .addRule('no-unsafe-values', ERROR) /** @since 0.7.0 */
-      .addRule('sort-keys', OFF) /** @since 0.10.0 */ // 🔴
-      .addRule('top-level-interop', OFF) /** @since 0.9.0 */ // 🔴
+      .addRule('no-duplicate-keys', ERROR)
+      .addRule('no-empty-keys', ERROR)
+      .addRule('no-unnormalized-keys', ERROR)
+      .addRule('no-unsafe-values', ERROR)
+      .addRule('sort-keys', OFF) // 🔴
+      .addRule('top-level-interop', OFF) // 🔴
       .enableConfigTesterForPlugin('json')
       .addOverrides();
   });

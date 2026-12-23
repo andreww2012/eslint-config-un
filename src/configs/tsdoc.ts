@@ -30,7 +30,7 @@ export default defineUnConfig<TsdocEslintConfigOptions>(
         filesDefault: [GLOB_TS_X],
       },
     ])
-    .addRule('syntax', ERROR) /** @since 0.1.0 */
+    .addRule('syntax', ERROR)
     .enableConfigTesterForPlugin('tsdoc')
     .addOverrides();
 });

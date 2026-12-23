@@ -97,34 +97,30 @@ export default defineUnConfig<GithubActionsEslintConfigOptions>('githubActions',
         parseWith: 'yaml',
       },
     ])
-    .addRule('action-name-casing', OFF) /** @since 0.0.2 */
-    .addRule('job-id-casing', ERROR) /** @since 0.0.3 */
+    .addRule('action-name-casing', OFF)
+    .addRule('job-id-casing', ERROR)
     .addRule(
       'max-jobs-per-action',
       maxJobsPerAction == null ? OFF : ERROR,
       maxJobsPerAction == null ? [] : [maxJobsPerAction],
-    ) /** @since 0.0.3 */
-    .addRule('no-external-job', OFF) /** @since 0.0.7 */
-    .addRule('no-invalid-key', ERROR) /** @since 0.0.8 */ // 🟢
-    .addRule('no-top-level-env', OFF) /** @since 0.0.6 */
-    .addRule('no-top-level-permissions', OFF) /** @since 0.0.4 */
-    .addRule('no-unpinned-uses', OFF) /** @since 0.3.0 */
-    .addRule('prefer-cancel-in-progress', OFF) /** @since 0.3.0 */
-    .addRule('prefer-fail-fast', OFF) /** @since 0.0.9 */
+    )
+    .addRule('no-external-job', OFF)
+    .addRule('no-invalid-key', ERROR) // 🟢
+    .addRule('no-top-level-env', OFF)
+    .addRule('no-top-level-permissions', OFF)
+    .addRule('no-unpinned-uses', OFF)
+    .addRule('prefer-cancel-in-progress', OFF)
+    .addRule('prefer-fail-fast', OFF)
     // Reason for disabling: extension should be controlled by `yaml/file-extension`
-    .addRule('prefer-file-extension', OFF) /** @since 0.0.8 */ // 🟢
-    .addRule(
-      'prefer-step-uses-style',
-      usesStyle ? ERROR : OFF,
-      usesStyle ? [usesStyle] : [],
-    ) /** @since 0.0.7 */
-    .addRule('require-action-name', require.actionName ? ERROR : OFF) /** @since 0.0.0 */ // 🟢
-    .addRule('require-action-run-name', require.actionRunName ? ERROR : OFF) /** @since 0.0.9 */
-    .addRule('require-concurrency-group', OFF) /** @since 0.3.0 */
-    .addRule('require-job-name', require.jobName ? ERROR : OFF) /** @since 0.0.6 */
-    .addRule('require-job-step-name', require.jobStepName ? ERROR : OFF) /** @since 0.0.6 */
-    .addRule('valid-timeout-minutes', ERROR) /** @since 0.0.16 */ // 🟢
-    .addRule('valid-trigger-events', ERROR) /** @since 0.0.16 */ // 🟢
+    .addRule('prefer-file-extension', OFF) // 🟢
+    .addRule('prefer-step-uses-style', usesStyle ? ERROR : OFF, usesStyle ? [usesStyle] : [])
+    .addRule('require-action-name', require.actionName ? ERROR : OFF) // 🟢
+    .addRule('require-action-run-name', require.actionRunName ? ERROR : OFF)
+    .addRule('require-concurrency-group', OFF)
+    .addRule('require-job-name', require.jobName ? ERROR : OFF)
+    .addRule('require-job-step-name', require.jobStepName ? ERROR : OFF)
+    .addRule('valid-timeout-minutes', ERROR) // 🟢
+    .addRule('valid-trigger-events', ERROR) // 🟢
     // Example: `pull_request:` may be empty
     .disableAnyRule('yaml', 'no-empty-mapping-value')
     .enableConfigTesterForPlugin('github-actions')

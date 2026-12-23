@@ -31,6 +31,7 @@ export default definePluginMetadata('unicorn', {
     'prefer-media-feature-range-syntax': 'v76.0.0',
     'prevent-abbreviations': 'v67.0.0',
   },
+  predecessorPackage: 'eslint-plugin-xo',
   prettierLanguage: 'js',
   rules: {
     'better-dom-traversing': {

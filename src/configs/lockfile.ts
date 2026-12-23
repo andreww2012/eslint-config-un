@@ -190,37 +190,35 @@ export default defineUnConfig<LockfileEslintConfigOptions>('lockfile', {
         parsingIgnoresInheritedFrom: ['jsonc', 'yaml'],
       },
     ])
-    .addRule('binary-conflicts', ERROR) /** @since 1.0.0 */ // 🟢
+    .addRule('binary-conflicts', ERROR) // 🟢
     .addRule(
       'flavor',
       enforcePackageManager == null ? OFF : ERROR,
       enforcePackageManager == null ? [] : [enforcePackageManager],
-    ) /** @since 1.0.0 */ // 🟢
-    .addRule('integrity', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('manifest-sync', ERROR) /** @since 2.1.0 */ // 🟢
-    .addRule('minimum-release-age', OFF) /** @since 2.1.0 */ // 🟢
-    .addRule('name-matches-resolved', ERROR) /** @since 2.1.0 */ // 🟢
-    .addRule('no-install-scripts', ERROR) /** @since 2.1.0 */ // 🟢
+    ) // 🟢
+    .addRule('integrity', ERROR) // 🟢
+    .addRule('manifest-sync', ERROR) // 🟢
+    .addRule('minimum-release-age', OFF) // 🟢
+    .addRule('name-matches-resolved', ERROR) // 🟢
+    .addRule('no-install-scripts', ERROR) // 🟢
     .addRule(
       'non-registry-specifiers',
       noNonRegistryDependencySpecifiers ? ERROR : OFF,
       typeof noNonRegistryDependencySpecifiers === 'object'
         ? [noNonRegistryDependencySpecifiers]
         : [],
-    ) /** @since 1.0.0 */ // 🟢
+    ) // 🟢
     .addRule(
       'registry',
       enforceAllowedRegistries ? ERROR : OFF,
       typeof enforceAllowedRegistries === 'object' ? [enforceAllowedRegistries] : [],
-    ) /** @since 1.0.0 */ // 🟢
-    .addRule('shrinkwrap', ERROR, [
-      getKeysOfTruthyValues(packageSpecifiersToAllowLockfilesFor),
-    ]) /** @since 1.1.0 */ // 🟢
+    ) // 🟢
+    .addRule('shrinkwrap', ERROR, [getKeysOfTruthyValues(packageSpecifiersToAllowLockfilesFor)]) // 🟢
     .addRule(
       'version',
       enforceLockfileVersion ? ERROR : OFF,
       enforceLockfileVersion ? [enforceLockfileVersion] : [],
-    ) /** @since 1.0.0 */ // 🟢
+    ) // 🟢
     .enableConfigTesterForPlugin('lockfile', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => LOCKFILE_RULES_FOR_PACKAGE_JSON_SET.has(ruleName),
@@ -273,12 +271,12 @@ export default defineUnConfig<LockfileEslintConfigOptions>('lockfile', {
         parseWith: ['jsonc', 'json'],
       },
     ])
-    .addRule('no-weakening-config', ERROR) /** @since 2.1.0 */ // 🟢
+    .addRule('no-weakening-config', ERROR) // 🟢
     .addRule(
       'tracked',
       packageManagerFinal.length > 0 ? ERROR : OFF,
       packageManagerFinal.length > 0 ? [packageManagerFinal] : [],
-    ) /** @since 1.4.0 */ // 🟢
+    ) // 🟢
     .enableConfigTesterForPlugin('lockfile', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => !LOCKFILE_RULES_FOR_PACKAGE_JSON_SET.has(ruleName),

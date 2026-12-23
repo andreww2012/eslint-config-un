@@ -96,64 +96,64 @@ export default defineUnConfig<RxjsEslintConfigOptions>('rxjs', {enabledBy: {pack
       'ban-observables',
       hasBannedObservables ? ERROR : OFF,
       hasBannedObservables ? [banObservables] : [],
-    ) /** @since 1.0.0 */
+    )
     .addRule(
       'ban-operators',
       hasBannedOperators ? ERROR : OFF,
       hasBannedOperators ? [banOperators] : [],
-    ) /** @since 1.0.0 */
-    .addRule('finnish', enforceFinnishNotation === true ? ERROR : OFF) /** @since 1.0.0 */
-    .addRule('just', enforceJustInsteadOfOf ? ERROR : OFF) /** @since 1.0.0 */
-    .addRule('macro', OFF) /** @since 1.0.0 */
-    .addRule('no-async-subscribe', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-compat', ERROR) /** @since 1.0.0 */
+    )
+    .addRule('finnish', enforceFinnishNotation === true ? ERROR : OFF)
+    .addRule('just', enforceJustInsteadOfOf ? ERROR : OFF)
+    .addRule('macro', OFF)
+    .addRule('no-async-subscribe', ERROR) // 🟢
+    .addRule('no-compat', ERROR)
     .addRule('no-connectable', ERROR) // TODO configurable?
-    .addRule('no-create', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-cyclic-action', ERROR) /** @since 1.0.0 */
-    .addRule('no-exposed-subjects', ERROR) /** @since 1.0.0 */
-    .addRule('no-finnish', enforceFinnishNotation === 'forbid' ? ERROR : OFF) /** @since 1.0.0 */
-    .addRule('no-ignored-error', OFF) /** @since 1.0.0 */
-    .addRule('no-ignored-notifier', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-ignored-observable', ERROR) /** @since 1.0.0 */
-    .addRule('no-ignored-replay-buffer', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-ignored-subscribe', OFF) /** @since 1.0.0 */
-    .addRule('no-ignored-subscription', OFF) /** @since 1.0.0 */
+    .addRule('no-create', ERROR) // 🟢
+    .addRule('no-cyclic-action', ERROR)
+    .addRule('no-exposed-subjects', ERROR)
+    .addRule('no-finnish', enforceFinnishNotation === 'forbid' ? ERROR : OFF)
+    .addRule('no-ignored-error', OFF)
+    .addRule('no-ignored-notifier', ERROR) // 🟢
+    .addRule('no-ignored-observable', ERROR)
+    .addRule('no-ignored-replay-buffer', ERROR) // 🟢
+    .addRule('no-ignored-subscribe', OFF)
+    .addRule('no-ignored-subscription', OFF)
     .addRule(
       'no-ignored-takewhile-value', // cspell:disable-line
       ERROR,
-    ) /** @since 1.0.0 */ // 🟢
-    .addRule('no-implicit-any-catch', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-index', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-internal', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-nested-subscribe', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-redundant-notify', ERROR) /** @since 1.0.0 */ // 🟢
+    ) // 🟢
+    .addRule('no-implicit-any-catch', ERROR) // 🟢
+    .addRule('no-index', ERROR) // 🟢
+    .addRule('no-internal', ERROR) // 🟢
+    .addRule('no-nested-subscribe', ERROR) // 🟢
+    .addRule('no-redundant-notify', ERROR) // 🟢
     .addRule(
       'no-sharereplay', // cspell:disable-line
       ERROR,
-    ) /** @since 1.0.0 */ // 🟢
-    .addRule('no-subclass', OFF) /** @since 1.0.0 */
+    ) // 🟢
+    .addRule('no-subclass', OFF)
     .addRule('no-subject-unsubscribe', ERROR) // 🟢
-    .addRule('no-subject-value', ERROR) /** @since 1.0.0 */ // TODO
-    .addRule('no-subscribe-handlers', OFF) /** @since 1.0.0 */
+    .addRule('no-subject-value', ERROR) // TODO
+    .addRule('no-subscribe-handlers', OFF)
     .addRule(
       'no-topromise', // cspell:disable-line
       OFF,
-    ) /** @since 1.0.2 */ // TODO
-    .addRule('no-unbound-methods', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-unsafe-catch', ERROR) /** @since 1.0.0 */
-    .addRule('no-unsafe-first', ERROR) /** @since 1.0.0 */
-    .addRule('no-unsafe-subject-next', ERROR) /** @since 1.0.0 */ // 🟢
+    ) // TODO
+    .addRule('no-unbound-methods', ERROR) // 🟢
+    .addRule('no-unsafe-catch', ERROR)
+    .addRule('no-unsafe-first', ERROR)
+    .addRule('no-unsafe-subject-next', ERROR) // 🟢
     .addRule(
       'no-unsafe-switchmap', // cspell:disable-line
       ERROR,
-    ) /** @since 1.0.0 */
+    )
     .addRule(
       'no-unsafe-takeuntil', // cspell:disable-line
       ERROR,
-    ) /** @since 1.0.0 */ // 🟢
-    .addRule('prefer-observer', OFF) /** @since 1.0.0 */
-    .addRule('suffix-subjects', OFF) /** @since 1.0.0 */
-    .addRule('throw-error', ERROR) /** @since 1.0.0 */
+    ) // 🟢
+    .addRule('prefer-observer', OFF)
+    .addRule('suffix-subjects', OFF)
+    .addRule('throw-error', ERROR)
     .enableConfigTesterForPlugin('rxjs')
     .addOverrides();
 });

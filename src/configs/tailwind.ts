@@ -83,15 +83,15 @@ export default defineUnConfig<TailwindEslintConfigOptions>('tailwind', {
         },
       },
     ])
-    .addRule('classnames-order', WARNING) /** @since 1.0.1 */ // 🟡
-    .addRule('enforces-canonical-classname', WARNING) /** @since 4.4.0 */ // 🟡
-    .addRule('enforces-negative-arbitrary-values', WARNING) /** @since 3.4.0 */ // 🟡
-    .addRule('enforces-shorthand', WARNING) /** @since 3.1.0 */ // 🟡
-    .addRule('important-modifier-suffix', ERROR) /** @since 4.2.0-beta.0 */ // 🟡
-    .addRule('no-arbitrary-value', OFF) /** @since 3.2.0 */
-    .addRule('no-contradicting-classname', ERROR) /** @since 1.2.0 */ // 🟢
-    .addRule('no-custom-classname', OFF) /** @since 1.1.0 */ // 🟡
-    .addRule('no-unnecessary-arbitrary-value', WARNING) /** @since 3.15.0 */ // 🟡
+    .addRule('classnames-order', WARNING) // 🟡
+    .addRule('enforces-canonical-classname', WARNING) // 🟡
+    .addRule('enforces-negative-arbitrary-values', WARNING) // 🟡
+    .addRule('enforces-shorthand', WARNING) // 🟡
+    .addRule('important-modifier-suffix', ERROR) // 🟡
+    .addRule('no-arbitrary-value', OFF)
+    .addRule('no-contradicting-classname', ERROR) // 🟢
+    .addRule('no-custom-classname', OFF) // 🟡
+    .addRule('no-unnecessary-arbitrary-value', WARNING) // 🟡
     .enableConfigTesterForPlugin('tailwindcss')
     .addOverrides();
 });

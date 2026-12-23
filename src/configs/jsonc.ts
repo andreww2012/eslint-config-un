@@ -73,51 +73,51 @@ export default defineUnConfig<JsoncEslintConfigOptions>('jsonc', {
       },
     ])
     .markCategory('Main rules')
-    .addRule('auto', OFF) /** @since 0.8.0 */
-    .addRule('key-name-casing', OFF) /** @since 0.8.0 */
-    .addRule('no-bigint-literals', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-binary-expression', ERROR) /** @since 2.0.0 */ // 🟣
-    .addRule('no-binary-numeric-literals', ERROR) /** @since 1.1.0 */ // 🟣
-    .addRule('no-comments', OFF) /** @since 0.1.0 */ // 🟣 (json)
-    .addRule('no-escape-sequence-in-identifier', ERROR) /** @since 1.1.0 */ // 🟣
-    .addRule('no-hexadecimal-numeric-literals', OFF) /** @since 1.1.0 */ // 🟣(json, jsonc)
-    .addRule('no-infinity', OFF) /** @since 1.1.0 */ // 🟣(json, jsonc)
-    .addRule('no-nan', OFF) /** @since 1.1.0 */ // 🟣(json, jsonc)
-    .addRule('no-number-props', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-numeric-separators', ERROR) /** @since 0.6.0 */ // 🟣
-    .addRule('no-octal-numeric-literals', ERROR) /** @since 1.1.0 */ // 🟣
-    .addRule('no-parenthesized', ERROR) /** @since 2.0.0 */ // 🟣
-    .addRule('no-plus-sign', OFF) /** @since 1.1.0 */ // 🟣(json, jsonc)
-    .addRule('no-regexp-literals', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-template-literals', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-undefined-value', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-unicode-codepoint-escapes', ERROR) /** @since 1.1.0 */ // 🟣
-    .addRule('sort-array-values', OFF) /** @since 2.2.0 */
-    .addRule('sort-keys', OFF) /** @since 0.1.0 */
-    .addRule('valid-json-number', OFF) /** @since 0.1.0 */ // 🟣(json, jsonc)
-    .addRule('vue-custom-block/no-parsing-error', ERROR) /** @since 0.8.0 */ // 🟣
+    .addRule('auto', OFF)
+    .addRule('key-name-casing', OFF)
+    .addRule('no-bigint-literals', ERROR) // 🟣
+    .addRule('no-binary-expression', ERROR) // 🟣
+    .addRule('no-binary-numeric-literals', ERROR) // 🟣
+    .addRule('no-comments', OFF) // 🟣 (json)
+    .addRule('no-escape-sequence-in-identifier', ERROR) // 🟣
+    .addRule('no-hexadecimal-numeric-literals', OFF) // 🟣(json, jsonc)
+    .addRule('no-infinity', OFF) // 🟣(json, jsonc)
+    .addRule('no-nan', OFF) // 🟣(json, jsonc)
+    .addRule('no-number-props', ERROR) // 🟣
+    .addRule('no-numeric-separators', ERROR) // 🟣
+    .addRule('no-octal-numeric-literals', ERROR) // 🟣
+    .addRule('no-parenthesized', ERROR) // 🟣
+    .addRule('no-plus-sign', OFF) // 🟣(json, jsonc)
+    .addRule('no-regexp-literals', ERROR) // 🟣
+    .addRule('no-template-literals', ERROR) // 🟣
+    .addRule('no-undefined-value', ERROR) // 🟣
+    .addRule('no-unicode-codepoint-escapes', ERROR) // 🟣
+    .addRule('sort-array-values', OFF)
+    .addRule('sort-keys', OFF)
+    .addRule('valid-json-number', OFF) // 🟣(json, jsonc)
+    .addRule('vue-custom-block/no-parsing-error', ERROR) // 🟣
     .markCategory('Extension rules')
-    .addRule('array-bracket-newline', OFF) /** @since 0.1.0 */
-    .addRule('array-bracket-spacing', OFF) /** @since 0.1.0 */
-    .addRule('array-element-newline', OFF) /** @since 0.1.0 */
-    .addRule('comma-dangle', OFF) /** @since 0.1.0 */ // 🟣(json)
-    .addRule('comma-style', OFF) /** @since 0.1.0 */
-    .addRule('indent', OFF) /** @since 0.1.0 */
-    .addRule('key-spacing', OFF) /** @since 0.1.0 */
-    .addRule('no-dupe-keys', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-floating-decimal', OFF) /** @since 0.9.0 */ // 🟣(json, jsonc)
-    .addRule('no-irregular-whitespace', ERROR) /** @since 2.5.0 */
-    .addRule('no-multi-str', OFF) /** @since 0.1.0 */ // 🟣(json, jsonc)
-    .addRule('no-octal', ERROR) /** @since 1.1.0 */ // 🟣
-    .addRule('no-octal-escape', OFF) /** @since 0.1.0 */
-    .addRule('no-sparse-arrays', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-useless-escape', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('object-curly-newline', OFF) /** @since 0.1.0 */
-    .addRule('object-curly-spacing', OFF) /** @since 0.1.0 */
-    .addRule('object-property-newline', OFF) /** @since 0.1.0 */
-    .addRule('quote-props', OFF) /** @since 0.1.0 */ // 🟣(json, jsonc)
-    .addRule('quotes', OFF) /** @since 0.1.0 */ // 🟣(json, jsonc)
-    .addRule('space-unary-ops', ERROR) /** @since 0.2.0 */ // 🟣
+    .addRule('array-bracket-newline', OFF)
+    .addRule('array-bracket-spacing', OFF)
+    .addRule('array-element-newline', OFF)
+    .addRule('comma-dangle', OFF) // 🟣(json)
+    .addRule('comma-style', OFF)
+    .addRule('indent', OFF)
+    .addRule('key-spacing', OFF)
+    .addRule('no-dupe-keys', ERROR) // 🟣
+    .addRule('no-floating-decimal', OFF) // 🟣(json, jsonc)
+    .addRule('no-irregular-whitespace', ERROR)
+    .addRule('no-multi-str', OFF) // 🟣(json, jsonc)
+    .addRule('no-octal', ERROR) // 🟣
+    .addRule('no-octal-escape', OFF)
+    .addRule('no-sparse-arrays', ERROR) // 🟣
+    .addRule('no-useless-escape', ERROR) // 🟣
+    .addRule('object-curly-newline', OFF)
+    .addRule('object-curly-spacing', OFF)
+    .addRule('object-property-newline', OFF)
+    .addRule('quote-props', OFF) // 🟣(json, jsonc)
+    .addRule('quotes', OFF) // 🟣(json, jsonc)
+    .addRule('space-unary-ops', ERROR) // 🟣
     // Included in the recommended config:
     .disableAnyRule('', 'no-unused-expressions')
     .disableAnyRule('', 'no-unused-vars')

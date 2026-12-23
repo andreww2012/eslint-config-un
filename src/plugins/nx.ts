@@ -8,6 +8,7 @@ export default definePluginMetadata('nx', {
     'nx-plugin-checks': null,
   },
   gitTag: gitTagAsVersion,
+  predecessorPackage: '@nrwl/eslint-plugin-nx',
   suggestedPrefix: ['@nx', 'more concise and convenient to use; `@` feels redundant'],
   rules: {
     'dependency-checks': {disableInCodeBlocks: 'fileName'},

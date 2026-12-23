@@ -43,25 +43,25 @@ export default defineUnConfig<QwikEslintConfigOptions>('qwik', {
         filesDefault: [GLOB_JS_TS_X],
       },
     ])
-    .addRule('jsx-a', ERROR) /** @since 1.2.11 */ // 🟣
-    .addRule('jsx-img', OFF) /** @since 1.1.0 */ // 🟣
+    .addRule('jsx-a', ERROR) // 🟣
+    .addRule('jsx-img', OFF) // 🟣
     .addRule('jsx-key', ERROR, [
       {
         checkFragmentShorthand: true, // Default: false
         // checkKeyMustBeforeSpread: true, // Doesn't do anything :)
         warnOnDuplicates: true, // Default: false
       },
-    ]) /** @since 0.22.0 */ // 🟣
-    .addRule('jsx-no-script-url', ERROR) /** @since 0.22.0 */ // 🟣
-    .addRule('loader-location', ERROR, routesDir == null ? [] : [{routesDir}]) /** @since 0.17.0 */ // 🟣
-    .addRule('no-async-prevent-default', ERROR) /** @since 1.19.1 */ // 🟢🟣 (warns)
-    .addRule('no-react-props', ERROR) /** @since 0.22.0 */ // 🟢🟣
-    .addRule('no-use-visible-task', ERROR) /** @since 1.3.0 */ // 🟣
-    .addRule('prefer-classlist', ERROR) /** @since 0.22.0 */ // 🟣
+    ]) // 🟣
+    .addRule('jsx-no-script-url', ERROR) // 🟣
+    .addRule('loader-location', ERROR, routesDir == null ? [] : [{routesDir}]) // 🟣
+    .addRule('no-async-prevent-default', ERROR) // 🟢🟣 (warns)
+    .addRule('no-react-props', ERROR) // 🟢🟣
+    .addRule('no-use-visible-task', ERROR) // 🟣
+    .addRule('prefer-classlist', ERROR) // 🟣
     // TODO not sure if this is useful - `no-unused-vars` should catch the same problems?
-    .addRule('unused-server', ERROR) /** @since 0.24.0 */ // 🟢🟣
-    .addRule('use-method-usage', ERROR) /** @since 0.102.0 */ // 🟢🟣
-    .addRule('valid-lexical-scope', ERROR) /** @since 0.0.26 */ // 🟢🟣
+    .addRule('unused-server', ERROR) // 🟢🟣
+    .addRule('use-method-usage', ERROR) // 🟢🟣
+    .addRule('valid-lexical-scope', ERROR) // 🟢🟣
     .enableConfigTesterForPlugin('qwik')
     .addOverrides();
 });

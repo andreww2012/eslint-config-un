@@ -37,11 +37,7 @@ export default defineUnConfig<CspellEslintConfigOptions>(
 
   configBuilder
     ?.addConfig(['cspell', {ignoresInternal: false}])
-    .addRule(
-      'spellchecker',
-      ERROR,
-      ruleOptions ? [ruleOptions] : [],
-    ) /** @since 5.18.5 */ /** @aka cspell */ // 🟢
+    .addRule('spellchecker', ERROR, ruleOptions ? [ruleOptions] : []) /** @aka cspell */ // 🟢
     .enableConfigTesterForPlugin('cspell')
     .addOverrides();
 });

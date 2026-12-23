@@ -352,26 +352,26 @@ export default defineUnConfig<CssEslintConfigOptions, readonly [], CssConfigResu
         },
       ])
       // Cannot see through SCSS variables and functions, which is how font stacks are stored
-      .addRule('font-family-fallbacks', isScss ? OFF : WARNING) /** @since 0.11.0 */ // 🟢
-      .addRule('no-duplicate-imports', ERROR) /** @since 0.1.0 */ // 🟢
-      .addRule('no-duplicate-keyframe-selectors', ERROR) /** @since 0.11.0 */ // 🟢
-      .addRule('no-empty-blocks', ERROR) /** @since 0.1.0 */ // 🟢
-      .addRule('no-important', WARNING) /** @since 0.8.0 */ // 🟢
+      .addRule('font-family-fallbacks', isScss ? OFF : WARNING) // 🟢
+      .addRule('no-duplicate-imports', ERROR) // 🟢
+      .addRule('no-duplicate-keyframe-selectors', ERROR) // 🟢
+      .addRule('no-empty-blocks', ERROR) // 🟢
+      .addRule('no-important', WARNING) // 🟢
       // SCSS requires `@import` to come after `@use` and `@forward`
-      .addRule('no-invalid-at-rule-placement', isScss ? OFF : ERROR) /** @since 0.10.0 */ // 🟢
+      .addRule('no-invalid-at-rule-placement', isScss ? OFF : ERROR) // 🟢
       // Declarations inside SCSS block at-rules (`@mixin`, `@include`, `@if`, `@each`, ...) are
       // validated as descriptors of those at-rules, which rejects any multi-token value
-      .addRule('no-invalid-at-rules', isScss ? OFF : ERROR) /** @since 0.1.0 */ // 🟢
-      .addRule('no-invalid-named-grid-areas', ERROR) /** @since 0.10.0 */ // 🟢
+      .addRule('no-invalid-at-rules', isScss ? OFF : ERROR) // 🟢
+      .addRule('no-invalid-named-grid-areas', ERROR) // 🟢
       // Interpolated property names and plain (non-namespaced) SCSS function calls are only known
       // after Sass compiles them
       .addRule(
         'no-invalid-properties',
         isScss ? OFF : ERROR,
-        isScss ? undefined : [{allowUnknownVariables: true /** @since 0.10.0 */}],
-      ) /** @since 0.1.0 */ // 🟢
-      .addRule('no-unmatchable-selectors', ERROR) /** @since 0.14.0 */ // 🟢
-      .addRule('prefer-logical-properties', OFF) /** @since 0.5.0 */
+        isScss ? undefined : [{allowUnknownVariables: true}],
+      ) // 🟢
+      .addRule('no-unmatchable-selectors', ERROR) // 🟢
+      .addRule('prefer-logical-properties', OFF)
       .addRule('relative-font-units', ERROR, [
         {
           allowUnits: getKeysOfTruthyValues({
@@ -380,8 +380,8 @@ export default defineUnConfig<CssEslintConfigOptions, readonly [], CssConfigResu
             ...allowedFontUnits,
           }),
         },
-      ]) /** @since 0.9.0 */
-      .addRule('selector-complexity', OFF) /** @since 0.13.0 */
+      ])
+      .addRule('selector-complexity', OFF)
       // We're keeping `warn` severity, see the discussion in this issue and specifically this
       // comment https://github.com/eslint/css/issues/80#issuecomment-2787414430
       .addRule('use-baseline', WARNING, [
@@ -396,8 +396,8 @@ export default defineUnConfig<CssEslintConfigOptions, readonly [], CssConfigResu
           ...(allowedFeatures?.properties?.length && {allowProperties: allowedFeatures.properties}),
           ...(allowedFeatures?.selectors?.length && {allowSelectors: allowedFeatures.selectors}),
         },
-      ]) /** @since 0.3.0 */ /** @aka require-baseline */ // 🟡
-      .addRule('use-layers', OFF) /** @since 0.3.0 */
+      ]) /** @aka require-baseline */ // 🟡
+      .addRule('use-layers', OFF)
       .enableConfigTesterForPlugin('css')
       .addOverrides();
   });
@@ -434,94 +434,88 @@ export default defineUnConfig<CssEslintConfigOptions, readonly [], CssConfigResu
         parseWith: 'css',
       },
     ])
-    .addRule('consistent-compound-selector-order', ERROR) /** @since 0.2.0 */ // 🟣
+    .addRule('consistent-compound-selector-order', ERROR) // 🟣
     .addRule(
       'consistent-custom-property-fallbacks',
       hasCustomProperties ? ERROR : OFF,
       hasCustomProperties ? [{customProperties: Object.keys(customProperties)}] : [],
-    ) /** @since 0.3.0 */ // 🟣
-    .addRule('consistent-layer-order', ERROR) /** @since 0.2.0 */ // 🟣
+    ) // 🟣
+    .addRule('consistent-layer-order', ERROR) // 🟣
     .addRule(
       'consistent-property-order',
       propertyOrderResolved === false ? OFF : ERROR,
       propertyOrderResolved === false ? [] : [{order: propertyOrderResolved}],
-    ) /** @since 0.2.0 */ // 🔴
-    .addRule('consistent-value-order', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('lowercase', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-clamped-values', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-declarations-after-nested-rules', ERROR) /** @since 0.1.0 */
-    .addRule('no-deprecated-features', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-descending-specificity', OFF) /** @since 0.1.0 */ // 🔴
-    .addRule('no-disabled-pinch-zoom', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-duplicate-at-rule-definitions', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-duplicate-font-family-names', ERROR) /** @since 0.1.0 */
-    .addRule('no-duplicate-properties', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-duplicate-selectors', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-ineffective-keyframe-declarations', ERROR) /** @since 0.2.0 */
-    .addRule('no-ineffective-overrides', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-ineffective-properties', ERROR) /** @since 0.2.0 */
-    .addRule('no-ineffective-selector-properties', ERROR) /** @since 0.2.0 */
-    .addRule('no-ineffective-supports-conditions', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-ineffective-transitions', ERROR) /** @since 0.2.0 */
-    .addRule('no-invalid-media-features', ERROR) /** @since 0.1.0 */
-    .addRule('no-invalid-property-references', ERROR) /** @since 0.2.0 */
-    .addRule('no-layout-animations', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-nesting-with-mixed-specificity', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-overflow-axis-coercion', ERROR) /** @since 0.2.0 */
-    .addRule('no-overridden-animation-properties', ERROR) /** @since 0.3.0 */ // 🟣
-    .addRule('no-redundant-functions', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-redundant-longhand-properties', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-redundant-nested-style-rules', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-redundant-nesting-selector', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('no-redundant-shorthand-values', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-self-referencing-custom-properties', ERROR) /** @since 0.1.0 */
+    ) // 🔴
+    .addRule('consistent-value-order', ERROR) // 🟣
+    .addRule('lowercase', ERROR) // 🟣
+    .addRule('no-clamped-values', ERROR) // 🟣
+    .addRule('no-declarations-after-nested-rules', ERROR)
+    .addRule('no-deprecated-features', ERROR) // 🟣
+    .addRule('no-descending-specificity', OFF) // 🔴
+    .addRule('no-disabled-pinch-zoom', ERROR) // 🟣
+    .addRule('no-duplicate-at-rule-definitions', ERROR) // 🟣
+    .addRule('no-duplicate-font-family-names', ERROR)
+    .addRule('no-duplicate-properties', ERROR) // 🟣
+    .addRule('no-duplicate-selectors', ERROR) // 🟣
+    .addRule('no-ineffective-keyframe-declarations', ERROR)
+    .addRule('no-ineffective-overrides', ERROR) // 🟣
+    .addRule('no-ineffective-properties', ERROR)
+    .addRule('no-ineffective-selector-properties', ERROR)
+    .addRule('no-ineffective-supports-conditions', ERROR) // 🟣
+    .addRule('no-ineffective-transitions', ERROR)
+    .addRule('no-invalid-media-features', ERROR)
+    .addRule('no-invalid-property-references', ERROR)
+    .addRule('no-layout-animations', OFF) // 🔴
+    .addRule('no-nesting-with-mixed-specificity', ERROR) // 🟣
+    .addRule('no-overflow-axis-coercion', ERROR)
+    .addRule('no-overridden-animation-properties', ERROR) // 🟣
+    .addRule('no-redundant-functions', ERROR) // 🟣
+    .addRule('no-redundant-longhand-properties', ERROR) // 🟣
+    .addRule('no-redundant-nested-style-rules', ERROR) // 🟣
+    .addRule('no-redundant-nesting-selector', ERROR) // 🟣
+    .addRule('no-redundant-shorthand-values', ERROR) // 🟣
+    .addRule('no-self-referencing-custom-properties', ERROR)
     // Keyframes are often defined in another stylesheet
-    .addRule('no-unknown-animations', OFF) /** @since 0.1.0 */ // 🔴
-    .addRule('no-unknown-annotations', ERROR) /** @since 0.1.0 */
-    .addRule('no-unknown-pseudo-selectors', ERROR) /** @since 0.1.0 */
+    .addRule('no-unknown-animations', OFF) // 🔴
+    .addRule('no-unknown-annotations', ERROR)
+    .addRule('no-unknown-pseudo-selectors', ERROR)
     .addRule(
       'no-unknown-type-selectors',
       ERROR,
       // @ts-expect-error Too strict type: the rule's JSON schema can only describe a `RegExp` as a plain object
       knownElementNames.length > 0 ? [{allow: [...knownElementNames]}] : [],
-    ) /** @since 0.3.0 */
-    .addRule('no-unscoped-nesting-selector', ERROR) /** @since 0.1.0 */
-    .addRule('no-useless-is', ERROR) /** @since 0.2.0 */
-    .addRule('no-zero-length-unit', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('prefer-aspect-ratio', errorIfBaselineAvailable('aspect-ratio')) /** @since 0.2.0 */ // 🟣
-    .addRule('prefer-clamp', errorIfBaselineAvailable('min-max-clamp')) /** @since 0.2.0 */
-    .addRule('prefer-current-color', ERROR) /** @since 0.2.0 */ // 🟣
+    )
+    .addRule('no-unscoped-nesting-selector', ERROR)
+    .addRule('no-useless-is', ERROR)
+    .addRule('no-zero-length-unit', ERROR) // 🟣
+    .addRule('prefer-aspect-ratio', errorIfBaselineAvailable('aspect-ratio')) // 🟣
+    .addRule('prefer-clamp', errorIfBaselineAvailable('min-max-clamp'))
+    .addRule('prefer-current-color', ERROR) // 🟣
     .addRule(
       'prefer-existing-custom-properties',
       hasCustomProperties ? WARNING : OFF,
       hasCustomProperties ? [{customProperties}] : [],
-    ) /** @since 0.2.0 */ // 🟣
-    .addRule(
-      'prefer-explicit-viewport-units',
-      errorIfBaselineAvailable('viewport-unit-variants'),
-    ) /** @since 0.1.0 */ // 🟣
+    ) // 🟣
+    .addRule('prefer-explicit-viewport-units', errorIfBaselineAvailable('viewport-unit-variants')) // 🟣
     .addRule(
       'prefer-individual-transform-properties',
       errorIfBaselineAvailable('individual-transforms'),
-    ) /** @since 0.2.0 */ // 🟣
-    .addRule('prefer-light-dark', errorIfBaselineAvailable('light-dark')) /** @since 0.2.0 */ // 🟣
-    .addRule('prefer-longhand-overrides', ERROR) /** @since 0.3.0 */ // 🟣
+    ) // 🟣
+    .addRule('prefer-light-dark', errorIfBaselineAvailable('light-dark')) // 🟣
+    .addRule('prefer-longhand-overrides', ERROR) // 🟣
     .addRule(
       'prefer-media-feature-range-syntax',
       errorIfBaselineAvailable('media-query-range-syntax'),
-    ) /** @since 0.1.0 */ // 🟣
-    .addRule('prefer-merged-rules', ERROR) /** @since 0.2.0 */ // 🟣
-    .addRule('prefer-modern-syntax', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('prefer-nesting', errorIfBaselineAvailable('nesting')) /** @since 0.2.0 */ // 🟣
-    .addRule(
-      'prefer-relative-colors',
-      errorIfBaselineAvailable('relative-color'),
-    ) /** @since 0.2.0 */ // 🟣
-    .addRule('prefer-short-hex-color', OFF) /** @since 0.1.0 */ // 🟣
-    .addRule('prefer-subgrid', errorIfBaselineAvailable('subgrid')) /** @since 0.3.0 */ // 🟣
-    .addRule('require-prefers-reduced-motion', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('require-property-descriptors', ERROR) /** @since 0.1.0 */
-    .addRule('require-selector-scope', OFF) /** @since 0.2.0 */ // 🔴
+    ) // 🟣
+    .addRule('prefer-merged-rules', ERROR) // 🟣
+    .addRule('prefer-modern-syntax', ERROR) // 🟣
+    .addRule('prefer-nesting', errorIfBaselineAvailable('nesting')) // 🟣
+    .addRule('prefer-relative-colors', errorIfBaselineAvailable('relative-color')) // 🟣
+    .addRule('prefer-short-hex-color', OFF) // 🟣
+    .addRule('prefer-subgrid', errorIfBaselineAvailable('subgrid')) // 🟣
+    .addRule('require-prefers-reduced-motion', OFF) // 🔴
+    .addRule('require-property-descriptors', ERROR)
+    .addRule('require-selector-scope', OFF) // 🔴
     .enableConfigTesterForPlugin('cssicorn')
     .addOverrides();
 

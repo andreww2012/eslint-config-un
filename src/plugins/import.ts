@@ -5,6 +5,7 @@ export default definePluginMetadata('import', {
   docsUrl: 'https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/README.md',
   ruleDocsUrl: (ruleName) =>
     `https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/${ruleName}.md`,
+  predecessorPackage: 'eslint-plugin-import',
   suggestedPrefix: [
     'import-x',
     'a fork meant to replace the original plugin, so it keeps the original prefix',

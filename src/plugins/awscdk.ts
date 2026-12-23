@@ -5,6 +5,7 @@ export default definePluginMetadata('awscdk', {
   docsUrl: 'https://awscdk-lint.dev',
   ruleDocsUrl: (ruleName) => `https://awscdk-lint.dev/rules/${ruleName}.html`,
   gitTag: (version) => `eslint-plugin-awscdk@${version}`,
+  predecessorPackage: 'eslint-cdk-plugin',
   rules: {
     'construct-constructor-property': {requiresTypeInfo: true},
     'no-construct-in-interface': {requiresTypeInfo: true},

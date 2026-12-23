@@ -383,30 +383,30 @@ export default defineUnConfig<PerfectionistEslintConfigOptions>(
         },
       },
     ])
-    .addRule('sort-array-includes', OFF) /** @since 0.5.0 */
-    .addRule('sort-arrays', OFF) /** @since 5.8.0 */
-    .addRule('sort-classes', OFF) /** @since 0.11.0 */
-    .addRule('sort-constructor-parameters', OFF) /** @since 5.13.0 */
-    .addRule('sort-decorators', OFF) /** @since 4.0.0 */
-    .addRule('sort-enums', OFF) /** @since 0.8.0 */
-    .addRule('sort-export-attributes', OFF) /** @since 5.0.0 */
-    .addRule('sort-exports', OFF) /** @since 1.2.0 */
-    .addRule('sort-heritage-clauses', OFF) /** @since 4.0.0 */
-    .addRule('sort-import-attributes', OFF) /** @since 5.0.0 */
-    .addRule('sort-imports', OFF) /** @since 0.9.0 */
-    .addRule('sort-interfaces', OFF) /** @since 0.1.0 */
-    .addRule('sort-intersection-types', OFF) /** @since 2.9.0 */
-    .addRule('sort-jsx-props', OFF) /** @since 0.2.0 */
-    .addRule('sort-maps', OFF) /** @since 0.5.0 */
-    .addRule('sort-modules', OFF) /** @since 4.0.0 */
-    .addRule('sort-named-exports', OFF) /** @since 0.4.0 */
-    .addRule('sort-named-imports', OFF) /** @since 0.2.0 */
-    .addRule('sort-object-types', OFF) /** @since 0.11.0 */
-    .addRule('sort-objects', OFF) /** @since 0.6.0 */
-    .addRule('sort-sets', OFF) /** @since 3.4.0 */
-    .addRule('sort-switch-case', OFF) /** @since 3.0.0 */
-    .addRule('sort-union-types', OFF) /** @since 0.4.0 */
-    .addRule('sort-variable-declarations', OFF) /** @since 3.0.0 */
+    .addRule('sort-array-includes', OFF)
+    .addRule('sort-arrays', OFF)
+    .addRule('sort-classes', OFF)
+    .addRule('sort-constructor-parameters', OFF)
+    .addRule('sort-decorators', OFF)
+    .addRule('sort-enums', OFF)
+    .addRule('sort-export-attributes', OFF)
+    .addRule('sort-exports', OFF)
+    .addRule('sort-heritage-clauses', OFF)
+    .addRule('sort-import-attributes', OFF)
+    .addRule('sort-imports', OFF)
+    .addRule('sort-interfaces', OFF)
+    .addRule('sort-intersection-types', OFF)
+    .addRule('sort-jsx-props', OFF)
+    .addRule('sort-maps', OFF)
+    .addRule('sort-modules', OFF)
+    .addRule('sort-named-exports', OFF)
+    .addRule('sort-named-imports', OFF)
+    .addRule('sort-object-types', OFF)
+    .addRule('sort-objects', OFF)
+    .addRule('sort-sets', OFF)
+    .addRule('sort-switch-case', OFF)
+    .addRule('sort-union-types', OFF)
+    .addRule('sort-variable-declarations', OFF)
     .enableConfigTesterForPlugin('perfectionist')
     .addOverrides();
 

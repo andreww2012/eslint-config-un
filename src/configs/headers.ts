@@ -124,7 +124,7 @@ export default defineUnConfig<HeadersEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('headers')
-    .addRule('header-format', ERROR, ruleOptions ? [ruleOptions] : []) /** @since 0.1.0 */
+    .addRule('header-format', ERROR, ruleOptions ? [ruleOptions] : [])
     .enableConfigTesterForPlugin('headers')
     .addOverrides();
 });

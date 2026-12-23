@@ -29,8 +29,8 @@ export default defineUnConfig<NoUnsanitizedEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('no-unsanitized')
-    .addRule('method', ERROR) /** @since 1.1.0 */
-    .addRule('property', ERROR) /** @since 1.1.0 */
+    .addRule('method', ERROR)
+    .addRule('property', ERROR)
     .enableConfigTesterForPlugin('no-unsanitized')
     .addOverrides();
 });

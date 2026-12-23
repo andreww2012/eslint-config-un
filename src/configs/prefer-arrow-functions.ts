@@ -26,7 +26,7 @@ export default defineUnConfig<PreferArrowFunctionsEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('prefer-arrow-functions')
-    .addRule('prefer-arrow-functions', WARNING) /** @since 3.0.0 */
+    .addRule('prefer-arrow-functions', WARNING)
     .enableConfigTesterForPlugin('prefer-arrow-functions')
     .addOverrides();
 });

@@ -140,7 +140,7 @@ export default defineUnConfig<HtmlScriptsEslintConfigOptions>('htmlScripts', {
         },
       },
     )
-    .addRule('scope-sharing', ERROR) /** @since 1.0.0 */
+    .addRule('scope-sharing', ERROR)
     .addOverrides();
 
   if (languageOptions?.sourceType == null) {

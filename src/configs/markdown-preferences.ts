@@ -318,8 +318,8 @@ export default defineUnConfig<
       },
     ])
     .markCategory('Preference')
-    .addRule('canonical-code-block-language', ERROR) /** @since 0.9.0 */
-    .addRule('emoji-notation', OFF) /** @since 0.13.0 */ // ⚠️
+    .addRule('canonical-code-block-language', ERROR)
+    .addRule('emoji-notation', OFF) // ⚠️
     .addRule('heading-casing', enforcedCasingForHeadings == null ? OFF : ERROR, [
       {
         preserveWords: defaultPreserveWords,
@@ -328,15 +328,15 @@ export default defineUnConfig<
           style: enforcedCasingForHeadings /* Default: 'Title Case' */,
         }),
       },
-    ]) /** @since 0.9.0 */
-    .addRule('no-heading-trailing-punctuation', ERROR) /** @since 0.38.0 */
+    ])
+    .addRule('no-heading-trailing-punctuation', ERROR)
     .addRule(
       'ordered-list-marker-start',
       orderedLists.start === false ? OFF : ERROR,
       orderedLists.start === false ? [] : [{start: orderedLists.start}],
-    ) /** @since 0.12.0 */ // 💅
-    .addRule('prefer-inline-code-words', OFF) /** @since 0.4.0 */
-    .addRule('prefer-linked-words', OFF) /** @since 0.1.0 */
+    ) // 💅
+    .addRule('prefer-inline-code-words', OFF)
+    .addRule('prefer-linked-words', OFF)
     .addRule('table-header-casing', enforcedCasingForTableHeaders == null ? OFF : ERROR, [
       {
         preserveWords: defaultPreserveWords,
@@ -345,11 +345,11 @@ export default defineUnConfig<
           style: enforcedCasingForTableHeaders /* Default: 'Title Case' */,
         }),
       },
-    ]) /** @since 0.14.0 */
+    ])
     .markCategory('Notation')
-    .addRule('bullet-list-marker-style', ERROR) /** @since 0.18.0 */ // 💅
-    .addRule('code-fence-style', ERROR) /** @since 0.20.0 */ // 💅
-    .addRule('definitions-last', ERROR) /** @since 0.7.0 */
+    .addRule('bullet-list-marker-style', ERROR) // 💅
+    .addRule('code-fence-style', ERROR) // 💅
+    .addRule('definitions-last', ERROR)
     .addRule(
       'emphasis-delimiters-style',
       emphasisStyle === false ? OFF : ERROR,
@@ -360,16 +360,14 @@ export default defineUnConfig<
               ? {emphasis: emphasisStyle, strong: emphasisStyle === '*' ? '**' : '__'}
               : emphasisStyle,
           ],
-    ) /** @since 0.19.0 */ // 💅
-    .addRule('hard-linebreak-style', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('level1-heading-style', ERROR) /** @since 0.18.0 */ // 💅
-    .addRule('level2-heading-style', ERROR) /** @since 0.18.0 */ // 💅
-    .addRule('link-destination-style', ERROR) /** @since 0.22.0 */ // 💅
-    .addRule('link-title-style', ERROR, [
-      {style: 'single' /* Default: 'double' */},
-    ]) /** @since 0.22.0 */ // 💅
-    .addRule('no-implicit-block-closing', ERROR) /** @since 0.28.0 */ // 🟢⚠️
-    .addRule('no-text-backslash-linebreak', ERROR) /** @since 0.2.0 */ // 🟢
+    ) // 💅
+    .addRule('hard-linebreak-style', ERROR) // 🟢
+    .addRule('level1-heading-style', ERROR) // 💅
+    .addRule('level2-heading-style', ERROR) // 💅
+    .addRule('link-destination-style', ERROR) // 💅
+    .addRule('link-title-style', ERROR, [{style: 'single' /* Default: 'double' */}]) // 💅
+    .addRule('no-implicit-block-closing', ERROR) // 🟢⚠️
+    .addRule('no-text-backslash-linebreak', ERROR) // 🟢
     .addRule(
       'ordered-list-marker-style',
       orderedLists.style === false ? OFF : ERROR,
@@ -380,68 +378,66 @@ export default defineUnConfig<
               ? {prefer: orderedLists.style}
               : orderedLists.style,
           ],
-    ) /** @since 0.18.0 */ // 💅
+    ) // 💅
     .addRule(
       'prefer-autolinks', // cspell:disable-line
       ERROR,
-    ) /** @since 0.11.0 */ // 🟢
-    .addRule('prefer-fenced-code-blocks', ERROR) /** @since 0.11.0 */ // 🟢
-    .addRule('prefer-link-reference-definitions', ERROR, [
-      {minLinks: 3 /* Default: 2 */},
-    ]) /** @since 0.6.0 */
+    ) // 🟢
+    .addRule('prefer-fenced-code-blocks', ERROR) // 🟢
+    .addRule('prefer-link-reference-definitions', ERROR, [{minLinks: 3 /* Default: 2 */}])
     .addRule(
       'strikethrough-delimiters-style',
       strikethroughStyle === false ? OFF : ERROR,
       strikethroughStyle === false ? [] : [{delimiter: strikethroughStyle}],
-    ) /** @since 0.19.0 */ // 💅
-    .addRule('thematic-break-character-style', ERROR) /** @since 0.17.0 */ // 💅
+    ) // 💅
+    .addRule('thematic-break-character-style', ERROR) // 💅
     .markCategory('Whitespace')
-    .addRule('blockquote-marker-alignment', ERROR) /** @since 0.15.0 */ // 🟢
-    .addRule('code-fence-spacing', ERROR) /** @since 0.30.0 */ // 💅
-    .addRule('custom-container-marker-spacing', ERROR) /** @since 0.30.0 */ // 💅⚠️
-    .addRule('indent', ERROR) /** @since 0.24.0 */ // 💅
-    .addRule('link-bracket-newline', ERROR) /** @since 0.22.0 */ // 💅
-    .addRule('link-bracket-spacing', ERROR) /** @since 0.22.0 */ // 💅
-    .addRule('link-paren-newline', ERROR) /** @since 0.23.0 */ // 💅
-    .addRule('link-paren-spacing', ERROR) /** @since 0.23.0 */ // 💅
-    .addRule('list-marker-alignment', ERROR) /** @since 0.15.0 */ // 🟢
-    .addRule('no-multi-spaces', ERROR) /** @since 0.21.0 */ // 💅
-    .addRule('no-multiple-empty-lines', ERROR) /** @since 0.10.0 */ // 💅
+    .addRule('blockquote-marker-alignment', ERROR) // 🟢
+    .addRule('code-fence-spacing', ERROR) // 💅
+    .addRule('custom-container-marker-spacing', ERROR) // 💅⚠️
+    .addRule('indent', ERROR) // 💅
+    .addRule('link-bracket-newline', ERROR) // 💅
+    .addRule('link-bracket-spacing', ERROR) // 💅
+    .addRule('link-paren-newline', ERROR) // 💅
+    .addRule('link-paren-spacing', ERROR) // 💅
+    .addRule('list-marker-alignment', ERROR) // 🟢
+    .addRule('no-multi-spaces', ERROR) // 💅
+    .addRule('no-multiple-empty-lines', ERROR) // 💅
     .addRule('no-tabs', ERROR, [
       {
         ignoreCodeBlocks: ['*'], // Default: `[]`
         codeBlockTabWidth: 2, // Default: 4
       },
-    ]) /** @since 0.37.0 */ // 💅
-    .addRule('no-trailing-spaces', ERROR) /** @since 0.3.0 */ // 💅
-    .addRule('padded-custom-containers', ERROR) /** @since 0.29.0 */ // 💅⚠️
-    .addRule('padding-line-between-blocks', ERROR) /** @since 0.16.0 */ // 💅⚠️
-    .addRule('table-pipe-spacing', ERROR) /** @since 0.25.0 */ // 💅
+    ]) // 💅
+    .addRule('no-trailing-spaces', ERROR) // 💅
+    .addRule('padded-custom-containers', ERROR) // 💅⚠️
+    .addRule('padding-line-between-blocks', ERROR) // 💅⚠️
+    .addRule('table-pipe-spacing', ERROR) // 💅
     .markCategory('Decorative')
-    .addRule('atx-heading-closing-sequence', ERROR) /** @since 0.13.0 */ // 💅
-    .addRule('atx-heading-closing-sequence-length', ERROR) /** @since 0.13.0 */ // 💅
-    .addRule('code-fence-length', ERROR) /** @since 0.20.0 */ // 💅
-    .addRule('max-len', OFF) /** @since 0.40.0 */
+    .addRule('atx-heading-closing-sequence', ERROR) // 💅
+    .addRule('atx-heading-closing-sequence-length', ERROR) // 💅
+    .addRule('code-fence-length', ERROR) // 💅
+    .addRule('max-len', OFF)
     .addRule(
       'no-laziness-blockquotes', // cspell:disable-line
       ERROR,
-    ) /** @since 0.10.0 */ // 🟢
+    ) // 🟢
     .addRule(
       'ordered-list-marker-sequence',
       orderedLists.numbering === false ? OFF : ERROR,
       orderedLists.numbering === false
         ? []
         : [{increment: orderedLists.numbering === 'sequential' ? 'always' : 'never'}],
-    ) /** @since 0.12.0 */ // 💅
+    ) // 💅
     .addRule(
       'setext-heading-underline-length', // cspell:disable-line
       ERROR,
-    ) /** @since 0.17.0 */ // 💅
-    .addRule('sort-definitions', OFF) /** @since 0.8.0 */ // 💅
-    .addRule('table-leading-trailing-pipes', ERROR) /** @since 0.25.0 */ // 💅
-    .addRule('table-pipe-alignment', ERROR) /** @since 0.25.0 */ // 💅
-    .addRule('thematic-break-length', ERROR) /** @since 0.17.0 */ // 💅
-    .addRule('thematic-break-sequence-pattern', ERROR) /** @since 0.17.0 */ // 💅
+    ) // 💅
+    .addRule('sort-definitions', OFF) // 💅
+    .addRule('table-leading-trailing-pipes', ERROR) // 💅
+    .addRule('table-pipe-alignment', ERROR) // 💅
+    .addRule('thematic-break-length', ERROR) // 💅
+    .addRule('thematic-break-sequence-pattern', ERROR) // 💅
     .enableConfigTesterForPlugin('markdown-preferences')
     .addOverrides();
 

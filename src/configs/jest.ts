@@ -331,98 +331,80 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
       'consistent-test-it',
       optionsResolved.testDefinitionKeyword === false ? OFF : ERROR,
       generateConsistentTestItOptions(optionsResolved),
-    ) /** @since 21.9.0 */
-    .addRule('expect-expect', ERROR) /** @since 21.20.1 */ // 🟡
+    )
+    .addRule('expect-expect', ERROR) // 🟡
     .addRule(
       'max-expects',
       maxAssertionCalls == null ? OFF : ERROR,
       maxAssertionCalls == null ? [] : [{max: maxAssertionCalls}],
-    ) /** @since 26.6.0 */
+    )
     .addRule(
       'max-nested-describe',
       maxNestedDescribes == null ? OFF : ERROR,
       maxNestedDescribes == null ? [] : [{max: maxNestedDescribes}],
-    ) /** @since 24.4.0 */
-    .addRule('no-alias-methods', ERROR) /** @since 21.24.0 */ // 🟢 🎨
-    .addRule('no-commented-out-tests', WARNING) /** @since 22.6.0 */ // 🟡
-    .addRule('no-conditional-expect', ERROR) /** @since 23.16.0 */ // 🟢
-    .addRule('no-conditional-in-test', OFF) /** @since 26.1.0-next.1 */
-    .addRule('no-confusing-set-timeout', ERROR) /** @since 27.3.0 */
-    .addRule('no-deprecated-functions', ERROR) /** @since 23.9.0 */ // 🟢
-    .addRule('no-disabled-tests', WARNING) /** @since 18.5.0-alpha.7da3df39 */ // 🟡
-    .addRule('no-done-callback', ERROR) /** @since 24.0.0 */ // 🟢
-    .addRule('no-duplicate-hooks', ERROR) /** @since 22.8.0 */
-    .addRule('no-export', ERROR) /** @since 22.11.0 */ // 🟢
-    .addRule('no-focused-tests', ERROR) /** @since 18.5.0-alpha.7da3df39 */ // 🟢
-    .addRule('no-hooks', OFF) /** @since 21.10.0 */
-    .addRule('no-identical-title', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-interpolation-in-snapshots', ERROR) /** @since 23.19.0 */ // 🟢
-    .addRule('no-jasmine-globals', ERROR) /** @since 21.16.0 */ // 🟢
-    .addRule('no-large-snapshots', OFF) /** @since 21.4.0 */
-    .addRule('no-mocks-import', ERROR) /** @since 22.5.0 */ // 🟢
+    )
+    .addRule('no-alias-methods', ERROR) // 🟢 🎨
+    .addRule('no-commented-out-tests', WARNING) // 🟡
+    .addRule('no-conditional-expect', ERROR) // 🟢
+    .addRule('no-conditional-in-test', OFF)
+    .addRule('no-confusing-set-timeout', ERROR)
+    .addRule('no-deprecated-functions', ERROR) // 🟢
+    .addRule('no-disabled-tests', WARNING) // 🟡
+    .addRule('no-done-callback', ERROR) // 🟢
+    .addRule('no-duplicate-hooks', ERROR)
+    .addRule('no-export', ERROR) // 🟢
+    .addRule('no-focused-tests', ERROR) // 🟢
+    .addRule('no-hooks', OFF)
+    .addRule('no-identical-title', ERROR) // 🟢
+    .addRule('no-interpolation-in-snapshots', ERROR) // 🟢
+    .addRule('no-jasmine-globals', ERROR) // 🟢
+    .addRule('no-large-snapshots', OFF)
+    .addRule('no-mocks-import', ERROR) // 🟢
     .addRule('no-restricted-jest-methods', hasRestrictedMethods ? ERROR : OFF, [
       restrictedMethods || {},
-    ]) /** @since 27.1.0 */
+    ])
     .addRule('no-restricted-matchers', hasRestrictedMatchers ? ERROR : OFF, [
       restrictedMatchers || {},
-    ]) /** @since 23.11.0 */
-    .addRule('no-standalone-expect', ERROR) /** @since 22.14.0 */ // 🟢
-    .addRule('no-test-prefixes', ERROR) /** @since 21.11.0 */ // 🟢
-    .addRule('no-test-return-statement', ERROR) /** @since 21.20.0 */
-    .addRule('no-unneeded-async-expect-function', ERROR) /** @since 29.5.0 */
-    .addRule(
-      'padding-around-after-all-blocks',
-      getPaddingAroundSeverity('afterAll'),
-    ) /** @since 28.8.0 */
-    .addRule(
-      'padding-around-after-each-blocks',
-      getPaddingAroundSeverity('afterEach'),
-    ) /** @since 28.8.0 */
-    .addRule('padding-around-all', OFF) /** @since 28.8.0 */
-    .addRule(
-      'padding-around-before-all-blocks',
-      getPaddingAroundSeverity('beforeAll'),
-    ) /** @since 28.8.0 */
-    .addRule(
-      'padding-around-before-each-blocks',
-      getPaddingAroundSeverity('beforeEach'),
-    ) /** @since 28.8.0 */
-    .addRule(
-      'padding-around-describe-blocks',
-      getPaddingAroundSeverity('describe'),
-    ) /** @since 28.8.0 */
-    .addRule(
-      'padding-around-expect-groups',
-      getPaddingAroundSeverity('expect'),
-    ) /** @since 28.8.0 */
-    .addRule('padding-around-test-blocks', getPaddingAroundSeverity('test')) /** @since 28.8.0 */
-    .addRule('prefer-called-with', OFF) /** @since 22.3.0 */
-    .addRule('prefer-comparison-matcher', ERROR) /** @since 25.6.0 */
-    .addRule('prefer-each', WARNING) /** @since 26.9.0 */
-    .addRule('prefer-ending-with-an-expect', WARNING) /** @since 28.13.0 */
-    .addRule('prefer-equality-matcher', ERROR) /** @since 25.7.0 */
-    .addRule('prefer-expect-assertions', OFF) /** @since 21.6.0 */
-    .addRule('prefer-expect-resolves', ERROR) /** @since 24.5.0 */
-    .addRule('prefer-hooks-in-order', ERROR) /** @since 26.3.0 */
-    .addRule('prefer-hooks-on-top', ERROR) /** @since 22.18.0 */
-    .addRule('prefer-importing-jest-globals', OFF) /** @since 28.1.0 */
-    .addRule('prefer-jest-mocked', ERROR) /** @since 28.6.0 */
-    .addRule('prefer-lowercase-title', ERROR) /** @since 25.0.0-next.7 */
-    .addRule('prefer-mock-promise-shorthand', ERROR) /** @since 26.7.0 */
-    .addRule('prefer-mock-return-shorthand', ERROR) /** @since 29.11.0 */
-    .addRule('prefer-snapshot-hint', OFF) /** @since 26.1.0 */
-    .addRule('prefer-spy-on', ERROR) /** @since 21.27.0 */
-    .addRule('prefer-strict-equal', WARNING) /** @since 21.21.0 */
-    .addRule('prefer-to-be', ERROR) /** @since 24.5.0 */ // 🎨
-    .addRule('prefer-to-contain', ERROR) /** @since 21.25.0 */ // 🎨
-    .addRule('prefer-to-have-been-called', OFF) /** @since 29.4.0 */
-    .addRule('prefer-to-have-been-called-times', OFF) /** @since 29.4.0 */
-    .addRule('prefer-to-have-length', ERROR) /** @since 21.3.0-beta.5 */ // 🎨
-    .addRule('prefer-todo', WARNING) /** @since 22.2.0 */
-    .addRule('require-hook', WARNING) /** @since 24.7.0 */
-    .addRule('require-to-throw-message', OFF) /** @since 23.0.0 */
-    .addRule('require-top-level-describe', OFF) /** @since 22.16.0 */
-    .addRule('valid-describe-callback', ERROR) /** @since 25.0.0-next.7 */
+    ])
+    .addRule('no-standalone-expect', ERROR) // 🟢
+    .addRule('no-test-prefixes', ERROR) // 🟢
+    .addRule('no-test-return-statement', ERROR)
+    .addRule('no-unneeded-async-expect-function', ERROR)
+    .addRule('padding-around-after-all-blocks', getPaddingAroundSeverity('afterAll'))
+    .addRule('padding-around-after-each-blocks', getPaddingAroundSeverity('afterEach'))
+    .addRule('padding-around-all', OFF)
+    .addRule('padding-around-before-all-blocks', getPaddingAroundSeverity('beforeAll'))
+    .addRule('padding-around-before-each-blocks', getPaddingAroundSeverity('beforeEach'))
+    .addRule('padding-around-describe-blocks', getPaddingAroundSeverity('describe'))
+    .addRule('padding-around-expect-groups', getPaddingAroundSeverity('expect'))
+    .addRule('padding-around-test-blocks', getPaddingAroundSeverity('test'))
+    .addRule('prefer-called-with', OFF)
+    .addRule('prefer-comparison-matcher', ERROR)
+    .addRule('prefer-each', WARNING)
+    .addRule('prefer-ending-with-an-expect', WARNING)
+    .addRule('prefer-equality-matcher', ERROR)
+    .addRule('prefer-expect-assertions', OFF)
+    .addRule('prefer-expect-resolves', ERROR)
+    .addRule('prefer-hooks-in-order', ERROR)
+    .addRule('prefer-hooks-on-top', ERROR)
+    .addRule('prefer-importing-jest-globals', OFF)
+    .addRule('prefer-jest-mocked', ERROR)
+    .addRule('prefer-lowercase-title', ERROR)
+    .addRule('prefer-mock-promise-shorthand', ERROR)
+    .addRule('prefer-mock-return-shorthand', ERROR)
+    .addRule('prefer-snapshot-hint', OFF)
+    .addRule('prefer-spy-on', ERROR)
+    .addRule('prefer-strict-equal', WARNING)
+    .addRule('prefer-to-be', ERROR) // 🎨
+    .addRule('prefer-to-contain', ERROR) // 🎨
+    .addRule('prefer-to-have-been-called', OFF)
+    .addRule('prefer-to-have-been-called-times', OFF)
+    .addRule('prefer-to-have-length', ERROR) // 🎨
+    .addRule('prefer-todo', WARNING)
+    .addRule('require-hook', WARNING)
+    .addRule('require-to-throw-message', OFF)
+    .addRule('require-top-level-describe', OFF)
+    .addRule('valid-describe-callback', ERROR)
     .addRule('valid-expect', ERROR, [
       {
         alwaysAwait: true, // Default: false
@@ -438,10 +420,10 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
             maxArgs: minAndMaxExpectArgs[1],
           }),
       },
-    ]) /** @since 19.1.0-alpha.eed8203 */
-    .addRule('valid-expect-in-promise', ERROR) /** @since 21.7.0 */ // 🟢
-    .addRule('valid-mock-module-path', ERROR) /** @since 29.2.0 */
-    .addRule('valid-title', ERROR) /** @since 22.20.0 */ // 🟢
+    ])
+    .addRule('valid-expect-in-promise', ERROR) // 🟢
+    .addRule('valid-mock-module-path', ERROR)
+    .addRule('valid-title', ERROR) // 🟢
     .enableConfigTesterForPlugin('jest', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => JEST_RULES_FOR_TYPESCRIPT_FILES_SET.has(ruleName),
@@ -468,14 +450,14 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
       ],
       defaultJestEslintConfig,
     )
-    .addRule('no-error-equal', ERROR) /** @since 29.7.0 */
-    .addRule('no-unnecessary-assertion', ERROR) /** @since 29.6.0 */
+    .addRule('no-error-equal', ERROR)
+    .addRule('no-unnecessary-assertion', ERROR)
     // Works only on TS files
-    .addRule('no-untyped-mock-factory', ERROR) /** @since 27.2.0 */
+    .addRule('no-untyped-mock-factory', ERROR)
     // https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/unbound-method.md#how-to-use
-    .addRule('unbound-method', ERROR) /** @since 24.3.0 */
+    .addRule('unbound-method', ERROR)
     .disableAnyRule('ts', 'unbound-method')
-    .addRule('valid-expect-with-promise', ERROR) /** @since 29.8.0 */
+    .addRule('valid-expect-with-promise', ERROR)
     .enableConfigTesterForPlugin('jest', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => !JEST_RULES_FOR_TYPESCRIPT_FILES_SET.has(ruleName),
@@ -504,26 +486,14 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
       ],
       defaultJestEslintConfig,
     )
-    .addRule(
-      'prefer-to-be-array',
-      getSuggestUsingJestExtendedMatcherSeverity('toBeArray'),
-    ) /** @since 1.0.0 */
-    .addRule(
-      'prefer-to-be-false',
-      getSuggestUsingJestExtendedMatcherSeverity('toBeFalse'),
-    ) /** @since 0.0.1 */
-    .addRule(
-      'prefer-to-be-object',
-      getSuggestUsingJestExtendedMatcherSeverity('toBeObject'),
-    ) /** @since 1.0.0 */
-    .addRule(
-      'prefer-to-be-true',
-      getSuggestUsingJestExtendedMatcherSeverity('toBeTrue'),
-    ) /** @since 0.0.1 */
+    .addRule('prefer-to-be-array', getSuggestUsingJestExtendedMatcherSeverity('toBeArray'))
+    .addRule('prefer-to-be-false', getSuggestUsingJestExtendedMatcherSeverity('toBeFalse'))
+    .addRule('prefer-to-be-object', getSuggestUsingJestExtendedMatcherSeverity('toBeObject'))
+    .addRule('prefer-to-be-true', getSuggestUsingJestExtendedMatcherSeverity('toBeTrue'))
     .addRule(
       'prefer-to-have-been-called-once',
       getSuggestUsingJestExtendedMatcherSeverity('toHaveBeenCalledOnce'),
-    ) /** @since 1.1.0 */
+    )
     .enableConfigTesterForPlugin('jest-extended')
     .addOverrides();
 });

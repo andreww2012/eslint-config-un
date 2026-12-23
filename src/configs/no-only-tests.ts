@@ -37,7 +37,7 @@ export default defineUnConfig<NoOnlyTestsEslintConfigOptions>(
         filesDefault: generateDefaultTestFiles(GLOB_JS_TS_X_EXTENSION),
       },
     ])
-    .addRule('no-only-tests', ERROR) /** @since 1.0.0 */
+    .addRule('no-only-tests', ERROR)
     .enableConfigTesterForPlugin('no-only-tests')
     .addOverrides();
 });

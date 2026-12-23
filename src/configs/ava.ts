@@ -95,45 +95,45 @@ export default defineUnConfig<AvaEslintConfigOptions>('ava', {enabledBy: {packag
       enforceAssertionMessage == null
         ? []
         : [{message: enforceAssertionMessage ? 'always' : 'never'}],
-    ) /** @since 2.3.0 */ // 🟢
-    .addRule('failing-test-url', OFF) /** @since 16.0.0 */
-    .addRule('hooks-order', ERROR) /** @since 8.0.0 */ // 🟢
+    ) // 🟢
+    .addRule('failing-test-url', OFF)
+    .addRule('hooks-order', ERROR) // 🟢
     .addRule(
       'max-asserts',
       enforceMaxAssertions == null ? OFF : ERROR,
       enforceMaxAssertions == null ? [] : [{max: enforceMaxAssertions}],
-    ) // /** @since 1.0.0 */
-    .addRule('no-async-fn-without-await', ERROR) /** @since 3.1.0 */ // 🟢
-    .addRule('no-commented-tests', WARNING) /** @since 16.0.0 */ // 🟡
-    .addRule('no-conditional-assertion', ERROR) /** @since 16.0.0 */ // 🟢
-    .addRule('no-duplicate-hooks', ERROR) /** @since 16.0.0 */ // 🟢
-    .addRule('no-identical-title', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-ignored-test-files', ERROR) /** @since 2.0.0 */ // 🟢
-    .addRule('no-import-test-files', ERROR) /** @since 5.0.0 */ // 🟢
-    .addRule('no-incorrect-deep-equal', ERROR) /** @since 8.0.0 */ // 🟢
-    .addRule('no-inline-assertions', ERROR) /** @since 8.0.0 */ // 🟢
-    .addRule('no-invalid-modifier-chain', ERROR) /** @since 16.0.0 */ // 🟢
-    .addRule('no-negated-assertion', ERROR) /** @since 16.0.0 */ // 🟢
-    .addRule('no-nested-assertions', ERROR) /** @since 16.0.0 */ // 🟢
-    .addRule('no-nested-tests', ERROR) /** @since 3.0.0 */ // 🟢
-    .addRule('no-only-test', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-skip-assert', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-skip-test', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-todo-implementation', ERROR) /** @since 3.0.0 */ // 🟢
-    .addRule('no-todo-test', WARNING) /** @since 1.1.0 */ // 🟡
-    .addRule('no-useless-t-pass', ERROR) /** @since 16.0.0 */ // 🟢
-    .addRule('prefer-async-await', ERROR) /** @since 3.0.0 */ // 🟢
-    .addRule('prefer-power-assert', OFF) // /** @since 0.1.0 */
-    .addRule('prefer-t-regex', ERROR) /** @since 7.0.0 */ // 🟢
-    .addRule('prefer-t-throws', ERROR) /** @since 16.0.0 */ // 🟢
-    .addRule('require-assertion', ERROR) /** @since 16.0.0 */ // 🟢
-    .addRule('test-title', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('test-title-format', OFF) // /** @since 7.0.0 */
-    .addRule('use-t', ERROR) /** @since 1.2.0 */ // 🟢
-    .addRule('use-t-throws-async-well', ERROR) /** @since 10.3.0 */ // 🟢
-    .addRule('use-t-well', ERROR) /** @since 2.2.0 */ // 🟢
-    .addRule('use-test', ERROR) /** @since 1.2.0 */ // 🟢
-    .addRule('use-true-false', ERROR) /** @since 2.2.0 */ // 🟢
+    )
+    .addRule('no-async-fn-without-await', ERROR) // 🟢
+    .addRule('no-commented-tests', WARNING) // 🟡
+    .addRule('no-conditional-assertion', ERROR) // 🟢
+    .addRule('no-duplicate-hooks', ERROR) // 🟢
+    .addRule('no-identical-title', ERROR) // 🟢
+    .addRule('no-ignored-test-files', ERROR) // 🟢
+    .addRule('no-import-test-files', ERROR) // 🟢
+    .addRule('no-incorrect-deep-equal', ERROR) // 🟢
+    .addRule('no-inline-assertions', ERROR) // 🟢
+    .addRule('no-invalid-modifier-chain', ERROR) // 🟢
+    .addRule('no-negated-assertion', ERROR) // 🟢
+    .addRule('no-nested-assertions', ERROR) // 🟢
+    .addRule('no-nested-tests', ERROR) // 🟢
+    .addRule('no-only-test', ERROR) // 🟢
+    .addRule('no-skip-assert', ERROR) // 🟢
+    .addRule('no-skip-test', ERROR) // 🟢
+    .addRule('no-todo-implementation', ERROR) // 🟢
+    .addRule('no-todo-test', WARNING) // 🟡
+    .addRule('no-useless-t-pass', ERROR) // 🟢
+    .addRule('prefer-async-await', ERROR) // 🟢
+    .addRule('prefer-power-assert', OFF)
+    .addRule('prefer-t-regex', ERROR) // 🟢
+    .addRule('prefer-t-throws', ERROR) // 🟢
+    .addRule('require-assertion', ERROR) // 🟢
+    .addRule('test-title', ERROR) // 🟢
+    .addRule('test-title-format', OFF)
+    .addRule('use-t', ERROR) // 🟢
+    .addRule('use-t-throws-async-well', ERROR) // 🟢
+    .addRule('use-t-well', ERROR) // 🟢
+    .addRule('use-test', ERROR) // 🟢
+    .addRule('use-true-false', ERROR) // 🟢
     .enableConfigTesterForPlugin('ava', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => ruleName === 'no-ava-in-dependencies',
@@ -153,7 +153,7 @@ export default defineUnConfig<AvaEslintConfigOptions>('ava', {enabledBy: {packag
         parseWith: ['json', 'json'],
       },
     ])
-    .addRule('no-ava-in-dependencies', ERROR) /** @since 16.0.0 */ // 🟢
+    .addRule('no-ava-in-dependencies', ERROR) // 🟢
     .enableConfigTesterForPlugin('ava', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => ruleName !== 'no-ava-in-dependencies',

@@ -58,9 +58,9 @@ export default defineUnConfig<NodeDependenciesEslintConfigOptions>('nodeDependen
       },
     ])
     .markCategory('Possible Errors')
-    .addRule('compat-engines', ERROR, [{deep: false}]) /** @since 0.5.0 */ // 🟢
-    .addRule('no-dupe-deps', ERROR) /** @since 0.8.0 */ // 🟢
-    .addRule('valid-semver', ERROR) /** @since 0.1.0 */ // 🟢
+    .addRule('compat-engines', ERROR, [{deep: false}]) // 🟢
+    .addRule('no-dupe-deps', ERROR) // 🟢
+    .addRule('valid-semver', ERROR) // 🟢
     .markCategory('Best Practices')
     .addRule(
       'absolute-version',
@@ -77,14 +77,14 @@ export default defineUnConfig<NodeDependenciesEslintConfigOptions>('nodeDependen
               : enforceAbsoluteVersion,
           ]
         : [],
-    ) /** @since 0.7.0 */
-    .addRule('no-deprecated', WARNING, [{devDependencies: true}]) /** @since 0.2.0 */
+    )
+    .addRule('no-deprecated', WARNING, [{devDependencies: true}])
     // TODO option to restrict packages with modern alternatives?
-    .addRule('no-restricted-deps', OFF) /** @since 0.8.0 */
-    .addRule('require-provenance-deps', OFF) /** @since 1.2.0 */
+    .addRule('no-restricted-deps', OFF)
+    .addRule('require-provenance-deps', OFF)
     .markCategory('Stylistic Issues')
-    .addRule('prefer-caret-range-version', OFF) /** @since 0.8.0 */
-    .addRule('prefer-tilde-range-version', OFF) /** @since 0.8.0 */
+    .addRule('prefer-caret-range-version', OFF)
+    .addRule('prefer-tilde-range-version', OFF)
     .enableConfigTesterForPlugin('node-dependencies')
     .addOverrides();
 });

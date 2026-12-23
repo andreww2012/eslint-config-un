@@ -29,10 +29,10 @@ export default defineUnConfig<TanstackRouterEslintConfigOptions>('tanstackRouter
 
   configBuilder
     ?.addConfig('tanstack-router')
-    .addRule('create-route-property-order', ERROR) /** @since 1.20.3-alpha.1 */ // 🟢
-    .addRule('no-unselected-router-state', ERROR) /** @since 1.163.0 */ // ⚛️
-    .addRule('prefer-structural-sharing', ERROR) /** @since 1.163.0 */ // 🔷
-    .addRule('route-param-names', ERROR) /** @since 1.155.0 */ // 🟢
+    .addRule('create-route-property-order', ERROR) // 🟢
+    .addRule('no-unselected-router-state', ERROR) // ⚛️
+    .addRule('prefer-structural-sharing', ERROR) // 🔷
+    .addRule('route-param-names', ERROR) // 🟢
     .enableConfigTesterForPlugin('tanstack-router')
     .addOverrides();
 });

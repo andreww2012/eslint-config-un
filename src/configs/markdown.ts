@@ -304,15 +304,15 @@ export default defineUnConfig<MarkdownEslintConfigOptions>('markdown', {phase: '
             }),
           },
         ],
-      ) /** @since 6.0.0 */ // 🟢
-      .addRule('fenced-code-meta', OFF) /** @since 8.0.0 */
-      .addRule('heading-increment', ERROR) /** @since 6.0.0 */ // 🟢
-      .addRule('no-bare-urls', OFF) /** @since 6.6.0 */
-      .addRule('no-duplicate-definitions', ERROR) /** @since 6.5.0 */ // 🟢
-      .addRule('no-duplicate-headings', OFF) /** @since 6.0.0 */
-      .addRule('no-empty-definitions', ERROR) /** @since 6.5.0 */ // 🟢
-      .addRule('no-empty-images', ERROR) /** @since 6.5.0 */ // 🟢
-      .addRule('no-empty-links', ERROR) /** @since 6.0.0 */ // 🟢
+      ) // 🟢
+      .addRule('fenced-code-meta', OFF)
+      .addRule('heading-increment', ERROR) // 🟢
+      .addRule('no-bare-urls', OFF)
+      .addRule('no-duplicate-definitions', ERROR) // 🟢
+      .addRule('no-duplicate-headings', OFF)
+      .addRule('no-empty-definitions', ERROR) // 🟢
+      .addRule('no-empty-images', ERROR) // 🟢
+      .addRule('no-empty-links', ERROR) // 🟢
       .addRule('no-html', allowHtmlTags === true ? OFF : ERROR, [
         {
           ...(Array.isArray(allowHtmlTags) &&
@@ -320,24 +320,18 @@ export default defineUnConfig<MarkdownEslintConfigOptions>('markdown', {phase: '
               allowed: arrayUnique(allowHtmlTags),
             }),
         },
-      ]) /** @since 6.0.0 */
-      .addRule('no-invalid-label-refs', ERROR) /** @since 6.0.0 */ // 🟢
-      .addRule('no-missing-atx-heading-space', ERROR, [
-        {checkClosedHeadings: true} /** @since 6.5.0 */,
-      ]) // 🟢
-      .addRule(
-        'no-missing-label-refs',
-        ERROR,
-        generateNoMissingLabelRefsOptions(defaultDialect) /** @since 6.0.0 */,
-      ) // 🟢
-      .addRule('no-missing-link-fragments', ERROR) /** @since 6.6.0 */ // 🟢
-      .addRule('no-multiple-h1', ERROR, [{frontmatterTitle: ''}]) /** @since 6.5.0 */ // 🟢
-      .addRule('no-reference-like-urls', ERROR) /** @since 7.3.0 */ // 🟢
-      .addRule('no-reversed-media-syntax', ERROR) /** @since 6.6.0 */ // 🟢
-      .addRule('no-space-in-emphasis', ERROR) /** @since 7.2.0 */ // 🟢
-      .addRule('no-unused-definitions', ERROR) /** @since 7.0.0 */ // 🟢
-      .addRule('require-alt-text', ERROR) /** @since 6.5.0 */ // 🟢
-      .addRule('table-column-count', ERROR, [{checkMissingCells: true}]) /** @since 6.5.0 */
+      ])
+      .addRule('no-invalid-label-refs', ERROR) // 🟢
+      .addRule('no-missing-atx-heading-space', ERROR, [{checkClosedHeadings: true}]) // 🟢
+      .addRule('no-missing-label-refs', ERROR, generateNoMissingLabelRefsOptions(defaultDialect)) // 🟢
+      .addRule('no-missing-link-fragments', ERROR) // 🟢
+      .addRule('no-multiple-h1', ERROR, [{frontmatterTitle: ''}]) // 🟢
+      .addRule('no-reference-like-urls', ERROR) // 🟢
+      .addRule('no-reversed-media-syntax', ERROR) // 🟢
+      .addRule('no-space-in-emphasis', ERROR) // 🟢
+      .addRule('no-unused-definitions', ERROR) // 🟢
+      .addRule('require-alt-text', ERROR) // 🟢
+      .addRule('table-column-count', ERROR, [{checkMissingCells: true}])
       .enableConfigTesterForPlugin('markdown')
       .addOverrides();
 
@@ -457,7 +451,7 @@ export default defineUnConfig<MarkdownEslintConfigOptions>('markdown', {phase: '
           },
         },
       ])
-      .addRule('one', ERROR, oneRuleOptions ? [oneRuleOptions] : []) /** @since 0.0.0 */ // 🟢
+      .addRule('one', ERROR, oneRuleOptions ? [oneRuleOptions] : []) // 🟢
       .enableConfigTesterForPlugin('sentences-per-line')
       .addOverrides();
   }

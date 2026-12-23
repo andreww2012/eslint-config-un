@@ -66,110 +66,110 @@ export default defineUnConfig<PostgresqlEslintConfigOptions>('postgresql', {
         parseWith: 'sql',
       },
     ])
-    .addRule('align-column-definitions', ERROR) /** @since 0.4.0 */ // 🎨
-    .addRule('align-values', ERROR) /** @since 0.7.0 */ // 🎨
-    .addRule('consistent-as-for-column-alias', ERROR) /** @since 0.14.0 */ // 🎨
-    .addRule('consistent-as-for-table-alias', ERROR) /** @since 0.14.0 */ // 🎨
-    .addRule('consistent-between-over-and', ERROR) /** @since 0.14.0 */ // 🎨
-    .addRule('consistent-create-index-concurrently', OFF) /** @since 0.12.0 */ // 🔴
-    .addRule('consistent-create-or-replace', OFF) /** @since 0.11.0 */ // 🔴
-    .addRule('consistent-current-timestamp-over-now', ERROR) /** @since 0.28.0 */ // 🎨
-    .addRule('consistent-drop-index-concurrently', OFF) /** @since 0.14.0 */ // 🔴
-    .addRule('consistent-exists-over-in-subquery', OFF) /** @since 0.27.0 */ // 🔴
-    .addRule('consistent-explicit-inner-join', ERROR) /** @since 0.14.0 */ // 🎨
-    .addRule('consistent-explicit-outer-join', ERROR) /** @since 0.14.0 */ // 🎨
-    .addRule('consistent-fk-not-valid', ERROR) /** @since 0.14.0 */
-    .addRule('consistent-identity-over-serial', ERROR) /** @since 0.14.0 */
-    .addRule('consistent-jsonb-over-json', ERROR) /** @since 0.14.0 */
-    .addRule('consistent-reindex-concurrently', ERROR) /** @since 0.14.0 */
-    .addRule('consistent-text-over-varchar', ERROR) /** @since 0.14.0 */
+    .addRule('align-column-definitions', ERROR) // 🎨
+    .addRule('align-values', ERROR) // 🎨
+    .addRule('consistent-as-for-column-alias', ERROR) // 🎨
+    .addRule('consistent-as-for-table-alias', ERROR) // 🎨
+    .addRule('consistent-between-over-and', ERROR) // 🎨
+    .addRule('consistent-create-index-concurrently', OFF) // 🔴
+    .addRule('consistent-create-or-replace', OFF) // 🔴
+    .addRule('consistent-current-timestamp-over-now', ERROR) // 🎨
+    .addRule('consistent-drop-index-concurrently', OFF) // 🔴
+    .addRule('consistent-exists-over-in-subquery', OFF) // 🔴
+    .addRule('consistent-explicit-inner-join', ERROR) // 🎨
+    .addRule('consistent-explicit-outer-join', ERROR) // 🎨
+    .addRule('consistent-fk-not-valid', ERROR)
+    .addRule('consistent-identity-over-serial', ERROR)
+    .addRule('consistent-jsonb-over-json', ERROR)
+    .addRule('consistent-reindex-concurrently', ERROR)
+    .addRule('consistent-text-over-varchar', ERROR)
     .addRule(
       'consistent-timestamptz', // cspell:disable-line
       ERROR,
-    ) /** @since 0.13.0 */
-    .addRule('no-add-check-constraint-without-not-valid', ERROR) /** @since 0.10.0 */
-    .addRule('no-add-column-not-null-without-default', ERROR) /** @since 0.3.0 */
-    .addRule('no-add-unique-constraint-directly', ERROR) /** @since 0.10.0 */
-    .addRule('no-alter-column-type', ERROR) /** @since 0.3.0 */
-    .addRule('no-char-type', ERROR) /** @since 0.2.0 */
-    .addRule('no-cluster', ERROR) /** @since 0.3.0 */
-    .addRule('no-composite-primary-key', OFF) /** @since 0.18.0 */ // 🔴
-    .addRule('no-create-role', ERROR) /** @since 0.3.0 */
-    .addRule('no-cross-join', ERROR) /** @since 0.2.0 */
-    .addRule('no-distinct-on-without-order-by', ERROR) /** @since 0.3.0 */
-    .addRule('no-drop-column', ERROR) /** @since 0.3.0 */
-    .addRule('no-drop-database', ERROR) /** @since 0.3.0 */
-    .addRule('no-drop-not-null', ERROR) /** @since 0.3.0 */
-    .addRule('no-drop-schema-cascade', ERROR) /** @since 0.3.0 */
-    .addRule('no-drop-table-cascade', ERROR) /** @since 0.2.0 */
-    .addRule('no-equality-with-null', ERROR) /** @since 0.10.0 */
-    .addRule('no-grant-all', ERROR) /** @since 0.10.0 */
-    .addRule('no-grant-to-public', ERROR) /** @since 0.2.0 */
-    .addRule('no-group-by-ordinal', ERROR) /** @since 0.3.0 */
-    .addRule('no-having-without-group-by', ERROR) /** @since 0.3.0 */
-    .addRule('no-identifier-too-long', ERROR) /** @since 0.15.0 */
-    .addRule('no-implicit-join', ERROR) /** @since 0.2.0 */
+    )
+    .addRule('no-add-check-constraint-without-not-valid', ERROR)
+    .addRule('no-add-column-not-null-without-default', ERROR)
+    .addRule('no-add-unique-constraint-directly', ERROR)
+    .addRule('no-alter-column-type', ERROR)
+    .addRule('no-char-type', ERROR)
+    .addRule('no-cluster', ERROR)
+    .addRule('no-composite-primary-key', OFF) // 🔴
+    .addRule('no-create-role', ERROR)
+    .addRule('no-cross-join', ERROR)
+    .addRule('no-distinct-on-without-order-by', ERROR)
+    .addRule('no-drop-column', ERROR)
+    .addRule('no-drop-database', ERROR)
+    .addRule('no-drop-not-null', ERROR)
+    .addRule('no-drop-schema-cascade', ERROR)
+    .addRule('no-drop-table-cascade', ERROR)
+    .addRule('no-equality-with-null', ERROR)
+    .addRule('no-grant-all', ERROR)
+    .addRule('no-grant-to-public', ERROR)
+    .addRule('no-group-by-ordinal', ERROR)
+    .addRule('no-having-without-group-by', ERROR)
+    .addRule('no-identifier-too-long', ERROR)
+    .addRule('no-implicit-join', ERROR)
     // Warning as the rule cannot tell whether an index makes such a pattern fast,
     // like a trigram one does
-    .addRule('no-leading-wildcard-like', WARNING) /** @since 0.3.0 */
-    .addRule('no-locking-subquery-with-limit', ERROR) /** @since 0.23.0 */
-    .addRule('no-money-type', ERROR) /** @since 0.2.0 */
-    .addRule('no-natural-join', ERROR) /** @since 0.2.0 */
-    .addRule('no-not-in-subquery', ERROR) /** @since 0.2.0 */
-    .addRule('no-numeric-without-precision', ERROR) /** @since 0.3.0 */
-    .addRule('no-on-delete-cascade', ERROR) /** @since 0.5.0 */
-    .addRule('no-order-by-ordinal', ERROR) /** @since 0.3.0 */
-    .addRule('no-rename-column', ERROR) /** @since 0.3.0 */
-    .addRule('no-rename-table', ERROR) /** @since 0.3.0 */
-    .addRule('no-rule', ERROR) /** @since 0.5.0 */
-    .addRule('no-security-definer-without-search-path', ERROR) /** @since 0.10.0 */
-    .addRule('no-select-into', ERROR) /** @since 0.3.0 */
-    .addRule('no-select-star', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-set-not-null', ERROR) /** @since 0.3.0 */
-    .addRule('no-set-search-path', ERROR) /** @since 0.3.0 */
-    .addRule('no-syntax-error', ERROR) /** @since 0.1.0 */
-    .addRule('no-temporary-table', ERROR) /** @since 0.3.0 */
-    .addRule('no-time-type', ERROR) /** @since 0.3.0 */
-    .addRule('no-truncate-cascade', ERROR) /** @since 0.2.0 */
+    .addRule('no-leading-wildcard-like', WARNING)
+    .addRule('no-locking-subquery-with-limit', ERROR)
+    .addRule('no-money-type', ERROR)
+    .addRule('no-natural-join', ERROR)
+    .addRule('no-not-in-subquery', ERROR)
+    .addRule('no-numeric-without-precision', ERROR)
+    .addRule('no-on-delete-cascade', ERROR)
+    .addRule('no-order-by-ordinal', ERROR)
+    .addRule('no-rename-column', ERROR)
+    .addRule('no-rename-table', ERROR)
+    .addRule('no-rule', ERROR)
+    .addRule('no-security-definer-without-search-path', ERROR)
+    .addRule('no-select-into', ERROR)
+    .addRule('no-select-star', OFF) // 🔴
+    .addRule('no-set-not-null', ERROR)
+    .addRule('no-set-search-path', ERROR)
+    .addRule('no-syntax-error', ERROR)
+    .addRule('no-temporary-table', ERROR)
+    .addRule('no-time-type', ERROR)
+    .addRule('no-truncate-cascade', ERROR)
     .addRule(
       'no-unlogged-table', // cspell:disable-line
       ERROR,
-    ) /** @since 0.3.0 */
-    .addRule('no-unnecessary-quoted-identifier', ERROR) /** @since 0.4.0 */ // 🎨
-    .addRule('no-update-primary-key', ERROR) /** @since 0.8.0 */
-    .addRule('no-update-without-from-binding', ERROR) /** @since 0.10.0 */
-    .addRule('no-vacuum-full', ERROR) /** @since 0.3.0 */
-    .addRule('no-volatile-default-on-add-column', ERROR) /** @since 0.10.0 */
-    .addRule('no-with-recursive-without-limit', ERROR) /** @since 0.5.0 */
+    )
+    .addRule('no-unnecessary-quoted-identifier', ERROR) // 🎨
+    .addRule('no-update-primary-key', ERROR)
+    .addRule('no-update-without-from-binding', ERROR)
+    .addRule('no-vacuum-full', ERROR)
+    .addRule('no-volatile-default-on-add-column', ERROR)
+    .addRule('no-with-recursive-without-limit', ERROR)
     .addRule(
       'plpgsql-keyword-case', // cspell:disable-line
       ERROR,
-    ) /** @since 0.4.0 */ // 🎨
-    .addRule('prefer-add-constraint-not-valid', ERROR) /** @since 0.5.0 */
-    .addRule('prefer-bigint-id', ERROR) /** @since 0.3.0 */
-    .addRule('prefer-cast-operator', ERROR) /** @since 0.8.0 */ // 🎨
-    .addRule('prefer-coalesce-over-case', ERROR) /** @since 0.3.0 */
+    ) // 🎨
+    .addRule('prefer-add-constraint-not-valid', ERROR)
+    .addRule('prefer-bigint-id', ERROR)
+    .addRule('prefer-cast-operator', ERROR) // 🎨
+    .addRule('prefer-coalesce-over-case', ERROR)
     // Warning as the rule cannot tell whether a column can hold nulls at all
-    .addRule('prefer-explicit-null-ordering', WARNING) /** @since 0.3.0 */
-    .addRule('prefer-in-list-over-or', ERROR) /** @since 0.5.0 */ // 🎨
-    .addRule('prefer-keyword-case', ERROR) /** @since 0.4.0 */ // 🎨
-    .addRule('prefer-not-equals-operator', ERROR) /** @since 0.4.0 */ // 🎨
-    .addRule('prefer-using-over-on', OFF) /** @since 0.31.0 */ // 🔴
-    .addRule('require-fk-include-columns', OFF) /** @since 0.16.0 */ // 🔴
-    .addRule('require-if-exists', OFF) /** @since 0.9.0 */ // 🔴
-    .addRule('require-index-on-fk-column', OFF) /** @since 0.10.0 */ // 🔴
+    .addRule('prefer-explicit-null-ordering', WARNING)
+    .addRule('prefer-in-list-over-or', ERROR) // 🎨
+    .addRule('prefer-keyword-case', ERROR) // 🎨
+    .addRule('prefer-not-equals-operator', ERROR) // 🎨
+    .addRule('prefer-using-over-on', OFF) // 🔴
+    .addRule('require-fk-include-columns', OFF) // 🔴
+    .addRule('require-if-exists', OFF) // 🔴
+    .addRule('require-index-on-fk-column', OFF) // 🔴
     // Reports most of the queries meant to return every row, like the ones of views
-    .addRule('require-limit', OFF) /** @since 0.1.0 */
-    .addRule('require-named-constraint', ERROR) /** @since 0.3.0 */
-    .addRule('require-on-delete-action', ERROR) /** @since 0.8.0 */
-    .addRule('require-primary-key', ERROR) /** @since 0.2.0 */
-    .addRule('require-schema-qualified-table', OFF) /** @since 0.3.0 */ // 🔴
-    .addRule('require-table-columns', OFF) /** @since 0.17.0 */ // 🔴
-    .addRule('require-trailing-semicolon', ERROR) /** @since 0.4.0 */ // 🎨
-    .addRule('require-where-in-delete', ERROR) /** @since 0.2.0 */
-    .addRule('require-where-in-update', ERROR) /** @since 0.2.0 */
-    .addRule('snake-case-column-name', ERROR) /** @since 0.2.0 */
-    .addRule('snake-case-table-name', ERROR) /** @since 0.2.0 */
+    .addRule('require-limit', OFF)
+    .addRule('require-named-constraint', ERROR)
+    .addRule('require-on-delete-action', ERROR)
+    .addRule('require-primary-key', ERROR)
+    .addRule('require-schema-qualified-table', OFF) // 🔴
+    .addRule('require-table-columns', OFF) // 🔴
+    .addRule('require-trailing-semicolon', ERROR) // 🎨
+    .addRule('require-where-in-delete', ERROR)
+    .addRule('require-where-in-update', ERROR)
+    .addRule('snake-case-column-name', ERROR)
+    .addRule('snake-case-table-name', ERROR)
     .enableConfigTesterForPlugin('postgresql')
     .addOverrides();
 

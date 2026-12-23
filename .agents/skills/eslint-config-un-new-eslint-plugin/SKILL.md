@@ -112,25 +112,21 @@ Initially, there will likely be a single config builder instance with a single E
 
 If different rules should be applied to different file types, you likely need to create sub-config(s) generating the respective configs.
 
-After every `addRule` statement, we annotate the rule with:
+After every `addRule` statement, we annotate the rule with emojis like `🟢`, `🟡`, etc.
+They signify if the rule is included in one of the main rule presets, usually named "recommended", "strict", "stylistic", etc.
+You can find more information on presets in the plugin docs and/or by directly inspecting the plugin object, specifically `configs` property.
+There should be no spaces between consecutive emojis.
+Most often used emojis:
 
-- `@since` custom JSDoc tag.
-  It signifies the first version of the plugin in which this rule appeared.
-  You can find this out from the output of the `rules-finder` script, which takes the full plugin package name.
-- Emojis like `🟢`, `🟡`, etc.
-  They signify if the rule is included in one of the main rule presets, usually named "recommended", "strict", "stylistic", etc.
-  You can find more information on presets in the plugin docs and/or by directly inspecting the plugin object, specifically `configs` property.
-  There should be no spaces between consecutive emojis.
-  Most often used emojis:
-  - 🟢 - in `recommended`
-  - 🟡 - in `recommended` (warns)
-  - 🎨 - in `stylistic`
-  - 🔴 - NOT in `recommended`
+- 🟢 - in `recommended`
+- 🟡 - in `recommended` (warns)
+- 🎨 - in `stylistic`
+- 🔴 - NOT in `recommended`
 
-  This is not strict and may vary from plugin to plugin.
-  See the examples at `src/configs/package-json.ts`, `src/configs/jsdoc.ts`, `src/configs/e18e.ts`, etc, if needed.
-  IMPORTANT: `🟢`/`🟡` and `🔴` are **mutually exclusive**: pick one system based on which is the minority.
-  Every emoji used in annotations must appear in the legend section.
+This is not strict and may vary from plugin to plugin.
+See the examples at `src/configs/package-json.ts`, `src/configs/jsdoc.ts`, `src/configs/e18e.ts`, etc, if needed.
+IMPORTANT: `🟢`/`🟡` and `🔴` are **mutually exclusive**: pick one system based on which is the minority.
+Every emoji used in annotations must appear in the legend section.
 
 #### Step 4.4: Plugin metadata file
 
@@ -149,6 +145,8 @@ If oxlint has its own versions of the rules of the plugin, set `oxlintNativePlug
 
 Set `gitTag` from the tags the plugin's repo really has.
 You may list all of them with `git ls-remote --tags --refs <repo URL>`, because the GitHub tags API returns one page at a time, and in a monorepo its first page may hold only the tags of other packages.
+
+If the plugin is a fork or a new name of another package, set `predecessorPackage` to that package.
 
 Two judgment calls the contract cannot spell out:
 

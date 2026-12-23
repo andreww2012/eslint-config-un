@@ -129,49 +129,46 @@ export default defineUnConfig<MochaEslintConfigOptions, readonly ['js']>('mocha'
       'consistent-interface',
       enforceInterface == null ? OFF : ERROR,
       enforceInterface == null ? [] : [{interface: enforceInterface}],
-    ) /** @since 11.0.0 */
-    .addRule('consistent-spacing-between-blocks', OFF) /** @since 10.3.0 */ // 🟢
-    .addRule('consistent-structure', ERROR) /** @since 12.0.0 */ // 🟢
-    .addRule('handle-done-callback', ERROR) /** @since 0.3.0 */ // 🟢
-    .addRule('limit-retries', OFF) /** @since 12.0.0 */
-    .addRule('limit-slow', OFF) /** @since 12.0.0 */
-    .addRule('limit-timeout', OFF) /** @since 12.0.0 */
-    .addRule('max-top-level-suites', ERROR, [{limit: maxTopLevelSuites}]) /** @since 4.6.0 */
-    .addRule('no-async-and-done', ERROR) /** @since 12.0.0 */ // 🟢
-    .addRule('no-async-in-sync-tests', ERROR) /** @since 12.0.0 */ // 🟢
-    .addRule('no-async-suite', ERROR) /** @since 11.0.0 */ // 🟢
-    .addRule('no-code-after-done', ERROR) /** @since 12.0.0 */ // 🟢
-    .addRule('no-conditional-tests', ERROR) /** @since 12.0.0 */ // 🟢
-    .addRule('no-done-twice', ERROR) /** @since 12.0.0 */ // 🟢
-    .addRule('no-empty-title', ERROR) /** @since 11.0.0 */ // 🟢
-    .addRule('no-exclusive-tests', ERROR) /** @since 0.1.0 */ // 🟡
-    .addRule('no-exports', ERROR) /** @since 8.0.0 */ // 🟢
-    .addRule('no-hooks', OFF) /** @since 4.3.0 */
-    .addRule(
-      'no-hooks-for-single-child',
-      WARNING,
-    ) /** @since 4.4.0 */ /** @aka no-hooks-for-single-case */
-    .addRule('no-identical-title', ERROR) /** @since 4.5.0 */ // 🟢
-    .addRule('no-mocha-arrows', ERROR) /** @since 4.1.0 */ // 🟢
-    .addRule('no-nested-suites', OFF) /** @since 12.0.0 */
-    .addRule('no-nested-tests', ERROR) /** @since 4.7.0 */ // 🟢
-    .addRule('no-pending-tests', ERROR) /** @since 2.2.0 */ // 🟡
-    .addRule('no-return-and-done', ERROR) /** @since 4.4.0 */ /** @aka no-return-and-callback */ // 🟢
-    .addRule('no-return-from-async', ERROR) /** @since 6.0.0 */
-    .addRule('no-root-hooks', ERROR) /** @since 4.4.0 */ /** @aka no-top-level-hooks */ // 🟡
-    .addRule('no-setup-in-suite', ERROR) /** @since 4.12.0 */ /** @aka no-setup-in-describe */ // 🟢
-    .addRule('no-synchronous-tests', OFF) /** @since 0.5.1 */
-    .addRule('no-top-level-tests', ERROR) /** @since 1.1.0 */ /** @aka no-global-tests */ // 🟢
+    )
+    .addRule('consistent-spacing-between-blocks', OFF) // 🟢
+    .addRule('consistent-structure', ERROR) // 🟢
+    .addRule('handle-done-callback', ERROR) // 🟢
+    .addRule('limit-retries', OFF)
+    .addRule('limit-slow', OFF)
+    .addRule('limit-timeout', OFF)
+    .addRule('max-top-level-suites', ERROR, [{limit: maxTopLevelSuites}])
+    .addRule('no-async-and-done', ERROR) // 🟢
+    .addRule('no-async-in-sync-tests', ERROR) // 🟢
+    .addRule('no-async-suite', ERROR) // 🟢
+    .addRule('no-code-after-done', ERROR) // 🟢
+    .addRule('no-conditional-tests', ERROR) // 🟢
+    .addRule('no-done-twice', ERROR) // 🟢
+    .addRule('no-empty-title', ERROR) // 🟢
+    .addRule('no-exclusive-tests', ERROR) // 🟡
+    .addRule('no-exports', ERROR) // 🟢
+    .addRule('no-hooks', OFF)
+    .addRule('no-hooks-for-single-child', WARNING) /** @aka no-hooks-for-single-case */
+    .addRule('no-identical-title', ERROR) // 🟢
+    .addRule('no-mocha-arrows', ERROR) // 🟢
+    .addRule('no-nested-suites', OFF)
+    .addRule('no-nested-tests', ERROR) // 🟢
+    .addRule('no-pending-tests', ERROR) // 🟡
+    .addRule('no-return-and-done', ERROR) /** @aka no-return-and-callback */ // 🟢
+    .addRule('no-return-from-async', ERROR)
+    .addRule('no-root-hooks', ERROR) /** @aka no-top-level-hooks */ // 🟡
+    .addRule('no-setup-in-suite', ERROR) /** @aka no-setup-in-describe */ // 🟢
+    .addRule('no-synchronous-tests', OFF)
+    .addRule('no-top-level-tests', ERROR) /** @aka no-global-tests */ // 🟢
     // The core rule reports the callbacks that `mocha/no-mocha-arrows` requires
     .addRule(
       'prefer-arrow-callback',
       ...getRuleUnSeverityAndOptionsFromEntry(
         js?.finalFlatConfigRules['prefer-arrow-callback'] ?? OFF,
       ),
-    ) /** @since 5.1.0 */
+    )
     .disableAnyRule('', 'prefer-arrow-callback')
-    .addRule('valid-suite-title', OFF) /** @since 11.0.0 */
-    .addRule('valid-test-title', OFF) /** @since 11.0.0 */
+    .addRule('valid-suite-title', OFF)
+    .addRule('valid-test-title', OFF)
     .enableConfigTesterForPlugin('mocha')
     .addOverrides();
 

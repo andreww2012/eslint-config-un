@@ -54,15 +54,15 @@ export default defineUnConfig<EslintCommentsEslintConfigOptions>(
       },
     ])
     .markCategory('Best Practices')
-    .addRule('disable-enable-pair', ERROR, [{allowWholeFile: true}]) /** @since 3.2.0 */ // 🟢
-    .addRule('no-aggregating-enable', ERROR) /** @since 3.2.0 */ // 🟢
-    .addRule('no-duplicate-disable', ERROR) /** @since 3.2.0 */ // 🟢
-    .addRule('no-unlimited-disable', ERROR) /** @since 3.2.0 */ // 🟢
-    .addRule('no-unused-enable', ERROR) /** @since 3.2.0 */ // 🟢
+    .addRule('disable-enable-pair', ERROR, [{allowWholeFile: true}]) // 🟢
+    .addRule('no-aggregating-enable', ERROR) // 🟢
+    .addRule('no-duplicate-disable', ERROR) // 🟢
+    .addRule('no-unlimited-disable', ERROR) // 🟢
+    .addRule('no-unused-enable', ERROR) // 🟢
     .markCategory('Stylistic')
-    .addRule('no-restricted-disable', OFF) /** @since 3.2.0 */
-    .addRule('no-use', OFF) /** @since 3.2.0 */
-    .addRule('require-description', requireDescriptions ? ERROR : OFF) /** @since 3.2.0 */
+    .addRule('no-restricted-disable', OFF)
+    .addRule('no-use', OFF)
+    .addRule('require-description', requireDescriptions ? ERROR : OFF)
     .enableConfigTesterForPlugin('eslint-comments')
     .addOverrides();
 });

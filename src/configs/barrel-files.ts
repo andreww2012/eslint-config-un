@@ -28,10 +28,10 @@ export default defineUnConfig<BarrelFilesEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('barrel-files')
-    .addRule('avoid-barrel-files', OFF) /** @since 1.0.0 */
-    .addRule('avoid-importing-barrel-files', OFF) /** @since 2.0.0 */
-    .addRule('avoid-namespace-import', OFF) /** @since 1.0.0 */
-    .addRule('avoid-re-export-all', ERROR) /** @since 2.0.0 */
+    .addRule('avoid-barrel-files', OFF)
+    .addRule('avoid-importing-barrel-files', OFF)
+    .addRule('avoid-namespace-import', OFF)
+    .addRule('avoid-re-export-all', ERROR)
     .enableConfigTesterForPlugin('barrel-files')
     .addOverrides();
 });

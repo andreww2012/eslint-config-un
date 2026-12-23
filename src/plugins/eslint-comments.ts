@@ -5,6 +5,7 @@ export default definePluginMetadata('eslint-comments', {
   docsUrl: 'https://eslint-community.github.io/eslint-plugin-eslint-comments',
   ruleDocsUrl: (ruleName) =>
     `https://eslint-community.github.io/eslint-plugin-eslint-comments/rules/${ruleName}.html`,
+  predecessorPackage: 'eslint-plugin-eslint-comments',
   suggestedPrefix: [
     '@eslint-community/eslint-comments',
     'more concise and convenient to use; `@` feels redundant',

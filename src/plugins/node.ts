@@ -5,6 +5,7 @@ export default definePluginMetadata('node', {
   docsUrl: 'https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/README.md',
   ruleDocsUrl: (ruleName) =>
     `https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/${ruleName}.md`,
+  predecessorPackage: 'eslint-plugin-node',
   suggestedPrefix: [
     'n',
     'a fork meant to replace the original plugin, so it keeps the original prefix',

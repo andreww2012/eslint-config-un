@@ -62,10 +62,10 @@ export default defineUnConfig<NxEslintConfigOptions>('nx', {enabledBy: {package:
         parseWith: 'jsonc',
       },
     ])
-    .addRule('dependency-checks', ERROR) /** @since 16.4.0 */
-    .addRule('directive-checks', OFF) /** @since 24.1.0 */
-    .addRule('enforce-module-boundaries', OFF) /** @since 16.0.0 */
-    .addRule('nx-plugin-checks', ERROR) /** @since 16.0.0 */
+    .addRule('dependency-checks', ERROR)
+    .addRule('directive-checks', OFF)
+    .addRule('enforce-module-boundaries', OFF)
+    .addRule('nx-plugin-checks', ERROR)
     .enableConfigTesterForPlugin('nx')
     .addOverrides();
 });

@@ -120,15 +120,12 @@ export default defineUnConfig<PnpmEslintConfigOptions>('pnpm', {
         },
       },
     ])
-    .addRule(
-      'json-enforce-catalog',
-      enforceCatalog ? ERROR : OFF,
-    ) /** @since 0.1.0 */ /** @aka enforce-catalog */
+    .addRule('json-enforce-catalog', enforceCatalog ? ERROR : OFF) /** @aka enforce-catalog */
     .addRule(
       'json-prefer-workspace-settings',
       preferSettingsInPnpmWorkspaceYaml ? ERROR : OFF,
-    ) /** @since 0.2.0 */ /** @aka prefer-workspace-settings */
-    .addRule('json-valid-catalog', ERROR) /** @since 0.1.0 */ /** @aka valid-catalog */
+    ) /** @aka prefer-workspace-settings */
+    .addRule('json-valid-catalog', ERROR) /** @aka valid-catalog */
     .enableConfigTesterForPlugin('pnpm', {
       /* v8 ignore start Only called in the test mode */
       rulesToSkipInConfig: (ruleName) =>
@@ -148,16 +145,16 @@ export default defineUnConfig<PnpmEslintConfigOptions>('pnpm', {
         parseWith: 'yaml',
       },
     ])
-    .addRule('yaml-blank-lines', OFF) /** @since 1.9.0 */
+    .addRule('yaml-blank-lines', OFF)
     .addRule(
       'yaml-enforce-settings',
       enforcePnpmWorkspaceSettings ? ERROR : OFF,
       enforcePnpmWorkspaceSettings ? [enforcePnpmWorkspaceSettings] : [],
-    ) /** @since 1.4.0 */
-    .addRule('yaml-no-anonymous-catalog', ERROR) /** @since 1.7.0 */
-    .addRule('yaml-no-duplicate-catalog-item', ERROR) /** @since 0.3.0 */
-    .addRule('yaml-no-unused-catalog-item', ERROR) /** @since 0.3.0 */
-    .addRule('yaml-valid-packages', ERROR) /** @since 1.2.0 */
+    )
+    .addRule('yaml-no-anonymous-catalog', ERROR)
+    .addRule('yaml-no-duplicate-catalog-item', ERROR)
+    .addRule('yaml-no-unused-catalog-item', ERROR)
+    .addRule('yaml-valid-packages', ERROR)
     .enableConfigTesterForPlugin('pnpm', {
       /* v8 ignore start Only called in the test mode */
       rulesToSkipInConfig: (ruleName) =>

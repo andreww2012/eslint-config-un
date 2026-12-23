@@ -266,40 +266,38 @@ export default defineUnConfig<BetterTailwindEslintConfigOptions, readonly ['css'
         },
       ])
       .markCategory('Stylistic rules')
-      .addRule('enforce-canonical-classes', isV3 ? OFF : ERROR) /** @since 4.0.0 */ // 🟢
+      .addRule('enforce-canonical-classes', isV3 ? OFF : ERROR) // 🟢
       .addRule(
         'enforce-consistent-class-order',
         classOrder ? WARNING : OFF,
         classOrder ? [{order: classOrder === true ? 'official' : classOrder}] : [],
-      ) /** @since 3.0.0 */ /** @aka sort-classes */ // 🟢
-      .addRule('enforce-consistent-important-position', isV3 ? ERROR : OFF, [
-        {position: 'legacy'},
-      ]) /** @since 3.6.0 */
+      ) /** @aka sort-classes */ // 🟢
+      .addRule('enforce-consistent-important-position', isV3 ? ERROR : OFF, [{position: 'legacy'}])
       .addRule(
         'enforce-consistent-line-wrapping',
         breakUpClassesIntoMultipleLines ? WARNING : OFF,
         breakUpClassesIntoMultipleLines ? [breakUpClassesIntoMultipleLines] : [],
-      ) /** @since 3.0.0 */ /** @aka multiline */ // 🟢
+      ) /** @aka multiline */ // 🟢
       .addRule(
         'enforce-consistent-variable-syntax',
         // Do not enable in v3 because it doesn't support `parentheses` syntax (`bg-(--primary)`)
         OFF,
-      ) /** @since 3.1.0 */
-      .addRule('enforce-consistent-variant-order', isV3 ? OFF : ERROR) /** @since 4.4.0 */
-      .addRule('enforce-logical-properties', OFF) /** @since 4.4.0 */
-      .addRule('enforce-shorthand-classes', isV3 ? ERROR : OFF) /** @since 3.5.0 */
-      .addRule('no-deprecated-classes', WARNING) /** @since 3.6.0 */
-      .addRule('no-duplicate-classes', WARNING) /** @since 3.0.0 */ // 🟢
-      .addRule('no-unnecessary-whitespace', WARNING) /** @since 3.0.0 */ // 🟢
+      )
+      .addRule('enforce-consistent-variant-order', isV3 ? OFF : ERROR)
+      .addRule('enforce-logical-properties', OFF)
+      .addRule('enforce-shorthand-classes', isV3 ? ERROR : OFF)
+      .addRule('no-deprecated-classes', WARNING)
+      .addRule('no-duplicate-classes', WARNING) // 🟢
+      .addRule('no-unnecessary-whitespace', WARNING) // 🟢
       .markCategory('Correctness rules')
-      .addRule('no-concatenated-classes', ERROR) /** @since 4.7.0 */ // 🟢
-      .addRule('no-conflicting-classes', ERROR) /** @since 3.0.0 */ // 🟢
+      .addRule('no-concatenated-classes', ERROR) // 🟢
+      .addRule('no-conflicting-classes', ERROR) // 🟢
       .addRule(
         'no-restricted-classes',
         restrictedClasses.length > 0 ? ERROR : OFF,
         restrictedClasses.length > 0 ? [{restrict: restrictedClasses}] : [],
-      ) /** @since 3.0.0 */ // 4️⃣
-      .addRule('no-unknown-classes', OFF) /** @since 3.0.0 */ /** @aka no-unregistered-classes */ // 🟢
+      ) // 4️⃣
+      .addRule('no-unknown-classes', OFF) /** @aka no-unregistered-classes */ // 🟢
       .enableConfigTesterForPlugin('better-tailwindcss')
       .addOverrides();
   });

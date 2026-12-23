@@ -111,56 +111,56 @@ export default defineUnConfig<MdxEslintConfigOptions>('mdx', {phase: 'last'})((
     // follow the remark config like `mdx/remark` does. As of v3.10.1, they ignore the severity set
     // there, still report when turned off there with `[0]` or `'off'`, and misread options in the
     // `[severity, value]` form
-    .addRule('blockquote-indentation', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('checkbox-character-style', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('code-block-style', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('definition-case', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('definition-spacing', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('emphasis-marker', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('fenced-code-flag', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('fenced-code-marker', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('final-definition', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('final-newline', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('hard-break-spaces', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('heading-increment', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('heading-style', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('link-title-style', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('list-item-bullet-indent', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('list-item-content-indent', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('list-item-indent', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('list-item-spacing', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('maximum-heading-length', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('maximum-line-length', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-blockquote-without-marker', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-consecutive-blank-lines', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-duplicate-definitions', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-duplicate-headings', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-duplicate-headings-in-section', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-emphasis-as-heading', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-file-name-articles', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-file-name-consecutive-dashes', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-file-name-irregular-characters', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-file-name-mixed-case', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-file-name-outer-dashes', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-heading-content-indent', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-heading-punctuation', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-literal-urls', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-multiple-toplevel-headings', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-shell-dollars', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-shortcut-reference-image', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-shortcut-reference-link', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-table-indentation', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-undefined-references', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('no-unused-definitions', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('ordered-list-marker-style', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('ordered-list-marker-value', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('remark', WARNING) /** @since 1.1.0 */ // 🟢 🔵
-    .addRule('rule-style', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('strong-marker', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('table-cell-padding', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('table-pipe-alignment', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('table-pipes', OFF) /** @since 3.10.0 */ // 🔵
-    .addRule('unordered-list-marker-style', OFF) /** @since 3.10.0 */ // 🔵
+    .addRule('blockquote-indentation', OFF) // 🔵
+    .addRule('checkbox-character-style', OFF) // 🔵
+    .addRule('code-block-style', OFF) // 🔵
+    .addRule('definition-case', OFF) // 🔵
+    .addRule('definition-spacing', OFF) // 🔵
+    .addRule('emphasis-marker', OFF) // 🔵
+    .addRule('fenced-code-flag', OFF) // 🔵
+    .addRule('fenced-code-marker', OFF) // 🔵
+    .addRule('final-definition', OFF) // 🔵
+    .addRule('final-newline', OFF) // 🔵
+    .addRule('hard-break-spaces', OFF) // 🔵
+    .addRule('heading-increment', OFF) // 🔵
+    .addRule('heading-style', OFF) // 🔵
+    .addRule('link-title-style', OFF) // 🔵
+    .addRule('list-item-bullet-indent', OFF) // 🔵
+    .addRule('list-item-content-indent', OFF) // 🔵
+    .addRule('list-item-indent', OFF) // 🔵
+    .addRule('list-item-spacing', OFF) // 🔵
+    .addRule('maximum-heading-length', OFF) // 🔵
+    .addRule('maximum-line-length', OFF) // 🔵
+    .addRule('no-blockquote-without-marker', OFF) // 🔵
+    .addRule('no-consecutive-blank-lines', OFF) // 🔵
+    .addRule('no-duplicate-definitions', OFF) // 🔵
+    .addRule('no-duplicate-headings', OFF) // 🔵
+    .addRule('no-duplicate-headings-in-section', OFF) // 🔵
+    .addRule('no-emphasis-as-heading', OFF) // 🔵
+    .addRule('no-file-name-articles', OFF) // 🔵
+    .addRule('no-file-name-consecutive-dashes', OFF) // 🔵
+    .addRule('no-file-name-irregular-characters', OFF) // 🔵
+    .addRule('no-file-name-mixed-case', OFF) // 🔵
+    .addRule('no-file-name-outer-dashes', OFF) // 🔵
+    .addRule('no-heading-content-indent', OFF) // 🔵
+    .addRule('no-heading-punctuation', OFF) // 🔵
+    .addRule('no-literal-urls', OFF) // 🔵
+    .addRule('no-multiple-toplevel-headings', OFF) // 🔵
+    .addRule('no-shell-dollars', OFF) // 🔵
+    .addRule('no-shortcut-reference-image', OFF) // 🔵
+    .addRule('no-shortcut-reference-link', OFF) // 🔵
+    .addRule('no-table-indentation', OFF) // 🔵
+    .addRule('no-undefined-references', OFF) // 🔵
+    .addRule('no-unused-definitions', OFF) // 🔵
+    .addRule('ordered-list-marker-style', OFF) // 🔵
+    .addRule('ordered-list-marker-value', OFF) // 🔵
+    .addRule('remark', WARNING) // 🟢 🔵
+    .addRule('rule-style', OFF) // 🔵
+    .addRule('strong-marker', OFF) // 🔵
+    .addRule('table-cell-padding', OFF) // 🔵
+    .addRule('table-pipe-alignment', OFF) // 🔵
+    .addRule('table-pipes', OFF) // 🔵
+    .addRule('unordered-list-marker-style', OFF) // 🔵
     .enableConfigTesterForPlugin('mdx')
     .addOverrides();
 

@@ -136,77 +136,77 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('stylistic')
-    .addRule(...setupRule('arrow-parens', OFF)) /** @since 0.0.12 */ // 🟢
-    .addRule(...setupRule('arrow-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('block-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('brace-style', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('comma-dangle', OFF)) /** @since 0.0.5 */ // 🟢
-    .addRule(...setupRule('comma-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('comma-style', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('computed-property-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('curly-newline', OFF)) /** @since 2.9.0 */
-    .addRule(...setupRule('dot-location', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('eol-last', OFF)) /** @since 0.0.6 */ // 🟢
-    .addRule(...setupRule('exp-jsx-props-style', OFF)) /** @since 5.8.0 */
-    .addRule(...setupRule('function-call-spacing', OFF)) /** @since 0.0.4 */
-    .addRule(...setupRule('generator-star-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('implicit-arrow-linebreak', OFF)) /** @since 0.0.4 */
-    .addRule(...setupRule('indent', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('indent-binary-ops', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('jsx-child-element-spacing', OFF)) /** @since 1.5.0-beta.0 */
-    .addRule(...setupRule('jsx-closing-bracket-location', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-closing-tag-location', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-curly-brace-presence', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-curly-newline', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-curly-spacing', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-equals-spacing', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-first-prop-new-line', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-function-call-newline', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-indent-props', OFF)) /** @since 1.8.0 */ // 🟢
-    .addRule(...setupRule('jsx-max-props-per-line', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-newline', OFF)) /** @since 0.0.7 */
-    .addRule(...setupRule('jsx-one-expression-per-line', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-pascal-case', OFF)) /** @since 1.6.0 */
-    .addRule(...setupRule('jsx-quotes', OFF)) /** @since 0.0.6 */ // 🟢
-    .addRule(...setupRule('jsx-self-closing-comp', OFF)) /** @since 0.1.0 */
-    .addRule(...setupRule('jsx-shorthand-boolean', OFF)) /** @since 6.0.0 */
-    .addRule(...setupRule('jsx-shorthand-fragment', OFF)) /** @since 6.0.0 */
-    .addRule(...setupRule('jsx-tag-spacing', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('jsx-wrap-multilines', OFF)) /** @since 0.0.7 */ // 🟢
-    .addRule(...setupRule('key-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('keyword-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('line-comment-position', OFF)) /** @since 2.1.0 */
-    .addRule(...setupRule('linebreak-style', OFF)) /** @since 0.0.4 */
-    .addRule(...setupRule('lines-around-comment', OFF)) /** @since 0.0.4 */
-    .addRule(...setupRule('lines-between-class-members', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('list-style', OFF)) /** @since 5.5.0 */ /** @aka exp-list-style */ // 🟢
-    .addRule(...setupRule('max-len', OFF)) /** @since 0.0.6 */
-    .addRule(...setupRule('max-statements-per-line', OFF)) /** @since 0.0.6 */ // 🟢
-    .addRule(...setupRule('member-delimiter-style', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('multiline-comment-style', OFF)) /** @since 2.1.0 */
-    .addRule(...setupRule('multiline-ternary', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('new-parens', OFF)) /** @since 0.0.6 */ // 🟢
-    .addRule(...setupRule('newline-per-chained-call', OFF)) /** @since 0.0.4 */
-    .addRule(...setupRule('no-confusing-arrow', OFF)) /** @since 0.0.6 */
-    .addRule(...setupRule('no-extra-parens', OFF)) /** @since 0.0.6 */ // 🟢
-    .addRule(...setupRule('no-extra-semi', OFF)) /** @since 0.0.6 */
-    .addRule(...setupRule('no-floating-decimal', OFF)) /** @since 0.0.6 */ // 🟢
-    .addRule(...setupRule('no-mixed-operators', OFF)) /** @since 0.0.6 */ // 🟢
-    .addRule(...setupRule('no-mixed-spaces-and-tabs', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('no-multi-spaces', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('no-multiple-empty-lines', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('no-tabs', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('no-trailing-spaces', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('no-whitespace-before-property', OFF)) /** @since 0.0.4 */ // 🟢
+    .addRule(...setupRule('arrow-parens', OFF)) // 🟢
+    .addRule(...setupRule('arrow-spacing', OFF)) // 🟢
+    .addRule(...setupRule('block-spacing', OFF)) // 🟢
+    .addRule(...setupRule('brace-style', OFF)) // 🟢
+    .addRule(...setupRule('comma-dangle', OFF)) // 🟢
+    .addRule(...setupRule('comma-spacing', OFF)) // 🟢
+    .addRule(...setupRule('comma-style', OFF)) // 🟢
+    .addRule(...setupRule('computed-property-spacing', OFF)) // 🟢
+    .addRule(...setupRule('curly-newline', OFF))
+    .addRule(...setupRule('dot-location', OFF)) // 🟢
+    .addRule(...setupRule('eol-last', OFF)) // 🟢
+    .addRule(...setupRule('exp-jsx-props-style', OFF))
+    .addRule(...setupRule('function-call-spacing', OFF))
+    .addRule(...setupRule('generator-star-spacing', OFF)) // 🟢
+    .addRule(...setupRule('implicit-arrow-linebreak', OFF))
+    .addRule(...setupRule('indent', OFF)) // 🟢
+    .addRule(...setupRule('indent-binary-ops', OFF)) // 🟢
+    .addRule(...setupRule('jsx-child-element-spacing', OFF))
+    .addRule(...setupRule('jsx-closing-bracket-location', OFF)) // 🟢
+    .addRule(...setupRule('jsx-closing-tag-location', OFF)) // 🟢
+    .addRule(...setupRule('jsx-curly-brace-presence', OFF)) // 🟢
+    .addRule(...setupRule('jsx-curly-newline', OFF)) // 🟢
+    .addRule(...setupRule('jsx-curly-spacing', OFF)) // 🟢
+    .addRule(...setupRule('jsx-equals-spacing', OFF)) // 🟢
+    .addRule(...setupRule('jsx-first-prop-new-line', OFF)) // 🟢
+    .addRule(...setupRule('jsx-function-call-newline', OFF)) // 🟢
+    .addRule(...setupRule('jsx-indent-props', OFF)) // 🟢
+    .addRule(...setupRule('jsx-max-props-per-line', OFF)) // 🟢
+    .addRule(...setupRule('jsx-newline', OFF))
+    .addRule(...setupRule('jsx-one-expression-per-line', OFF)) // 🟢
+    .addRule(...setupRule('jsx-pascal-case', OFF))
+    .addRule(...setupRule('jsx-quotes', OFF)) // 🟢
+    .addRule(...setupRule('jsx-self-closing-comp', OFF))
+    .addRule(...setupRule('jsx-shorthand-boolean', OFF))
+    .addRule(...setupRule('jsx-shorthand-fragment', OFF))
+    .addRule(...setupRule('jsx-tag-spacing', OFF)) // 🟢
+    .addRule(...setupRule('jsx-wrap-multilines', OFF)) // 🟢
+    .addRule(...setupRule('key-spacing', OFF)) // 🟢
+    .addRule(...setupRule('keyword-spacing', OFF)) // 🟢
+    .addRule(...setupRule('line-comment-position', OFF))
+    .addRule(...setupRule('linebreak-style', OFF))
+    .addRule(...setupRule('lines-around-comment', OFF))
+    .addRule(...setupRule('lines-between-class-members', OFF)) // 🟢
+    .addRule(...setupRule('list-style', OFF)) /** @aka exp-list-style */ // 🟢
+    .addRule(...setupRule('max-len', OFF))
+    .addRule(...setupRule('max-statements-per-line', OFF)) // 🟢
+    .addRule(...setupRule('member-delimiter-style', OFF)) // 🟢
+    .addRule(...setupRule('multiline-comment-style', OFF))
+    .addRule(...setupRule('multiline-ternary', OFF)) // 🟢
+    .addRule(...setupRule('new-parens', OFF)) // 🟢
+    .addRule(...setupRule('newline-per-chained-call', OFF))
+    .addRule(...setupRule('no-confusing-arrow', OFF))
+    .addRule(...setupRule('no-extra-parens', OFF)) // 🟢
+    .addRule(...setupRule('no-extra-semi', OFF))
+    .addRule(...setupRule('no-floating-decimal', OFF)) // 🟢
+    .addRule(...setupRule('no-mixed-operators', OFF)) // 🟢
+    .addRule(...setupRule('no-mixed-spaces-and-tabs', OFF)) // 🟢
+    .addRule(...setupRule('no-multi-spaces', OFF)) // 🟢
+    .addRule(...setupRule('no-multiple-empty-lines', OFF)) // 🟢
+    .addRule(...setupRule('no-tabs', OFF)) // 🟢
+    .addRule(...setupRule('no-trailing-spaces', OFF)) // 🟢
+    .addRule(...setupRule('no-whitespace-before-property', OFF)) // 🟢
     .addRule(
       ...setupRule(
         'nonblock-statement-body-position', // cspell:disable-line
         OFF,
       ),
-    ) /** @since 0.0.4 */
-    .addRule(...setupRule('one-var-declaration-per-line', OFF)) /** @since 0.0.4 */
-    .addRule(...setupRule('operator-linebreak', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('padded-blocks', OFF)) /** @since 0.0.4 */ // 🟢
+    )
+    .addRule(...setupRule('one-var-declaration-per-line', OFF))
+    .addRule(...setupRule('operator-linebreak', OFF)) // 🟢
+    .addRule(...setupRule('padded-blocks', OFF)) // 🟢
     .addRule(
       ...setupRule('padding-line-between-statements', ERROR, [
         {blankLine: 'never', prev: 'import', next: 'import'},
@@ -222,8 +222,8 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
         },
         ...(enforceBlankLineAfterBlocks ? BLANK_LINE_AFTER_BLOCKS_RULE_OPTIONS : []),
       ]),
-    ) /** @since 0.0.4 */
-    .addRule(...setupRule('quote-props', OFF)) /** @since 0.0.6 */ // 🟢
+    )
+    .addRule(...setupRule('quote-props', OFF)) // 🟢
     .addRule(
       ...setupRule('quotes', ERROR, [
         'single', // Doesn't matter since `ignoreStringLiterals` is true - BUT will be used in fixes
@@ -233,26 +233,26 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
           allowTemplateLiterals: 'avoidEscape',
         },
       ]),
-    ) /** @since 0.0.5 */ // 🟢
-    .addRule(...setupRule('rest-spread-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('semi', OFF)) /** @since 0.0.5 */ // 🟢
-    .addRule(...setupRule('semi-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('semi-style', OFF)) /** @since 0.0.4 */
-    .addRule(...setupRule('space-before-blocks', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('space-before-function-paren', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('space-in-parens', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('space-infix-ops', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('space-unary-ops', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule('spaced-comment', OFF) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('switch-colon-spacing', OFF)) /** @since 0.0.4 */
-    .addRule(...setupRule('template-curly-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('template-tag-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('type-annotation-spacing', OFF)) /** @since 0.0.4 */ // 🟢
-    .addRule(...setupRule('type-generic-spacing', OFF)) /** @since 1.5.0-beta.0 */ // 🟢
-    .addRule(...setupRule('type-named-tuple-spacing', OFF)) /** @since 1.5.0-beta.0 */ // 🟢
-    .addRule(...setupRule('wrap-iife', OFF)) /** @since 0.0.6 */ // 🟢
-    .addRule(...setupRule('wrap-regex', OFF)) /** @since 0.0.6 */
-    .addRule(...setupRule('yield-star-spacing', OFF)) /** @since 0.0.4 */ // 🟢
+    ) // 🟢
+    .addRule(...setupRule('rest-spread-spacing', OFF)) // 🟢
+    .addRule(...setupRule('semi', OFF)) // 🟢
+    .addRule(...setupRule('semi-spacing', OFF)) // 🟢
+    .addRule(...setupRule('semi-style', OFF))
+    .addRule(...setupRule('space-before-blocks', OFF)) // 🟢
+    .addRule(...setupRule('space-before-function-paren', OFF)) // 🟢
+    .addRule(...setupRule('space-in-parens', OFF)) // 🟢
+    .addRule(...setupRule('space-infix-ops', OFF)) // 🟢
+    .addRule(...setupRule('space-unary-ops', OFF)) // 🟢
+    .addRule('spaced-comment', OFF) // 🟢
+    .addRule(...setupRule('switch-colon-spacing', OFF))
+    .addRule(...setupRule('template-curly-spacing', OFF)) // 🟢
+    .addRule(...setupRule('template-tag-spacing', OFF)) // 🟢
+    .addRule(...setupRule('type-annotation-spacing', OFF)) // 🟢
+    .addRule(...setupRule('type-generic-spacing', OFF)) // 🟢
+    .addRule(...setupRule('type-named-tuple-spacing', OFF)) // 🟢
+    .addRule(...setupRule('wrap-iife', OFF)) // 🟢
+    .addRule(...setupRule('wrap-regex', OFF))
+    .addRule(...setupRule('yield-star-spacing', OFF)) // 🟢
     .enableConfigTesterForPlugin('stylistic')
     .addOverrides();
 

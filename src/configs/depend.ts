@@ -47,11 +47,7 @@ export default defineUnConfig<DependEslintConfigOptions>(
         parseWith: ['jsonc', 'json'],
       },
     ])
-    .addRule(
-      'ban-dependencies',
-      ERROR,
-      badDependencyOptions ? [badDependencyOptions] : [],
-    ) /** @since 0.2.0 */ // 🟢
+    .addRule('ban-dependencies', ERROR, badDependencyOptions ? [badDependencyOptions] : []) // 🟢
     .enableConfigTesterForPlugin('depend')
     .addOverrides();
 });

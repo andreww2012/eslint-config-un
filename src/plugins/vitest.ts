@@ -5,6 +5,7 @@ export default definePluginMetadata('vitest', {
   docsUrl: 'https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/README.md',
   ruleDocsUrl: (ruleName) =>
     `https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/${ruleName}.md`,
+  predecessorPackage: 'eslint-plugin-vitest',
   rules: {
     'consistent-test-filename': {disableInCodeBlocks: 'fileName'},
     'consistent-test-it': {stylistic: true},

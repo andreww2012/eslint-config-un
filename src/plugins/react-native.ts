@@ -10,6 +10,7 @@ export default definePluginMetadata('react-native', {
   ruleDocsRefs: {
     'no-deep-imports': null,
   },
+  predecessorPackage: '@react-native-community/eslint-plugin',
   suggestedPrefix: ['@react-native', 'more concise and convenient to use; `@` feels redundant'],
   rules: {
     'no-deep-imports': {

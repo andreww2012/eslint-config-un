@@ -35,18 +35,18 @@ export default defineUnConfig<AntfuEslintConfigOptions>(
         filesDefault: [GLOB_JS_TS_X],
       },
     ])
-    .addRule('consistent-chaining', OFF) /** @since 2.4.0 */
-    .addRule('consistent-list-newline', OFF) /** @since 1.0.0-beta.5 */
-    .addRule('curly', OFF) /** @since 2.3.0 */
-    .addRule('if-newline', OFF) /** @since 0.19.4 */
-    .addRule('import-dedupe', OFF) /** @since 0.21.0 */
-    .addRule('indent-unindent', OFF) /** @since 2.2.0 */
-    .addRule('no-import-dist', OFF) /** @since 2.1.0 */
-    .addRule('no-import-node-modules-by-path', OFF) /** @since 0.40.0 */
-    .addRule('no-top-level-await', OFF) /** @since 2.7.0 */
-    .addRule('no-ts-export-equal', OFF) /** @since 0.39.0 */
-    .addRule('reasonable-newline', OFF) /** @since 3.3.0 */
-    .addRule('top-level-function', OFF) /** @since 0.38.0 */
+    .addRule('consistent-chaining', OFF)
+    .addRule('consistent-list-newline', OFF)
+    .addRule('curly', OFF)
+    .addRule('if-newline', OFF)
+    .addRule('import-dedupe', OFF)
+    .addRule('indent-unindent', OFF)
+    .addRule('no-import-dist', OFF)
+    .addRule('no-import-node-modules-by-path', OFF)
+    .addRule('no-top-level-await', OFF)
+    .addRule('no-ts-export-equal', OFF)
+    .addRule('reasonable-newline', OFF)
+    .addRule('top-level-function', OFF)
     .enableConfigTesterForPlugin('antfu')
     .addOverrides();
 });

@@ -82,8 +82,8 @@ export default defineUnConfig<NoSecretsEslintConfigOptions>(
         filesDefault: [GLOB_JS_TS_X],
       },
     ])
-    .addRule('no-pattern-match', OFF) /** @since 2.1.1-rc.0 */
-    .addRule('no-secrets', noSecretsSeverity, [noSecretsRuleOptions]) /** @since 0.1.0 */
+    .addRule('no-pattern-match', OFF)
+    .addRule('no-secrets', noSecretsSeverity, [noSecretsRuleOptions])
     .enableConfigTesterForPlugin('no-secrets')
     .addOverrides();
 

@@ -86,27 +86,24 @@ export default defineUnConfig<VanillaExtractEslintConfigOptions>('vanillaExtract
         },
       },
     ])
-    .addRule(
-      'alphabetical-order',
-      propertyOrder === 'alphabetical' ? ERROR : OFF,
-    ) /** @since 1.0.1 */
+    .addRule('alphabetical-order', propertyOrder === 'alphabetical' ? ERROR : OFF)
     .addRule(
       'concentric-order',
       propertyOrder === true || propertyOrder === 'concentric' ? ERROR : OFF,
-    ) /** @since 1.0.1 */ // 🟢
+    ) // 🟢
     .addRule(
       'custom-order',
       typeof propertyOrder === 'object' ? ERROR : OFF,
       typeof propertyOrder === 'object' ? [propertyOrder] : [],
-    ) /** @since 1.0.1 */
-    .addRule('no-empty-style-blocks', ERROR) /** @since 1.6.0 */ // 🟢
-    .addRule('no-px-unit', OFF) /** @since 1.13.0 */
-    .addRule('no-trailing-zero', ERROR) /** @since 1.12.0 */ // 🟢
-    .addRule('no-unitless-values', OFF) /** @since 1.16.0 */
-    .addRule('no-unknown-unit', ERROR) /** @since 1.9.0 */ // 🟢
-    .addRule('no-zero-unit', ERROR) /** @since 1.8.0 */ // 🟢
-    .addRule('prefer-logical-properties', OFF) /** @since 1.14.0 */
-    .addRule('prefer-theme-tokens', OFF) /** @since 1.15.0 */
+    )
+    .addRule('no-empty-style-blocks', ERROR) // 🟢
+    .addRule('no-px-unit', OFF)
+    .addRule('no-trailing-zero', ERROR) // 🟢
+    .addRule('no-unitless-values', OFF)
+    .addRule('no-unknown-unit', ERROR) // 🟢
+    .addRule('no-zero-unit', ERROR) // 🟢
+    .addRule('prefer-logical-properties', OFF)
+    .addRule('prefer-theme-tokens', OFF)
     .enableConfigTesterForPlugin('vanilla-extract')
     .addOverrides();
 });

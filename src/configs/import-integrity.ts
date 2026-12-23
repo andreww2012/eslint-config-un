@@ -235,12 +235,12 @@ export default defineUnConfig<ImportIntegrityEslintConfigOptions>(
       },
     ])
     .markCategory('Correctness')
-    .addRule('no-cycle', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-unlisted-dependencies', ERROR) /** @since 3.0.0 */ // 🟢
-    .addRule('no-unresolved-imports', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-unused-exports', ERROR) /** @since 1.0.0 */ // 🟢
+    .addRule('no-cycle', ERROR) // 🟢
+    .addRule('no-unlisted-dependencies', ERROR) // 🟢
+    .addRule('no-unresolved-imports', ERROR) // 🟢
+    .addRule('no-unused-exports', ERROR) // 🟢
     // TODO monorepo config?
-    .addRule('no-unused-package-exports', OFF) /** @since 1.0.0 */ // 🟣
+    .addRule('no-unused-package-exports', OFF) // 🟣
     .markCategory('Boundaries')
     .addRule('no-builtin-modules', ERROR, [
       {
@@ -248,25 +248,25 @@ export default defineUnConfig<ImportIntegrityEslintConfigOptions>(
           allow: allowedBuiltinModuleProviders,
         }),
       },
-    ]) /** @since 1.0.0 */ /** @aka no-node-builtins (before 3.0.0) */
+    ]) /** @aka no-node-builtins (before 3.0.0) */
     .addRule(
       'no-restricted-imports',
       restrictImports ? ERROR : OFF,
       restrictImports ? [restrictImports] : undefined,
-    ) /** @since 1.0.0 */
-    .addRule('no-test-imports-in-prod', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-test-only-imports', ERROR) /** @since 1.0.0 */ // 🟢
+    )
+    .addRule('no-test-imports-in-prod', ERROR) // 🟢
+    .addRule('no-test-only-imports', ERROR) // 🟢
     .markCategory('Aesthetics')
-    .addRule('prefer-alias-imports', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('require-node-prefix', ERROR) /** @since 1.0.0 */ // 🟢
+    .addRule('prefer-alias-imports', ERROR) // 🟢
+    .addRule('require-node-prefix', ERROR) // 🟢
     .markCategory(
       'Footguns', // cspell:disable-line
     )
-    .addRule('no-empty-entry-points', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-entry-point-imports', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-external-barrel-reexports', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-named-as-default', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('no-unnamed-entry-point-exports', ERROR) /** @since 1.0.0 */ // 🟢
+    .addRule('no-empty-entry-points', ERROR) // 🟢
+    .addRule('no-entry-point-imports', ERROR) // 🟢
+    .addRule('no-external-barrel-reexports', ERROR) // 🟢
+    .addRule('no-named-as-default', ERROR) // 🟢
+    .addRule('no-unnamed-entry-point-exports', ERROR) // 🟢
     .enableConfigTesterForPlugin('import-integrity')
     .addOverrides();
 });

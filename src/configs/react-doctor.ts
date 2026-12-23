@@ -937,769 +937,766 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
 
   mainConfig
     ?.markCategory('Accessibility')
-    .addRule('alt-text', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('anchor-ambiguous-text', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('anchor-has-content', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('anchor-is-valid', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('anchor-target-exists', ERROR) /** @since 0.9.4 */
-    .addRule('aria-activedescendant-has-tabindex', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('aria-braille-equivalent', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('aria-props', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('aria-proptypes', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('aria-role', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('aria-unsupported-elements', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('autocomplete-valid', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('base-ui-dialog-popup-requires-title', ERROR) /** @since 0.9.13 */
-    .addRule('base-ui-field-requires-label', ERROR) /** @since 0.9.13 */
-    .addRule('click-events-have-key-events', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('control-has-associated-label', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('data-table-requires-accessible-name', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('design-no-vague-button-label', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('details-requires-summary', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('dialog-has-accessible-name', ERROR) /** @since 0.5.7 */
-    .addRule('empty-table-header', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('fieldset-requires-legend', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('heading-has-content', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('html-has-lang', OFF) /** @since 0.2.2 */ // 🔁
-    .addRule('html-no-nested-interactive', ERROR) /** @since 0.2.10 */
-    .addRule('html-xml-lang-mismatch', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('iframe-has-title', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('iframe-title-unique', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('img-redundant-alt', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('ink-valid-aria-semantics', ERROR) /** @since 0.8.2 */
-    .addRule('interactive-supports-focus', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('label-has-associated-control', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('lang', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('loading-action-preserves-trigger', OFF) /** @since 0.9.1 */ // 🔴
-    .addRule('media-has-caption', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('mouse-events-have-key-events', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-access-key', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-all-caps-body-text', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-arbitrary-px-font-size', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-aria-hidden-on-body', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-aria-hidden-on-focusable', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('no-aria-invalid-without-description', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-assertive-status', ERROR) /** @since 0.8.2 */
-    .addRule('no-autofocus', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('no-autoplay-without-muted', ERROR) /** @since 0.8.2 */
-    .addRule('no-blocked-paste', ERROR) /** @since 0.8.2 */
-    .addRule('no-controlled-selection-focus-effect', OFF) /** @since 0.9.4 */ // 🔴
-    .addRule('no-cramped-container-padding', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-crushed-letter-spacing', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-disabled-zoom', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-distracting-elements', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-duplicate-static-id-reference', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-focus-in-animation-completion-handler', OFF) /** @since 0.9.1 */ // 🔴
-    .addRule('no-focusable-content-in-aria-hidden', ERROR) /** @since 0.8.2 */
-    .addRule('no-focusable-content-in-role-text', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-gray-on-colored-background', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-hover-only-reveal', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-inert-pointer-affordance', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-interactive-element-to-noninteractive-role', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-invalid-progress-range', ERROR) /** @since 0.8.2 */
-    .addRule('no-invisible-focus-control', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-justified-text', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-low-contrast-inline-style', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-multiple-main-landmarks', ERROR) /** @since 0.8.2 */
-    .addRule('no-multiple-unlabeled-navigation-landmarks', ERROR) /** @since 0.8.2 */
-    .addRule('no-noninteractive-element-interactions', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-noninteractive-element-to-interactive-role', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-noninteractive-tabindex', ERROR) /** @since 0.2.2 */ // 🔁
+    .addRule('alt-text', ERROR) // 🔁
+    .addRule('anchor-ambiguous-text', WARNING) // 🔁
+    .addRule('anchor-has-content', ERROR) // 🔁
+    .addRule('anchor-is-valid', ERROR) // 🔁
+    .addRule('anchor-target-exists', ERROR)
+    .addRule('aria-activedescendant-has-tabindex', ERROR) // 🔁
+    .addRule('aria-braille-equivalent', OFF) // 🔴
+    .addRule('aria-props', ERROR) // 🔁
+    .addRule('aria-proptypes', ERROR) // 🔁
+    .addRule('aria-role', ERROR) // 🔁
+    .addRule('aria-unsupported-elements', ERROR) // 🔁
+    .addRule('autocomplete-valid', ERROR) // 🔁
+    .addRule('base-ui-dialog-popup-requires-title', ERROR)
+    .addRule('base-ui-field-requires-label', ERROR)
+    .addRule('click-events-have-key-events', ERROR) // 🔁
+    .addRule('control-has-associated-label', ERROR) // 🔁
+    .addRule('data-table-requires-accessible-name', OFF) // 🔴
+    .addRule('design-no-vague-button-label', OFF) // 🔴
+    .addRule('details-requires-summary', OFF) // 🔴
+    .addRule('dialog-has-accessible-name', ERROR)
+    .addRule('empty-table-header', OFF) // 🔴
+    .addRule('fieldset-requires-legend', OFF) // 🔴
+    .addRule('heading-has-content', ERROR) // 🔁
+    .addRule('html-has-lang', OFF) // 🔁
+    .addRule('html-no-nested-interactive', ERROR)
+    .addRule('html-xml-lang-mismatch', OFF) // 🔴
+    .addRule('iframe-has-title', ERROR) // 🔁
+    .addRule('iframe-title-unique', OFF) // 🔴
+    .addRule('img-redundant-alt', WARNING) // 🔁
+    .addRule('ink-valid-aria-semantics', ERROR)
+    .addRule('interactive-supports-focus', ERROR) // 🔁
+    .addRule('label-has-associated-control', ERROR) // 🔁
+    .addRule('lang', ERROR) // 🔁
+    .addRule('loading-action-preserves-trigger', OFF) // 🔴
+    .addRule('media-has-caption', WARNING) // 🔁
+    .addRule('mouse-events-have-key-events', ERROR) // 🔁
+    .addRule('no-access-key', ERROR) // 🔁
+    .addRule('no-all-caps-body-text', OFF) // 🔴
+    .addRule('no-arbitrary-px-font-size', OFF) // 🔴
+    .addRule('no-aria-hidden-on-body', OFF) // 🔴
+    .addRule('no-aria-hidden-on-focusable', WARNING) // 🔁
+    .addRule('no-aria-invalid-without-description', OFF) // 🔴
+    .addRule('no-assertive-status', ERROR)
+    .addRule('no-autofocus', WARNING) // 🔁
+    .addRule('no-autoplay-without-muted', ERROR)
+    .addRule('no-blocked-paste', ERROR)
+    .addRule('no-controlled-selection-focus-effect', OFF) // 🔴
+    .addRule('no-cramped-container-padding', OFF) // 🔴
+    .addRule('no-crushed-letter-spacing', OFF) // 🔴
+    .addRule('no-disabled-zoom', OFF) // 🔴
+    .addRule('no-distracting-elements', ERROR) // 🔁
+    .addRule('no-duplicate-static-id-reference', OFF) // 🔴
+    .addRule('no-focus-in-animation-completion-handler', OFF) // 🔴
+    .addRule('no-focusable-content-in-aria-hidden', ERROR)
+    .addRule('no-focusable-content-in-role-text', OFF) // 🔴
+    .addRule('no-gray-on-colored-background', OFF) // 🔴
+    .addRule('no-hover-only-reveal', OFF) // 🔴
+    .addRule('no-inert-pointer-affordance', OFF) // 🔴
+    .addRule('no-interactive-element-to-noninteractive-role', ERROR) // 🔁
+    .addRule('no-invalid-progress-range', ERROR)
+    .addRule('no-invisible-focus-control', OFF) // 🔴
+    .addRule('no-justified-text', OFF) // 🔴
+    .addRule('no-low-contrast-inline-style', OFF) // 🔴
+    .addRule('no-multiple-main-landmarks', ERROR)
+    .addRule('no-multiple-unlabeled-navigation-landmarks', ERROR)
+    .addRule('no-noninteractive-element-interactions', ERROR) // 🔁
+    .addRule('no-noninteractive-element-to-interactive-role', ERROR) // 🔁
+    .addRule('no-noninteractive-tabindex', ERROR) // 🔁
     // cspell:disable-next-line
-    .addRule('no-nonresizable-textarea', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-outline-none', OFF) /** @since 0.2.0 */ // 🔴
+    .addRule('no-nonresizable-textarea', OFF) // 🔴
+    .addRule('no-outline-none', OFF) // 🔴
     // cspell:disable-next-line
-    .addRule('no-overwide-text-measure', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-placeholder-only-field', ERROR) /** @since 0.8.2 */
-    .addRule('no-pointer-disabled-enabled-control', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-presentation-role-conflict', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-reduced-motion-content-removal', OFF) /** @since 0.9.1 */ // 🔴
-    .addRule('no-redundant-roles', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-responsive-hidden-accessible-name', ERROR) /** @since 0.9.1 */
-    .addRule('no-server-side-image-map', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-skipped-heading-level', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-small-form-control-text', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-smooth-scroll-without-reduced-motion', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-static-element-interactions', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-tight-body-leading', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-tiny-text', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-transitioned-composite-widget-state', OFF) /** @since 0.9.1 */ // 🔴
-    .addRule('no-transitioned-focus-ring', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-undersized-icon-button', OFF) /** @since 0.8.2 */ // 🔴
+    .addRule('no-overwide-text-measure', OFF) // 🔴
+    .addRule('no-placeholder-only-field', ERROR)
+    .addRule('no-pointer-disabled-enabled-control', OFF) // 🔴
+    .addRule('no-presentation-role-conflict', OFF) // 🔴
+    .addRule('no-reduced-motion-content-removal', OFF) // 🔴
+    .addRule('no-redundant-roles', ERROR) // 🔁
+    .addRule('no-responsive-hidden-accessible-name', ERROR)
+    .addRule('no-server-side-image-map', OFF) // 🔴
+    .addRule('no-skipped-heading-level', OFF) // 🔴
+    .addRule('no-small-form-control-text', OFF) // 🔴
+    .addRule('no-smooth-scroll-without-reduced-motion', OFF) // 🔴
+    .addRule('no-static-element-interactions', ERROR) // 🔁
+    .addRule('no-tight-body-leading', OFF) // 🔴
+    .addRule('no-tiny-text', OFF) // 🔴
+    .addRule('no-transitioned-composite-widget-state', OFF) // 🔴
+    .addRule('no-transitioned-focus-ring', OFF) // 🔴
+    .addRule('no-undersized-icon-button', OFF) // 🔴
     // cspell:disable-next-line
-    .addRule('no-ungated-tailwind-animation', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-uninformative-aria-label', ERROR) /** @since 0.8.2 */
-    .addRule('prefer-html-dialog', ERROR) /** @since 0.2.10 */
-    .addRule('prefer-tag-over-role', OFF) /** @since 0.2.2 */ // 🔁
-    .addRule('radio-input-missing-name', ERROR) /** @since 0.8.2 */
-    .addRule('radix-dialog-content-requires-title', ERROR) /** @since 0.9.13 */
-    .addRule('react-aria-dialog-requires-heading', ERROR) /** @since 0.9.13 */
-    .addRule('role-button-requires-complete-keyboard-activation', ERROR) /** @since 0.8.2 */
-    .addRule('role-has-required-aria-props', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('role-supports-aria-props', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('scope', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('shadcn-dialog-content-requires-title', ERROR) /** @since 0.9.13 */
-    .addRule('shadcn-form-item-requires-label', ERROR) /** @since 0.9.13 */
-    .addRule('shadcn-icon-button-requires-label', ERROR) /** @since 0.9.13 */
-    .addRule('tabindex-no-positive', ERROR); /** @since 0.2.2 */ // 🔁
+    .addRule('no-ungated-tailwind-animation', OFF) // 🔴
+    .addRule('no-uninformative-aria-label', ERROR)
+    .addRule('prefer-html-dialog', ERROR)
+    .addRule('prefer-tag-over-role', OFF) // 🔁
+    .addRule('radio-input-missing-name', ERROR)
+    .addRule('radix-dialog-content-requires-title', ERROR)
+    .addRule('react-aria-dialog-requires-heading', ERROR)
+    .addRule('role-button-requires-complete-keyboard-activation', ERROR)
+    .addRule('role-has-required-aria-props', ERROR) // 🔁
+    .addRule('role-supports-aria-props', ERROR) // 🔁
+    .addRule('scope', ERROR) // 🔁
+    .addRule('shadcn-dialog-content-requires-title', ERROR)
+    .addRule('shadcn-form-item-requires-label', ERROR)
+    .addRule('shadcn-icon-button-requires-label', ERROR)
+    .addRule('tabindex-no-positive', ERROR); // 🔁
 
   mainConfig
     ?.markCategory('Bugs')
-    .addRule('base-ui-tabs-tab-requires-list', ERROR) /** @since 0.9.13 */
-    .addRule('button-has-type', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('checked-requires-onchange-or-readonly', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('class-component-missing-component-will-unmount-teardown', ERROR) /** @since 0.8.2 */
-    .addRule('debounce-no-cleanup', ERROR) /** @since 0.8.2 */
-    .addRule('effect-listener-cleanup-mismatch', ERROR) /** @since 0.7.4 */
-    .addRule('effect-listener-cleanup-reference-mismatch', ERROR) /** @since 0.8.2 */
-    .addRule('effect-needs-cleanup', ERROR) /** @since 0.2.0 */
-    .addRule('effect-observer-needs-disconnect', ERROR) /** @since 0.8.2 */
-    .addRule('effect-raf-loop-needs-cancel', ERROR) /** @since 0.8.2 */
-    .addRule('effect-remove-listener-inline-handler', ERROR) /** @since 0.8.2 */
-    .addRule('exhaustive-deps', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('form-control-requires-name', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('forwarded-set-state-in-effect', OFF) /** @since 0.9.21 */ // 🔴
-    .addRule('hook-import-rename-loses-use-prefix', ERROR) /** @since 0.8.2 */
-    .addRule('html-label-has-single-control', ERROR) /** @since 0.8.2 */
-    .addRule('html-no-invalid-paragraph-child', ERROR) /** @since 0.2.10 */
-    .addRule('html-no-invalid-table-nesting', ERROR) /** @since 0.2.10 */
-    .addRule('html-no-nested-form', ERROR) /** @since 0.8.2 */
-    .addRule('ink-ctrl-c-handler-requires-exit-option', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-bare-process-exit', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-direct-raw-mode', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-dom-host-elements', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-dom-router', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-focus-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-layout-inside-text', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-live-hooks-in-render-to-string', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-measure-element-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-multiple-static', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-raw-text', ERROR) /** @since 0.8.2 */
-    .addRule('ink-no-repeated-render', ERROR) /** @since 0.8.2 */
-    .addRule('ink-prefer-use-paste', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('ink-static-is-append-only', ERROR) /** @since 0.8.2 */
-    .addRule('ink-static-requires-key', ERROR) /** @since 0.8.2 */
-    .addRule('ink-use-reactive-window-size', ERROR) /** @since 0.8.2 */
-    .addRule('ink-use-string-width-for-cursor', ERROR) /** @since 0.8.2 */
-    .addRule('ink-use-suspend-terminal', ERROR) /** @since 0.8.2 */
-    .addRule('jotai-derived-atom-returns-fresh-object', ERROR) /** @since 0.2.10 */
-    .addRule('jotai-select-atom-in-render-body', ERROR) /** @since 0.2.10 */
-    .addRule('jotai-tq-use-raw-query-atom', ERROR) /** @since 0.2.10 */
-    .addRule('jsx-key', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('jsx-no-comment-textnodes', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('jsx-no-duplicate-props', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('jsx-no-undef', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('jsx-numeric-and-leaked-render', ERROR) /** @since 0.8.2 */
-    .addRule('jsx-props-no-spread-multi', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('mobx-no-make-auto-observable-in-inheritance', ERROR) /** @since 0.8.2 */
-    .addRule('mobx-no-observer-wrapped-memo', ERROR) /** @since 0.8.2 */
-    .addRule('mobx-reaction-disposer-discarded', ERROR) /** @since 0.8.2 */
-    .addRule('motion-animate-presence-must-outlive-child', ERROR) /** @since 0.8.2 */
-    .addRule('motion-animate-presence-requires-key', ERROR) /** @since 0.8.2 */
-    .addRule('motion-animate-presence-wait-single-child', ERROR) /** @since 0.8.2 */
-    .addRule('motion-create-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('motion-drag-axis-constraint-mismatch', ERROR) /** @since 0.8.2 */
-    .addRule('motion-imperative-animation-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('motion-keyframe-times-mismatch', ERROR) /** @since 0.8.2 */
-    .addRule('motion-layout-on-inline-element', ERROR) /** @since 0.8.2 */
-    .addRule('motion-unstable-layout-id-in-iteration', ERROR) /** @since 0.8.2 */
-    .addRule('motion-use-transform-range-length', ERROR) /** @since 0.8.2 */
-    .addRule('motion-value-subscription-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('no-adjust-state-on-prop-change', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-arithmetic-on-optional-chained-operand', ERROR) /** @since 0.8.2 */
-    .addRule('no-array-find-result-member-access-without-guard', ERROR) /** @since 0.8.2 */
+    .addRule('base-ui-tabs-tab-requires-list', ERROR)
+    .addRule('button-has-type', ERROR) // 🔁
+    .addRule('checked-requires-onchange-or-readonly', ERROR) // 🔁
+    .addRule('class-component-missing-component-will-unmount-teardown', ERROR)
+    .addRule('debounce-no-cleanup', ERROR)
+    .addRule('effect-listener-cleanup-mismatch', ERROR)
+    .addRule('effect-listener-cleanup-reference-mismatch', ERROR)
+    .addRule('effect-needs-cleanup', ERROR)
+    .addRule('effect-observer-needs-disconnect', ERROR)
+    .addRule('effect-raf-loop-needs-cancel', ERROR)
+    .addRule('effect-remove-listener-inline-handler', ERROR)
+    .addRule('exhaustive-deps', ERROR) // 🔁
+    .addRule('form-control-requires-name', OFF) // 🔴
+    .addRule('forwarded-set-state-in-effect', OFF) // 🔴
+    .addRule('hook-import-rename-loses-use-prefix', ERROR)
+    .addRule('html-label-has-single-control', ERROR)
+    .addRule('html-no-invalid-paragraph-child', ERROR)
+    .addRule('html-no-invalid-table-nesting', ERROR)
+    .addRule('html-no-nested-form', ERROR)
+    .addRule('ink-ctrl-c-handler-requires-exit-option', ERROR)
+    .addRule('ink-no-bare-process-exit', ERROR)
+    .addRule('ink-no-direct-raw-mode', ERROR)
+    .addRule('ink-no-dom-host-elements', ERROR)
+    .addRule('ink-no-dom-router', ERROR)
+    .addRule('ink-no-focus-in-render', ERROR)
+    .addRule('ink-no-layout-inside-text', ERROR)
+    .addRule('ink-no-live-hooks-in-render-to-string', ERROR)
+    .addRule('ink-no-measure-element-in-render', ERROR)
+    .addRule('ink-no-multiple-static', ERROR)
+    .addRule('ink-no-raw-text', ERROR)
+    .addRule('ink-no-repeated-render', ERROR)
+    .addRule('ink-prefer-use-paste', OFF) // 🔴
+    .addRule('ink-static-is-append-only', ERROR)
+    .addRule('ink-static-requires-key', ERROR)
+    .addRule('ink-use-reactive-window-size', ERROR)
+    .addRule('ink-use-string-width-for-cursor', ERROR)
+    .addRule('ink-use-suspend-terminal', ERROR)
+    .addRule('jotai-derived-atom-returns-fresh-object', ERROR)
+    .addRule('jotai-select-atom-in-render-body', ERROR)
+    .addRule('jotai-tq-use-raw-query-atom', ERROR)
+    .addRule('jsx-key', ERROR) // 🔁
+    .addRule('jsx-no-comment-textnodes', ERROR) // 🔁
+    .addRule('jsx-no-duplicate-props', ERROR) // 🔁
+    .addRule('jsx-no-undef', ERROR) // 🔁
+    .addRule('jsx-numeric-and-leaked-render', ERROR)
+    .addRule('jsx-props-no-spread-multi', ERROR) // 🔁
+    .addRule('mobx-no-make-auto-observable-in-inheritance', ERROR)
+    .addRule('mobx-no-observer-wrapped-memo', ERROR)
+    .addRule('mobx-reaction-disposer-discarded', ERROR)
+    .addRule('motion-animate-presence-must-outlive-child', ERROR)
+    .addRule('motion-animate-presence-requires-key', ERROR)
+    .addRule('motion-animate-presence-wait-single-child', ERROR)
+    .addRule('motion-create-in-render', ERROR)
+    .addRule('motion-drag-axis-constraint-mismatch', ERROR)
+    .addRule('motion-imperative-animation-in-render', ERROR)
+    .addRule('motion-keyframe-times-mismatch', ERROR)
+    .addRule('motion-layout-on-inline-element', ERROR)
+    .addRule('motion-unstable-layout-id-in-iteration', ERROR)
+    .addRule('motion-use-transform-range-length', ERROR)
+    .addRule('motion-value-subscription-in-render', ERROR)
+    .addRule('no-adjust-state-on-prop-change', ERROR) // 🔁
+    .addRule('no-arithmetic-on-optional-chained-operand', ERROR)
+    .addRule('no-array-find-result-member-access-without-guard', ERROR)
     // Checks the same as `react-doctor/no-array-index-key`, so it gets the severity of its original
-    .addRule('no-array-index-as-key', WARNING) /** @since 0.2.0 */
-    .addRule('no-array-index-deref-without-bounds-or-empty-guard', ERROR) /** @since 0.8.2 */
-    .addRule('no-async-effect-callback', ERROR) /** @since 0.5.7 */
-    .addRule('no-async-event-handler-without-reentry-guard', ERROR) /** @since 0.8.2 */
-    .addRule('no-boolean-toggle-without-functional-update', ERROR) /** @since 0.8.2 */
-    .addRule('no-broken-image-source', ERROR) /** @since 0.8.2 */
-    .addRule('no-call-component-as-function', ERROR) /** @since 0.5.7 */
-    .addRule('no-chain-state-updates', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-clipped-overlay', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-collapse-request-error-to-empty-state', OFF) /** @since 0.9.1 */ // 🔴
-    .addRule('no-collapsed-literal-or-chain-as-value', ERROR) /** @since 0.8.2 */
-    .addRule('no-conflicting-spring-options', ERROR) /** @since 0.8.2 */
-    .addRule('no-controlled-input-value-without-state-update', ERROR) /** @since 0.8.2 */
-    .addRule('no-create-context-in-render', ERROR) /** @since 0.2.12 */
-    .addRule('no-create-object-url-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('no-create-ref-in-function-component', ERROR) /** @since 0.5.7 */
-    .addRule('no-create-store-in-render', ERROR) /** @since 0.2.12 */
-    .addRule('no-danger-with-children', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-deprecated-keyboard-event-keycode-which', ERROR) /** @since 0.8.2 */
-    .addRule('no-derived-state', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-derived-state-effect', ERROR) /** @since 0.2.0 */
-    .addRule('no-derived-useState', ERROR) /** @since 0.2.0 */
-    .addRule('no-did-mount-set-state', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('no-did-update-set-state', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('no-direct-mutation-state', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-direct-state-mutation', ERROR) /** @since 0.2.0 */
-    .addRule('no-document-start-view-transition', ERROR) /** @since 0.2.0 */
-    .addRule('no-effect-chain', ERROR) /** @since 0.2.0 */
-    .addRule('no-effect-event-handler', ERROR) /** @since 0.2.0 */
-    .addRule('no-effect-event-in-deps', ERROR) /** @since 0.2.0 */
-    .addRule('no-effect-with-fresh-deps', ERROR) /** @since 0.2.12 */
-    .addRule('no-effect-wrapper-discards-callback-cleanup-return', ERROR) /** @since 0.8.2 */
-    .addRule('no-enter-submit-without-ime-composition-guard', ERROR) /** @since 0.8.2 */
-    .addRule('no-event-handler', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-event-trigger-state', ERROR) /** @since 0.2.0 */
-    .addRule('no-fetch-in-effect', ERROR) /** @since 0.2.0 */
-    .addRule('no-fetch-response-used-without-status-check', ERROR) /** @since 0.8.2 */
-    .addRule('no-fill-map-element-as-key', ERROR) /** @since 0.8.2 */
-    .addRule('no-find-dom-node', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-fixed-inside-transformed-ancestor', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-floating-then-in-jsx-handler', ERROR) /** @since 0.8.2 */
-    .addRule('no-hydration-branch-on-browser-global', ERROR) /** @since 0.7.5 */
-    .addRule('no-impure-call-at-module-scope', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-impure-state-updater', ERROR) /** @since 0.7.5 */
-    .addRule('no-indeterminate-attribute', ERROR) /** @since 0.7.4 */
-    .addRule('no-inert-sticky-position', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-initialize-state', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-is-mounted', ERROR) /** @since 0.2.2 */ // 🔁
+    .addRule('no-array-index-as-key', WARNING)
+    .addRule('no-array-index-deref-without-bounds-or-empty-guard', ERROR)
+    .addRule('no-async-effect-callback', ERROR)
+    .addRule('no-async-event-handler-without-reentry-guard', ERROR)
+    .addRule('no-boolean-toggle-without-functional-update', ERROR)
+    .addRule('no-broken-image-source', ERROR)
+    .addRule('no-call-component-as-function', ERROR)
+    .addRule('no-chain-state-updates', ERROR) // 🔁
+    .addRule('no-clipped-overlay', OFF) // 🔴
+    .addRule('no-collapse-request-error-to-empty-state', OFF) // 🔴
+    .addRule('no-collapsed-literal-or-chain-as-value', ERROR)
+    .addRule('no-conflicting-spring-options', ERROR)
+    .addRule('no-controlled-input-value-without-state-update', ERROR)
+    .addRule('no-create-context-in-render', ERROR)
+    .addRule('no-create-object-url-in-render', ERROR)
+    .addRule('no-create-ref-in-function-component', ERROR)
+    .addRule('no-create-store-in-render', ERROR)
+    .addRule('no-danger-with-children', ERROR) // 🔁
+    .addRule('no-deprecated-keyboard-event-keycode-which', ERROR)
+    .addRule('no-derived-state', ERROR) // 🔁
+    .addRule('no-derived-state-effect', ERROR)
+    .addRule('no-derived-useState', ERROR)
+    .addRule('no-did-mount-set-state', WARNING) // 🔁
+    .addRule('no-did-update-set-state', WARNING) // 🔁
+    .addRule('no-direct-mutation-state', ERROR) // 🔁
+    .addRule('no-direct-state-mutation', ERROR)
+    .addRule('no-document-start-view-transition', ERROR)
+    .addRule('no-effect-chain', ERROR)
+    .addRule('no-effect-event-handler', ERROR)
+    .addRule('no-effect-event-in-deps', ERROR)
+    .addRule('no-effect-with-fresh-deps', ERROR)
+    .addRule('no-effect-wrapper-discards-callback-cleanup-return', ERROR)
+    .addRule('no-enter-submit-without-ime-composition-guard', ERROR)
+    .addRule('no-event-handler', ERROR) // 🔁
+    .addRule('no-event-trigger-state', ERROR)
+    .addRule('no-fetch-in-effect', ERROR)
+    .addRule('no-fetch-response-used-without-status-check', ERROR)
+    .addRule('no-fill-map-element-as-key', ERROR)
+    .addRule('no-find-dom-node', ERROR) // 🔁
+    .addRule('no-fixed-inside-transformed-ancestor', OFF) // 🔴
+    .addRule('no-floating-then-in-jsx-handler', ERROR)
+    .addRule('no-hydration-branch-on-browser-global', ERROR)
+    .addRule('no-impure-call-at-module-scope', OFF) // 🔴
+    .addRule('no-impure-state-updater', ERROR)
+    .addRule('no-indeterminate-attribute', ERROR)
+    .addRule('no-inert-sticky-position', OFF) // 🔴
+    .addRule('no-initialize-state', ERROR) // 🔁
+    .addRule('no-is-mounted', ERROR) // 🔁
     // cspell:disable-next-line
-    .addRule('no-legacy-class-lifecycles', ERROR) /** @since 0.2.0 */
-    .addRule('no-legacy-context-api', ERROR) /** @since 0.2.0 */
-    .addRule('no-loading-flag-reset-outside-finally', ERROR) /** @since 0.8.2 */
-    .addRule('no-locale-format-in-render', ERROR) /** @since 0.7.3 */
-    .addRule('no-match-media-in-state-initializer', ERROR) /** @since 0.7.4 */
-    .addRule('no-mirror-prop-effect', ERROR) /** @since 0.2.0 */
-    .addRule('no-mixed-srcset-descriptors', ERROR) /** @since 0.8.2 */
-    .addRule('no-mutable-in-deps', ERROR) /** @since 0.2.0 */
-    .addRule('no-mutate-queried-dom-node-in-component', ERROR) /** @since 0.8.2 */
-    .addRule('no-mutate-then-set-or-return-same-reference', ERROR) /** @since 0.8.2 */
-    .addRule('no-mutating-array-method-on-prop-or-hook-result', ERROR) /** @since 0.8.2 */
-    .addRule('no-mutating-reducer-state', ERROR) /** @since 0.2.7 */
-    .addRule('no-namespace', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-nested-component-definition', ERROR) /** @since 0.2.0 */
-    .addRule('no-non-literal-selector-query-without-try-catch', ERROR) /** @since 0.8.2 */
-    .addRule('no-non-null-assertion-on-maybe-undefined-result', ERROR) /** @since 0.8.2 */
-    .addRule('no-nondeterministic-id-value-in-render-body', ERROR) /** @since 0.8.2 */
-    .addRule('no-nullish-coalescing-arithmetic-precedence', ERROR) /** @since 0.8.2 */
-    .addRule('no-object-keys-values-entries-on-maybe-undefined', ERROR) /** @since 0.8.2 */
-    .addRule('no-object-or-array-coerced-to-string-in-template-literal', ERROR) /** @since 0.8.2 */
-    .addRule('no-pass-data-to-parent', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-pass-live-state-to-parent', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-passive-request-owner-ref', OFF) /** @since 0.9.4 */ // 🔴
-    .addRule('no-predicate-function-reference-in-boolean-position', ERROR) /** @since 0.8.2 */
-    .addRule('no-prevent-default', ERROR) /** @since 0.2.0 */
-    .addRule('no-promise-then-side-effect-in-effect-without-catch', ERROR) /** @since 0.8.2 */
-    .addRule('no-prop-callback-in-effect', ERROR) /** @since 0.2.0 */
-    .addRule('no-prop-callback-in-render', ERROR) /** @since 0.7.5 */
-    .addRule('no-random-key', ERROR) /** @since 0.2.12 */
-    .addRule('no-ref-callback-cleanup-before-react-19', ERROR) /** @since 0.8.0 */
-    .addRule('no-ref-current-in-render', ERROR) /** @since 0.7.5 */
-    .addRule('no-render-return-value', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-reset-all-state-on-prop-change', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-self-updating-effect', ERROR) /** @since 0.2.12 */
-    .addRule('no-set-state-after-await-in-effect', ERROR) /** @since 0.8.2 */
-    .addRule('no-set-state-in-render', ERROR) /** @since 0.2.0 */
-    .addRule('no-side-effect-in-state-updater-function', ERROR) /** @since 0.8.2 */
-    .addRule('no-spread-props-over-defaults-clobbers-with-undefined', ERROR) /** @since 0.8.2 */
-    .addRule('no-stale-timer-ref', ERROR) /** @since 0.7.3 */
-    .addRule('no-static-motion-config-never', ERROR) /** @since 0.8.2 */
-    .addRule('no-string-false-on-boolean-attribute', ERROR) /** @since 0.5.7 */
-    .addRule('no-string-refs', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-this-in-sfc', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-uncontrolled-input', ERROR) /** @since 0.2.0 */
-    .addRule('no-unescaped-dynamic-string-in-regexp', ERROR) /** @since 0.8.2 */
-    .addRule('no-unescaped-entities', OFF) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('no-unguarded-browser-global-at-module-scope', ERROR) /** @since 0.8.2 */
-    .addRule('no-unguarded-browser-global-in-render-or-hook-init', ERROR) /** @since 0.7.5 */
-    .addRule('no-unguarded-numeric-input-parse', ERROR) /** @since 0.8.2 */
-    .addRule('no-unguarded-throwing-parse-call', ERROR) /** @since 0.8.2 */
-    .addRule('no-unknown-property', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-unowned-async-error-clear', ERROR) /** @since 0.9.4 */
-    .addRule('no-unsafe', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('no-unsafe-json-parse', ERROR) /** @since 0.8.2 */
-    .addRule('no-whole-object-default-losing-per-key-defaults', ERROR) /** @since 0.8.2 */
-    .addRule('no-whole-object-dep-with-member-reads', ERROR) /** @since 0.8.2 */
-    .addRule('no-will-update-set-state', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('pointer-capture-needs-cancel-handler', ERROR) /** @since 0.8.2 */
-    .addRule('prefer-use-effect-event', ERROR) /** @since 0.2.0 */
-    .addRule('prefer-use-sync-external-store', ERROR) /** @since 0.2.0 */
-    .addRule('prefer-useReducer', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('r3f-no-advancing-clock-in-use-frame', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-async-use-frame', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-dispose-loader-cache', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-duplicate-primitive-object', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-extend-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-fresh-portal-container', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-ignored-basic-material-properties', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-no-ignored-linewidth', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-no-imperative-attach-of-managed-ref', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-mutate-loader-cache', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-mutate-uniform-prop-source-in-use-frame', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-no-mutating-pointer-event-data', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-normalized-float-buffer-attribute', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-no-null-loader-input', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-object-pointer-capture', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-shadows-on-unsupported-light', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-no-use-frame-dependency-array', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-require-animation-mixer-update', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-require-data-texture-update', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-require-environment-for-metal', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-require-frame-delta', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-require-global-effect-cleanup', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-require-instanced-buffer-update', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-require-lighting-for-pbr', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-require-lit-material-normals', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-require-position-buffer-update', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-require-projection-matrix-update', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-require-render-target-reset', ERROR); /** @since 0.9.12 */
+    .addRule('no-legacy-class-lifecycles', ERROR)
+    .addRule('no-legacy-context-api', ERROR)
+    .addRule('no-loading-flag-reset-outside-finally', ERROR)
+    .addRule('no-locale-format-in-render', ERROR)
+    .addRule('no-match-media-in-state-initializer', ERROR)
+    .addRule('no-mirror-prop-effect', ERROR)
+    .addRule('no-mixed-srcset-descriptors', ERROR)
+    .addRule('no-mutable-in-deps', ERROR)
+    .addRule('no-mutate-queried-dom-node-in-component', ERROR)
+    .addRule('no-mutate-then-set-or-return-same-reference', ERROR)
+    .addRule('no-mutating-array-method-on-prop-or-hook-result', ERROR)
+    .addRule('no-mutating-reducer-state', ERROR)
+    .addRule('no-namespace', ERROR) // 🔁
+    .addRule('no-nested-component-definition', ERROR)
+    .addRule('no-non-literal-selector-query-without-try-catch', ERROR)
+    .addRule('no-non-null-assertion-on-maybe-undefined-result', ERROR)
+    .addRule('no-nondeterministic-id-value-in-render-body', ERROR)
+    .addRule('no-nullish-coalescing-arithmetic-precedence', ERROR)
+    .addRule('no-object-keys-values-entries-on-maybe-undefined', ERROR)
+    .addRule('no-object-or-array-coerced-to-string-in-template-literal', ERROR)
+    .addRule('no-pass-data-to-parent', ERROR) // 🔁
+    .addRule('no-pass-live-state-to-parent', ERROR) // 🔁
+    .addRule('no-passive-request-owner-ref', OFF) // 🔴
+    .addRule('no-predicate-function-reference-in-boolean-position', ERROR)
+    .addRule('no-prevent-default', ERROR)
+    .addRule('no-promise-then-side-effect-in-effect-without-catch', ERROR)
+    .addRule('no-prop-callback-in-effect', ERROR)
+    .addRule('no-prop-callback-in-render', ERROR)
+    .addRule('no-random-key', ERROR)
+    .addRule('no-ref-callback-cleanup-before-react-19', ERROR)
+    .addRule('no-ref-current-in-render', ERROR)
+    .addRule('no-render-return-value', ERROR) // 🔁
+    .addRule('no-reset-all-state-on-prop-change', ERROR) // 🔁
+    .addRule('no-self-updating-effect', ERROR)
+    .addRule('no-set-state-after-await-in-effect', ERROR)
+    .addRule('no-set-state-in-render', ERROR)
+    .addRule('no-side-effect-in-state-updater-function', ERROR)
+    .addRule('no-spread-props-over-defaults-clobbers-with-undefined', ERROR)
+    .addRule('no-stale-timer-ref', ERROR)
+    .addRule('no-static-motion-config-never', ERROR)
+    .addRule('no-string-false-on-boolean-attribute', ERROR)
+    .addRule('no-string-refs', ERROR) // 🔁
+    .addRule('no-this-in-sfc', ERROR) // 🔁
+    .addRule('no-uncontrolled-input', ERROR)
+    .addRule('no-unescaped-dynamic-string-in-regexp', ERROR)
+    .addRule('no-unescaped-entities', OFF) // 🔴 🔁
+    .addRule('no-unguarded-browser-global-at-module-scope', ERROR)
+    .addRule('no-unguarded-browser-global-in-render-or-hook-init', ERROR)
+    .addRule('no-unguarded-numeric-input-parse', ERROR)
+    .addRule('no-unguarded-throwing-parse-call', ERROR)
+    .addRule('no-unknown-property', ERROR) // 🔁
+    .addRule('no-unowned-async-error-clear', ERROR)
+    .addRule('no-unsafe', WARNING) // 🔁
+    .addRule('no-unsafe-json-parse', ERROR)
+    .addRule('no-whole-object-default-losing-per-key-defaults', ERROR)
+    .addRule('no-whole-object-dep-with-member-reads', ERROR)
+    .addRule('no-will-update-set-state', WARNING) // 🔁
+    .addRule('pointer-capture-needs-cancel-handler', ERROR)
+    .addRule('prefer-use-effect-event', ERROR)
+    .addRule('prefer-use-sync-external-store', ERROR)
+    .addRule('prefer-useReducer', OFF) // 🔴
+    .addRule('r3f-no-advancing-clock-in-use-frame', ERROR)
+    .addRule('r3f-no-async-use-frame', ERROR)
+    .addRule('r3f-no-dispose-loader-cache', ERROR)
+    .addRule('r3f-no-duplicate-primitive-object', ERROR)
+    .addRule('r3f-no-extend-in-render', ERROR)
+    .addRule('r3f-no-fresh-portal-container', ERROR)
+    .addRule('r3f-no-ignored-basic-material-properties', ERROR)
+    .addRule('r3f-no-ignored-linewidth', ERROR)
+    .addRule('r3f-no-imperative-attach-of-managed-ref', ERROR)
+    .addRule('r3f-no-mutate-loader-cache', ERROR)
+    .addRule('r3f-no-mutate-uniform-prop-source-in-use-frame', ERROR)
+    .addRule('r3f-no-mutating-pointer-event-data', ERROR)
+    .addRule('r3f-no-normalized-float-buffer-attribute', ERROR)
+    .addRule('r3f-no-null-loader-input', ERROR)
+    .addRule('r3f-no-object-pointer-capture', ERROR)
+    .addRule('r3f-no-shadows-on-unsupported-light', ERROR)
+    .addRule('r3f-no-use-frame-dependency-array', ERROR)
+    .addRule('r3f-require-animation-mixer-update', ERROR)
+    .addRule('r3f-require-data-texture-update', ERROR)
+    .addRule('r3f-require-environment-for-metal', ERROR)
+    .addRule('r3f-require-frame-delta', ERROR)
+    .addRule('r3f-require-global-effect-cleanup', ERROR)
+    .addRule('r3f-require-instanced-buffer-update', ERROR)
+    .addRule('r3f-require-lighting-for-pbr', ERROR)
+    .addRule('r3f-require-lit-material-normals', ERROR)
+    .addRule('r3f-require-position-buffer-update', ERROR)
+    .addRule('r3f-require-projection-matrix-update', ERROR)
+    .addRule('r3f-require-render-target-reset', ERROR);
 
   mainConfig
-    ?.addRule('r3f-require-render-with-positive-priority', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-require-root-unmount', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-require-shadows-enabled', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-require-transparent-for-opacity', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-require-uv-for-texture-map', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-texture-repeat-requires-wrapping', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-buffer-attribute-array-length', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-buffer-attribute-item-size', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-fog-parameters', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-material-opacity', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-orthographic-camera', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-pbr-material-properties', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-perspective-camera', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-physical-material-properties', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-raycaster-range', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-shadow-map-size', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-spot-light-properties', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-valid-texture-color-space', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-webgpu-canvas-prop-compatibility', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-webgpu-no-gl-state', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-webgpu-no-high-precision-instancing', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-webgpu-no-js-uniform-branch', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-webgpu-no-legacy-effect-composer', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-webgpu-no-legacy-material-api', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-webgpu-no-unregistered-pipeline-pass', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-webgpu-require-async-init', ERROR) /** @since 0.9.12 */
-    .addRule('radix-tabs-trigger-requires-list', ERROR) /** @since 0.9.13 */
-    .addRule('react-in-jsx-scope', OFF) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('react-router-descendant-routes-require-splat', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-guard-aborted-handle-error', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-internal-route-anchor', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-nested-route-requires-outlet', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-catch-middleware-next', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-client-module-in-server-render', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-duplicate-route-id', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-empty-leaf-route', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-invalid-absolute-child-path', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-invalid-lazy-route-properties', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-invalid-splat-path', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-loader-request-body', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-middleware-response-body-consumption', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-multiple-blockers', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-multiple-middleware-next', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-multiple-set-search-params-in-tick', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-navigate-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-nested-router', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-redirect-in-try-catch', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-route-module-environment-suffix', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-router-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-session-mutation-in-loader', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-static-cookie-expires', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-unsynchronized-search-params-mutation', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-no-use-loader-data-in-error-ui', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-require-root-error-boundary', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-resource-link-requires-reload', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-return-navigation-promise-in-transition', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-server-middleware-return-response', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-session-mutation-requires-commit', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-valid-route-object', ERROR) /** @since 0.8.2 */
-    .addRule('remotion-calculate-metadata-fetch-signal', ERROR) /** @since 0.8.2 */
-    .addRule('remotion-deterministic-randomness', ERROR) /** @since 0.8.2 */
-    .addRule('remotion-no-css-animation', ERROR) /** @since 0.8.2 */
-    .addRule('remotion-no-css-transition', ERROR) /** @since 0.8.2 */
-    .addRule('remotion-no-css-url-assets', ERROR) /** @since 0.8.2 */
-    .addRule('remotion-no-module-scope-delay-render', ERROR) /** @since 0.8.2 */
-    .addRule('remotion-no-native-media-elements', ERROR) /** @since 0.8.2 */
-    .addRule('remotion-no-next-image', ERROR) /** @since 0.8.2 */
-    .addRule('remotion-stable-delay-render-handle', ERROR) /** @since 0.8.2 */
-    .addRule('rendering-conditional-render', ERROR) /** @since 0.2.0 */
-    .addRule('rendering-hydration-mismatch-time', ERROR) /** @since 0.2.0 */
-    .addRule('require-render-return', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('rerender-dependencies', ERROR) /** @since 0.2.0 */
-    .addRule('rules-of-hooks', ERROR) /** @since 0.2.2 */ // 🔁
+    ?.addRule('r3f-require-render-with-positive-priority', ERROR)
+    .addRule('r3f-require-root-unmount', ERROR)
+    .addRule('r3f-require-shadows-enabled', ERROR)
+    .addRule('r3f-require-transparent-for-opacity', ERROR)
+    .addRule('r3f-require-uv-for-texture-map', ERROR)
+    .addRule('r3f-texture-repeat-requires-wrapping', ERROR)
+    .addRule('r3f-valid-buffer-attribute-array-length', ERROR)
+    .addRule('r3f-valid-buffer-attribute-item-size', ERROR)
+    .addRule('r3f-valid-fog-parameters', ERROR)
+    .addRule('r3f-valid-material-opacity', ERROR)
+    .addRule('r3f-valid-orthographic-camera', ERROR)
+    .addRule('r3f-valid-pbr-material-properties', ERROR)
+    .addRule('r3f-valid-perspective-camera', ERROR)
+    .addRule('r3f-valid-physical-material-properties', ERROR)
+    .addRule('r3f-valid-raycaster-range', ERROR)
+    .addRule('r3f-valid-shadow-map-size', ERROR)
+    .addRule('r3f-valid-spot-light-properties', ERROR)
+    .addRule('r3f-valid-texture-color-space', ERROR)
+    .addRule('r3f-webgpu-canvas-prop-compatibility', ERROR)
+    .addRule('r3f-webgpu-no-gl-state', ERROR)
+    .addRule('r3f-webgpu-no-high-precision-instancing', ERROR)
+    .addRule('r3f-webgpu-no-js-uniform-branch', ERROR)
+    .addRule('r3f-webgpu-no-legacy-effect-composer', ERROR)
+    .addRule('r3f-webgpu-no-legacy-material-api', ERROR)
+    .addRule('r3f-webgpu-no-unregistered-pipeline-pass', ERROR)
+    .addRule('r3f-webgpu-require-async-init', ERROR)
+    .addRule('radix-tabs-trigger-requires-list', ERROR)
+    .addRule('react-in-jsx-scope', OFF) // 🔴 🔁
+    .addRule('react-router-descendant-routes-require-splat', ERROR)
+    .addRule('react-router-guard-aborted-handle-error', ERROR)
+    .addRule('react-router-internal-route-anchor', ERROR)
+    .addRule('react-router-nested-route-requires-outlet', ERROR)
+    .addRule('react-router-no-catch-middleware-next', ERROR)
+    .addRule('react-router-no-client-module-in-server-render', ERROR)
+    .addRule('react-router-no-duplicate-route-id', ERROR)
+    .addRule('react-router-no-empty-leaf-route', ERROR)
+    .addRule('react-router-no-invalid-absolute-child-path', ERROR)
+    .addRule('react-router-no-invalid-lazy-route-properties', ERROR)
+    .addRule('react-router-no-invalid-splat-path', ERROR)
+    .addRule('react-router-no-loader-request-body', ERROR)
+    .addRule('react-router-no-middleware-response-body-consumption', ERROR)
+    .addRule('react-router-no-multiple-blockers', ERROR)
+    .addRule('react-router-no-multiple-middleware-next', ERROR)
+    .addRule('react-router-no-multiple-set-search-params-in-tick', ERROR)
+    .addRule('react-router-no-navigate-in-render', ERROR)
+    .addRule('react-router-no-nested-router', ERROR)
+    .addRule('react-router-no-redirect-in-try-catch', ERROR)
+    .addRule('react-router-no-route-module-environment-suffix', ERROR)
+    .addRule('react-router-no-router-in-render', ERROR)
+    .addRule('react-router-no-session-mutation-in-loader', ERROR)
+    .addRule('react-router-no-static-cookie-expires', ERROR)
+    .addRule('react-router-no-unsynchronized-search-params-mutation', ERROR)
+    .addRule('react-router-no-use-loader-data-in-error-ui', ERROR)
+    .addRule('react-router-require-root-error-boundary', ERROR)
+    .addRule('react-router-resource-link-requires-reload', ERROR)
+    .addRule('react-router-return-navigation-promise-in-transition', ERROR)
+    .addRule('react-router-server-middleware-return-response', ERROR)
+    .addRule('react-router-session-mutation-requires-commit', ERROR)
+    .addRule('react-router-valid-route-object', ERROR)
+    .addRule('remotion-calculate-metadata-fetch-signal', ERROR)
+    .addRule('remotion-deterministic-randomness', ERROR)
+    .addRule('remotion-no-css-animation', ERROR)
+    .addRule('remotion-no-css-transition', ERROR)
+    .addRule('remotion-no-css-url-assets', ERROR)
+    .addRule('remotion-no-module-scope-delay-render', ERROR)
+    .addRule('remotion-no-native-media-elements', ERROR)
+    .addRule('remotion-no-next-image', ERROR)
+    .addRule('remotion-stable-delay-render-handle', ERROR)
+    .addRule('rendering-conditional-render', ERROR)
+    .addRule('rendering-hydration-mismatch-time', ERROR)
+    .addRule('require-render-return', ERROR) // 🔁
+    .addRule('rerender-dependencies', ERROR)
+    .addRule('rules-of-hooks', ERROR) // 🔁
     // cspell:disable-next-line
-    .addRule('server-after-nonblocking', ERROR) /** @since 0.2.0 */
-    .addRule('server-auth-actions', ERROR) /** @since 0.2.0 */
-    .addRule('server-cache-with-object-literal', ERROR) /** @since 0.2.0 */
+    .addRule('server-after-nonblocking', ERROR)
+    .addRule('server-auth-actions', ERROR)
+    .addRule('server-cache-with-object-literal', ERROR)
     // cspell:disable-next-line
-    .addRule('server-dedup-props', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('server-fetch-without-revalidate', ERROR) /** @since 0.2.0 */
-    .addRule('server-hoist-static-io', ERROR) /** @since 0.2.0 */
-    .addRule('server-no-mutable-module-state', ERROR) /** @since 0.2.0 */
-    .addRule('server-sequential-independent-await', ERROR) /** @since 0.2.0 */
-    .addRule('shadcn-command-item-state-variant-requires-value', ERROR) /** @since 0.9.13 */
-    .addRule('shadcn-input-group-no-raw-controls', ERROR) /** @since 0.9.13 */
-    .addRule('shadcn-tabs-trigger-requires-list', ERROR) /** @since 0.8.2 */
-    .addRule('style-prop-object', OFF) /** @since 0.2.2 */ // 🔁
-    .addRule(
-      'styled-components-non-transient-custom-prop-on-intrinsic-element',
-      ERROR,
-    ) /** @since 0.8.2 */
-    .addRule('tanstack-form-on-submit-requires-prevent-default', ERROR) /** @since 0.9.13 */
-    .addRule('tanstack-table-no-unstable-data-or-columns', ERROR) /** @since 0.9.13 */
-    .addRule('tanstack-virtual-measure-element-requires-data-index', ERROR) /** @since 0.9.13 */
-    .addRule('three-effect-composer-output-pass-last', ERROR) /** @since 0.9.12 */
-    .addRule('three-effect-composer-require-size-on-resize', ERROR) /** @since 0.9.12 */
-    .addRule('three-gpu-computation-handle-init-error', ERROR) /** @since 0.9.12 */
-    .addRule('three-gpu-computation-require-init-before-compute', ERROR) /** @since 0.9.12 */
-    .addRule('three-gpu-computation-valid-variable-name', ERROR) /** @since 0.9.12 */
-    .addRule('three-no-async-animation-loop', ERROR) /** @since 0.9.0 */
-    .addRule('three-no-ignored-basic-material-properties', ERROR) /** @since 0.9.12 */
-    .addRule('three-no-ignored-linewidth', ERROR) /** @since 0.9.12 */
-    .addRule('three-no-normalized-float-buffer-attribute', ERROR) /** @since 0.9.12 */
-    .addRule('three-no-shadows-on-unsupported-light', ERROR) /** @since 0.9.12 */
-    .addRule('three-on-before-compile-require-program-cache-key', ERROR) /** @since 0.9.2 */
-    .addRule('three-prefer-set-animation-loop', ERROR) /** @since 0.9.12 */
-    .addRule('three-raw-shader-require-fragment-float-precision', ERROR) /** @since 0.9.2 */
-    .addRule('three-raw-shader-require-glsl3-version', ERROR) /** @since 0.9.2 */
-    .addRule('three-require-animation-mixer-cleanup', ERROR) /** @since 0.8.2 */
-    .addRule('three-require-animation-mixer-update', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-camera-aspect-on-resize', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-controls-cleanup', ERROR) /** @since 0.8.2 */
-    .addRule('three-require-controls-update', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-data-texture-update', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-environment-for-metal', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-frame-delta', ERROR) /** @since 0.9.0 */
-    .addRule('three-require-gpu-computation-cleanup', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-instanced-buffer-update', ERROR) /** @since 0.9.0 */
-    .addRule('three-require-ktx2-detect-support', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-lighting-for-pbr', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-lit-material-normals', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-loader-error-handling', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-position-buffer-update', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-postprocessing-cleanup', ERROR) /** @since 0.8.2 */
-    .addRule('three-require-projection-matrix-update', ERROR) /** @since 0.9.0 */
-    .addRule('three-require-render-in-animation-loop', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-render-target-cleanup', ERROR) /** @since 0.8.2 */
-    .addRule('three-require-render-target-reset', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-renderer-cleanup', ERROR) /** @since 0.8.2 */
-    .addRule('three-require-renderer-dom-attachment', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-renderer-size', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-shadows-enabled', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-texture-update-after-wrapping-change', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-transparent-for-opacity', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-uv-for-texture-map', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-worker-loader-cleanup', ERROR) /** @since 0.9.12 */
-    .addRule('three-shader-no-constant-out-of-bounds-index', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-no-derivatives-in-nonuniform-flow', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-no-glsl1-syntax-with-glsl3', ERROR) /** @since 0.9.12 */
-    .addRule('three-shader-no-invalid-clamp-bounds', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-no-invalid-constant-bit-operations', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-no-invalid-constant-math', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-no-invalid-smoothstep-edges', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-no-redeclared-builtins', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-no-reserved-identifiers', ERROR) /** @since 0.9.12 */
-    .addRule('three-shader-no-version-directive', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-require-compatible-uniform-values', ERROR) /** @since 0.9.12 */
-    .addRule('three-shader-require-fragment-output-on-all-paths', ERROR) /** @since 0.9.12 */
-    .addRule('three-shader-require-matching-uniforms', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-require-matching-varyings', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-require-position-on-all-paths', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-require-uniform-bindings', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-valid-global-initializers', ERROR) /** @since 0.9.12 */
-    .addRule('three-shader-valid-uniform-definitions', ERROR) /** @since 0.9.12 */
-    .addRule('three-texture-repeat-requires-wrapping', ERROR) /** @since 0.9.12 */
-    .addRule('three-tsl-no-js-uniform-branch', ERROR) /** @since 0.9.0 */
-    .addRule('three-valid-buffer-attribute-array-length', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-buffer-attribute-item-size', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-data-texture-data-length', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-data-texture-dimensions', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-fog-parameters', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-gpu-computation-dimensions', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-material-opacity', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-orthographic-camera', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-pbr-material-properties', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-perspective-camera', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-physical-material-properties', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-raycaster-range', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-shadow-map-size', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-spot-light-properties', ERROR) /** @since 0.9.12 */
-    .addRule('three-valid-texture-color-space', ERROR) /** @since 0.9.12 */
-    .addRule('three-webgpu-no-high-precision-instancing', ERROR) /** @since 0.9.12 */
-    .addRule('three-webgpu-no-legacy-effect-composer', ERROR) /** @since 0.9.0 */
-    .addRule('three-webgpu-no-legacy-material-api', ERROR) /** @since 0.9.0 */
-    .addRule('three-webgpu-require-init-before-sync-operation', ERROR) /** @since 0.9.12 */
-    .addRule('valtio-no-proxy-read-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('valtio-no-snapshot-in-callback', ERROR) /** @since 0.8.2 */
-    .addRule('void-dom-elements-no-children', ERROR) /** @since 0.2.2 */ // 🔁
+    .addRule('server-dedup-props', OFF) // 🔴
+    .addRule('server-fetch-without-revalidate', ERROR)
+    .addRule('server-hoist-static-io', ERROR)
+    .addRule('server-no-mutable-module-state', ERROR)
+    .addRule('server-sequential-independent-await', ERROR)
+    .addRule('shadcn-command-item-state-variant-requires-value', ERROR)
+    .addRule('shadcn-input-group-no-raw-controls', ERROR)
+    .addRule('shadcn-tabs-trigger-requires-list', ERROR)
+    .addRule('style-prop-object', OFF) // 🔁
+    .addRule('styled-components-non-transient-custom-prop-on-intrinsic-element', ERROR)
+    .addRule('tanstack-form-on-submit-requires-prevent-default', ERROR)
+    .addRule('tanstack-table-no-unstable-data-or-columns', ERROR)
+    .addRule('tanstack-virtual-measure-element-requires-data-index', ERROR)
+    .addRule('three-effect-composer-output-pass-last', ERROR)
+    .addRule('three-effect-composer-require-size-on-resize', ERROR)
+    .addRule('three-gpu-computation-handle-init-error', ERROR)
+    .addRule('three-gpu-computation-require-init-before-compute', ERROR)
+    .addRule('three-gpu-computation-valid-variable-name', ERROR)
+    .addRule('three-no-async-animation-loop', ERROR)
+    .addRule('three-no-ignored-basic-material-properties', ERROR)
+    .addRule('three-no-ignored-linewidth', ERROR)
+    .addRule('three-no-normalized-float-buffer-attribute', ERROR)
+    .addRule('three-no-shadows-on-unsupported-light', ERROR)
+    .addRule('three-on-before-compile-require-program-cache-key', ERROR)
+    .addRule('three-prefer-set-animation-loop', ERROR)
+    .addRule('three-raw-shader-require-fragment-float-precision', ERROR)
+    .addRule('three-raw-shader-require-glsl3-version', ERROR)
+    .addRule('three-require-animation-mixer-cleanup', ERROR)
+    .addRule('three-require-animation-mixer-update', ERROR)
+    .addRule('three-require-camera-aspect-on-resize', ERROR)
+    .addRule('three-require-controls-cleanup', ERROR)
+    .addRule('three-require-controls-update', ERROR)
+    .addRule('three-require-data-texture-update', ERROR)
+    .addRule('three-require-environment-for-metal', ERROR)
+    .addRule('three-require-frame-delta', ERROR)
+    .addRule('three-require-gpu-computation-cleanup', ERROR)
+    .addRule('three-require-instanced-buffer-update', ERROR)
+    .addRule('three-require-ktx2-detect-support', ERROR)
+    .addRule('three-require-lighting-for-pbr', ERROR)
+    .addRule('three-require-lit-material-normals', ERROR)
+    .addRule('three-require-loader-error-handling', ERROR)
+    .addRule('three-require-position-buffer-update', ERROR)
+    .addRule('three-require-postprocessing-cleanup', ERROR)
+    .addRule('three-require-projection-matrix-update', ERROR)
+    .addRule('three-require-render-in-animation-loop', ERROR)
+    .addRule('three-require-render-target-cleanup', ERROR)
+    .addRule('three-require-render-target-reset', ERROR)
+    .addRule('three-require-renderer-cleanup', ERROR)
+    .addRule('three-require-renderer-dom-attachment', ERROR)
+    .addRule('three-require-renderer-size', ERROR)
+    .addRule('three-require-shadows-enabled', ERROR)
+    .addRule('three-require-texture-update-after-wrapping-change', ERROR)
+    .addRule('three-require-transparent-for-opacity', ERROR)
+    .addRule('three-require-uv-for-texture-map', ERROR)
+    .addRule('three-require-worker-loader-cleanup', ERROR)
+    .addRule('three-shader-no-constant-out-of-bounds-index', ERROR)
+    .addRule('three-shader-no-derivatives-in-nonuniform-flow', ERROR)
+    .addRule('three-shader-no-glsl1-syntax-with-glsl3', ERROR)
+    .addRule('three-shader-no-invalid-clamp-bounds', ERROR)
+    .addRule('three-shader-no-invalid-constant-bit-operations', ERROR)
+    .addRule('three-shader-no-invalid-constant-math', ERROR)
+    .addRule('three-shader-no-invalid-smoothstep-edges', ERROR)
+    .addRule('three-shader-no-redeclared-builtins', ERROR)
+    .addRule('three-shader-no-reserved-identifiers', ERROR)
+    .addRule('three-shader-no-version-directive', ERROR)
+    .addRule('three-shader-require-compatible-uniform-values', ERROR)
+    .addRule('three-shader-require-fragment-output-on-all-paths', ERROR)
+    .addRule('three-shader-require-matching-uniforms', ERROR)
+    .addRule('three-shader-require-matching-varyings', ERROR)
+    .addRule('three-shader-require-position-on-all-paths', ERROR)
+    .addRule('three-shader-require-uniform-bindings', ERROR)
+    .addRule('three-shader-valid-global-initializers', ERROR)
+    .addRule('three-shader-valid-uniform-definitions', ERROR)
+    .addRule('three-texture-repeat-requires-wrapping', ERROR)
+    .addRule('three-tsl-no-js-uniform-branch', ERROR)
+    .addRule('three-valid-buffer-attribute-array-length', ERROR)
+    .addRule('three-valid-buffer-attribute-item-size', ERROR)
+    .addRule('three-valid-data-texture-data-length', ERROR)
+    .addRule('three-valid-data-texture-dimensions', ERROR)
+    .addRule('three-valid-fog-parameters', ERROR)
+    .addRule('three-valid-gpu-computation-dimensions', ERROR)
+    .addRule('three-valid-material-opacity', ERROR)
+    .addRule('three-valid-orthographic-camera', ERROR)
+    .addRule('three-valid-pbr-material-properties', ERROR)
+    .addRule('three-valid-perspective-camera', ERROR)
+    .addRule('three-valid-physical-material-properties', ERROR)
+    .addRule('three-valid-raycaster-range', ERROR)
+    .addRule('three-valid-shadow-map-size', ERROR)
+    .addRule('three-valid-spot-light-properties', ERROR)
+    .addRule('three-valid-texture-color-space', ERROR)
+    .addRule('three-webgpu-no-high-precision-instancing', ERROR)
+    .addRule('three-webgpu-no-legacy-effect-composer', ERROR)
+    .addRule('three-webgpu-no-legacy-material-api', ERROR)
+    .addRule('three-webgpu-require-init-before-sync-operation', ERROR)
+    .addRule('valtio-no-proxy-read-in-render', ERROR)
+    .addRule('valtio-no-snapshot-in-callback', ERROR)
+    .addRule('void-dom-elements-no-children', ERROR) // 🔁
     // cspell:disable-next-line
-    .addRule('waapi-animation-in-render', ERROR) /** @since 0.8.2 */
-    .addRule('web-animation-offsets-valid', ERROR) /** @since 0.8.2 */
-    .addRule('zustand-no-get-during-initialization', ERROR) /** @since 0.8.2 */
-    .addRule('zustand-no-mutating-state', ERROR) /** @since 0.8.2 */
-    .addRule('zustand-no-whole-store-destructure', ERROR); /** @since 0.8.2 */
+    .addRule('waapi-animation-in-render', ERROR)
+    .addRule('web-animation-offsets-valid', ERROR)
+    .addRule('zustand-no-get-during-initialization', ERROR)
+    .addRule('zustand-no-mutating-state', ERROR)
+    .addRule('zustand-no-whole-store-destructure', ERROR);
 
   mainConfig
     ?.markCategory('Maintainability')
-    .addRule('design-no-redundant-padding-axes', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('design-no-redundant-size-axes', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('design-no-space-on-flex-children', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('display-name', WARNING) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('forbid-component-props', OFF) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('forbid-dom-props', OFF) /** @since 0.2.2 */ // 🔁
-    .addRule('forbid-elements', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('forward-ref-uses-ref', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('hook-use-state', ERROR) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('jsx-boolean-value', WARNING) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('jsx-curly-brace-presence', WARNING) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('jsx-filename-extension', WARNING) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('jsx-fragments', WARNING) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('jsx-handler-names', OFF) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('jsx-max-depth', OFF) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('jsx-no-useless-fragment', WARNING) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('jsx-pascal-case', WARNING) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('jsx-props-no-spreading', ERROR) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('no-auto-scrolling-content', OFF) /** @since 0.9.2 */ // 🔴
-    .addRule('no-clone-element', ERROR) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('no-dark-mode-glow', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-decorative-blur-orb', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-decorative-grid-background', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-decorative-pulse', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-decorative-radial-spotlight', OFF) /** @since 0.9.2 */ // 🔴
-    .addRule('no-default-props', ERROR) /** @since 0.2.0 */
-    .addRule('no-deprecated-tailwind-class', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-dynamic-tailwind-class-fragment', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-emoji-heading-decoration', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-empty-card-shell', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-excessive-card-surfaces', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-excessive-centered-copy', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-excessive-font-families', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-excessive-pill-treatment', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-fake-browser-chrome', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-flat-page-type-scale', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-full-viewport-width', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-generic-handler-names', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-generic-marketing-copy', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-generic-purple-blue-icon-gradient', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-giant-component', ERROR) /** @since 0.2.0 */
-    .addRule('no-gradient-text', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-hairline-border-wide-shadow', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-high-complexity-react-function', ERROR) /** @since 0.9.13 */
-    .addRule('no-image-hover-transform', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-inline-exhaustive-style', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-inline-hoc-on-component', ERROR) /** @since 0.8.2 */
-    .addRule('no-layout-shifting-interaction-state', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-manufactured-contrast-copy', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-mixed-animation-owners', OFF) /** @since 0.9.1 */ // 🔴
-    .addRule('no-mixed-icon-libraries', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-nested-card-surface', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-overloaded-hover-state', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-oversized-long-heading', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-pill-navigation-count', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-placeholder-persona-copy', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-prop-types', OFF) /** @since 0.2.12 */ // 🔴
-    .addRule('no-pulsing-status-dot', OFF) /** @since 0.9.2 */ // 🔴
-    .addRule('no-pure-black-shadow', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-radial-halo', OFF) /** @since 0.9.2 */ // 🔴
-    .addRule('no-react-children', OFF) /** @since 0.2.2 */ // 🔴
-    .addRule('no-react-dom-deprecated-apis', ERROR) /** @since 0.2.0 */
-    .addRule('no-react19-deprecated-apis', ERROR) /** @since 0.2.0 */
-    .addRule('no-redundant-display-class', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-redundant-should-component-update', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-redundant-title-tooltip', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-render-in-render', ERROR) /** @since 0.2.0 */
-    .addRule('no-repeated-container-text', OFF) /** @since 0.9.2 */ // 🔴
-    .addRule('no-repeated-emoji-tiles', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-repeated-glass-surfaces', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-repeated-hover-scale', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-repeated-kicker-labels', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-repeated-placeholder-navigation', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-repeated-section-shells', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-repeating-gradient-decoration', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-set-state', OFF) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('no-shape-assembled-illustration', OFF) /** @since 0.9.2 */ // 🔴
-    .addRule('no-side-tab-border', OFF) /** @since 0.2.0 */ // 🔴
+    .addRule('design-no-redundant-padding-axes', OFF) // 🔴
+    .addRule('design-no-redundant-size-axes', OFF) // 🔴
+    .addRule('design-no-space-on-flex-children', OFF) // 🔴
+    .addRule('display-name', WARNING) // 🔴 🔁
+    .addRule('forbid-component-props', OFF) // 🔴 🔁
+    .addRule('forbid-dom-props', OFF) // 🔁
+    .addRule('forbid-elements', ERROR) // 🔁
+    .addRule('forward-ref-uses-ref', ERROR) // 🔁
+    .addRule('hook-use-state', ERROR) // 🔴 🔁
+    .addRule('jsx-boolean-value', WARNING) // 🔴 🔁
+    .addRule('jsx-curly-brace-presence', WARNING) // 🔴 🔁
+    .addRule('jsx-filename-extension', WARNING) // 🔴 🔁
+    .addRule('jsx-fragments', WARNING) // 🔴 🔁
+    .addRule('jsx-handler-names', OFF) // 🔴 🔁
+    .addRule('jsx-max-depth', OFF) // 🔴 🔁
+    .addRule('jsx-no-useless-fragment', WARNING) // 🔴 🔁
+    .addRule('jsx-pascal-case', WARNING) // 🔴 🔁
+    .addRule('jsx-props-no-spreading', ERROR) // 🔴 🔁
+    .addRule('no-auto-scrolling-content', OFF) // 🔴
+    .addRule('no-clone-element', ERROR) // 🔴 🔁
+    .addRule('no-dark-mode-glow', OFF) // 🔴
+    .addRule('no-decorative-blur-orb', OFF) // 🔴
+    .addRule('no-decorative-grid-background', OFF) // 🔴
+    .addRule('no-decorative-pulse', OFF) // 🔴
+    .addRule('no-decorative-radial-spotlight', OFF) // 🔴
+    .addRule('no-default-props', ERROR)
+    .addRule('no-deprecated-tailwind-class', OFF) // 🔴
+    .addRule('no-dynamic-tailwind-class-fragment', OFF) // 🔴
+    .addRule('no-emoji-heading-decoration', OFF) // 🔴
+    .addRule('no-empty-card-shell', OFF) // 🔴
+    .addRule('no-excessive-card-surfaces', OFF) // 🔴
+    .addRule('no-excessive-centered-copy', OFF) // 🔴
+    .addRule('no-excessive-font-families', OFF) // 🔴
+    .addRule('no-excessive-pill-treatment', OFF) // 🔴
+    .addRule('no-fake-browser-chrome', OFF) // 🔴
+    .addRule('no-flat-page-type-scale', OFF) // 🔴
+    .addRule('no-full-viewport-width', OFF) // 🔴
+    .addRule('no-generic-handler-names', OFF) // 🔴
+    .addRule('no-generic-marketing-copy', OFF) // 🔴
+    .addRule('no-generic-purple-blue-icon-gradient', OFF) // 🔴
+    .addRule('no-giant-component', ERROR)
+    .addRule('no-gradient-text', OFF) // 🔴
+    .addRule('no-hairline-border-wide-shadow', OFF) // 🔴
+    .addRule('no-high-complexity-react-function', ERROR)
+    .addRule('no-image-hover-transform', OFF) // 🔴
+    .addRule('no-inline-exhaustive-style', OFF) // 🔴
+    .addRule('no-inline-hoc-on-component', ERROR)
+    .addRule('no-layout-shifting-interaction-state', OFF) // 🔴
+    .addRule('no-manufactured-contrast-copy', OFF) // 🔴
+    .addRule('no-mixed-animation-owners', OFF) // 🔴
+    .addRule('no-mixed-icon-libraries', OFF) // 🔴
+    .addRule('no-nested-card-surface', OFF) // 🔴
+    .addRule('no-overloaded-hover-state', OFF) // 🔴
+    .addRule('no-oversized-long-heading', OFF) // 🔴
+    .addRule('no-pill-navigation-count', OFF) // 🔴
+    .addRule('no-placeholder-persona-copy', OFF) // 🔴
+    .addRule('no-prop-types', OFF) // 🔴
+    .addRule('no-pulsing-status-dot', OFF) // 🔴
+    .addRule('no-pure-black-shadow', OFF) // 🔴
+    .addRule('no-radial-halo', OFF) // 🔴
+    .addRule('no-react-children', OFF) // 🔴
+    .addRule('no-react-dom-deprecated-apis', ERROR)
+    .addRule('no-react19-deprecated-apis', ERROR)
+    .addRule('no-redundant-display-class', OFF) // 🔴
+    .addRule('no-redundant-should-component-update', ERROR) // 🔁
+    .addRule('no-redundant-title-tooltip', OFF) // 🔴
+    .addRule('no-render-in-render', ERROR)
+    .addRule('no-repeated-container-text', OFF) // 🔴
+    .addRule('no-repeated-emoji-tiles', OFF) // 🔴
+    .addRule('no-repeated-glass-surfaces', OFF) // 🔴
+    .addRule('no-repeated-hover-scale', OFF) // 🔴
+    .addRule('no-repeated-kicker-labels', OFF) // 🔴
+    .addRule('no-repeated-placeholder-navigation', OFF) // 🔴
+    .addRule('no-repeated-section-shells', OFF) // 🔴
+    .addRule('no-repeating-gradient-decoration', OFF) // 🔴
+    .addRule('no-set-state', OFF) // 🔴 🔁
+    .addRule('no-shape-assembled-illustration', OFF) // 🔴
+    .addRule('no-side-tab-border', OFF) // 🔴
     // cspell:disable-next-line
-    .addRule('no-svg-currentcolor-with-fill-class', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-symmetric-text-button-padding', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-tight-all-caps-heading', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-tight-display-tracking', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-tiny-uppercase-tracked-label', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-uniform-feature-card-grid', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-uppercase-mono-label', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-uppercase-tracked-navigation-label', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-wide-letter-spacing', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-z-index-9999', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('only-export-components', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('prefer-dvh-over-vh', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('prefer-es6-class', ERROR) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('prefer-function-component', OFF) /** @since 0.2.2 */ // 🔴
-    .addRule('prefer-module-scope-pure-function', OFF) /** @since 0.2.12 */ // 🔴
-    .addRule('prefer-module-scope-static-value', OFF) /** @since 0.2.12 */ // 🔴
-    .addRule('prefer-tabular-numeric-data', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('prefer-truncate-shorthand', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('r3f-no-internal-imports', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-v8-no-meta-data-field', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-v8-no-react-router-dom-import', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-v8-no-removed-future-flags', ERROR) /** @since 0.8.2 */
-    .addRule('require-autoplay-video-poster', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('require-scale-reveal-transform-origin', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('self-closing-comp', OFF) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('state-in-constructor', ERROR) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('styled-components-duplicate-css-property-in-block', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('zod-v4-no-deprecated-error-apis', ERROR) /** @since 0.2.12 */
-    .addRule('zod-v4-no-deprecated-error-customization', ERROR) /** @since 0.2.12 */
-    .addRule('zod-v4-no-deprecated-schema-apis', ERROR) /** @since 0.2.12 */
-    .addRule('zod-v4-prefer-top-level-string-formats', OFF); /** @since 0.2.12 */ // 🔴
+    .addRule('no-svg-currentcolor-with-fill-class', OFF) // 🔴
+    .addRule('no-symmetric-text-button-padding', OFF) // 🔴
+    .addRule('no-tight-all-caps-heading', OFF) // 🔴
+    .addRule('no-tight-display-tracking', OFF) // 🔴
+    .addRule('no-tiny-uppercase-tracked-label', OFF) // 🔴
+    .addRule('no-uniform-feature-card-grid', OFF) // 🔴
+    .addRule('no-uppercase-mono-label', OFF) // 🔴
+    .addRule('no-uppercase-tracked-navigation-label', OFF) // 🔴
+    .addRule('no-wide-letter-spacing', OFF) // 🔴
+    .addRule('no-z-index-9999', OFF) // 🔴
+    .addRule('only-export-components', ERROR) // 🔁
+    .addRule('prefer-dvh-over-vh', OFF) // 🔴
+    .addRule('prefer-es6-class', ERROR) // 🔴 🔁
+    .addRule('prefer-function-component', OFF) // 🔴
+    .addRule('prefer-module-scope-pure-function', OFF) // 🔴
+    .addRule('prefer-module-scope-static-value', OFF) // 🔴
+    .addRule('prefer-tabular-numeric-data', OFF) // 🔴
+    .addRule('prefer-truncate-shorthand', OFF) // 🔴
+    .addRule('r3f-no-internal-imports', ERROR)
+    .addRule('react-router-v8-no-meta-data-field', ERROR)
+    .addRule('react-router-v8-no-react-router-dom-import', ERROR)
+    .addRule('react-router-v8-no-removed-future-flags', ERROR)
+    .addRule('require-autoplay-video-poster', OFF) // 🔴
+    .addRule('require-scale-reveal-transform-origin', OFF) // 🔴
+    .addRule('self-closing-comp', OFF) // 🔴 🔁
+    .addRule('state-in-constructor', ERROR) // 🔴 🔁
+    .addRule('styled-components-duplicate-css-property-in-block', OFF) // 🔴
+    .addRule('zod-v4-no-deprecated-error-apis', ERROR)
+    .addRule('zod-v4-no-deprecated-error-customization', ERROR)
+    .addRule('zod-v4-no-deprecated-schema-apis', ERROR)
+    .addRule('zod-v4-prefer-top-level-string-formats', OFF); // 🔴
 
   mainConfig
     ?.markCategory('Performance')
-    .addRule('advanced-event-handler-refs', ERROR) /** @since 0.2.0 */
-    .addRule('async-await-in-loop', ERROR) /** @since 0.2.0 */
-    .addRule('async-defer-await', ERROR) /** @since 0.2.0 */
-    .addRule('async-parallel', ERROR) /** @since 0.2.0 */
-    .addRule('client-passive-event-listeners', ERROR) /** @since 0.2.0 */
+    .addRule('advanced-event-handler-refs', ERROR)
+    .addRule('async-await-in-loop', ERROR)
+    .addRule('async-defer-await', ERROR)
+    .addRule('async-parallel', ERROR)
+    .addRule('client-passive-event-listeners', ERROR)
     // cspell:disable-next-line
-    .addRule('context-provider-value-from-unmemoized-local-literal', ERROR) /** @since 0.8.2 */
-    .addRule('ink-prefer-use-animation', ERROR) /** @since 0.8.2 */
-    .addRule('js-async-reduce-without-awaited-acc', ERROR) /** @since 0.2.10 */
-    .addRule('js-batch-dom-css', ERROR) /** @since 0.2.0 */
-    .addRule('js-cache-property-access', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('js-cache-storage', ERROR) /** @since 0.2.0 */
-    .addRule('js-combine-iterations', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('js-flatmap-filter', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('js-hoist-intl', ERROR) /** @since 0.2.0 */
-    .addRule('js-hoist-regexp', ERROR) /** @since 0.2.0 */
-    .addRule('js-index-maps', ERROR) /** @since 0.2.0 */
-    .addRule('js-length-check-first', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('js-min-max-loop', ERROR) /** @since 0.2.0 */
-    .addRule('js-set-map-lookups', ERROR) /** @since 0.2.0 */
-    .addRule('jsx-no-constructed-context-values', WARNING) /** @since 0.2.2 */ // 🔁
-    .addRule('jsx-no-jsx-as-prop', ERROR) /** @since 0.2.2 */
-    .addRule('jsx-no-new-array-as-prop', ERROR) /** @since 0.2.2 */
-    .addRule('jsx-no-new-function-as-prop', ERROR) /** @since 0.2.2 */
-    .addRule('jsx-no-new-object-as-prop', ERROR) /** @since 0.2.2 */
-    .addRule('motion-value-constructor-in-render', ERROR) /** @since 0.8.2 */
+    .addRule('context-provider-value-from-unmemoized-local-literal', ERROR)
+    .addRule('ink-prefer-use-animation', ERROR)
+    .addRule('js-async-reduce-without-awaited-acc', ERROR)
+    .addRule('js-batch-dom-css', ERROR)
+    .addRule('js-cache-property-access', OFF) // 🔴
+    .addRule('js-cache-storage', ERROR)
+    .addRule('js-combine-iterations', OFF) // 🔴
+    .addRule('js-flatmap-filter', OFF) // 🔴
+    .addRule('js-hoist-intl', ERROR)
+    .addRule('js-hoist-regexp', ERROR)
+    .addRule('js-index-maps', ERROR)
+    .addRule('js-length-check-first', OFF) // 🔴
+    .addRule('js-min-max-loop', ERROR)
+    .addRule('js-set-map-lookups', ERROR)
+    .addRule('jsx-no-constructed-context-values', WARNING) // 🔁
+    .addRule('jsx-no-jsx-as-prop', ERROR)
+    .addRule('jsx-no-new-array-as-prop', ERROR)
+    .addRule('jsx-no-new-function-as-prop', ERROR)
+    .addRule('jsx-no-new-object-as-prop', ERROR)
+    .addRule('motion-value-constructor-in-render', ERROR)
     // Covered by `react-doctor/no-array-index-as-key`
-    .addRule('no-array-index-key', OFF) /** @since 0.2.2 */ // 🔴
-    .addRule('no-barrel-import', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-create-object-url-without-revoke', ERROR) /** @since 0.8.2 */
-    .addRule('no-document-write', ERROR) /** @since 0.5.7 */
-    .addRule('no-dynamic-import-path', ERROR) /** @since 0.2.0 */
-    .addRule('no-eager-new-in-use-state-initializer', ERROR) /** @since 0.8.2 */
-    .addRule('no-ease-in-motion', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-excessive-motion-stagger', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-flush-sync', ERROR) /** @since 0.2.0 */
-    .addRule('no-full-lodash-import', ERROR) /** @since 0.2.0 */
-    .addRule('no-global-css-variable-animation', ERROR) /** @since 0.2.0 */
+    .addRule('no-array-index-key', OFF) // 🔴
+    .addRule('no-barrel-import', OFF) // 🔴
+    .addRule('no-create-object-url-without-revoke', ERROR)
+    .addRule('no-document-write', ERROR)
+    .addRule('no-dynamic-import-path', ERROR)
+    .addRule('no-eager-new-in-use-state-initializer', ERROR)
+    .addRule('no-ease-in-motion', OFF) // 🔴
+    .addRule('no-excessive-motion-stagger', OFF) // 🔴
+    .addRule('no-flush-sync', ERROR)
+    .addRule('no-full-lodash-import', ERROR)
+    .addRule('no-global-css-variable-animation', ERROR)
     // cspell:disable-next-line
-    .addRule('no-img-lazy-with-high-fetchpriority', ERROR) /** @since 0.5.7 */
-    .addRule('no-img-without-dimensions', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-inline-bounce-easing', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-inline-prop-on-memo-component', ERROR) /** @since 0.2.0 */
-    .addRule('no-json-parse-stringify-clone', ERROR) /** @since 0.5.7 */
-    .addRule('no-large-animated-blur', ERROR) /** @since 0.2.0 */
-    .addRule('no-layout-property-animation', ERROR) /** @since 0.2.0 */
-    .addRule('no-layout-transition-inline', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-long-transition-duration', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('no-moment', ERROR) /** @since 0.2.0 */
-    .addRule('no-permanent-will-change', ERROR) /** @since 0.2.0 */
-    .addRule('no-spread-accumulator-in-reduce', ERROR) /** @since 0.8.2 */
-    .addRule('no-srcset-without-sizes', ERROR) /** @since 0.8.2 */
-    .addRule('no-sync-xhr', ERROR) /** @since 0.5.7 */
-    .addRule('no-tailwind-layout-transition', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('no-transition-all', ERROR) /** @since 0.2.0 */
-    .addRule('no-unbounded-animation-frame-loop', OFF) /** @since 0.8.2 */ // 🔴
+    .addRule('no-img-lazy-with-high-fetchpriority', ERROR)
+    .addRule('no-img-without-dimensions', OFF) // 🔴
+    .addRule('no-inline-bounce-easing', OFF) // 🔴
+    .addRule('no-inline-prop-on-memo-component', ERROR)
+    .addRule('no-json-parse-stringify-clone', ERROR)
+    .addRule('no-large-animated-blur', ERROR)
+    .addRule('no-layout-property-animation', ERROR)
+    .addRule('no-layout-transition-inline', OFF) // 🔴
+    .addRule('no-long-transition-duration', OFF) // 🔴
+    .addRule('no-moment', ERROR)
+    .addRule('no-permanent-will-change', ERROR)
+    .addRule('no-spread-accumulator-in-reduce', ERROR)
+    .addRule('no-srcset-without-sizes', ERROR)
+    .addRule('no-sync-xhr', ERROR)
+    .addRule('no-tailwind-layout-transition', OFF) // 🔴
+    .addRule('no-transition-all', ERROR)
+    .addRule('no-unbounded-animation-frame-loop', OFF) // 🔴
     // cspell:disable-next-line
-    .addRule('no-undeferred-third-party', ERROR) /** @since 0.2.0 */
-    .addRule('no-unstable-nested-components', ERROR) /** @since 0.2.2 */ // 🔁
+    .addRule('no-undeferred-third-party', ERROR)
+    .addRule('no-unstable-nested-components', ERROR) // 🔁
     // cspell:disable-next-line
-    .addRule('no-unthrottled-scroll-mutation', ERROR) /** @since 0.8.2 */
+    .addRule('no-unthrottled-scroll-mutation', ERROR)
     // cspell:disable-next-line
-    .addRule('no-usememo-simple-expression', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('prefer-dynamic-import', ERROR) /** @since 0.2.0 */
-    .addRule('prefer-motion-transform-property', OFF) /** @since 0.8.2 */ // 🔴
-    .addRule('prefer-stable-empty-fallback', ERROR) /** @since 0.2.12 */
-    .addRule('r3f-cap-device-pixel-ratio', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-limit-shadowed-point-lights', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-allocation-in-pointer-move', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-clone-in-use-frame', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-compile-in-use-frame', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-no-deep-use-three-selector', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-extend-three-namespace', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-fresh-use-three-selector', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-inline-primitive-object', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-inline-resource-prop', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-manual-canvas-resize', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-new-in-use-frame', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-recursive-raf-with-use-frame', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-shader-configuration-mutation-in-use-frame', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-no-state-in-pointer-move', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-state-in-use-frame', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-sync-readback-in-use-frame', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-no-unstable-args', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-prefer-gpu-instanced-animation', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-prefer-gpu-position-animation', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-prefer-instanced-mesh', ERROR) /** @since 0.9.4 */
-    .addRule('r3f-prefer-use-loader', ERROR) /** @since 0.8.2 */
-    .addRule('r3f-require-dynamic-buffer-usage', ERROR) /** @since 0.9.12 */
-    .addRule('r3f-require-owned-texture-cleanup', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-loader-fetch-forwards-signal', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-loader-parallel-fetch', ERROR) /** @since 0.8.2 */
-    .addRule('react-router-prefer-route-lazy', ERROR) /** @since 0.8.2 */
-    .addRule('redux-useselector-inline-derivation', ERROR) /** @since 0.2.12 */
-    .addRule('redux-useselector-returns-new-collection', ERROR) /** @since 0.2.12 */
-    .addRule('rendering-hoist-jsx', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('rendering-hydration-no-flicker', ERROR) /** @since 0.2.0 */
-    .addRule('rendering-script-defer-async', ERROR) /** @since 0.2.0 */
-    .addRule('rendering-svg-precision', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('rerender-defer-reads-hook', ERROR) /** @since 0.2.0 */
-    .addRule('rerender-derived-state-from-hook', ERROR) /** @since 0.2.0 */
-    .addRule('rerender-functional-setstate', ERROR) /** @since 0.2.0 */
-    .addRule('rerender-lazy-ref-init', ERROR) /** @since 0.2.12 */
-    .addRule('rerender-lazy-state-init', ERROR) /** @since 0.2.0 */
-    .addRule('rerender-memo-before-early-return', ERROR) /** @since 0.2.0 */
-    .addRule('rerender-memo-with-default-value', ERROR) /** @since 0.2.0 */
-    .addRule('rerender-state-only-in-handlers', ERROR) /** @since 0.2.0 */
-    .addRule('rerender-transitions-scroll', ERROR) /** @since 0.2.0 */
-    .addRule('three-cap-device-pixel-ratio', ERROR) /** @since 0.9.0 */
-    .addRule('three-limit-shadowed-point-lights', ERROR) /** @since 0.9.0 */
-    .addRule('three-no-allocation-in-pointer-move', ERROR) /** @since 0.9.0 */
-    .addRule('three-no-clone-in-animation-loop', ERROR) /** @since 0.9.0 */
-    .addRule('three-no-compile-in-animation-loop', ERROR) /** @since 0.9.12 */
-    .addRule('three-no-material-recompile-in-animation-loop', ERROR) /** @since 0.9.2 */
-    .addRule('three-no-new-in-animation-loop', ERROR) /** @since 0.9.0 */
-    .addRule('three-no-object-construction-in-render', ERROR) /** @since 0.9.0 */
-    .addRule('three-no-redundant-uniforms-need-update', ERROR) /** @since 0.9.2 */
-    .addRule('three-no-shader-configuration-mutation-in-animation-loop', ERROR) /** @since 0.9.12 */
-    .addRule('three-no-state-in-animation-loop', ERROR) /** @since 0.9.0 */
-    .addRule('three-no-state-in-pointer-move', ERROR) /** @since 0.9.0 */
-    .addRule('three-no-sync-readback-in-animation-loop', ERROR) /** @since 0.9.12 */
-    .addRule('three-no-unconditional-renderer-resize-in-animation-loop', ERROR) /** @since 0.9.12 */
-    .addRule('three-prefer-gpu-instanced-animation', ERROR) /** @since 0.9.12 */
-    .addRule('three-prefer-gpu-position-animation', ERROR) /** @since 0.9.12 */
-    .addRule('three-prefer-instanced-mesh', ERROR) /** @since 0.9.4 */
-    .addRule('three-require-dynamic-buffer-usage', ERROR) /** @since 0.9.12 */
-    .addRule('three-require-owned-geometry-cleanup', ERROR) /** @since 0.9.0 */
-    .addRule('three-require-owned-material-cleanup', ERROR) /** @since 0.9.0 */
-    .addRule('three-require-owned-texture-cleanup', ERROR) /** @since 0.9.0 */
-    .addRule('three-shader-no-inverse-of-uniform', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-no-redundant-frag-depth', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-prefer-small-integer-pow', ERROR) /** @since 0.9.2 */
-    .addRule('three-shader-prefer-squared-distance-comparison', ERROR) /** @since 0.9.2 */
-    .addRule('use-lazy-motion', ERROR) /** @since 0.2.0 */
-    .addRule('webgl-no-sync-readback-in-animation-loop', ERROR) /** @since 0.9.0 */
-    .addRule('zustand-no-fresh-selector-result', ERROR); /** @since 0.8.2 */
+    .addRule('no-usememo-simple-expression', OFF) // 🔴
+    .addRule('prefer-dynamic-import', ERROR)
+    .addRule('prefer-motion-transform-property', OFF) // 🔴
+    .addRule('prefer-stable-empty-fallback', ERROR)
+    .addRule('r3f-cap-device-pixel-ratio', ERROR)
+    .addRule('r3f-limit-shadowed-point-lights', ERROR)
+    .addRule('r3f-no-allocation-in-pointer-move', ERROR)
+    .addRule('r3f-no-clone-in-use-frame', ERROR)
+    .addRule('r3f-no-compile-in-use-frame', ERROR)
+    .addRule('r3f-no-deep-use-three-selector', ERROR)
+    .addRule('r3f-no-extend-three-namespace', ERROR)
+    .addRule('r3f-no-fresh-use-three-selector', ERROR)
+    .addRule('r3f-no-inline-primitive-object', ERROR)
+    .addRule('r3f-no-inline-resource-prop', ERROR)
+    .addRule('r3f-no-manual-canvas-resize', ERROR)
+    .addRule('r3f-no-new-in-use-frame', ERROR)
+    .addRule('r3f-no-recursive-raf-with-use-frame', ERROR)
+    .addRule('r3f-no-shader-configuration-mutation-in-use-frame', ERROR)
+    .addRule('r3f-no-state-in-pointer-move', ERROR)
+    .addRule('r3f-no-state-in-use-frame', ERROR)
+    .addRule('r3f-no-sync-readback-in-use-frame', ERROR)
+    .addRule('r3f-no-unstable-args', ERROR)
+    .addRule('r3f-prefer-gpu-instanced-animation', ERROR)
+    .addRule('r3f-prefer-gpu-position-animation', ERROR)
+    .addRule('r3f-prefer-instanced-mesh', ERROR)
+    .addRule('r3f-prefer-use-loader', ERROR)
+    .addRule('r3f-require-dynamic-buffer-usage', ERROR)
+    .addRule('r3f-require-owned-texture-cleanup', ERROR)
+    .addRule('react-router-loader-fetch-forwards-signal', ERROR)
+    .addRule('react-router-loader-parallel-fetch', ERROR)
+    .addRule('react-router-prefer-route-lazy', ERROR)
+    .addRule('redux-useselector-inline-derivation', ERROR)
+    .addRule('redux-useselector-returns-new-collection', ERROR)
+    .addRule('rendering-hoist-jsx', OFF) // 🔴
+    .addRule('rendering-hydration-no-flicker', ERROR)
+    .addRule('rendering-script-defer-async', ERROR)
+    .addRule('rendering-svg-precision', OFF) // 🔴
+    .addRule('rerender-defer-reads-hook', ERROR)
+    .addRule('rerender-derived-state-from-hook', ERROR)
+    .addRule('rerender-functional-setstate', ERROR)
+    .addRule('rerender-lazy-ref-init', ERROR)
+    .addRule('rerender-lazy-state-init', ERROR)
+    .addRule('rerender-memo-before-early-return', ERROR)
+    .addRule('rerender-memo-with-default-value', ERROR)
+    .addRule('rerender-state-only-in-handlers', ERROR)
+    .addRule('rerender-transitions-scroll', ERROR)
+    .addRule('three-cap-device-pixel-ratio', ERROR)
+    .addRule('three-limit-shadowed-point-lights', ERROR)
+    .addRule('three-no-allocation-in-pointer-move', ERROR)
+    .addRule('three-no-clone-in-animation-loop', ERROR)
+    .addRule('three-no-compile-in-animation-loop', ERROR)
+    .addRule('three-no-material-recompile-in-animation-loop', ERROR)
+    .addRule('three-no-new-in-animation-loop', ERROR)
+    .addRule('three-no-object-construction-in-render', ERROR)
+    .addRule('three-no-redundant-uniforms-need-update', ERROR)
+    .addRule('three-no-shader-configuration-mutation-in-animation-loop', ERROR)
+    .addRule('three-no-state-in-animation-loop', ERROR)
+    .addRule('three-no-state-in-pointer-move', ERROR)
+    .addRule('three-no-sync-readback-in-animation-loop', ERROR)
+    .addRule('three-no-unconditional-renderer-resize-in-animation-loop', ERROR)
+    .addRule('three-prefer-gpu-instanced-animation', ERROR)
+    .addRule('three-prefer-gpu-position-animation', ERROR)
+    .addRule('three-prefer-instanced-mesh', ERROR)
+    .addRule('three-require-dynamic-buffer-usage', ERROR)
+    .addRule('three-require-owned-geometry-cleanup', ERROR)
+    .addRule('three-require-owned-material-cleanup', ERROR)
+    .addRule('three-require-owned-texture-cleanup', ERROR)
+    .addRule('three-shader-no-inverse-of-uniform', ERROR)
+    .addRule('three-shader-no-redundant-frag-depth', ERROR)
+    .addRule('three-shader-prefer-small-integer-pow', ERROR)
+    .addRule('three-shader-prefer-squared-distance-comparison', ERROR)
+    .addRule('use-lazy-motion', ERROR)
+    .addRule('webgl-no-sync-readback-in-animation-loop', ERROR)
+    .addRule('zustand-no-fresh-selector-result', ERROR);
 
   mainConfig
     ?.markCategory('Security')
-    .addRule('auth-token-in-web-storage', ERROR) /** @since 0.5.7 */
-    .addRule('iframe-missing-sandbox', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('jsx-no-script-url', ERROR) /** @since 0.2.2 */ // 🔁
+    .addRule('auth-token-in-web-storage', ERROR)
+    .addRule('iframe-missing-sandbox', ERROR) // 🔁
+    .addRule('jsx-no-script-url', ERROR) // 🔁
     // Only reports when the `target-blank-needs-explicit-protection` capability is set
-    .addRule('jsx-no-target-blank', ERROR) /** @since 0.2.2 */ // 🔁
-    .addRule('no-danger', ERROR) /** @since 0.2.2 */ // 🔴 🔁
-    .addRule('no-eval', ERROR) /** @since 0.2.0 */
-    .addRule('no-path-prefix-containment', ERROR) /** @since 0.9.2 */
-    .addRule('no-secrets-in-client-code', ERROR) /** @since 0.2.0 */
-    .addRule('react-markdown-unsanitized-raw-html', ERROR) /** @since 0.7.8 */
-    .addRule('react-router-csp-nonce-consistency', ERROR) /** @since 0.8.2 */
-    .addRule('window-open-without-noopener', ERROR); /** @since 0.8.2 */
+    .addRule('jsx-no-target-blank', ERROR) // 🔁
+    .addRule('no-danger', ERROR) // 🔴 🔁
+    .addRule('no-eval', ERROR)
+    .addRule('no-path-prefix-containment', ERROR)
+    .addRule('no-secrets-in-client-code', ERROR)
+    .addRule('react-markdown-unsanitized-raw-html', ERROR)
+    .addRule('react-router-csp-nonce-consistency', ERROR)
+    .addRule('window-open-without-noopener', ERROR);
 
   mainConfig
     ?.enableConfigTesterForPlugin('react-doctor', {
@@ -1719,31 +1716,31 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
   context
     .createConfigBuilder(configNextJs, 'react-doctor')
     ?.addConfig(['react-doctor/nextjs', subConfigOptions])
-    .addRule('nextjs-async-client-component', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-async-dynamic-api-not-awaited', ERROR) /** @since 0.8.2 */
-    .addRule('nextjs-error-boundary-missing-use-client', ERROR) /** @since 0.4.1 */
-    .addRule('nextjs-global-error-missing-html-body', ERROR) /** @since 0.4.1 */
-    .addRule('nextjs-image-missing-sizes', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-inline-script-missing-id', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-metadata-url-consistency', ERROR) /** @since 0.8.2 */
-    .addRule('nextjs-missing-metadata', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-a-element', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-client-fetch-for-server-data', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('nextjs-no-client-side-redirect', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-css-link', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-default-export-in-route-handler', ERROR) /** @since 0.4.1 */
-    .addRule('nextjs-no-edge-og-runtime', ERROR) /** @since 0.4.1 */
-    .addRule('nextjs-no-font-link', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-google-analytics-script', ERROR) /** @since 0.4.1 */
-    .addRule('nextjs-no-head-import', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-img-element', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('nextjs-no-native-script', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-polyfill-script', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-redirect-in-try-catch', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-script-in-head', ERROR) /** @since 0.4.1 */
-    .addRule('nextjs-no-side-effect-in-get-handler', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-use-search-params-without-suspense', ERROR) /** @since 0.2.0 */
-    .addRule('nextjs-no-vercel-og-import', ERROR) /** @since 0.4.1 */
+    .addRule('nextjs-async-client-component', ERROR)
+    .addRule('nextjs-async-dynamic-api-not-awaited', ERROR)
+    .addRule('nextjs-error-boundary-missing-use-client', ERROR)
+    .addRule('nextjs-global-error-missing-html-body', ERROR)
+    .addRule('nextjs-image-missing-sizes', ERROR)
+    .addRule('nextjs-inline-script-missing-id', ERROR)
+    .addRule('nextjs-metadata-url-consistency', ERROR)
+    .addRule('nextjs-missing-metadata', ERROR)
+    .addRule('nextjs-no-a-element', ERROR)
+    .addRule('nextjs-no-client-fetch-for-server-data', OFF) // 🔴
+    .addRule('nextjs-no-client-side-redirect', ERROR)
+    .addRule('nextjs-no-css-link', ERROR)
+    .addRule('nextjs-no-default-export-in-route-handler', ERROR)
+    .addRule('nextjs-no-edge-og-runtime', ERROR)
+    .addRule('nextjs-no-font-link', ERROR)
+    .addRule('nextjs-no-google-analytics-script', ERROR)
+    .addRule('nextjs-no-head-import', ERROR)
+    .addRule('nextjs-no-img-element', OFF) // 🔴
+    .addRule('nextjs-no-native-script', ERROR)
+    .addRule('nextjs-no-polyfill-script', ERROR)
+    .addRule('nextjs-no-redirect-in-try-catch', ERROR)
+    .addRule('nextjs-no-script-in-head', ERROR)
+    .addRule('nextjs-no-side-effect-in-get-handler', ERROR)
+    .addRule('nextjs-no-use-search-params-without-suspense', ERROR)
+    .addRule('nextjs-no-vercel-og-import', ERROR)
     .enableConfigTesterForPlugin('react-doctor', {
       /* v8 ignore next Only the config tester calls it */
       rulesToSkipInConfig: (ruleName) => isRuleSkippedInConfig(ruleName, 'nextjs'),
@@ -1753,47 +1750,47 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
   context
     .createConfigBuilder(configReactNative, 'react-doctor')
     ?.addConfig(['react-doctor/react-native', subConfigOptions])
-    .addRule('expo-no-non-inlined-env', ERROR) /** @since 0.2.15 */
-    .addRule('rn-animation-reaction-as-derived', ERROR) /** @since 0.2.0 */
-    .addRule('rn-bottom-sheet-no-ignored-scroll-prop', ERROR) /** @since 0.9.2 */
-    .addRule('rn-bottom-sheet-no-state-in-on-animate', ERROR) /** @since 0.9.2 */
-    .addRule('rn-bottom-sheet-prefer-native', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('rn-bottom-sheet-use-integrated-scrollable', ERROR) /** @since 0.9.2 */
-    .addRule('rn-detox-missing-await', ERROR) /** @since 0.2.15 */
-    .addRule('rn-list-callback-per-row', ERROR) /** @since 0.2.0 */
-    .addRule('rn-list-data-mapped', ERROR) /** @since 0.2.0 */
-    .addRule('rn-list-missing-estimated-item-size', ERROR) /** @since 0.2.10 */
-    .addRule('rn-list-recyclable-without-types', ERROR) /** @since 0.2.0 */
-    .addRule('rn-no-deep-imports', ERROR) /** @since 0.2.15 */
-    .addRule('rn-no-deprecated-modules', ERROR) /** @since 0.2.0 */
-    .addRule('rn-no-dimensions-get', ERROR) /** @since 0.2.0 */
-    .addRule('rn-no-falsy-and-render', ERROR) /** @since 0.2.9 */
-    .addRule('rn-no-image-children', ERROR) /** @since 0.2.15 */
+    .addRule('expo-no-non-inlined-env', ERROR)
+    .addRule('rn-animation-reaction-as-derived', ERROR)
+    .addRule('rn-bottom-sheet-no-ignored-scroll-prop', ERROR)
+    .addRule('rn-bottom-sheet-no-state-in-on-animate', ERROR)
+    .addRule('rn-bottom-sheet-prefer-native', OFF) // 🔴
+    .addRule('rn-bottom-sheet-use-integrated-scrollable', ERROR)
+    .addRule('rn-detox-missing-await', ERROR)
+    .addRule('rn-list-callback-per-row', ERROR)
+    .addRule('rn-list-data-mapped', ERROR)
+    .addRule('rn-list-missing-estimated-item-size', ERROR)
+    .addRule('rn-list-recyclable-without-types', ERROR)
+    .addRule('rn-no-deep-imports', ERROR)
+    .addRule('rn-no-deprecated-modules', ERROR)
+    .addRule('rn-no-dimensions-get', ERROR)
+    .addRule('rn-no-falsy-and-render', ERROR)
+    .addRule('rn-no-image-children', ERROR)
     // cspell:disable-next-line
-    .addRule('rn-no-inline-flatlist-renderitem', ERROR) /** @since 0.2.0 */
-    .addRule('rn-no-inline-object-in-list-item', ERROR) /** @since 0.2.0 */
-    .addRule('rn-no-legacy-expo-packages', ERROR) /** @since 0.2.0 */
-    .addRule('rn-no-legacy-shadow-styles', ERROR) /** @since 0.2.0 */
-    .addRule('rn-no-non-native-navigator', OFF) /** @since 0.2.0 */ // 🔴
+    .addRule('rn-no-inline-flatlist-renderitem', ERROR)
+    .addRule('rn-no-inline-object-in-list-item', ERROR)
+    .addRule('rn-no-legacy-expo-packages', ERROR)
+    .addRule('rn-no-legacy-shadow-styles', ERROR)
+    .addRule('rn-no-non-native-navigator', OFF) // 🔴
     // cspell:disable-next-line
-    .addRule('rn-no-panresponder', OFF) /** @since 0.2.15 */ // 🔴
-    .addRule('rn-no-raw-text', ERROR) /** @since 0.2.0 */
-    .addRule('rn-no-renderitem-key', ERROR) /** @since 0.2.10 */
-    .addRule('rn-no-scroll-state', ERROR) /** @since 0.2.0 */
-    .addRule('rn-no-scrollview-mapped-list', ERROR) /** @since 0.2.0 */
-    .addRule('rn-platform-shaking-use-direct-import', ERROR) /** @since 0.9.2 */
-    .addRule('rn-prefer-expo-image', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('rn-prefer-pressable', OFF) /** @since 0.2.0 */ // 🔴
-    .addRule('rn-prefer-pressable-over-gesture-detector', ERROR) /** @since 0.2.10 */
-    .addRule('rn-pressable-shared-value-mutation', ERROR) /** @since 0.2.0 */
-    .addRule('rn-reanimated-4-no-legacy-spring-thresholds', ERROR) /** @since 0.9.2 */
-    .addRule('rn-reanimated-4-no-removed-api', ERROR) /** @since 0.9.2 */
+    .addRule('rn-no-panresponder', OFF) // 🔴
+    .addRule('rn-no-raw-text', ERROR)
+    .addRule('rn-no-renderitem-key', ERROR)
+    .addRule('rn-no-scroll-state', ERROR)
+    .addRule('rn-no-scrollview-mapped-list', ERROR)
+    .addRule('rn-platform-shaking-use-direct-import', ERROR)
+    .addRule('rn-prefer-expo-image', OFF) // 🔴
+    .addRule('rn-prefer-pressable', OFF) // 🔴
+    .addRule('rn-prefer-pressable-over-gesture-detector', ERROR)
+    .addRule('rn-pressable-shared-value-mutation', ERROR)
+    .addRule('rn-reanimated-4-no-legacy-spring-thresholds', ERROR)
+    .addRule('rn-reanimated-4-no-removed-api', ERROR)
     // cspell:disable-next-line
-    .addRule('rn-reanimated-4-use-worklets-scheduler', ERROR) /** @since 0.9.2 */
-    .addRule('rn-scrollview-dynamic-padding', ERROR) /** @since 0.2.0 */
-    .addRule('rn-scrollview-flex-in-content-container', ERROR) /** @since 0.2.10 */
+    .addRule('rn-reanimated-4-use-worklets-scheduler', ERROR)
+    .addRule('rn-scrollview-dynamic-padding', ERROR)
+    .addRule('rn-scrollview-flex-in-content-container', ERROR)
     // cspell:disable-next-line
-    .addRule('rn-style-prefer-boxshadow', ERROR) /** @since 0.2.0 */
+    .addRule('rn-style-prefer-boxshadow', ERROR)
     .enableConfigTesterForPlugin('react-doctor', {
       /* v8 ignore next Only the config tester calls it */
       rulesToSkipInConfig: (ruleName) => isRuleSkippedInConfig(ruleName, 'react-native'),
@@ -1803,21 +1800,21 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
   context
     .createConfigBuilder(configTanstackStart, 'react-doctor')
     ?.addConfig(['react-doctor/tanstack-start', subConfigOptions])
-    .addRule('tanstack-start-get-mutation', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-loader-parallel-fetch', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-missing-head-content', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-missing-scripts', ERROR) /** @since 0.9.2 */
-    .addRule('tanstack-start-no-anchor-element', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-no-dynamic-server-fn-import', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-no-navigate-in-render', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-no-secrets-in-loader', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-no-use-server-in-handler', ERROR) /** @since 0.2.0 */
+    .addRule('tanstack-start-get-mutation', ERROR)
+    .addRule('tanstack-start-loader-parallel-fetch', ERROR)
+    .addRule('tanstack-start-missing-head-content', ERROR)
+    .addRule('tanstack-start-missing-scripts', ERROR)
+    .addRule('tanstack-start-no-anchor-element', ERROR)
+    .addRule('tanstack-start-no-dynamic-server-fn-import', ERROR)
+    .addRule('tanstack-start-no-navigate-in-render', ERROR)
+    .addRule('tanstack-start-no-secrets-in-loader', ERROR)
+    .addRule('tanstack-start-no-use-server-in-handler', ERROR)
     // cspell:disable-next-line
-    .addRule('tanstack-start-no-useeffect-fetch', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-redirect-in-try-catch', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-route-property-order', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-server-fn-method-order', ERROR) /** @since 0.2.0 */
-    .addRule('tanstack-start-server-fn-validate-input', ERROR) /** @since 0.2.0 */
+    .addRule('tanstack-start-no-useeffect-fetch', ERROR)
+    .addRule('tanstack-start-redirect-in-try-catch', ERROR)
+    .addRule('tanstack-start-route-property-order', ERROR)
+    .addRule('tanstack-start-server-fn-method-order', ERROR)
+    .addRule('tanstack-start-server-fn-validate-input', ERROR)
     .enableConfigTesterForPlugin('react-doctor', {
       /* v8 ignore next Only the config tester calls it */
       rulesToSkipInConfig: (ruleName) => isRuleSkippedInConfig(ruleName, 'tanstack-start'),
@@ -1827,16 +1824,16 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
   context
     .createConfigBuilder(configTanstackQuery, 'react-doctor')
     ?.addConfig(['react-doctor/tanstack-query', subConfigOptions])
-    .addRule('query-destructure-result', ERROR) /** @since 0.4.1 */
-    .addRule('query-floating-mutate-async', ERROR) /** @since 0.8.2 */
-    .addRule('query-mutation-missing-invalidation', ERROR) /** @since 0.2.0 */
-    .addRule('query-no-mutation-in-effect-as-read', ERROR) /** @since 0.8.2 */
-    .addRule('query-no-query-in-effect', ERROR) /** @since 0.2.0 */
-    .addRule('query-no-rest-destructuring', ERROR) /** @since 0.2.0 */
+    .addRule('query-destructure-result', ERROR)
+    .addRule('query-floating-mutate-async', ERROR)
+    .addRule('query-mutation-missing-invalidation', ERROR)
+    .addRule('query-no-mutation-in-effect-as-read', ERROR)
+    .addRule('query-no-query-in-effect', ERROR)
+    .addRule('query-no-rest-destructuring', ERROR)
     // cspell:disable-next-line
-    .addRule('query-no-usequery-for-mutation', ERROR) /** @since 0.2.0 */
-    .addRule('query-no-void-query-fn', ERROR) /** @since 0.2.0 */
-    .addRule('query-stable-query-client', ERROR) /** @since 0.2.0 */
+    .addRule('query-no-usequery-for-mutation', ERROR)
+    .addRule('query-no-void-query-fn', ERROR)
+    .addRule('query-stable-query-client', ERROR)
     .enableConfigTesterForPlugin('react-doctor', {
       /* v8 ignore next Only the config tester calls it */
       rulesToSkipInConfig: (ruleName) => isRuleSkippedInConfig(ruleName, 'tanstack-query'),
@@ -1846,11 +1843,11 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
   context
     .createConfigBuilder(configPreact, 'react-doctor')
     ?.addConfig(['react-doctor/preact', subConfigOptions])
-    .addRule('preact-no-children-length', ERROR) /** @since 0.2.10 */
-    .addRule('preact-no-react-hooks-import', ERROR) /** @since 0.2.10 */
-    .addRule('preact-no-render-arguments', ERROR) /** @since 0.2.10 */
-    .addRule('preact-prefer-ondblclick', ERROR) /** @since 0.2.10 */
-    .addRule('preact-prefer-oninput', ERROR) /** @since 0.2.10 */
+    .addRule('preact-no-children-length', ERROR)
+    .addRule('preact-no-react-hooks-import', ERROR)
+    .addRule('preact-no-render-arguments', ERROR)
+    .addRule('preact-prefer-ondblclick', ERROR)
+    .addRule('preact-prefer-oninput', ERROR)
     .enableConfigTesterForPlugin('react-doctor', {
       /* v8 ignore next Only the config tester calls it */
       rulesToSkipInConfig: (ruleName) => isRuleSkippedInConfig(ruleName, 'preact'),

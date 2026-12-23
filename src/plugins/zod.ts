@@ -8,6 +8,7 @@ export default definePluginMetadata('zod', {
   ruleDocsUrl: (ruleName) =>
     `https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/${ruleName}.md`,
   gitTag: (version) => `eslint-plugin-zod@${version}`,
+  predecessorPackage: 'eslint-plugin-zod-x',
   rules: {
     'array-style': {stylistic: true},
     'consistent-import': {stylistic: true},

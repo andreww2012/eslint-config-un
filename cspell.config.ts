@@ -5,7 +5,7 @@ export default cspellConfig({
   ignorePaths: [
     'test/**/*',
     '**/*.svg',
-    'data/eslint-plugins-db.json',
+    'data/*.json',
     '.all-contributorsrc',
     '.changeset/*.json',
     '.agents/guidelines.md',

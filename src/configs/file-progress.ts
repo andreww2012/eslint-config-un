@@ -85,7 +85,7 @@ export default defineUnConfig<FileProgressEslintConfigOptions>(
         },
       },
     ])
-    .addRule('activate', ERROR) /** @since 1.0.0 */ // 🟢
+    .addRule('activate', ERROR) // 🟢
     .enableConfigTesterForPlugin('file-progress')
     .addOverrides();
 });

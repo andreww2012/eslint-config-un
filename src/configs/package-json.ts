@@ -349,77 +349,75 @@ export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
         },
       },
     ])
-    .addRule('bin-name-casing', ERROR) /** @since 0.64.0 */ // 🎨
+    .addRule('bin-name-casing', ERROR) // 🎨
     .addRule(
       'consistent-package-manager-declaration',
       packageManagerDeclaration ? ERROR : OFF,
       packageManagerDeclaration ? [{prefer: packageManagerDeclaration}] : [],
-    ) /** @since 1.11.0 */
-    .addRule('consistent-property-aliases', ERROR) /** @since 1.11.0 */
-    .addRule('exports-subpaths-style', ERROR) /** @since 0.59.0 */ // 🎨
-    .addRule('no-empty-fields', ERROR, [
-      {ignoreProperties: propertiesAllowedToBeEmptyList /** @since 0.47.0 */},
-    ]) /** @since 0.21.0 */ // 🟢
-    .addRule('no-local-dependencies', ERROR) /** @since 1.3.0 */
-    .addRule('no-nonportable-scripts', ERROR) /** @since 1.15.0 */
-    .addRule('no-redundant-files', ERROR) /** @since 0.20.0 */ // 🟢
-    .addRule('no-redundant-publishConfig', ERROR) /** @since 0.65.0 */ // 🟢
-    .addRule('order-properties', ERROR, [{order}]) /** @since 0.1.0 */ // 🎨
-    .addRule('prefer-rolling-workspace-spec', OFF) /** @since 1.8.0 */
-    .addRule('prefer-scoped-name', OFF) /** @since 1.14.0 */
+    )
+    .addRule('consistent-property-aliases', ERROR)
+    .addRule('exports-subpaths-style', ERROR) // 🎨
+    .addRule('no-empty-fields', ERROR, [{ignoreProperties: propertiesAllowedToBeEmptyList}]) // 🟢
+    .addRule('no-local-dependencies', ERROR)
+    .addRule('no-nonportable-scripts', ERROR)
+    .addRule('no-redundant-files', ERROR) // 🟢
+    .addRule('no-redundant-publishConfig', ERROR) // 🟢
+    .addRule('order-properties', ERROR, [{order}]) // 🎨
+    .addRule('prefer-rolling-workspace-spec', OFF)
+    .addRule('prefer-scoped-name', OFF)
     .addRule('repository-shorthand', ERROR, [
       {form: repositoryShorthand},
-    ]) /** @since 0.5.0 */ /** @aka prefer-repository-shorthand */ // 🟢
-    .addRule('require-attribution', publishable ? ERROR : OFF) /** @since 0.81.0 */ // 🟢
-    .addRule('require-author', OFF) /** @since 0.22.0 */
-    .addRule('require-bin', OFF) /** @since 0.90.1 */
-    .addRule('require-browser', OFF) /** @since 1.0.0 */
-    .addRule('require-bugs', OFF) /** @since 0.50.0 */
-    .addRule('require-bundleDependencies', OFF) /** @since 0.50.0 */
-    .addRule('require-config', OFF) /** @since 1.0.0 */
-    .addRule('require-contributors', OFF) /** @since 0.90.1 */
-    .addRule('require-cpu', OFF) /** @since 0.90.0 */
-    .addRule('require-dependencies', OFF) /** @since 0.50.0 */
-    .addRule('require-description', publishable ? ERROR : OFF) /** @since 0.31.0 */ // 🟢
-    .addRule('require-devDependencies', OFF) /** @since 0.50.0 */
-    .addRule('require-devEngines', OFF) /** @since 0.90.1 */
-    .addRule('require-directories', OFF) /** @since 0.90.1 */
-    .addRule('require-engines', OFF) /** @since 0.28.0 */
-    .addRule('require-exports', publishable ? ERROR : OFF) /** @since 0.80.0 */ // 🟢
-    .addRule('require-files', publishable ? ERROR : OFF) /** @since 0.26.0 */ // 🟢
-    .addRule('require-funding', OFF) /** @since 0.90.1 */
-    .addRule('require-gypfile', OFF) /** @since 1.0.0 */
-    .addRule('require-homepage', OFF) /** @since 0.87.1 */
-    .addRule('require-keywords', OFF) /** @since 0.25.0 */
-    .addRule('require-libc', OFF) /** @since 1.0.0 */
-    .addRule('require-license', publishable ? ERROR : OFF) /** @since 0.57.0 */ // 🟢
-    .addRule('require-main', OFF) /** @since 0.89.4 */
-    .addRule('require-man', OFF) /** @since 0.90.1 */
-    .addRule('require-module', OFF) /** @since 0.91.0 */
-    .addRule('require-name', ERROR) /** @since 0.24.0 */ // 🟢
-    .addRule('require-optionalDependencies', OFF) /** @since 0.50.0 */
-    .addRule('require-os', OFF) /** @since 0.89.4 */
-    .addRule('require-override-restrictions', ERROR) /** @since 1.13.0 */
-    .addRule('require-package-json-export', ERROR) /** @since 1.10.0 */
-    .addRule('require-packageManager', OFF) /** @since 0.89.3 */
-    .addRule('require-peerDependencies', OFF) /** @since 0.50.0 */
-    .addRule('require-peerDependenciesMeta', OFF) /** @since 1.1.0 */
-    .addRule('require-private', OFF) /** @since 0.89.4 */
-    .addRule('require-publishConfig', OFF) /** @since 0.89.4 */
-    .addRule('require-repository', publishable ? ERROR : OFF) /** @since 0.88.0 */ // 🟢
-    .addRule('require-scripts', OFF) /** @since 0.88.1 */
-    .addRule('require-sideEffects', publishable ? ERROR : OFF) /** @since 0.82.0 */ // 🟢
-    .addRule('require-type', publishable ? ERROR : OFF) /** @since 0.33.0 */ // 🟢
-    .addRule('require-types', OFF) /** @since 0.29.0 */
-    .addRule('require-version', ERROR) /** @since 0.23.0 */ // 🟢
-    .addRule('restrict-dependency-ranges', OFF) /** @since 0.30.0 */
+    ]) /** @aka prefer-repository-shorthand */ // 🟢
+    .addRule('require-attribution', publishable ? ERROR : OFF) // 🟢
+    .addRule('require-author', OFF)
+    .addRule('require-bin', OFF)
+    .addRule('require-browser', OFF)
+    .addRule('require-bugs', OFF)
+    .addRule('require-bundleDependencies', OFF)
+    .addRule('require-config', OFF)
+    .addRule('require-contributors', OFF)
+    .addRule('require-cpu', OFF)
+    .addRule('require-dependencies', OFF)
+    .addRule('require-description', publishable ? ERROR : OFF) // 🟢
+    .addRule('require-devDependencies', OFF)
+    .addRule('require-devEngines', OFF)
+    .addRule('require-directories', OFF)
+    .addRule('require-engines', OFF)
+    .addRule('require-exports', publishable ? ERROR : OFF) // 🟢
+    .addRule('require-files', publishable ? ERROR : OFF) // 🟢
+    .addRule('require-funding', OFF)
+    .addRule('require-gypfile', OFF)
+    .addRule('require-homepage', OFF)
+    .addRule('require-keywords', OFF)
+    .addRule('require-libc', OFF)
+    .addRule('require-license', publishable ? ERROR : OFF) // 🟢
+    .addRule('require-main', OFF)
+    .addRule('require-man', OFF)
+    .addRule('require-module', OFF)
+    .addRule('require-name', ERROR) // 🟢
+    .addRule('require-optionalDependencies', OFF)
+    .addRule('require-os', OFF)
+    .addRule('require-override-restrictions', ERROR)
+    .addRule('require-package-json-export', ERROR)
+    .addRule('require-packageManager', OFF)
+    .addRule('require-peerDependencies', OFF)
+    .addRule('require-peerDependenciesMeta', OFF)
+    .addRule('require-private', OFF)
+    .addRule('require-publishConfig', OFF)
+    .addRule('require-repository', publishable ? ERROR : OFF) // 🟢
+    .addRule('require-scripts', OFF)
+    .addRule('require-sideEffects', publishable ? ERROR : OFF) // 🟢
+    .addRule('require-type', publishable ? ERROR : OFF) // 🟢
+    .addRule('require-types', OFF)
+    .addRule('require-version', ERROR) // 🟢
+    .addRule('restrict-dependency-ranges', OFF)
     .addRule('restrict-dist-tags', allowedDistTags ? ERROR : OFF, [
       Array.isArray(allowedDistTags)
         ? {allowed: allowedDistTags}
         : typeof allowedDistTags === 'object'
           ? allowedDistTags
           : {allowed: []},
-    ]) /** @since 1.9.0 */
+    ])
     .addRule(
       'restrict-private-properties',
       disallowUnnecessaryPropertiesInPrivatePackages ? ERROR : OFF,
@@ -433,62 +431,62 @@ export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
             },
           ]
         : [],
-    ) /** @since 0.63.0 */
+    )
     .addRule(
       'restrict-top-level-properties',
       hasBannedTopLevelProperties ? ERROR : OFF,
       hasBannedTopLevelProperties ? [{ban: banTopLevelProperties}] : [],
-    ) /** @since 0.91.2 */
-    .addRule('scripts-name-casing', ERROR) /** @since 0.62.0 */ // 🎨
+    )
+    .addRule('scripts-name-casing', ERROR) // 🎨
     .addRule('sort-collections', ERROR, [
       getKeysOfTruthyValues({
         ...DEFAULT_COLLECTIONS_TO_SORT,
         ...optionsResolved.collectionsToSort,
       }),
-    ]) /** @since 0.1.0 */ /** @aka alphabetize-collections */ // 🟢
-    .addRule('specify-peers-locally', ERROR) /** @since 0.83.0 */ // 🟢
-    .addRule('unique-dependencies', ERROR) /** @since 0.8.0 */ // 🟢
-    .addRule('valid-author', ERROR) /** @since 0.38.0 */ // 🟢
-    .addRule('valid-bin', ERROR) /** @since 0.37.0 */ // 🟢
-    .addRule('valid-browser', ERROR) /** @since 1.0.0-beta.6 */ // 🟢
-    .addRule('valid-bugs', ERROR) /** @since 0.90.0 */ // 🟢
-    .addRule('valid-bundleDependencies', ERROR) /** @since 0.44.0 */ // 🟢
-    .addRule('valid-config', ERROR) /** @since 0.46.0 */ // 🟢
-    .addRule('valid-contributors', ERROR) /** @since 0.72.0 */ // 🟢
-    .addRule('valid-cpu', ERROR) /** @since 0.48.0 */ // 🟢
-    .addRule('valid-dependencies', ERROR) /** @since 0.49.0 */ // 🟢
-    .addRule('valid-description', ERROR) /** @since 0.52.0 */ // 🟢
-    .addRule('valid-devDependencies', ERROR) /** @since 0.49.0 */ // 🟢
-    .addRule('valid-devEngines', ERROR) /** @since 0.91.0 */ // 🟢
-    .addRule('valid-directories', ERROR) /** @since 0.56.0 */ // 🟢
-    .addRule('valid-engines', ERROR) /** @since 0.76.0 */ // 🟢
-    .addRule('valid-exports', ERROR) /** @since 0.54.0 */ // 🟢
-    .addRule('valid-files', ERROR) /** @since 0.67.0 */ // 🟢
-    .addRule('valid-funding', ERROR) /** @since 0.90.0 */ // 🟢
-    .addRule('valid-gypfile', ERROR) /** @since 1.0.0-beta.6 */ // 🟢
-    .addRule('valid-homepage', ERROR) /** @since 0.66.0 */ // 🟢
-    .addRule('valid-keywords', ERROR) /** @since 0.68.0 */ // 🟢
-    .addRule('valid-libc', ERROR) /** @since 1.0.0-beta.6 */ // 🟢
-    .addRule('valid-license', ERROR) /** @since 0.45.0 */ // 🟢
-    .addRule('valid-main', ERROR) /** @since 0.69.0 */ // 🟢
-    .addRule('valid-man', ERROR) /** @since 0.74.0 */ // 🟢
-    .addRule('valid-module', ERROR) /** @since 0.86.0 */ // 🟢
-    .addRule('valid-name', ERROR) /** @since 0.9.0 */ // 🟢
-    .addRule('valid-optionalDependencies', ERROR) /** @since 0.49.0 */ // 🟢
-    .addRule('valid-os', ERROR) /** @since 0.71.0 */ // 🟢
-    .addRule('valid-packageManager', ERROR) /** @since 0.90.0 */ // 🟢
-    .addRule('valid-peerDependencies', ERROR) /** @since 0.49.0 */ // 🟢
-    .addRule('valid-peerDependenciesMeta', ERROR) /** @since 1.0.0-beta.6 */ // 🟢
-    .addRule('valid-peerDependenciesMeta-relationship', ERROR) /** @since 1.0.0-beta.6 */ // 🟢
-    .addRule('valid-private', ERROR) /** @since 0.70.0 */ // 🟢
-    .addRule('valid-publishConfig', ERROR) /** @since 0.74.0 */ // 🟢
-    .addRule('valid-repository', ERROR) /** @since 0.78.0 */ // 🟢
-    .addRule('valid-repository-directory', ERROR) /** @since 0.7.0 */ // 🟢
-    .addRule('valid-scripts', ERROR) /** @since 0.43.0 */ // 🟢
-    .addRule('valid-sideEffects', ERROR) /** @since 0.85.0 */ // 🟢
-    .addRule('valid-type', ERROR) /** @since 0.41.0 */ // 🟢
-    .addRule('valid-version', ERROR) /** @since 0.10.0 */ // 🟢
-    .addRule('valid-workspaces', ERROR) /** @since 0.75.0 */ // 🟢
+    ]) /** @aka alphabetize-collections */ // 🟢
+    .addRule('specify-peers-locally', ERROR) // 🟢
+    .addRule('unique-dependencies', ERROR) // 🟢
+    .addRule('valid-author', ERROR) // 🟢
+    .addRule('valid-bin', ERROR) // 🟢
+    .addRule('valid-browser', ERROR) // 🟢
+    .addRule('valid-bugs', ERROR) // 🟢
+    .addRule('valid-bundleDependencies', ERROR) // 🟢
+    .addRule('valid-config', ERROR) // 🟢
+    .addRule('valid-contributors', ERROR) // 🟢
+    .addRule('valid-cpu', ERROR) // 🟢
+    .addRule('valid-dependencies', ERROR) // 🟢
+    .addRule('valid-description', ERROR) // 🟢
+    .addRule('valid-devDependencies', ERROR) // 🟢
+    .addRule('valid-devEngines', ERROR) // 🟢
+    .addRule('valid-directories', ERROR) // 🟢
+    .addRule('valid-engines', ERROR) // 🟢
+    .addRule('valid-exports', ERROR) // 🟢
+    .addRule('valid-files', ERROR) // 🟢
+    .addRule('valid-funding', ERROR) // 🟢
+    .addRule('valid-gypfile', ERROR) // 🟢
+    .addRule('valid-homepage', ERROR) // 🟢
+    .addRule('valid-keywords', ERROR) // 🟢
+    .addRule('valid-libc', ERROR) // 🟢
+    .addRule('valid-license', ERROR) // 🟢
+    .addRule('valid-main', ERROR) // 🟢
+    .addRule('valid-man', ERROR) // 🟢
+    .addRule('valid-module', ERROR) // 🟢
+    .addRule('valid-name', ERROR) // 🟢
+    .addRule('valid-optionalDependencies', ERROR) // 🟢
+    .addRule('valid-os', ERROR) // 🟢
+    .addRule('valid-packageManager', ERROR) // 🟢
+    .addRule('valid-peerDependencies', ERROR) // 🟢
+    .addRule('valid-peerDependenciesMeta', ERROR) // 🟢
+    .addRule('valid-peerDependenciesMeta-relationship', ERROR) // 🟢
+    .addRule('valid-private', ERROR) // 🟢
+    .addRule('valid-publishConfig', ERROR) // 🟢
+    .addRule('valid-repository', ERROR) // 🟢
+    .addRule('valid-repository-directory', ERROR) // 🟢
+    .addRule('valid-scripts', ERROR) // 🟢
+    .addRule('valid-sideEffects', ERROR) // 🟢
+    .addRule('valid-type', ERROR) // 🟢
+    .addRule('valid-version', ERROR) // 🟢
+    .addRule('valid-workspaces', ERROR) // 🟢
     .enableConfigTesterForPlugin('package-json')
     .addBulkRules(
       requireFields &&

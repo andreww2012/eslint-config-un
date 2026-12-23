@@ -68,10 +68,10 @@ export default defineUnConfig<BoundariesEslintConfigOptions>(
         },
       },
     ])
-    .addRule('dependencies', ERROR) /** @since 2.0.0-beta.1 */ /** @aka element-types */ // 🟢
-    .addRule('no-ignored-dependencies', OFF) /** @since 2.0.0-beta.1 */ /** @aka no-ignored */
-    .addRule('no-unknown-dependencies', OFF) /** @since 2.0.0-beta.1 */ /** @aka no-unknown */
-    .addRule('no-unknown-files', OFF) /** @since 2.0.0-beta.1 */
+    .addRule('dependencies', ERROR) /** @aka element-types */ // 🟢
+    .addRule('no-ignored-dependencies', OFF) /** @aka no-ignored */
+    .addRule('no-unknown-dependencies', OFF) /** @aka no-unknown */
+    .addRule('no-unknown-files', OFF)
     .enableConfigTesterForPlugin('boundaries')
     .addOverrides();
 });

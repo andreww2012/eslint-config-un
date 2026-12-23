@@ -27,8 +27,8 @@ export default defineUnConfig<ReactNativeEslintConfigOptions>('reactNative', {
 
   configBuilder
     ?.addConfig(['react-native', {filesDefault: [GLOB_JS_TS_X]}])
-    .addRule('no-deep-imports', ERROR) /** @since 0.80.0 */
-    .addRule('platform-colors', OFF) /** @since 0.72.0 */ // 🔴
+    .addRule('no-deep-imports', ERROR)
+    .addRule('platform-colors', OFF) // 🔴
     .enableConfigTesterForPlugin('react-native')
     .addOverrides();
 });

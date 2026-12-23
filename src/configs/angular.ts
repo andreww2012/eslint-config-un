@@ -412,10 +412,8 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
           ...(componentClassSuffixes.length > 0 && {suffixes: componentClassSuffixes}),
         },
       ],
-    ) /** @since 0.0.1-alpha.12 */
-    .addRule(
-      ...getPluginRuleSeverity('component-max-inline-declarations', OFF),
-    ) /** @since 0.0.1-alpha.19 */
+    )
+    .addRule(...getPluginRuleSeverity('component-max-inline-declarations', OFF))
     .addRule(
       ...getPluginRuleSeverity('component-selector', componentSelector === false ? OFF : ERROR),
       [
@@ -427,17 +425,17 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
               ...(typeof componentSelector === 'object' && componentSelector),
             },
       ],
-    ) /** @since 0.0.1-alpha.18 */
-    .addRule(...getPluginRuleSeverity('computed-must-return', ERROR)) /** @since 21.3.0 */
+    )
+    .addRule(...getPluginRuleSeverity('computed-must-return', ERROR))
     .addRule(
       ...getPluginRuleSeverity(
         'consistent-component-styles',
         componentStylesStyle === false ? OFF : ERROR,
       ),
       [typeof componentStylesStyle === 'string' ? componentStylesStyle : 'string'],
-    ) /** @since 17.3.0 */
-    .addRule(...getPluginRuleSeverity('contextual-decorator', ERROR)) /** @since 0.8.0-beta.7 */
-    .addRule(...getPluginRuleSeverity('contextual-lifecycle', ERROR)) /** @since 0.0.1-alpha.18 */ // 🟢
+    )
+    .addRule(...getPluginRuleSeverity('contextual-decorator', ERROR))
+    .addRule(...getPluginRuleSeverity('contextual-lifecycle', ERROR)) // 🟢
     .addRule(
       ...getPluginRuleSeverity(
         'directive-class-suffix',
@@ -448,7 +446,7 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
           ...(directiveClassSuffixes.length > 0 && {suffixes: directiveClassSuffixes}),
         },
       ],
-    ) /** @since 0.0.1-alpha.23 */
+    )
     .addRule(
       ...getPluginRuleSeverity('directive-selector', directiveSelector === false ? OFF : ERROR),
       [
@@ -460,25 +458,19 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
               ...(typeof directiveSelector === 'object' && directiveSelector),
             },
       ],
-    ) /** @since 0.0.1-alpha.18 */
-    .addRule(...getPluginRuleSeverity('inject-at-top', ERROR)) /** @since 22.1.0 */
-    .addRule(...getPluginRuleSeverity('no-async-lifecycle-method', ERROR)) /** @since 17.2.0 */
+    )
+    .addRule(...getPluginRuleSeverity('inject-at-top', ERROR))
+    .addRule(...getPluginRuleSeverity('no-async-lifecycle-method', ERROR))
     .addRule(
       ...getPluginRuleSeverity('no-attribute-decorator', disallowAttributeDecorator ? ERROR : OFF),
-    ) /** @since 0.0.1-alpha.30 */
-    .addRule(...getPluginRuleSeverity('no-conflicting-lifecycle', OFF)) /** @since 0.0.1-alpha.19 */ // 🔴(21)
-    .addRule(...getPluginRuleSeverity('no-developer-preview', WARNING)) /** @since 20.1.0 */
-    .addRule(
-      ...getPluginRuleSeverity('no-duplicates-in-metadata-arrays', ERROR),
-    ) /** @since 17.4.0 */
-    .addRule(
-      ...getPluginRuleSeverity('no-empty-lifecycle-method', ERROR),
-    ) /** @since 0.1.0-beta.1 */ // 🟢
-    .addRule(...getPluginRuleSeverity('no-experimental', WARNING)) /** @since 20.1.0 */
-    .addRule(
-      ...getPluginRuleSeverity('no-forward-ref', disallowForwardRef ? ERROR : OFF),
-    ) /** @since 0.0.1-alpha.23 */
-    .addRule(...getPluginRuleSeverity('no-global-document', ERROR)) /** @since 22.8.0 */
+    )
+    .addRule(...getPluginRuleSeverity('no-conflicting-lifecycle', OFF)) // 🔴(21)
+    .addRule(...getPluginRuleSeverity('no-developer-preview', WARNING))
+    .addRule(...getPluginRuleSeverity('no-duplicates-in-metadata-arrays', ERROR))
+    .addRule(...getPluginRuleSeverity('no-empty-lifecycle-method', ERROR)) // 🟢
+    .addRule(...getPluginRuleSeverity('no-experimental', WARNING))
+    .addRule(...getPluginRuleSeverity('no-forward-ref', disallowForwardRef ? ERROR : OFF))
+    .addRule(...getPluginRuleSeverity('no-global-document', ERROR))
     // See https://github.com/angular/angular/pull/54084,
     // https://angular.dev/guide/components/host-elements
     .addRule(
@@ -486,99 +478,81 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
         'no-host-metadata-property',
         forbiddenMetadataProperties.host ? ERROR : OFF,
       ),
-    ) /** @since 0.0.1-alpha.12 */ /** @until 18 */ // 🔴(18)
-    .addRule(
-      ...getPluginRuleSeverity('no-implicit-take-until-destroyed', ERROR),
-    ) /** @since 21.2.0 */
+    ) /** @until 18 */ // 🔴(18)
+    .addRule(...getPluginRuleSeverity('no-implicit-take-until-destroyed', ERROR))
     .addRule(...getPluginRuleSeverity('no-input-prefix', ERROR), [
       {prefixes: disallowedInputPrefixes},
-    ]) /** @since 0.0.1-alpha.23 */
-    .addRule(...getPluginRuleSeverity('no-input-rename', ERROR)) /** @since 0.0.1-alpha.23 */ // 🟢
+    ])
+    .addRule(...getPluginRuleSeverity('no-input-rename', ERROR)) // 🟢
     .addRule(
       ...getPluginRuleSeverity(
         'no-inputs-metadata-property',
         forbiddenMetadataProperties.inputs ? ERROR : OFF,
       ),
-    ) /** @since 0.0.1-alpha.12 */ // 🟢
-    .addRule(...getPluginRuleSeverity('no-lifecycle-call', ERROR)) /** @since 0.0.1-alpha.18 */
-    .addRule(...getPluginRuleSeverity('no-output-native', ERROR)) /** @since 0.0.1-alpha.18 */ // 🟢
-    .addRule(...getPluginRuleSeverity('no-output-on-prefix', ERROR)) /** @since 0.0.1-alpha.12 */ // 🟢
-    .addRule(...getPluginRuleSeverity('no-output-rename', ERROR)) /** @since 0.0.1-alpha.18 */ // 🟢
+    ) // 🟢
+    .addRule(...getPluginRuleSeverity('no-lifecycle-call', ERROR))
+    .addRule(...getPluginRuleSeverity('no-output-native', ERROR)) // 🟢
+    .addRule(...getPluginRuleSeverity('no-output-on-prefix', ERROR)) // 🟢
+    .addRule(...getPluginRuleSeverity('no-output-rename', ERROR)) // 🟢
     .addRule(
       ...getPluginRuleSeverity(
         'no-outputs-metadata-property',
         forbiddenMetadataProperties.outputs ? ERROR : OFF,
       ),
-    ) /** @since 0.0.1-alpha.12 */ // 🟢
-    .addRule(...getPluginRuleSeverity('no-pipe-impure', ERROR)) /** @since 0.0.1-alpha.17 */
+    ) // 🟢
+    .addRule(...getPluginRuleSeverity('no-pipe-impure', ERROR))
     // https://github.com/angular/angular/blob/12.1.1/packages/core/src/metadata/directives.ts#L221-L258
     .addRule(
       ...getPluginRuleSeverity(
         'no-queries-metadata-property',
         forbiddenMetadataProperties.queries ? ERROR : OFF,
       ),
-    ) /** @since 0.0.1-alpha.12 */
-    .addRule(...getPluginRuleSeverity('no-uncalled-signals', ERROR)) /** @since 19.7.0 */
+    )
+    .addRule(...getPluginRuleSeverity('no-uncalled-signals', ERROR))
     .addRule(
       ...getPluginRuleSeverity('pipe-prefix', ERROR),
       pipePrefixes?.length ? [{prefixes: pipePrefixes}] : [],
-    ) /** @since 0.0.1-alpha.33 */
+    )
     .addRule(
       ...getPluginRuleSeverity(
         'prefer-host-metadata-property',
         forbiddenMetadataProperties.host ? OFF : ERROR,
       ),
-    ) /** @since 20.5.0 */
-    .addRule(...getPluginRuleSeverity('prefer-inject', ERROR)) /** @since 19.6.0 */ // 🟢
-    .addRule(
-      ...getPluginRuleSeverity('prefer-on-push-component-change-detection', OFF),
-    ) /** @since 0.0.1-alpha.17 */
-    .addRule(...getPluginRuleSeverity('prefer-output-emitter-ref', ERROR)) /** @since 19.4.0 */
-    .addRule(...getPluginRuleSeverity('prefer-output-readonly', ERROR)) /** @since 0.0.1-alpha.19 */
+    )
+    .addRule(...getPluginRuleSeverity('prefer-inject', ERROR)) // 🟢
+    .addRule(...getPluginRuleSeverity('prefer-on-push-component-change-detection', OFF))
+    .addRule(...getPluginRuleSeverity('prefer-output-emitter-ref', ERROR))
+    .addRule(...getPluginRuleSeverity('prefer-output-readonly', ERROR))
     .addRule(
       ...getPluginRuleSeverity('prefer-service-decorator', angularVersion >= 22 ? ERROR : OFF),
-    ) /** @since 22.1.0 */
-    .addRule(
-      ...getPluginRuleSeverity('prefer-signal-model', angularVersion >= 19 ? ERROR : OFF),
-    ) /** @since 21.1.0 */
-    .addRule(...getPluginRuleSeverity('prefer-signals', OFF)) /** @since 19.0.0 */
+    )
+    .addRule(...getPluginRuleSeverity('prefer-signal-model', angularVersion >= 19 ? ERROR : OFF))
+    .addRule(...getPluginRuleSeverity('prefer-signals', OFF))
     .addRule(
       ...getPluginRuleSeverity(
         'prefer-standalone',
         preferStandaloneComponents && angularVersion >= 17 ? ERROR : OFF,
       ),
-    ) /** @since 17.3.0 */ // 🟢(>=19)
+    ) // 🟢(>=19)
     .addRule(
       ...getPluginRuleSeverity(
         'prefer-standalone-component',
         preferStandaloneComponents && angularVersion < 17 ? ERROR : OFF,
       ),
-    ) /** @since 16.1.0 */ /** @until 18 */ // 🔴(>=17)
-    .addRule(
-      ...getPluginRuleSeverity('reactive-context-must-read-signal', ERROR),
-    ) /** @since 22.3.0 */
-    .addRule(...getPluginRuleSeverity('relative-url-prefix', ERROR)) /** @since 0.0.1-alpha.23 */
-    .addRule(...getPluginRuleSeverity('require-lifecycle-on-prototype', ERROR)) /** @since 19.2.0 */
-    .addRule(...getPluginRuleSeverity('require-localize-metadata', ERROR)) /** @since 13.2.0 */ // 🌐
-    .addRule(...getPluginRuleSeverity('runtime-localize', ERROR)) /** @since 18.3.0 */
-    .addRule(...getPluginRuleSeverity('sort-keys-in-type-decorator', ERROR)) /** @since 19.5.0 */
-    .addRule(...getPluginRuleSeverity('sort-lifecycle-methods', ERROR)) /** @since 16.2.0 */
-    .addRule(
-      ...getPluginRuleSeverity('sort-ngmodule-metadata-arrays', OFF),
-    ) /** @since 2.1.0 */ /** @until 18 */ // 🔴(>=17)
-    .addRule(...getPluginRuleSeverity('use-component-selector', ERROR)) /** @since 0.0.1-alpha.12 */
-    .addRule(
-      ...getPluginRuleSeverity('use-component-view-encapsulation', ERROR),
-    ) /** @since 0.0.1-alpha.12 */
-    .addRule(
-      ...getPluginRuleSeverity('use-injectable-provided-in', ERROR),
-    ) /** @since 0.0.1-alpha.23 */
-    .addRule(
-      ...getPluginRuleSeverity('use-lifecycle-interface', ERROR),
-    ) /** @since 0.0.1-alpha.12 */ // 🟢(warns)
-    .addRule(
-      ...getPluginRuleSeverity('use-pipe-transform-interface', ERROR),
-    ) /** @since 0.0.1-alpha.12 */ // 🟢
+    ) /** @until 18 */ // 🔴(>=17)
+    .addRule(...getPluginRuleSeverity('reactive-context-must-read-signal', ERROR))
+    .addRule(...getPluginRuleSeverity('relative-url-prefix', ERROR))
+    .addRule(...getPluginRuleSeverity('require-lifecycle-on-prototype', ERROR))
+    .addRule(...getPluginRuleSeverity('require-localize-metadata', ERROR)) // 🌐
+    .addRule(...getPluginRuleSeverity('runtime-localize', ERROR))
+    .addRule(...getPluginRuleSeverity('sort-keys-in-type-decorator', ERROR))
+    .addRule(...getPluginRuleSeverity('sort-lifecycle-methods', ERROR))
+    .addRule(...getPluginRuleSeverity('sort-ngmodule-metadata-arrays', OFF)) /** @until 18 */ // 🔴(>=17)
+    .addRule(...getPluginRuleSeverity('use-component-selector', ERROR))
+    .addRule(...getPluginRuleSeverity('use-component-view-encapsulation', ERROR))
+    .addRule(...getPluginRuleSeverity('use-injectable-provided-in', ERROR))
+    .addRule(...getPluginRuleSeverity('use-lifecycle-interface', ERROR)) // 🟢(warns)
+    .addRule(...getPluginRuleSeverity('use-pipe-transform-interface', ERROR)) // 🟢
     .enableConfigTesterForPlugin('angular', {includeDeprecated: true})
     .addOverrides();
 
@@ -626,137 +600,101 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
     ])
     .addRule(
       ...getTemplatePluginRuleSeverity('accessibility-alt-text', a11yRulesSeverity),
-    ) /** @since 0.8.0-beta.7 */ /** @until 15 */ // ♿
+    ) /** @until 15 */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('accessibility-elements-content', a11yRulesSeverity),
-    ) /** @since 0.8.0-beta.6 */ /** @until 15 */ // ♿
+    ) /** @until 15 */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity(
         'accessibility-interactive-supports-focus',
         a11yRulesSeverity,
       ),
-    ) /** @since 14.2.0 */ /** @until 15 */ // ♿
+    ) /** @until 15 */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('accessibility-label-for', a11yRulesSeverity),
-    ) /** @since 1.1.0 */ /** @until 15 */ // ♿
+    ) /** @until 15 */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity(
         'accessibility-label-has-associated-control',
         a11yRulesSeverity,
       ),
-    ) /** @since 4.3.0 */ /** @until 15 */ // ♿
+    ) /** @until 15 */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('accessibility-role-has-required-aria', a11yRulesSeverity),
-    ) /** @since 14.2.0 */ /** @until 15 */ // ♿
+    ) /** @until 15 */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('accessibility-table-scope', a11yRulesSeverity),
-    ) /** @since 0.8.0-beta.6 */ /** @until 15 */ // ♿
+    ) /** @until 15 */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('accessibility-valid-aria', a11yRulesSeverity),
-    ) /** @since 0.8.0-beta.6 */ /** @until 15 */ // ♿
+    ) /** @until 15 */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('alt-text', a11yRulesSeverity),
-    ) /** @since 16.0.0-alpha.0 */ /** @aka accessibility-alt-text */ // ♿
-    .addRule(...getTemplatePluginRuleSeverity('attributes-order', ERROR)) /** @since 14.2.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('banana-in-box', ERROR),
-    ) /** @since 0.0.1-alpha.12 */ /** @aka banana-in-a-box */ // 🟢
-    .addRule(...getTemplatePluginRuleSeverity('button-has-type', ERROR)) /** @since 13.5.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('click-events-have-key-events', a11yRulesSeverity),
-    ) /** @since 0.8.0-beta.7 */ // ♿
-    .addRule(
-      ...getTemplatePluginRuleSeverity('conditional-complexity', OFF),
-    ) /** @since 0.8.0-beta.6 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('cyclomatic-complexity', OFF),
-    ) /** @since 0.0.1-alpha.28 */
+    ) /** @aka accessibility-alt-text */ // ♿
+    .addRule(...getTemplatePluginRuleSeverity('attributes-order', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('banana-in-box', ERROR)) /** @aka banana-in-a-box */ // 🟢
+    .addRule(...getTemplatePluginRuleSeverity('button-has-type', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('click-events-have-key-events', a11yRulesSeverity)) // ♿
+    .addRule(...getTemplatePluginRuleSeverity('conditional-complexity', OFF))
+    .addRule(...getTemplatePluginRuleSeverity('cyclomatic-complexity', OFF))
     .addRule(
       ...getTemplatePluginRuleSeverity('elements-content', a11yRulesSeverity),
-    ) /** @since 16.0.0-alpha.0 */ /** @aka accessibility-elements-content */ // ♿
-    .addRule(...getTemplatePluginRuleSeverity('eqeqeq', ERROR), [
-      {allowNullOrUndefined: true},
-    ]) /** @since 12.0.0 */ // 🟢
-    .addRule(...getTemplatePluginRuleSeverity('i18n', OFF)) /** @since 0.8.0-beta.6 */
+    ) /** @aka accessibility-elements-content */ // ♿
+    .addRule(...getTemplatePluginRuleSeverity('eqeqeq', ERROR), [{allowNullOrUndefined: true}]) // 🟢
+    .addRule(...getTemplatePluginRuleSeverity('i18n', OFF))
     .addRule(
       ...getTemplatePluginRuleSeverity('interactive-supports-focus', a11yRulesSeverity),
-    ) /** @since 16.0.0-alpha.0 */ /** @aka accessibility-interactive-supports-focus */ // ♿
+    ) /** @aka accessibility-interactive-supports-focus */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('label-has-associated-control', a11yRulesSeverity),
-    ) /** @since 16.0.0-alpha.0 */ /** @aka accessibility-label-has-associated-control */ // ♿
-    .addRule(
-      ...getTemplatePluginRuleSeverity('mouse-events-have-key-events', a11yRulesSeverity),
-    ) /** @since 0.8.0-beta.6 */ // ♿
-    .addRule(...getTemplatePluginRuleSeverity('no-any', WARNING)) /** @since 0.8.0-beta.6 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('no-autofocus', a11yRulesSeverity),
-    ) /** @since 0.5.0-beta.4 */ // ♿
-    .addRule(
-      ...getTemplatePluginRuleSeverity('no-call-expression', OFF),
-    ) /** @since 0.0.1-alpha.30 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('no-distracting-elements', a11yRulesSeverity),
-    ) /** @since 0.8.0-beta.6 */ // ♿
-    .addRule(...getTemplatePluginRuleSeverity('no-duplicate-attributes', ERROR)) /** @since 1.2.0 */
-    .addRule(...getTemplatePluginRuleSeverity('no-empty-control-flow', ERROR)) /** @since 20.2.0 */
-    .addRule(...getTemplatePluginRuleSeverity('no-inline-styles', OFF)) /** @since 14.3.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('no-interpolation-in-attributes', ERROR),
-    ) /** @since 15.2.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('no-multi-token-class-key', ERROR),
-    ) /** @since 22.8.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('no-negated-async', ERROR),
-    ) /** @since 0.0.1-alpha.20 */ // 🟢
-    .addRule(...getTemplatePluginRuleSeverity('no-nested-tags', ERROR)) /** @since 19.5.0 */
-    .addRule(...getTemplatePluginRuleSeverity('no-non-null-assertion', OFF)) /** @since 21.3.0 */
+    ) /** @aka accessibility-label-has-associated-control */ // ♿
+    .addRule(...getTemplatePluginRuleSeverity('mouse-events-have-key-events', a11yRulesSeverity)) // ♿
+    .addRule(...getTemplatePluginRuleSeverity('no-any', WARNING))
+    .addRule(...getTemplatePluginRuleSeverity('no-autofocus', a11yRulesSeverity)) // ♿
+    .addRule(...getTemplatePluginRuleSeverity('no-call-expression', OFF))
+    .addRule(...getTemplatePluginRuleSeverity('no-distracting-elements', a11yRulesSeverity)) // ♿
+    .addRule(...getTemplatePluginRuleSeverity('no-duplicate-attributes', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('no-empty-control-flow', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('no-inline-styles', OFF))
+    .addRule(...getTemplatePluginRuleSeverity('no-interpolation-in-attributes', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('no-multi-token-class-key', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('no-negated-async', ERROR)) // 🟢
+    .addRule(...getTemplatePluginRuleSeverity('no-nested-tags', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('no-non-null-assertion', OFF))
     .addRule(
       ...getTemplatePluginRuleSeverity(
         'no-outerhtml', // cspell:disable-line
         ERROR,
       ),
-    ) /** @since 22.1.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('no-positive-tabindex', ERROR),
-    ) /** @since 0.4.0-beta.1 */
-    .addRule(...getTemplatePluginRuleSeverity('prefer-at-else', ERROR)) /** @since 20.4.0 */
-    .addRule(...getTemplatePluginRuleSeverity('prefer-at-empty', ERROR)) /** @since 19.5.0 */
-    .addRule(...getTemplatePluginRuleSeverity('prefer-built-in-pipes', OFF)) /** @since 20.5.0 */
-    .addRule(...getTemplatePluginRuleSeverity('prefer-class-binding', ERROR)) /** @since 21.2.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('prefer-contextual-for-variables', ERROR),
-    ) /** @since 19.3.0 */
+    )
+    .addRule(...getTemplatePluginRuleSeverity('no-positive-tabindex', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-at-else', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-at-empty', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-built-in-pipes', OFF))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-class-binding', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-contextual-for-variables', ERROR))
     .addRule(
       ...getTemplatePluginRuleSeverity('prefer-control-flow', preferControlFlow ? ERROR : OFF),
-    ) /** @since 17.1.0 */ // 🟢
-    .addRule(
-      ...getTemplatePluginRuleSeverity('prefer-let-for-async-pipe', ERROR),
-    ) /** @since 22.7.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('prefer-ngsrc', preferNgSrc ? ERROR : OFF),
-    ) /** @since 16.2.0 */
-    .addRule(...getTemplatePluginRuleSeverity('prefer-self-closing-tags', OFF)) /** @since 16.1.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('prefer-static-string-properties', ERROR),
-    ) /** @since 19.1.0 */
-    .addRule(...getTemplatePluginRuleSeverity('prefer-style-binding', ERROR)) /** @since 22.4.0 */
-    .addRule(
-      ...getTemplatePluginRuleSeverity('prefer-template-literal', ERROR),
-    ) /** @since 19.4.0 */
-    .addRule(...getTemplatePluginRuleSeverity('require-switch-default', ERROR)) /** @since 22.1.0 */
+    ) // 🟢
+    .addRule(...getTemplatePluginRuleSeverity('prefer-let-for-async-pipe', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-ngsrc', preferNgSrc ? ERROR : OFF))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-self-closing-tags', OFF))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-static-string-properties', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-style-binding', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('prefer-template-literal', ERROR))
+    .addRule(...getTemplatePluginRuleSeverity('require-switch-default', ERROR))
     .addRule(
       ...getTemplatePluginRuleSeverity('role-has-required-aria', a11yRulesSeverity),
-    ) /** @since 16.0.0-alpha.0 */ /** @aka accessibility-role-has-required-aria */ // ♿
+    ) /** @aka accessibility-role-has-required-aria */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('table-scope', a11yRulesSeverity),
-    ) /** @since 16.0.0-alpha.0 */ /** @aka accessibility-table-scope */ // ♿
+    ) /** @aka accessibility-table-scope */ // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('use-track-by-function', requireLoopIndexes ? ERROR : OFF),
-    ) /** @since 0.8.0-beta.5 */ // ♿
+    ) // ♿
     .addRule(
       ...getTemplatePluginRuleSeverity('valid-aria', a11yRulesSeverity),
-    ) /** @since 16.0.0-alpha.0 */ /** @aka accessibility-valid-aria */ // ♿
+    ) /** @aka accessibility-valid-aria */ // ♿
     .enableConfigTesterForPlugin('angular-template', {includeDeprecated: true})
     .addOverrides();
 
@@ -778,22 +716,20 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
         parseWith: 'angularTemplate',
       },
     ])
-    .addRule('class-spacing', ERROR) /** @since 0.58.0 */ // 🟢
-    .addRule('id-naming-convention', OFF) /** @since 0.67.0 */ // 🟢
-    .addRule('no-duplicate-class', ERROR) /** @since 0.58.0 */ // 🟢
-    .addRule('no-ineffective-attrs', ERROR) /** @since 0.58.0 */ // 🟢
-    .addRule('no-invalid-attr-value', ERROR) /** @since 0.58.0 */ // 🟢
-    .addRule('no-obsolete-attrs', ERROR) /** @since 0.58.0 */ // 🟢
-    .addRule('no-obsolete-tags', ERROR) /** @since 0.58.0 */ // 🟢
-    .addRule('no-restricted-attr-values', OFF) /** @since 0.66.0 */
-    .addRule('no-restricted-attrs', OFF) /** @since 0.66.0 */
+    .addRule('class-spacing', ERROR) // 🟢
+    .addRule('id-naming-convention', OFF) // 🟢
+    .addRule('no-duplicate-class', ERROR) // 🟢
+    .addRule('no-ineffective-attrs', ERROR) // 🟢
+    .addRule('no-invalid-attr-value', ERROR) // 🟢
+    .addRule('no-obsolete-attrs', ERROR) // 🟢
+    .addRule('no-obsolete-tags', ERROR) // 🟢
+    .addRule('no-restricted-attr-values', OFF)
+    .addRule('no-restricted-attrs', OFF)
     // With no tags to configure, the default ones would mostly repeat `no-obsolete-tags`
-    .addRule('no-restricted-tags', OFF) /** @since 0.67.0 */ // 🟢
-    .addRule('require-attrs', OFF) /** @since 0.66.0 */
-    .addRule('require-li-container', ERROR) /** @since 0.67.0 */ // 🟢
-    .addRule('use-baseline', WARNING, [
-      generateUseBaselineRuleOptions(context),
-    ]) /** @since 0.58.0 */ // 🟡
+    .addRule('no-restricted-tags', OFF) // 🟢
+    .addRule('require-attrs', OFF)
+    .addRule('require-li-container', ERROR) // 🟢
+    .addRule('use-baseline', WARNING, [generateUseBaselineRuleOptions(context)]) // 🟡
     .enableConfigTesterForPlugin('html-angular')
     .addOverrides();
 });

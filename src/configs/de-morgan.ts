@@ -26,8 +26,8 @@ export default defineUnConfig<DeMorganEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('de-morgan')
-    .addRule('no-negated-conjunction', ERROR) /** @since 1.0.0 */
-    .addRule('no-negated-disjunction', ERROR) /** @since 1.0.0 */
+    .addRule('no-negated-conjunction', ERROR)
+    .addRule('no-negated-disjunction', ERROR)
     .enableConfigTesterForPlugin('de-morgan')
     .addOverrides();
 });

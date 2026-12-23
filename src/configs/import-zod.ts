@@ -34,7 +34,7 @@ export default defineUnConfig<ImportZodEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('import-zod')
-    .addRule('prefer-zod-namespace', ERROR) /** @since 0.1.0 */ // 🟢
+    .addRule('prefer-zod-namespace', ERROR) // 🟢
     .enableConfigTesterForPlugin('import-zod')
     .addOverrides();
 });

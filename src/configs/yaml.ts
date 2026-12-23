@@ -116,48 +116,48 @@ export default defineUnConfig<YamlEslintConfigOptions>('yaml', {
       },
     )
     .markCategory('Base rules')
-    .addRule('block-mapping', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('block-mapping-colon-indicator-newline', ERROR) /** @since 1.2.0 */
-    .addRule('block-mapping-question-indicator-newline', ERROR) /** @since 0.5.0 */ // 🟣
-    .addRule('block-sequence', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('block-sequence-hyphen-indicator-newline', ERROR) /** @since 0.5.0 */ // 🟣
+    .addRule('block-mapping', ERROR) // 🟣
+    .addRule('block-mapping-colon-indicator-newline', ERROR)
+    .addRule('block-mapping-question-indicator-newline', ERROR) // 🟣
+    .addRule('block-sequence', ERROR) // 🟣
+    .addRule('block-sequence-hyphen-indicator-newline', ERROR) // 🟣
     // TODO why reporting here?
     .addRule(
       'file-extension',
       enforceExtension ? ERROR : OFF,
       enforceExtension ? [{extension: enforceExtension === true ? 'yml' : enforceExtension}] : [],
-    ) /** @since 1.2.0 */
-    .addRule('indent', ERROR) /** @since 0.1.0 */ // 🟣
+    )
+    .addRule('indent', ERROR) // 🟣
     .addRule('key-name-casing', optionsResolved.casing == null ? OFF : ERROR, [
       {...optionsResolved.casing, ignores: ['<<', ...(optionsResolved.casing?.ignores || [])]},
-    ]) /** @since 0.2.0 */
-    .addRule('max-len', OFF) /** @since 3.10.0 */
-    .addRule('no-boolean-key', OFF) /** @since 3.7.0 */
-    .addRule('no-empty-document', ERROR) /** @since 0.6.0 */ // 🟣
-    .addRule('no-empty-key', ERROR) /** @since 0.3.0 */ // 🟣
-    .addRule('no-empty-mapping-value', ERROR) /** @since 0.3.0 */ // 🟣
-    .addRule('no-empty-sequence-entry', ERROR) /** @since 0.3.0 */ // 🟣
-    .addRule('no-tab-indent', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-trailing-zeros', OFF) /** @since 1.6.0 */
+    ])
+    .addRule('max-len', OFF)
+    .addRule('no-boolean-key', OFF)
+    .addRule('no-empty-document', ERROR) // 🟣
+    .addRule('no-empty-key', ERROR) // 🟣
+    .addRule('no-empty-mapping-value', ERROR) // 🟣
+    .addRule('no-empty-sequence-entry', ERROR) // 🟣
+    .addRule('no-tab-indent', ERROR) // 🟣
+    .addRule('no-trailing-zeros', OFF)
     // TODO option to ignore if a string is ISO 8601 date?
-    .addRule('plain-scalar', ERROR) /** @since 0.3.0 */ // 🟣
+    .addRule('plain-scalar', ERROR) // 🟣
     .addRule('quotes', quotes ? ERROR : OFF, [
       {prefer: typeof quotes === 'string' ? quotes : 'single'},
-    ]) /** @since 0.3.0 */ // 🟣
-    .addRule('require-string-key', OFF) /** @since 0.3.0 */
-    .addRule('sort-keys', OFF) /** @since 0.3.0 */
-    .addRule('sort-sequence-values', OFF) /** @since 0.14.0 */
-    .addRule('vue-custom-block/no-parsing-error', ERROR) /** @since 0.2.0 */
+    ]) // 🟣
+    .addRule('require-string-key', OFF)
+    .addRule('sort-keys', OFF)
+    .addRule('sort-sequence-values', OFF)
+    .addRule('vue-custom-block/no-parsing-error', ERROR)
     .markCategory('Extension rules')
-    .addRule('flow-mapping-curly-newline', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('flow-mapping-curly-spacing', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('flow-sequence-bracket-newline', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('flow-sequence-bracket-spacing', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('key-spacing', ERROR) /** @since 0.3.0 */ // 🟣
-    .addRule('no-irregular-whitespace', ERROR) /** @since 0.1.0 */ // 🟣
-    .addRule('no-multiple-empty-lines', ERROR) /** @since 0.12.0 */
-    .addRule('no-trailing-spaces', ERROR) /** @since 3.5.0 */ // 🟣
-    .addRule('spaced-comment', ERROR) /** @since 0.1.0 */ // 🟣
+    .addRule('flow-mapping-curly-newline', ERROR) // 🟣
+    .addRule('flow-mapping-curly-spacing', ERROR) // 🟣
+    .addRule('flow-sequence-bracket-newline', ERROR) // 🟣
+    .addRule('flow-sequence-bracket-spacing', ERROR) // 🟣
+    .addRule('key-spacing', ERROR) // 🟣
+    .addRule('no-irregular-whitespace', ERROR) // 🟣
+    .addRule('no-multiple-empty-lines', ERROR)
+    .addRule('no-trailing-spaces', ERROR) // 🟣
+    .addRule('spaced-comment', ERROR) // 🟣
     .disableAnyRule('', 'no-irregular-whitespace') // 🟣
     .disableAnyRule('', 'no-unused-vars') // 🟣
     .disableAnyRule('', 'spaced-comment') // 🟣

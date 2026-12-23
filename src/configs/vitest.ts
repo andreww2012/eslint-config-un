@@ -421,157 +421,116 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
                 : enforceEachOrFor[fnName] || enforceEachOrFor.default,
             ),
           ],
-    ) /** @since 1.4.4 */ // (warns in all)
-    .addRule('consistent-test-filename', OFF) /** @since 0.0.47 */
+    ) // (warns in all)
+    .addRule('consistent-test-filename', OFF)
     .addRule(
       'consistent-test-it',
       optionsResolved.testDefinitionKeyword === false ? OFF : ERROR,
       optionsResolved.testDefinitionKeyword === false
         ? []
         : generateConsistentTestItOptions(optionsResolved),
-    ) /** @since 0.0.29 */
-    .addRule('consistent-vitest-vi', ERROR) /** @since 1.2.5 */ // (warns in all)
-    .addRule(
-      'expect-expect',
-      ERROR,
-      isEmptyValue(expectExpectOptions) ? [] : [expectExpectOptions],
-    ) /** @since 0.0.17 */ // 🟢
-    .addRule('hoisted-apis-on-top', ERROR) /** @since 1.3.7 */ // (warns in all)
+    )
+    .addRule('consistent-vitest-vi', ERROR) // (warns in all)
+    .addRule('expect-expect', ERROR, isEmptyValue(expectExpectOptions) ? [] : [expectExpectOptions]) // 🟢
+    .addRule('hoisted-apis-on-top', ERROR) // (warns in all)
     .addRule(
       'max-expects',
       maxAssertionCalls == null ? OFF : ERROR,
       maxAssertionCalls == null ? [] : [{max: maxAssertionCalls}],
-    ) /** @since 0.0.49 */
+    )
     .addRule(
       'max-nested-describe',
       maxNestedDescribes == null ? OFF : ERROR,
       maxNestedDescribes == null ? [] : [{max: maxNestedDescribes}],
-    ) /** @since 0.0.8 */
-    .addRule('no-alias-methods', ERROR) /** @since 0.0.49 */ // (warns in all)
-    .addRule('no-commented-out-tests', WARNING) /** @since 0.0.49 */ // 🟢
-    .addRule('no-conditional-expect', ERROR, [
-      {expectAssertions: true /** @since 1.6.5 */},
-    ]) /** @since 0.0.49 */ // 🟢(since 1.5.0)
-    .addRule('no-conditional-in-test', OFF) /** @since 0.0.8 */ // (warns in all) Maybe got removed and re-added in 0.0.49
-    .addRule('no-conditional-tests', ERROR) /** @since 0.0.16 */ // (warns in all)
-    .addRule('no-disabled-tests', WARNING) /** @since 0.0.49 */ // 🟡(since 1.5.0)
-    .addRule('no-duplicate-hooks', ERROR) /** @since 0.0.49 */ // (warns in all)
-    .addRule('no-focused-tests', ERROR, [{fixable: false}]) /** @since 0.0.13 */ // 🟢(since 1.5.0)
-    .addRule('no-hooks', OFF) /** @since 0.0.35 */ // (warns in all)
-    .addRule('no-identical-title', ERROR) /** @since 0.0.8 */ /** @aka no-idential-title */ // 🟢
-    .addRule('no-import-node-test', ERROR) /** @since 0.3.14 */ // 🟢
-    .addRule(
-      'no-importing-vitest-globals',
-      useGlobalApis === 'always' ? ERROR : OFF,
-    ) /** @since 1.2.3 */ // (warns in all)
-    .addRule('no-interpolation-in-snapshots', ERROR) /** @since 0.0.54 */ // 🟢(since 1.5.0)
-    .addRule('no-large-snapshots', OFF) /** @since 0.0.54 */ // (warns in all)
-    .addRule('no-mocks-import', ERROR) /** @since 0.0.54 */ // 🟢(since 1.5.0)
+    )
+    .addRule('no-alias-methods', ERROR) // (warns in all)
+    .addRule('no-commented-out-tests', WARNING) // 🟢
+    .addRule('no-conditional-expect', ERROR, [{expectAssertions: true}]) // 🟢(since 1.5.0)
+    .addRule('no-conditional-in-test', OFF) // (warns in all) Maybe got removed and re-added in 0.0.49
+    .addRule('no-conditional-tests', ERROR) // (warns in all)
+    .addRule('no-disabled-tests', WARNING) // 🟡(since 1.5.0)
+    .addRule('no-duplicate-hooks', ERROR) // (warns in all)
+    .addRule('no-focused-tests', ERROR, [{fixable: false}]) // 🟢(since 1.5.0)
+    .addRule('no-hooks', OFF) // (warns in all)
+    .addRule('no-identical-title', ERROR) /** @aka no-idential-title */ // 🟢
+    .addRule('no-import-node-test', ERROR) // 🟢
+    .addRule('no-importing-vitest-globals', useGlobalApis === 'always' ? ERROR : OFF) // (warns in all)
+    .addRule('no-interpolation-in-snapshots', ERROR) // 🟢(since 1.5.0)
+    .addRule('no-large-snapshots', OFF) // (warns in all)
+    .addRule('no-mocks-import', ERROR) // 🟢(since 1.5.0)
     .addRule(
       'no-restricted-matchers',
       hasRestrictedMatchers ? ERROR : OFF,
       hasRestrictedMatchers ? [restrictedMatchers] : [],
-    ) /** @since 0.0.54 */
+    )
     .addRule(
       'no-restricted-vi-methods',
       hasRestrictedMethods ? ERROR : OFF,
       hasRestrictedMethods ? [restrictedMethods] : [],
-    ) /** @since 0.0.43 */
+    )
     .addRule(
       'no-standalone-expect',
       ERROR,
       additionalTestFunctions?.length
         ? [{additionalTestBlockFunctions: [...additionalTestFunctions]}]
         : [],
-    ) /** @since 0.0.54 */ // 🟢(since 1.5.0)
-    .addRule('no-test-prefixes', ERROR) /** @since 0.0.54 */ // (warns in all)
-    .addRule('no-test-return-statement', ERROR) /** @since 0.0.54 */ // (warns in all)
-    .addRule('no-unneeded-async-expect-function', ERROR) /** @since 1.5.3 */ // 🟢
-    .addRule(
-      'padding-around-after-all-blocks',
-      getPaddingAroundSeverity('afterAll'),
-    ) /** @since 1.1.0 */ // (warns in all)
-    .addRule(
-      'padding-around-after-each-blocks',
-      getPaddingAroundSeverity('afterEach'),
-    ) /** @since 1.1.0 */ // (warns in all)
-    .addRule('padding-around-all', OFF) /** @since 1.1.0 */ // (warns in all)
-    .addRule(
-      'padding-around-before-all-blocks',
-      getPaddingAroundSeverity('beforeAll'),
-    ) /** @since 1.1.0 */ // (warns in all)
-    .addRule(
-      'padding-around-before-each-blocks',
-      getPaddingAroundSeverity('beforeEach'),
-    ) /** @since 1.1.0 */ // (warns in all)
-    .addRule(
-      'padding-around-describe-blocks',
-      getPaddingAroundSeverity('describe'),
-    ) /** @since 1.1.0 */ // (warns in all)
-    .addRule('padding-around-expect-groups', getPaddingAroundSeverity('expect')) /** @since 1.1.0 */ // (warns in all)
-    .addRule('padding-around-test-blocks', getPaddingAroundSeverity('test')) /** @since 1.1.0 */ // (warns in all)
-    .addRule(
-      'prefer-called-exactly-once-with',
-      (vitestMajorVersion || 0) >= 3 ? ERROR : OFF,
-    ) /** @since 0.3.18 */ // 🟢 Maybe got removed and re-added in 1.3.14
-    .addRule(
-      'prefer-called-once',
-      enforceToBeCalledStyle === 'once' ? ERROR : OFF,
-    ) /** @since 1.3.3 */ // (off in all)
-    .addRule(
-      'prefer-called-times',
-      enforceToBeCalledStyle === 'times' ? ERROR : OFF,
-    ) /** @since 1.3.3 */ // (warns in all)
-    .addRule('prefer-called-with', OFF) /** @since 0.0.54 */ // (warns in all)
-    .addRule('prefer-comparison-matcher', ERROR) /** @since 0.1.0 */ // (warns in all)
-    .addRule('prefer-describe-function-title', OFF) /** @since 1.1.41 */
-    .addRule('prefer-each', WARNING) /** @since 0.1.0 */ // (warns in all)
-    .addRule('prefer-equality-matcher', ERROR) /** @since 0.0.57 */ // (warns in all)
-    .addRule('prefer-expect-assertions', OFF) /** @since 0.3.18 */ // (warns in all)
-    .addRule('prefer-expect-resolves', ERROR) /** @since 0.0.57 */ // (warns in all)
-    .addRule('prefer-expect-type-of', ERROR) /** @since 1.3.6 */ // (warns in all)
-    .addRule('prefer-hooks-in-order', ERROR) /** @since 0.1.0 */ // (warns in all)
-    .addRule('prefer-hooks-on-top', ERROR) /** @since 0.1.0 */ // (warns in all)
-    .addRule('prefer-import-in-mock', ERROR, [
-      {fixable: false /** @since 1.6.3 */},
-    ]) /** @since 1.3.15 */ // (warns in all)
-    .addRule(
-      'prefer-importing-vitest-globals',
-      useGlobalApis === 'never' ? ERROR : OFF,
-    ) /** @since 1.2.3 */ // (warns in all)
-    .addRule('prefer-lowercase-title', ERROR) /** @since 0.0.5 */ /** @aka lower-case-title */ // (warns in all)
-    .addRule(
-      'prefer-mock-promise-shorthand',
-      ERROR,
-    ) /** @since 0.1.0 */ /** @aka preferMockPromiseShorthand */ // (warns in all)
-    .addRule('prefer-mock-return-shorthand', ERROR) /** @since 1.6.4 */
-    .addRule('prefer-snapshot-hint', OFF) /** @since 0.1.0 */ // (warns in all)
-    .addRule('prefer-spy-on', ERROR) /** @since 0.1.0 */ // (warns in all)
-    .addRule('prefer-strict-boolean-matchers', OFF) /** @since 1.1.26 */
-    .addRule('prefer-strict-equal', WARNING) /** @since 0.0.57 */ // (warns in all)
-    .addRule('prefer-to-be', ERROR) /** @since 0.0.32 */ // (warns in all)
-    .addRule('prefer-to-be-falsy', OFF) /** @since 0.0.57 */ // (warns in all)
-    .addRule('prefer-to-be-object', ERROR) /** @since 0.0.57 */ // (warns in all)
-    .addRule('prefer-to-be-truthy', OFF) /** @since 0.0.57 */ // (warns in all)
-    .addRule('prefer-to-contain', ERROR) /** @since 0.1.0 */ // (warns in all)
-    .addRule('prefer-to-have-been-called-times', ERROR) /** @since 1.6.1 */ // (warns in all)
-    .addRule('prefer-to-have-length', ERROR) /** @since 0.0.57 */ // (warns in all)
-    .addRule('prefer-todo', WARNING) /** @since 0.1.0 */ // (warns in all)
-    .addRule('prefer-vi-mocked', OFF) /** @since 1.1.6 */ // (warns in all)
-    .addRule('require-awaited-expect-poll', WARNING) /** @since 1.4.2 */ // (warns in all)
+    ) // 🟢(since 1.5.0)
+    .addRule('no-test-prefixes', ERROR) // (warns in all)
+    .addRule('no-test-return-statement', ERROR) // (warns in all)
+    .addRule('no-unneeded-async-expect-function', ERROR) // 🟢
+    .addRule('padding-around-after-all-blocks', getPaddingAroundSeverity('afterAll')) // (warns in all)
+    .addRule('padding-around-after-each-blocks', getPaddingAroundSeverity('afterEach')) // (warns in all)
+    .addRule('padding-around-all', OFF) // (warns in all)
+    .addRule('padding-around-before-all-blocks', getPaddingAroundSeverity('beforeAll')) // (warns in all)
+    .addRule('padding-around-before-each-blocks', getPaddingAroundSeverity('beforeEach')) // (warns in all)
+    .addRule('padding-around-describe-blocks', getPaddingAroundSeverity('describe')) // (warns in all)
+    .addRule('padding-around-expect-groups', getPaddingAroundSeverity('expect')) // (warns in all)
+    .addRule('padding-around-test-blocks', getPaddingAroundSeverity('test')) // (warns in all)
+    .addRule('prefer-called-exactly-once-with', (vitestMajorVersion || 0) >= 3 ? ERROR : OFF) // 🟢 Maybe got removed and re-added in 1.3.14
+    .addRule('prefer-called-once', enforceToBeCalledStyle === 'once' ? ERROR : OFF) // (off in all)
+    .addRule('prefer-called-times', enforceToBeCalledStyle === 'times' ? ERROR : OFF) // (warns in all)
+    .addRule('prefer-called-with', OFF) // (warns in all)
+    .addRule('prefer-comparison-matcher', ERROR) // (warns in all)
+    .addRule('prefer-describe-function-title', OFF)
+    .addRule('prefer-each', WARNING) // (warns in all)
+    .addRule('prefer-equality-matcher', ERROR) // (warns in all)
+    .addRule('prefer-expect-assertions', OFF) // (warns in all)
+    .addRule('prefer-expect-resolves', ERROR) // (warns in all)
+    .addRule('prefer-expect-type-of', ERROR) // (warns in all)
+    .addRule('prefer-hooks-in-order', ERROR) // (warns in all)
+    .addRule('prefer-hooks-on-top', ERROR) // (warns in all)
+    .addRule('prefer-import-in-mock', ERROR, [{fixable: false}]) // (warns in all)
+    .addRule('prefer-importing-vitest-globals', useGlobalApis === 'never' ? ERROR : OFF) // (warns in all)
+    .addRule('prefer-lowercase-title', ERROR) /** @aka lower-case-title */ // (warns in all)
+    .addRule('prefer-mock-promise-shorthand', ERROR) /** @aka preferMockPromiseShorthand */ // (warns in all)
+    .addRule('prefer-mock-return-shorthand', ERROR)
+    .addRule('prefer-snapshot-hint', OFF) // (warns in all)
+    .addRule('prefer-spy-on', ERROR) // (warns in all)
+    .addRule('prefer-strict-boolean-matchers', OFF)
+    .addRule('prefer-strict-equal', WARNING) // (warns in all)
+    .addRule('prefer-to-be', ERROR) // (warns in all)
+    .addRule('prefer-to-be-falsy', OFF) // (warns in all)
+    .addRule('prefer-to-be-object', ERROR) // (warns in all)
+    .addRule('prefer-to-be-truthy', OFF) // (warns in all)
+    .addRule('prefer-to-contain', ERROR) // (warns in all)
+    .addRule('prefer-to-have-been-called-times', ERROR) // (warns in all)
+    .addRule('prefer-to-have-length', ERROR) // (warns in all)
+    .addRule('prefer-todo', WARNING) // (warns in all)
+    .addRule('prefer-vi-mocked', OFF) // (warns in all)
+    .addRule('require-awaited-expect-poll', WARNING) // (warns in all)
     .addRule(
       'require-hook',
       WARNING,
       requireHookAllowedFunctionCalls.length > 0
         ? [{allowedFunctionCalls: requireHookAllowedFunctionCalls}]
         : [],
-    ) /** @since 0.1.0 */ // (warns in all)
-    .addRule('require-local-test-context-for-concurrent-snapshots', ERROR) /** @since 0.3.13 */ // 🟢
-    .addRule('require-mock-type-parameters', WARNING) /** @since 1.1.27 */
-    .addRule('require-test-timeout', OFF) /** @since 1.6.6 */
-    .addRule('require-to-throw-message', OFF) /** @since 0.1.0 */ // (warns in all)
-    .addRule('require-top-level-describe', OFF) /** @since 0.1.0 */ // (warns in all)
-    .addRule('valid-describe-callback', ERROR) /** @since 0.1.0 */ // 🟢
+    ) // (warns in all)
+    .addRule('require-local-test-context-for-concurrent-snapshots', ERROR) // 🟢
+    .addRule('require-mock-type-parameters', WARNING)
+    .addRule('require-test-timeout', OFF)
+    .addRule('require-to-throw-message', OFF) // (warns in all)
+    .addRule('require-top-level-describe', OFF) // (warns in all)
+    .addRule('valid-describe-callback', ERROR) // 🟢
     .addRule('valid-expect', ERROR, [
       {
         alwaysAwait: true, // Default: false
@@ -587,10 +546,10 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
             maxArgs: minAndMaxExpectArgs[1],
           }),
       },
-    ]) /** @since 0.0.55 */ // 🟢
-    .addRule('valid-expect-in-promise', ERROR) /** @since 1.1.9 */ // 🟢(since 1.5.0)
-    .addRule('valid-title', ERROR) /** @since 0.0.54 */ // 🟢
-    .addRule('warn-todo', WARNING) /** @since 1.3.3 */
+    ]) // 🟢
+    .addRule('valid-expect-in-promise', ERROR) // 🟢(since 1.5.0)
+    .addRule('valid-title', ERROR) // 🟢
+    .addRule('warn-todo', WARNING)
     .enableConfigTesterForPlugin('vitest', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => VITEST_RULES_REQUIRING_TYPE_INFORMATION_SET.has(ruleName),
@@ -615,7 +574,7 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
       ],
       defaultVitestEslintConfig,
     )
-    .addRule('unbound-method', ERROR) /** @since 1.6.13 */ // (warns in all)
+    .addRule('unbound-method', ERROR) // (warns in all)
     .disableAnyRule('ts', 'unbound-method')
     .enableConfigTesterForPlugin('vitest', {
       /* v8 ignore next Only called in the test mode */

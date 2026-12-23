@@ -40,19 +40,19 @@ export default defineUnConfig<JestDomEslintConfigOptions>('jestDom', {
         filesDefault: defaultJestDomFiles,
       },
     ])
-    .addRule('prefer-checked', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('prefer-empty', ERROR) /** @since 2.0.0 */ // 🟢
-    .addRule('prefer-enabled-disabled', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('prefer-focus', ERROR) /** @since 1.4.0 */ // 🟢
-    .addRule('prefer-in-document', ERROR) /** @since 3.3.0 */ // 🟢
-    .addRule('prefer-pressed', OFF) /** @since 5.7.0 */
-    .addRule('prefer-required', ERROR) /** @since 1.0.0 */ // 🟢
-    .addRule('prefer-to-be-invalid', ERROR) /** @since 5.12.0 */
-    .addRule('prefer-to-have-attribute', ERROR) /** @since 1.2.0 */ // 🟢
-    .addRule('prefer-to-have-class', ERROR) /** @since 3.6.0 */ // 🟢
-    .addRule('prefer-to-have-style', ERROR) /** @since 3.2.0 */ // 🟢
-    .addRule('prefer-to-have-text-content', ERROR) /** @since 2.1.0 */ // 🟢
-    .addRule('prefer-to-have-value', ERROR) /** @since 3.5.0 */ // 🟢
+    .addRule('prefer-checked', ERROR) // 🟢
+    .addRule('prefer-empty', ERROR) // 🟢
+    .addRule('prefer-enabled-disabled', ERROR) // 🟢
+    .addRule('prefer-focus', ERROR) // 🟢
+    .addRule('prefer-in-document', ERROR) // 🟢
+    .addRule('prefer-pressed', OFF)
+    .addRule('prefer-required', ERROR) // 🟢
+    .addRule('prefer-to-be-invalid', ERROR)
+    .addRule('prefer-to-have-attribute', ERROR) // 🟢
+    .addRule('prefer-to-have-class', ERROR) // 🟢
+    .addRule('prefer-to-have-style', ERROR) // 🟢
+    .addRule('prefer-to-have-text-content', ERROR) // 🟢
+    .addRule('prefer-to-have-value', ERROR) // 🟢
     .enableConfigTesterForPlugin('jest-dom')
     .addOverrides();
 });

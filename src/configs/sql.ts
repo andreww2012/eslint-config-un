@@ -51,8 +51,8 @@ export default defineUnConfig<SqlEslintConfigOptions>(
         },
       },
     ])
-    .addRule('format', ERROR) /** @since 1.0.0 */
-    .addRule('no-unsafe-query', ERROR) /** @since 1.0.0 */
+    .addRule('format', ERROR)
+    .addRule('no-unsafe-query', ERROR)
     .enableConfigTesterForPlugin('sql')
     .addOverrides();
 });

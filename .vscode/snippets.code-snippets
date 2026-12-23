@@ -60,7 +60,7 @@
       "\t\t\t\t\t'${TM_FILENAME_BASE/(.*)/${1:/camelcase}/}': pluginSettings,",
       "\t\t\t\t},",
       "\t\t\t}])",
-      "\t\t// .addRule('', ERROR) /** @since  */ // 🟢",
+      "\t\t// .addRule('', ERROR) // 🟢",
       "\t\t.enableConfigTesterForPlugin('$TM_FILENAME_BASE')",
       "\t\t.addOverrides();",
       "});",

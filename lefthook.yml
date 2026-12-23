@@ -18,6 +18,9 @@ pre-push:
     type-info:
       glob: '{pnpm-lock.yaml,src/plugins/*.ts}'
       run: pnpm run check:type-info
+    rule-first-versions:
+      glob: '{pnpm-lock.yaml,src/loaders/plugins.ts,data/rule-first-versions.json}'
+      run: pnpm run check:rule-first-versions
     peers:
       glob: '{package.json,pnpm-lock.yaml,pnpm-workspace.yaml}'
       run: pnpm run check:deps:peers

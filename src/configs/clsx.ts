@@ -53,14 +53,14 @@ export default defineUnConfig<ClsxEslintConfigOptions>('clsx', {enabledBy: {pack
         },
       },
     ])
-    .addRule('forbid-array-expressions', ERROR) /** @since 0.0.1 */ // 🟡
-    .addRule('forbid-false-inside-object-expressions', ERROR) /** @since 0.0.1 */ // 🟡
-    .addRule('forbid-true-inside-object-expressions', ERROR) /** @since 0.0.1 */ // 🟡
-    .addRule('no-redundant-clsx', ERROR) /** @since 0.0.1 */ // 🟡
-    .addRule('no-spreading', ERROR) /** @since 0.0.1 */ // 🟡
-    .addRule('prefer-logical-over-objects', OFF) /** @since 0.0.1 */
-    .addRule('prefer-merged-neighboring-elements', ERROR) /** @since 0.0.1 */ // 🟡
-    .addRule('prefer-objects-over-logical', WARNING) /** @since 0.0.1 */
+    .addRule('forbid-array-expressions', ERROR) // 🟡
+    .addRule('forbid-false-inside-object-expressions', ERROR) // 🟡
+    .addRule('forbid-true-inside-object-expressions', ERROR) // 🟡
+    .addRule('no-redundant-clsx', ERROR) // 🟡
+    .addRule('no-spreading', ERROR) // 🟡
+    .addRule('prefer-logical-over-objects', OFF)
+    .addRule('prefer-merged-neighboring-elements', ERROR) // 🟡
+    .addRule('prefer-objects-over-logical', WARNING)
     .enableConfigTesterForPlugin('clsx')
     .addOverrides();
 });

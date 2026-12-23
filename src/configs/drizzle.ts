@@ -46,12 +46,12 @@ export default defineUnConfig<DrizzleEslintConfigOptions>('drizzle', {
       'enforce-delete-with-where',
       ERROR,
       drizzleObjectName == null ? [] : [{drizzleObjectName}],
-    ) /** @since 0.1.0 */ // 🟢
+    ) // 🟢
     .addRule(
       'enforce-update-with-where',
       ERROR,
       drizzleObjectName == null ? [] : [{drizzleObjectName}],
-    ) /** @since 0.1.0 */ // 🟢
+    ) // 🟢
     .enableConfigTesterForPlugin('drizzle')
     .addOverrides();
 });

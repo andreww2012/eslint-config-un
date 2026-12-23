@@ -47,7 +47,7 @@ export default defineUnConfig<TreeShakingEslintConfigOptions>(
       'no-side-effects-in-initialization',
       ERROR,
       noSideEffectsInInitializationOptions ? [noSideEffectsInInitializationOptions] : [],
-    ) /** @since 1.0.0 */
+    )
     .enableConfigTesterForPlugin('tree-shaking')
     .addOverrides();
 });

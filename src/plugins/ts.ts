@@ -4,6 +4,7 @@ export default definePluginMetadata('ts', {
   configs: ['ts'],
   docsUrl: 'https://typescript-eslint.io',
   ruleDocsUrl: (ruleName) => `https://typescript-eslint.io/rules/${ruleName}`,
+  predecessorPackage: 'eslint-plugin-typescript',
   suggestedPrefix: [
     '@typescript-eslint',
     'more concise and convenient to use; `@` feels redundant',

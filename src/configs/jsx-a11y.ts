@@ -461,7 +461,7 @@ export const buildJsxA11yConfigs = (
               }),
             },
           ],
-    ) /** @since 5.0.0 */
+    )
     .addRule(
       rn('anchor-ambiguous-text'),
       isForLit
@@ -476,12 +476,12 @@ export const buildJsxA11yConfigs = (
           ...(ambiguousWords.length > 0 && {words: ambiguousWords}),
         },
       ],
-    ) /** @since 6.7.0 */ // 🔴
+    ) // 🔴
     .addRule(rn('anchor-has-content'), isForLit ? null : ERROR, [
       {
         ...(customComponents.links?.length && {components: customComponents.links}),
       },
-    ]) /** @since 2.1.0 */
+    ])
     .addRule(
       rn('anchor-is-valid'),
       anchorIsValidCheckedAspects === false || anchorIsValidFinalCheckedAspects == null
@@ -493,14 +493,14 @@ export const buildJsxA11yConfigs = (
           aspects: anchorIsValidFinalCheckedAspects,
         },
       ],
-    ) /** @since 5.1.1 */
-    .addRule(rn('aria-activedescendant-has-tabindex'), ERROR) /** @since 4.0.0 */
+    )
+    .addRule(rn('aria-activedescendant-has-tabindex'), ERROR)
     .addRule('aria-attr-valid-value', isForLit ? ERROR : null)
     .addRule('aria-attrs', isForLit ? ERROR : null)
-    .addRule(rn('aria-props'), isForLit ? null : ERROR) /** @since 1.0.0 */
-    .addRule(rn('aria-proptypes'), isForLit ? null : ERROR) /** @since 1.0.0 */
-    .addRule(rn('aria-role'), ERROR) /** @since 1.0.0 */
-    .addRule(rn('aria-unsupported-elements'), ERROR) /** @since 1.0.0 */
+    .addRule(rn('aria-props'), isForLit ? null : ERROR)
+    .addRule(rn('aria-proptypes'), isForLit ? null : ERROR)
+    .addRule(rn('aria-role'), ERROR)
+    .addRule(rn('aria-unsupported-elements'), ERROR)
     .addRule(
       rn('autocomplete-valid'),
       ERROR,
@@ -511,11 +511,11 @@ export const buildJsxA11yConfigs = (
               ...(customComponents.inputs?.length && {inputComponents: customComponents.inputs}),
             },
           ],
-    ) /** @since 6.3.0 */
+    )
     // "this rule probably doesn't work for Astro components because Astro components don't provide
     // an event listener as syntax" -
     // https://ota-meshi.github.io/eslint-plugin-astro/rules/jsx-a11y/click-events-have-key-events
-    .addRule(rn('click-events-have-key-events'), isForAstro ? null : ERROR) /** @since 2.2.0 */
+    .addRule(rn('click-events-have-key-events'), isForAstro ? null : ERROR)
     .addRule(rn('control-has-associated-label'), isForLit ? null : ERROR, [
       {
         ...(customComponents.controls?.length && {controlComponents: customComponents.controls}),
@@ -546,17 +546,17 @@ export const buildJsxA11yConfigs = (
           'treegrid',
         ],
       },
-    ]) /** @since 6.2.0 */ // 🔴
+    ]) // 🔴
     .addRule('definition-list', isForLit ? ERROR : null)
     .addRule(rn('heading-has-content'), isForLit ? null : ERROR, [
       {
         ...(customComponents.headings?.length && {inputComponents: customComponents.headings}),
       },
-    ]) /** @since 1.5.0 */
+    ])
     .addRule('heading-hidden', isForLit ? ERROR : null)
     // Disabled because "This rule is largely superseded by the `jsx-a11y/lang` rule"
-    .addRule(rn('html-has-lang'), isForLit ? null : OFF) /** @since 1.5.0 */
-    .addRule(isForLit ? 'iframe-title' : rn('iframe-has-title'), ERROR) /** @since 4.0.0 */
+    .addRule(rn('html-has-lang'), isForLit ? null : OFF)
+    .addRule(isForLit ? 'iframe-title' : rn('iframe-has-title'), ERROR)
     .addRule(
       rn('img-redundant-alt'),
       imageWords === false || imageWords?.words.length === 0
@@ -573,7 +573,7 @@ export const buildJsxA11yConfigs = (
             customComponents.imgElements?.length && {components: customComponents.imgElements}),
         },
       ],
-    ) /** @since 1.0.0 */
+    )
     .addRule(
       rn('interactive-supports-focus'),
       isForLit ? null : tabbableRoles === false ? OFF : ERROR,
@@ -585,15 +585,15 @@ export const buildJsxA11yConfigs = (
           }),
         },
       ],
-    ) /** @since 5.0.0 */
+    )
     .addRule(rn('label-has-associated-control'), isForLit ? null : ERROR, [
       {
         ...(labelAttributes?.length && {labelAttributes}),
         ...(customComponents.labels?.length && {labelComponents: customComponents.labels}),
         ...(customComponents.controls?.length && {controlComponents: customComponents.controls}),
       },
-    ]) /** @since 6.1.0 */
-    .addRule(rn('lang'), isForLit ? null : ERROR) /** @since 1.5.0 */ // 🔴
+    ])
+    .addRule(rn('lang'), isForLit ? null : ERROR) // 🔴
     .addRule('list', isForLit ? ERROR : null)
     .addRule(rn('media-has-caption'), isForLit ? null : WARNING, [
       {
@@ -601,7 +601,7 @@ export const buildJsxA11yConfigs = (
         ...(customComponents.videoElements?.length && {video: customComponents.videoElements}),
         ...(customComponents.trackElements?.length && {track: customComponents.trackElements}),
       },
-    ]) /** @since 5.0.0 */
+    ])
     // "this rule probably doesn't work for Astro components because Astro components don't provide
     // an event listener as syntax" -
     // https://ota-meshi.github.io/eslint-plugin-astro/rules/jsx-a11y/mouse-events-have-key-events
@@ -622,16 +622,12 @@ export const buildJsxA11yConfigs = (
               }),
             },
           ],
-    ) /** @since 1.0.0 */
-    .addRule(rn('no-access-key'), ERROR) /** @since 0.0.1 */
-    .addRule(rn('no-aria-hidden-on-focusable'), isForLit ? null : WARNING) /** @since 6.7.1 */ // 🔴
+    )
+    .addRule(rn('no-access-key'), ERROR)
+    .addRule(rn('no-aria-hidden-on-focusable'), isForLit ? null : WARNING) // 🔴
     .addRule('no-aria-slot', isForLit ? ERROR : null)
-    .addRule(
-      rn('no-autofocus'),
-      WARNING,
-      isForLit ? [] : [{ignoreNonDOM: true}],
-    ) /** @since 4.0.0 */
-    .addRule(rn('no-distracting-elements'), ERROR) /** @since 4.0.0 */
+    .addRule(rn('no-autofocus'), WARNING, isForLit ? [] : [{ignoreNonDOM: true}])
+    .addRule(rn('no-distracting-elements'), ERROR)
     .addRule(rn('no-interactive-element-to-noninteractive-role'), isForLit ? null : ERROR, [
       {
         // Copied from `recommended` config
@@ -642,7 +638,7 @@ export const buildJsxA11yConfigs = (
         tr: ['none', 'presentation'],
         canvas: ['img'],
       },
-    ]) /** @since 5.0.0 */
+    ])
     .addRule(rn('no-noninteractive-element-interactions'), isForLit ? null : ERROR, [
       {
         // TODO copied from `recommended` config
@@ -662,7 +658,7 @@ export const buildJsxA11yConfigs = (
         iframe: ['onError', 'onLoad'],
         img: ['onError', 'onLoad'],
       },
-    ]) /** @since 5.0.0 */
+    ])
     .addRule(rn('no-noninteractive-element-to-interactive-role'), isForLit ? null : ERROR, [
       {
         // TODO copied from `recommended` config
@@ -681,7 +677,7 @@ export const buildJsxA11yConfigs = (
         td: ['gridcell'],
         fieldset: ['radiogroup', 'presentation'],
       },
-    ]) /** @since 5.0.0 */
+    ])
     .addRule(rn('no-noninteractive-tabindex'), isForLit ? null : ERROR, [
       // TODO copied from `recommended` config
       {
@@ -689,8 +685,8 @@ export const buildJsxA11yConfigs = (
         roles: ['tabpanel'],
         allowExpressionValues: true,
       },
-    ]) /** @since 5.0.0 */
-    .addRule(isForLit ? 'no-redundant-role' : rn('no-redundant-roles'), ERROR) /** @since 4.0.0 */
+    ])
+    .addRule(isForLit ? 'no-redundant-role' : rn('no-redundant-roles'), ERROR)
     // "this rule probably doesn't work for Astro components because Astro components don't provide
     // an event listener as syntax" -
     // https://ota-meshi.github.io/eslint-plugin-astro/rules/jsx-a11y/no-static-element-interactions
@@ -700,19 +696,13 @@ export const buildJsxA11yConfigs = (
         allowExpressionValues: true,
         handlers: ['onClick', 'onMouseDown', 'onMouseUp', 'onKeyPress', 'onKeyDown', 'onKeyUp'],
       },
-    ]) /** @since 2.2.0 */
+    ])
     .addRule('obj-alt', isForLit ? ERROR : null)
-    .addRule(rn('prefer-tag-over-role'), isForLit ? null : OFF) /** @since 6.7.0 */ // 🔴
-    .addRule(
-      isForLit ? 'role-has-required-aria-attrs' : rn('role-has-required-aria-props'),
-      ERROR,
-    ) /** @since 1.0.0 */
-    .addRule(
-      isForLit ? 'role-supports-aria-attr' : rn('role-supports-aria-props'),
-      ERROR,
-    ) /** @since 1.0.0 */
-    .addRule(rn('scope'), ERROR) /** @since 1.5.0 */
-    .addRule(rn('tabindex-no-positive'), ERROR) /** @since 1.0.0 */
+    .addRule(rn('prefer-tag-over-role'), isForLit ? null : OFF) // 🔴
+    .addRule(isForLit ? 'role-has-required-aria-attrs' : rn('role-has-required-aria-props'), ERROR)
+    .addRule(isForLit ? 'role-supports-aria-attr' : rn('role-supports-aria-props'), ERROR)
+    .addRule(rn('scope'), ERROR)
+    .addRule(rn('tabindex-no-positive'), ERROR)
     .addRule('valid-lang', isForLit ? ERROR : null)
     .enableConfigTesterForPlugin(prefixFinal, {
       /* v8 ignore next Only called in the test mode */

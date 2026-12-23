@@ -5,6 +5,7 @@ export default definePluginMetadata('functional', {
   docsUrl: 'https://github.com/eslint-functional/eslint-plugin-functional/blob/HEAD/README.md',
   ruleDocsUrl: (ruleName) =>
     `https://github.com/eslint-functional/eslint-plugin-functional/blob/HEAD/docs/rules/${ruleName}.md`,
+  predecessorPackage: 'eslint-plugin-ts-immutable',
   rules: {
     'functional-parameters': {requiresTypeInfo: 'optional', disableInCodeBlocks: 'tooStrict'},
     'immutable-data': {requiresTypeInfo: true},

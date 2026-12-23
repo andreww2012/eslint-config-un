@@ -83,7 +83,7 @@ export default defineUnConfig<CheckFileEslintConfigOptions>('checkFile', {
         ignoresDefaultMergedWithUserIgnores: true,
       },
     ])
-    .addRule('filename-blocklist', OFF) /** @since 2.0.0 */
+    .addRule('filename-blocklist', OFF)
     .addRule(
       'filename-naming-convention',
       fileNamingConventions ? ERROR : OFF,
@@ -92,8 +92,8 @@ export default defineUnConfig<CheckFileEslintConfigOptions>('checkFile', {
           ? fileNamingConventions
           : [fileNamingConventions]
         : [],
-    ) /** @since 1.0.0 */
-    .addRule('folder-match-with-fex', OFF) /** @since 1.0.0 */
+    )
+    .addRule('folder-match-with-fex', OFF)
     .addRule(
       'folder-naming-convention',
       folderNamingConventions ? ERROR : OFF,
@@ -102,8 +102,8 @@ export default defineUnConfig<CheckFileEslintConfigOptions>('checkFile', {
           ? folderNamingConventions
           : [folderNamingConventions]
         : [],
-    ) /** @since 1.1.0 */
-    .addRule('no-index', OFF) /** @since 1.0.0 */
+    )
+    .addRule('no-index', OFF)
     .enableConfigTesterForPlugin('check-file')
     .addOverrides();
 

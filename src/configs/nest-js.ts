@@ -37,35 +37,35 @@ export default defineUnConfig<NestJsEslintConfigOptions>(
       },
     ])
     .markCategory('Nest Modules and Dependency Injection')
-    .addRule('injectable-should-be-provided', ERROR) /** @since 1.0.0 */
-    .addRule('provided-injected-should-match-factory-parameters', ERROR) /** @since 1.0.0 */
-    .addRule('use-dependency-injection', OFF) /** @since 6.17.0 */ // 🔴
-    .addRule('use-injectable-provided-token', ERROR) /** @since 6.10.0 */
+    .addRule('injectable-should-be-provided', ERROR)
+    .addRule('provided-injected-should-match-factory-parameters', ERROR)
+    .addRule('use-dependency-injection', OFF) // 🔴
+    .addRule('use-injectable-provided-token', ERROR)
     .markCategory('Nest Swagger')
-    .addRule('api-enum-property-best-practices', ERROR) /** @since 1.7.0 */
-    .addRule('api-method-should-specify-api-operation', ERROR) /** @since 1.6.0 */
-    .addRule('api-method-should-specify-api-response', ERROR) /** @since 2.0.0 */
-    .addRule('api-operation-summary-description-capitalized', ERROR) /** @since 6.2.0 */
-    .addRule('api-property-matches-property-optionality', ERROR) /** @since 1.4.0 */
-    .addRule('api-property-returning-array-should-set-array', ERROR) /** @since 1.7.0 */
-    .addRule('api-property-should-have-api-extra-models', ERROR) /** @since 6.12.0 */
-    .addRule('controllers-should-supply-api-tags', ERROR) /** @since 1.6.0 */
-    .addRule('swagger-file-upload-should-be-documented', ERROR) /** @since 7.4.0 */
+    .addRule('api-enum-property-best-practices', ERROR)
+    .addRule('api-method-should-specify-api-operation', ERROR)
+    .addRule('api-method-should-specify-api-response', ERROR)
+    .addRule('api-operation-summary-description-capitalized', ERROR)
+    .addRule('api-property-matches-property-optionality', ERROR)
+    .addRule('api-property-returning-array-should-set-array', ERROR)
+    .addRule('api-property-should-have-api-extra-models', ERROR)
+    .addRule('controllers-should-supply-api-tags', ERROR)
+    .addRule('swagger-file-upload-should-be-documented', ERROR)
     .markCategory('Preventing bugs')
-    .addRule('all-properties-are-whitelisted', ERROR) /** @since 3.8.0 */
-    .addRule('all-properties-have-explicit-defined', ERROR) /** @since 3.15.0 */
-    .addRule('forward-ref-injection-should-use-wrapper-type', ERROR) /** @since 7.4.0 */
-    .addRule('no-duplicate-decorators', ERROR) /** @since 4.3.0 */
-    .addRule('param-decorator-name-matches-route-param', ERROR) /** @since 3.3.0 */
-    .addRule('uploaded-file-should-be-validated', ERROR) /** @since 7.4.0 */
-    .addRule('validate-nested-of-array-should-set-each', ERROR) /** @since 3.5.0 */
-    .addRule('validated-non-primitive-property-needs-type-decorator', ERROR) /** @since 3.5.0 */
-    .addRule('validation-pipe-should-use-forbid-unknown', ERROR) /** @since 3.2.0 */ // Renamed from `should-specify-forbid-unknown-values` in v7.0.0
+    .addRule('all-properties-are-whitelisted', ERROR)
+    .addRule('all-properties-have-explicit-defined', ERROR)
+    .addRule('forward-ref-injection-should-use-wrapper-type', ERROR)
+    .addRule('no-duplicate-decorators', ERROR)
+    .addRule('param-decorator-name-matches-route-param', ERROR)
+    .addRule('uploaded-file-should-be-validated', ERROR)
+    .addRule('validate-nested-of-array-should-set-each', ERROR)
+    .addRule('validated-non-primitive-property-needs-type-decorator', ERROR)
+    .addRule('validation-pipe-should-use-forbid-unknown', ERROR) // Renamed from `should-specify-forbid-unknown-values` in v7.0.0
     .markCategory('Security')
-    .addRule('api-methods-should-be-guarded', OFF) /** @since 3.19.0 */ // 🔴
+    .addRule('api-methods-should-be-guarded', OFF) // 🔴
     .markCategory('Code Consistency')
-    .addRule('sort-module-metadata-arrays', OFF) /** @since 3.22.0 */ // 🔴
-    .addRule('use-correct-endpoint-naming-convention', OFF) /** @since 6.11.0 */ // 🔴
+    .addRule('sort-module-metadata-arrays', OFF) // 🔴
+    .addRule('use-correct-endpoint-naming-convention', OFF) // 🔴
     .enableConfigTesterForPlugin('nestjs')
     .addOverrides();
 });

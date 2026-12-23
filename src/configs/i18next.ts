@@ -78,7 +78,7 @@ export default defineUnConfig<I18nextEslintConfigOptions>('i18next', {
         skipTypeInfoSplit: true,
       },
     ])
-    .addRule('no-literal-string', ERROR, ruleOptions ? [ruleOptions] : []) /** @since 1.0.0 */ // 🟢
+    .addRule('no-literal-string', ERROR, ruleOptions ? [ruleOptions] : []) // 🟢
     .enableConfigTesterForPlugin('i18next')
     .addOverrides();
 
@@ -98,6 +98,6 @@ export default defineUnConfig<I18nextEslintConfigOptions>('i18next', {
     ])
     .addRule('no-literal-string', ERROR, [
       {...ruleOptions, ...VUE_TEMPLATE_RULE_OPTIONS, ...vueOptions},
-    ]) /** @since 1.0.0 */ // 🟢
+    ]) // 🟢
     .addOverrides();
 });

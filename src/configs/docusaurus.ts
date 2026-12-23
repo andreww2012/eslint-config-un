@@ -33,10 +33,10 @@ export default defineUnConfig<DocusaurusEslintConfigOptions>('docusaurus', {
         filesDefault: [GLOB_JSX_TSX],
       },
     ])
-    .addRule('no-html-links', ERROR) /** @since 0.0.0-5416 */ // 🟡
-    .addRule('no-untranslated-text', OFF) /** @since 0.0.0-4925 */
-    .addRule('prefer-docusaurus-heading', ERROR) /** @since 0.0.0-5456 */ // 🟡
-    .addRule('string-literal-i18n-messages', ERROR) /** @since 0.0.0-4925 */ // 🟢
+    .addRule('no-html-links', ERROR) // 🟡
+    .addRule('no-untranslated-text', OFF)
+    .addRule('prefer-docusaurus-heading', ERROR) // 🟡
+    .addRule('string-literal-i18n-messages', ERROR) // 🟢
     .enableConfigTesterForPlugin('docusaurus')
     .addOverrides();
 });

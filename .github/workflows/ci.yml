@@ -108,6 +108,15 @@ jobs:
       - uses: $/.github/actions/prepare
       - run: pnpm check:oxlint-rules
 
+  rule-first-versions:
+    name: First versions of rules
+    needs: install
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/prepare
+      - run: pnpm check:rule-first-versions
+
   release-notes:
     name: Release notes size
     needs: install

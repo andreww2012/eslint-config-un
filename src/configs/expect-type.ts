@@ -43,7 +43,7 @@ export default defineUnConfig<ExpectTypeEslintConfigOptions>(
         filesDefault: [GLOB_TS_X],
       },
     ])
-    .addRule('expect', ERROR, expectRuleOptions ? [expectRuleOptions] : []) /** @since 0.0.1 */ // 🟢
+    .addRule('expect', ERROR, expectRuleOptions ? [expectRuleOptions] : []) // 🟢
     .enableConfigTesterForPlugin('expect-type')
     .addOverrides();
 });

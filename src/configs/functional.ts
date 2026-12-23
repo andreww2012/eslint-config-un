@@ -89,25 +89,25 @@ export default defineUnConfig<FunctionalEslintConfigOptions>(
         },
       },
     ])
-    .addRule('functional-parameters', ERROR) /** @since 0.4.0 */ // 🟢🪶 📋 currying
-    .addRule('immutable-data', ERROR) /** @since 0.4.0 */ // 🟢🪶 📋 noMutations
-    .addRule('no-class-inheritance', ERROR) /** @since 7.1.0 */ // 🟢🪶 📋 noOtherParadigms
-    .addRule('no-classes', OFF) /** @since 5.0.0-beta.7 */ // 🟢
-    .addRule('no-conditional-statements', OFF) /** @since 5.0.0-beta.7 */ // 🟢 📋 noStatements
-    .addRule('no-expression-statements', OFF) /** @since 5.0.0-beta.7 */ // 🟢 📋 noStatements
-    .addRule('no-let', ERROR) /** @since 0.4.0 */ // 🟢🪶 📋 noMutations
-    .addRule('no-loop-statements', ERROR) /** @since 5.0.0-beta.7 */ // 🟢🪶 📋 noStatements
-    .addRule('no-mixed-types', ERROR) /** @since 5.0.0-beta.7 */ // 🟢🪶 📋 noOtherParadigms
-    .addRule('no-promise-reject', OFF) /** @since 0.5.3 */
-    .addRule('no-return-void', ERROR) /** @since 0.4.0 */ // 🟢🪶 📋 noStatements
-    .addRule('no-this-expressions', OFF) /** @since 5.0.0-beta.7 */ // 🔵 📋 noOtherParadigms
-    .addRule('no-throw-statements', ERROR) /** @since 5.0.0-beta.7 */ // 🟢🪶 📋 noExceptions
-    .addRule('no-try-statements', OFF) /** @since 5.0.0-beta.7 */ // 🔵 📋 noExceptions
-    .addRule('prefer-immutable-types', ERROR) /** @since 5.0.0-beta.7 */ // 🟢🪶 📋 noMutations
-    .addRule('prefer-property-signatures', OFF) /** @since 4.4.0-beta.1 */ // 🎨
-    .addRule('prefer-tacit', OFF) /** @since 3.2.0 */ // 🎨(warns)
-    .addRule('readonly-type', ERROR) /** @since 5.0.0-beta.15 */ // 🎨
-    .addRule('type-declaration-immutability', ERROR) /** @since 4.4.0-beta.1 */ // 🟢🪶 📋 noMutations
+    .addRule('functional-parameters', ERROR) // 🟢🪶 📋 currying
+    .addRule('immutable-data', ERROR) // 🟢🪶 📋 noMutations
+    .addRule('no-class-inheritance', ERROR) // 🟢🪶 📋 noOtherParadigms
+    .addRule('no-classes', OFF) // 🟢
+    .addRule('no-conditional-statements', OFF) // 🟢 📋 noStatements
+    .addRule('no-expression-statements', OFF) // 🟢 📋 noStatements
+    .addRule('no-let', ERROR) // 🟢🪶 📋 noMutations
+    .addRule('no-loop-statements', ERROR) // 🟢🪶 📋 noStatements
+    .addRule('no-mixed-types', ERROR) // 🟢🪶 📋 noOtherParadigms
+    .addRule('no-promise-reject', OFF)
+    .addRule('no-return-void', ERROR) // 🟢🪶 📋 noStatements
+    .addRule('no-this-expressions', OFF) // 🔵 📋 noOtherParadigms
+    .addRule('no-throw-statements', ERROR) // 🟢🪶 📋 noExceptions
+    .addRule('no-try-statements', OFF) // 🔵 📋 noExceptions
+    .addRule('prefer-immutable-types', ERROR) // 🟢🪶 📋 noMutations
+    .addRule('prefer-property-signatures', OFF) // 🎨
+    .addRule('prefer-tacit', OFF) // 🎨(warns)
+    .addRule('readonly-type', ERROR) // 🎨
+    .addRule('type-declaration-immutability', ERROR) // 🟢🪶 📋 noMutations
     .enableConfigTesterForPlugin('functional')
     .addOverrides();
 });

@@ -27,11 +27,11 @@ export default defineUnConfig<ExpoEslintConfigOptions>('expo', {
 
   configBuilder
     ?.addConfig(['expo', {filesDefault: [GLOB_JS_TS_X]}])
-    .addRule('no-dynamic-env-var', ERROR) /** @since 0.0.1-canary-20240327-a7302d9 */
-    .addRule('no-env-var-destructuring', ERROR) /** @since 0.0.1-canary-20240327-a7302d9 */
+    .addRule('no-dynamic-env-var', ERROR)
+    .addRule('no-env-var-destructuring', ERROR)
     // Only relevant on the New Architecture, and `boxShadow` support on Android starts at v9
-    .addRule('prefer-box-shadow', OFF) /** @since 0.2.0-canary-20250722-599a28f */ // 🔴
-    .addRule('use-dom-exports', ERROR) /** @since 0.2.0-canary-20250722-599a28f */
+    .addRule('prefer-box-shadow', OFF) // 🔴
+    .addRule('use-dom-exports', ERROR)
     .enableConfigTesterForPlugin('expo')
     .addOverrides();
 });

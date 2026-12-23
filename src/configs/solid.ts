@@ -130,70 +130,70 @@ export default defineUnConfig<SolidEslintConfigOptions, readonly ['js']>('solid'
         },
       },
     ])
-    .addRule('action-yield-after-await', errorIfSolidVersion2) /** @since 0.19.0 */
-    .addRule('components-return-once', ERROR) /** @since 0.6.0 */ // 🟡
+    .addRule('action-yield-after-await', errorIfSolidVersion2)
+    .addRule('components-return-once', ERROR) // 🟡
     .addRule('event-handlers', WARNING, [
       {
         // Docs say "Enable for Solid < v1.6"
         warnOnSpread: solidMajorAndMinorVersionForLessComparisons < 1.6,
       },
-    ]) /** @since 0.5.0 */ // 🟡
-    .addRule('imports', ERROR) /** @since 0.7.4 */ // 🟡
-    .addRule('jsx-no-duplicate-props', ERROR) /** @since 0.7.0 */ // 🟢
-    .addRule('jsx-no-script-url', ERROR) /** @since 0.7.0 */ // 🟢
+    ]) // 🟡
+    .addRule('imports', ERROR) // 🟡
+    .addRule('jsx-no-duplicate-props', ERROR) // 🟢
+    .addRule('jsx-no-script-url', ERROR) // 🟢
     .addRule('jsx-no-undef', ERROR, [
       {
         // I haven't tested this, but in general this could be disruptive
         autoImport: false,
         typescriptEnabled: context.configsMeta.ts.enabled,
       },
-    ]) /** @since 0.1.0 */ // 🟢
-    .addRule('jsx-uses-vars', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('no-accessor-as-prop', errorIfSolidVersion2) /** @since 0.16.0 */ // 🔵
-    .addRule('no-array-handlers', OFF) /** @since 0.10.0 */ // TODO
-    .addRule('no-boolean-enumerated-attribute', ERROR) /** @since 0.18.0 */ // 🔵
-    .addRule('no-browser-globals-in-server-function', errorIfSolidVersion2) /** @since 0.17.0 */ // 🔵
-    .addRule('no-destructure', ERROR) /** @since 0.3.0 */ // 🟢
-    .addRule('no-innerhtml', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('no-invalid-server-capture', errorIfSolidVersion2) /** @since 0.17.0 */ // 🔵
-    .addRule('no-module-scope-reactive-primitive', errorIfSolidVersion2) /** @since 0.16.0 */ // 🟣
-    .addRule('no-proxy-apis', OFF) /** @since 0.8.0 */
-    .addRule('no-react-deps', ERROR) /** @since 0.9.0 */ // 🟡
+    ]) // 🟢
+    .addRule('jsx-uses-vars', ERROR) // 🟢
+    .addRule('no-accessor-as-prop', errorIfSolidVersion2) // 🔵
+    .addRule('no-array-handlers', OFF) // TODO
+    .addRule('no-boolean-enumerated-attribute', ERROR) // 🔵
+    .addRule('no-browser-globals-in-server-function', errorIfSolidVersion2) // 🔵
+    .addRule('no-destructure', ERROR) // 🟢
+    .addRule('no-innerhtml', ERROR) // 🟢
+    .addRule('no-invalid-server-capture', errorIfSolidVersion2) // 🔵
+    .addRule('no-module-scope-reactive-primitive', errorIfSolidVersion2) // 🟣
+    .addRule('no-proxy-apis', OFF)
+    .addRule('no-react-deps', ERROR) // 🟡
     // "Disallow usage of React-specific className/htmlFor props, which were deprecated in v1.4.0."
     .addRule(
       'no-react-specific-props',
       solidMajorAndMinorVersionForLessComparisons < 1.4 ? WARNING : ERROR,
-    ) /** @since 0.1.0 */ // 🟡
-    .addRule('no-restated-default-options', errorIfSolidVersion2) /** @since 0.16.0 */ // 🟣
-    .addRule('no-single-arg-create-effect', errorIfSolidVersion2) /** @since 0.16.0 */ // 🔵
-    .addRule('no-store-mutation-outside-setter', errorIfSolidVersion2) /** @since 0.18.0 */ // 🔵
+    ) // 🟡
+    .addRule('no-restated-default-options', errorIfSolidVersion2) // 🟣
+    .addRule('no-single-arg-create-effect', errorIfSolidVersion2) // 🔵
+    .addRule('no-store-mutation-outside-setter', errorIfSolidVersion2) // 🔵
     // Replaces the core rule, so inherits its severity, which the user might have changed
     .addRule(
       'no-unassigned-vars',
       ...getRuleUnSeverityAndOptionsFromEntry(
         js?.finalFlatConfigRules['no-unassigned-vars'] ?? ERROR,
       ),
-    ) /** @since 0.19.0 */ // 🟢
+    ) // 🟢
     .disableAnyRule('', 'no-unassigned-vars') // 🟢
-    .addRule('no-unknown-namespaces', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('no-unused-signal', errorIfSolidVersion2) /** @since 0.18.0 */ // 🔷
-    .addRule('no-write-in-pure-computation', errorIfSolidVersion2) /** @since 0.18.0 */ // 🔵
-    .addRule('prefer-for', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('prefer-onSettled-for-side-effects', errorIfSolidVersion2) /** @since 0.16.0 */ // 🟪
-    .addRule('prefer-show', OFF) /** @since 0.4.4 */
-    .addRule('prefer-structured-class', errorIfSolidVersion2) /** @since 0.16.0 */ // 🔷🟣
-    .addRule('reactivity', ERROR) /** @since 0.4.0 */ // 🟡
-    .addRule('removed-api', errorIfSolidVersion2) /** @since 0.16.0 */ // 🔵
-    .addRule('require-async-server-function', errorIfSolidVersion2) /** @since 0.17.0 */ // 🔵
+    .addRule('no-unknown-namespaces', ERROR) // 🟢
+    .addRule('no-unused-signal', errorIfSolidVersion2) // 🔷
+    .addRule('no-write-in-pure-computation', errorIfSolidVersion2) // 🔵
+    .addRule('prefer-for', ERROR) // 🟢
+    .addRule('prefer-onSettled-for-side-effects', errorIfSolidVersion2) // 🟪
+    .addRule('prefer-show', OFF)
+    .addRule('prefer-structured-class', errorIfSolidVersion2) // 🔷🟣
+    .addRule('reactivity', ERROR) // 🟡
+    .addRule('removed-api', errorIfSolidVersion2) // 🔵
+    .addRule('require-async-server-function', errorIfSolidVersion2) // 🔵
     .addRule('self-closing-comp', ERROR, [
       {
         component: 'none',
         html: 'void',
       },
-    ]) /** @since 0.7.0 */ // 🟡
-    .addRule('style-prop', WARNING) /** @since 0.1.0 */ // 🟡
-    .addRule('valid-use-server', ERROR) /** @since 0.17.0 */ // 🔵
-    .addRule('validate-jsx-nesting', ERROR) /** @since 0.19.0 */ // 🟢
+    ]) // 🟡
+    .addRule('style-prop', WARNING) // 🟡
+    .addRule('valid-use-server', ERROR) // 🔵
+    .addRule('validate-jsx-nesting', ERROR) // 🟢
     .enableConfigTesterForPlugin('solid')
     .addOverrides();
 });

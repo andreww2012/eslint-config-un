@@ -4,6 +4,7 @@ export default definePluginMetadata('import-integrity', {
   configs: ['importIntegrity'],
   docsUrl: 'https://github.com/nebrius/import-integrity-lint/blob/HEAD/README.md',
   ruleDocsUrl: (ruleName) => `https://nebrius.github.io/import-integrity-lint/rules/${ruleName}`,
+  predecessorPackage: 'eslint-plugin-fast-import',
   rules: {
     'no-builtin-modules': {disableInCodeBlocks: 'runtimeOnly'},
     'no-cycle': {disableInCodeBlocks: 'imports'},

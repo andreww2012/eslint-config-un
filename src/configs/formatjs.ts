@@ -142,7 +142,7 @@ export default defineUnConfig<FormatjsEslintConfigOptions>('formatJs', {
       'blocklist-elements',
       icuElementsBlocklist.length > 0 ? ERROR : OFF,
       icuElementsBlocklist.length > 0 ? [icuElementsBlocklist] : [],
-    ) /** @since 3.0.0 */ // 🟢
+    ) // 🟢
     // Default options in `recommended`: 'literal'
     .addRule(
       'enforce-default-message',
@@ -150,42 +150,40 @@ export default defineUnConfig<FormatjsEslintConfigOptions>('formatJs', {
       enforceDefaultMessage
         ? [enforceDefaultMessage === true ? 'anything' : enforceDefaultMessage]
         : [],
-    ) /** @since 1.6.0 */ // 🟢
+    ) // 🟢
     // Default options in `recommended`: 'literal'
     .addRule(
       'enforce-description',
       enforceDescription ? ERROR : OFF,
       enforceDescription ? [enforceDescription === true ? 'anything' : enforceDescription] : [],
-    ) /** @since 1.1.0 */ // 🟢
+    ) // 🟢
     // Default options in `recommended`: {idInterpolationPattern: '[sha512:contenthash:base64:10]'}
-    .addRule('enforce-id', enforceId === 'always' ? ERROR : OFF) /** @since 2.6.0 */ // 🟣
-    .addRule('enforce-message-types', OFF) /** @since 7.0.0 */
-    .addRule('enforce-placeholders', ERROR) /** @since 1.3.0 */ // 🟢
+    .addRule('enforce-id', enforceId === 'always' ? ERROR : OFF) // 🟣
+    .addRule('enforce-message-types', OFF)
+    .addRule('enforce-placeholders', ERROR) // 🟢
     // Default options in `recommended`: {one: true, other: true}
-    .addRule('enforce-plural-rules', ERROR, [
-      {other: true, ...enforcePluralRules},
-    ]) /** @since 1.2.0 */ // 🟢
-    .addRule('no-camel-case', OFF) /** @since 1.1.0 */
+    .addRule('enforce-plural-rules', ERROR, [{other: true, ...enforcePluralRules}]) // 🟢
+    .addRule('no-camel-case', OFF)
     // Default options in `recommended`: {limit: 20}
-    .addRule('no-complex-selectors', OFF) /** @since 2.14.10 */ // 🟢
-    .addRule('no-count-without-plural', ERROR) /** @since 8.2.0 */ // 🟣
-    .addRule('no-emoji', ERROR) /** @since 1.1.0 */ // 🟢
-    .addRule('no-id', enforceId === 'never' ? OFF : ERROR) /** @since 2.3.3 */
-    .addRule('no-invalid-icu', ERROR) /** @since 4.1.0 */
-    .addRule('no-literal-number-symbol', ERROR) /** @since 8.2.0 */ // 🟣
+    .addRule('no-complex-selectors', OFF) // 🟢
+    .addRule('no-count-without-plural', ERROR) // 🟣
+    .addRule('no-emoji', ERROR) // 🟢
+    .addRule('no-id', enforceId === 'never' ? OFF : ERROR)
+    .addRule('no-invalid-icu', ERROR)
+    .addRule('no-literal-number-symbol', ERROR) // 🟣
     // Default options in `recommended`: {props: {include: [['*', '{label,placeholder,title}']]}}
-    .addRule('no-literal-string-in-jsx', OFF) /** @since 4.0.1 */ // 🟢
-    .addRule('no-literal-string-in-object', OFF) /** @since 5.3.0 */
-    .addRule('no-literal-template-placeholder', ERROR) /** @since 8.3.0 */ // 🟣
-    .addRule('no-missing-icu-plural-one-placeholders', ERROR) /** @since 5.1.0 */ // 🟢
-    .addRule('no-multiple-plurals', ERROR) /** @since 1.1.0 */ // 🟢
-    .addRule('no-multiple-whitespaces', ERROR) /** @since 2.1.0 */ // 🟢
-    .addRule('no-offset', ERROR) /** @since 1.1.0 */ // 🟢
-    .addRule('no-plural-one-without-count', ERROR) /** @since 8.5.0 */ // 🟣
-    .addRule('no-useless-message', ERROR) /** @since 4.4.0 */ // 🟢
-    .addRule('prefer-formatted-message', OFF) /** @since 4.7.0 */
-    .addRule('prefer-full-sentence', ERROR) /** @since 6.2.0 */ // 🟢
-    .addRule('prefer-pound-in-plural', ERROR) /** @since 4.7.0 */ // 🟢
+    .addRule('no-literal-string-in-jsx', OFF) // 🟢
+    .addRule('no-literal-string-in-object', OFF)
+    .addRule('no-literal-template-placeholder', ERROR) // 🟣
+    .addRule('no-missing-icu-plural-one-placeholders', ERROR) // 🟢
+    .addRule('no-multiple-plurals', ERROR) // 🟢
+    .addRule('no-multiple-whitespaces', ERROR) // 🟢
+    .addRule('no-offset', ERROR) // 🟢
+    .addRule('no-plural-one-without-count', ERROR) // 🟣
+    .addRule('no-useless-message', ERROR) // 🟢
+    .addRule('prefer-formatted-message', OFF)
+    .addRule('prefer-full-sentence', ERROR) // 🟢
+    .addRule('prefer-pound-in-plural', ERROR) // 🟢
     .enableConfigTesterForPlugin('formatjs')
     .addOverrides();
 });

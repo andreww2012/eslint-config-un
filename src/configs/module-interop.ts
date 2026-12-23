@@ -28,9 +28,9 @@ export default defineUnConfig<ModuleInteropEslintConfigOptions>(
 
   configBuilder
     ?.addConfig('module-interop')
-    .addRule('no-import-cjs', OFF) /** @since 0.1.0 */
-    .addRule('no-require-esm', OFF) /** @since 0.1.0 */
-    .addRule('prefer-json-modules', ERROR) /** @since 0.3.0 */ // 🟢
+    .addRule('no-import-cjs', OFF)
+    .addRule('no-require-esm', OFF)
+    .addRule('prefer-json-modules', ERROR) // 🟢
     .enableConfigTesterForPlugin('module-interop')
     .addOverrides();
 });

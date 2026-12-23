@@ -121,58 +121,58 @@ export default defineUnConfig<ValibotEslintConfigOptions>('valibot', {
     .addRule(
       'consistent-import',
       ...resolveShorthandRuleOptions(enforceConsistentImport, (style) => ({style})),
-    ) /** @since 0.1.0 */ // 🎨
+    ) // 🎨
     .addRule(
       'consistent-schema-convention',
       ...resolveShorthandRuleOptions(schemaNamingConvention, (convention) => ({
         convention: convention === 'sameName' ? 'same-name' : convention,
       })),
-    ) /** @since 0.1.0 */ // 🎨
-    .addRule('no-any-schema', WARNING) /** @since 0.1.0 */ // 🔵
-    .addRule('no-async-action-in-sync-pipe', ERROR) /** @since 1.3.0 */ // 🟢
-    .addRule('no-async-callback-in-sync-validation', ERROR) /** @since 1.6.0 */
-    .addRule('no-async-schema-in-sync-parent', ERROR) /** @since 1.4.0 */ // 🟢
-    .addRule('no-conflicting-pipe-actions', ERROR) /** @since 1.2.0 */ // 🟢
-    .addRule('no-discarded-safe-parse', ERROR) /** @since 1.5.0 */
-    .addRule('no-duplicate-pipe-actions', ERROR) /** @since 0.1.0 */ // 🟡
-    .addRule('no-empty-pipe', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('no-empty-union', ERROR) /** @since 1.2.0 */ // 🟢
-    .addRule('no-instanceof-builtins', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('no-length-check-before-trim', ERROR) /** @since 1.4.0 */ // 🟢
+    ) // 🎨
+    .addRule('no-any-schema', WARNING) // 🔵
+    .addRule('no-async-action-in-sync-pipe', ERROR) // 🟢
+    .addRule('no-async-callback-in-sync-validation', ERROR)
+    .addRule('no-async-schema-in-sync-parent', ERROR) // 🟢
+    .addRule('no-conflicting-pipe-actions', ERROR) // 🟢
+    .addRule('no-discarded-safe-parse', ERROR)
+    .addRule('no-duplicate-pipe-actions', ERROR) // 🟡
+    .addRule('no-empty-pipe', ERROR) // 🟢
+    .addRule('no-empty-union', ERROR) // 🟢
+    .addRule('no-instanceof-builtins', ERROR) // 🟢
+    .addRule('no-length-check-before-trim', ERROR) // 🟢
     .addRule(
       'no-loose-object',
       allowedObjectSchemaTypes ? ERROR : OFF,
       allowedObjectSchemaTypes ? [{allow: allowedObjectSchemaTypes}] : [],
-    ) /** @since 0.1.0 */ // 🔵
-    .addRule('no-object-reshape-after-pipe', ERROR) /** @since 1.6.0 */
-    .addRule('no-recreated-schemas', ERROR) /** @since 0.1.0 */ // 🔵
-    .addRule('no-redundant-schema-wrappers', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('no-redundant-transformation', ERROR) /** @since 1.1.0 */ // 🟢
-    .addRule('no-schema-as-type', ERROR) /** @since 0.1.0 */ // 🔵
-    .addRule('no-shared-mutable-default', ERROR) /** @since 1.5.0 */
-    .addRule('no-single-member-union', ERROR) /** @since 1.2.0 */ // 🟢
-    .addRule('no-throw-in-check', ERROR) /** @since 1.4.0 */ // 🟢
-    .addRule('no-transform-in-record-key', ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('no-truthy-string-coercion', ERROR) /** @since 1.6.0 */
+    ) // 🔵
+    .addRule('no-object-reshape-after-pipe', ERROR)
+    .addRule('no-recreated-schemas', ERROR) // 🔵
+    .addRule('no-redundant-schema-wrappers', ERROR) // 🟢
+    .addRule('no-redundant-transformation', ERROR) // 🟢
+    .addRule('no-schema-as-type', ERROR) // 🔵
+    .addRule('no-shared-mutable-default', ERROR)
+    .addRule('no-single-member-union', ERROR) // 🟢
+    .addRule('no-throw-in-check', ERROR) // 🟢
+    .addRule('no-transform-in-record-key', ERROR) // 🟢
+    .addRule('no-truthy-string-coercion', ERROR)
     .addRule(
       'no-unawaited-parse-async', // cspell:disable-line
       ERROR,
-    ) /** @since 1.4.0 */ // 🟢
-    .addRule('no-unchecked-safe-parse', ERROR) /** @since 1.4.0 */ // 🟢
+    ) // 🟢
+    .addRule('no-unchecked-safe-parse', ERROR) // 🟢
     // A throw at module scope is usually intended, like when validating environment variables
-    .addRule('no-unguarded-parse', ERROR, [{allowAtModuleScope: true}]) /** @since 0.1.0 */ // 🟢
-    .addRule('no-unknown-schema', OFF) /** @since 0.1.0 */ // 🔵
-    .addRule('prefer-exact-pipe-constraint', ERROR) /** @since 1.6.0 */
-    .addRule('prefer-flatten-pipe', ERROR) /** @since 1.2.0 */ // 🟡
-    .addRule('prefer-nullable-over-union-null', ERROR) /** @since 0.1.0 */ // 🟡
-    .addRule('prefer-nullish', ERROR) /** @since 0.1.0 */ // 🟡
-    .addRule('prefer-optional-over-union-undefined', ERROR) /** @since 0.1.0 */ // 🟡
+    .addRule('no-unguarded-parse', ERROR, [{allowAtModuleScope: true}]) // 🟢
+    .addRule('no-unknown-schema', OFF) // 🔵
+    .addRule('prefer-exact-pipe-constraint', ERROR)
+    .addRule('prefer-flatten-pipe', ERROR) // 🟡
+    .addRule('prefer-nullable-over-union-null', ERROR) // 🟡
+    .addRule('prefer-nullish', ERROR) // 🟡
+    .addRule('prefer-optional-over-union-undefined', ERROR) // 🟡
     .addRule(
       'prefer-picklist', // cspell:disable-line
       ERROR,
-    ) /** @since 0.1.0 */ // 🎨
-    .addRule('prefer-variant', ERROR) /** @since 0.1.0 */ // 🎨
-    .addRule('require-issue-messages', OFF) /** @since 0.1.0 */ // 🔵
+    ) // 🎨
+    .addRule('prefer-variant', ERROR) // 🎨
+    .addRule('require-issue-messages', OFF) // 🔵
     .enableConfigTesterForPlugin('valibot')
     .addOverrides();
 });

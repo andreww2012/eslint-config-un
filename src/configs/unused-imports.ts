@@ -64,7 +64,7 @@ export default defineUnConfig<UnusedImportsEslintConfigOptions>('unusedImports',
 
   configBuilderNoUnusedImports
     ?.addConfig('unused-imports/no-unused-imports')
-    .addRule('no-unused-imports', ERROR) /** @since 0.0.2 */
+    .addRule('no-unused-imports', ERROR)
     .enableConfigTesterForPlugin('unused-imports', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) =>
@@ -83,7 +83,7 @@ export default defineUnConfig<UnusedImportsEslintConfigOptions>('unusedImports',
 
   configBuilderNoUnusedVars
     ?.addConfig('unused-imports/no-unused-vars')
-    .addRule('no-unused-vars', ERROR, ruleOptions == null ? [] : [ruleOptions]) /** @since 0.0.2 */
+    .addRule('no-unused-vars', ERROR, ruleOptions == null ? [] : [ruleOptions])
     .disableAnyRule('', 'no-unused-vars')
     .disableAnyRule('sonar', 'no-unused-vars')
     .disableAnyRule('ts', 'no-unused-vars')

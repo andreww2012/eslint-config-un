@@ -6,6 +6,7 @@ export default definePluginMetadata('arrow-return-style', {
     'https://github.com/christopher-buss/eslint-plugin-arrow-return-style-x/blob/HEAD/README.md',
   ruleDocsUrl: (ruleName) =>
     `https://github.com/christopher-buss/eslint-plugin-arrow-return-style-x/blob/HEAD/src/rules/${ruleName}/documentation.md`,
+  predecessorPackage: 'eslint-plugin-arrow-return-style',
   suggestedPrefix: [
     'arrow-return-style-x',
     'a fork meant to replace the original plugin, so it keeps the original prefix',

@@ -57,14 +57,11 @@ export default defineUnConfig<ErasableSyntaxOnlyEslintConfigOptions>(
 
   configBuilder
     ?.addConfig(['erasable-syntax-only', {filesDefault: [GLOB_TS_X]}])
-    .addRule('enums', allowedSyntax.enums ? OFF : ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('export-aliases', allowedSyntax.exportAliases ? OFF : ERROR) /** @since 0.6.0 */ // 🟢
-    .addRule('import-aliases', allowedSyntax.importAliases ? OFF : ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule('namespaces', allowedSyntax.namespaces ? OFF : ERROR) /** @since 0.1.0 */ // 🟢
-    .addRule(
-      'parameter-properties',
-      allowedSyntax.parameterProperties ? OFF : ERROR,
-    ) /** @since 0.1.0 */ // 🟢
+    .addRule('enums', allowedSyntax.enums ? OFF : ERROR) // 🟢
+    .addRule('export-aliases', allowedSyntax.exportAliases ? OFF : ERROR) // 🟢
+    .addRule('import-aliases', allowedSyntax.importAliases ? OFF : ERROR) // 🟢
+    .addRule('namespaces', allowedSyntax.namespaces ? OFF : ERROR) // 🟢
+    .addRule('parameter-properties', allowedSyntax.parameterProperties ? OFF : ERROR) // 🟢
     .enableConfigTesterForPlugin('erasable-syntax-only')
     .addOverrides();
 });

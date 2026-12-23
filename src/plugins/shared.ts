@@ -256,6 +256,12 @@ export interface PluginMetadata<Prefix extends PluginPrefix = PluginPrefix> {
   gitTag?: string | ((version: string) => string | {url: string});
 
   /**
+   * The package this one was forked or renamed from, if its first version already had rules of that
+   * package
+   */
+  predecessorPackage?: string;
+
+  /**
    * The prefix the plugin docs suggest, only set when we register it under a different one.
    * Feeds the renames table of the readme, hence the required reason
    */
@@ -321,6 +327,7 @@ export const PLUGIN_METADATA_KEY_ORDER = allUnionMembers<
   'ruleDocsUrl',
   'ruleDocsRefs',
   'gitTag',
+  'predecessorPackage',
   'suggestedPrefix',
   'prettierLanguage',
   'oxlintNativePlugin',

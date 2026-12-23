@@ -5,6 +5,7 @@ export default definePluginMetadata('ngrx', {
   docsUrl: 'https://ngrx.io/guide/eslint-plugin',
   ruleDocsUrl: (ruleName) => `https://ngrx.io/guide/eslint-plugin/rules/${ruleName}`,
   gitTag: gitTagAsVersion,
+  predecessorPackage: 'eslint-plugin-ngrx',
   suggestedPrefix: ['@ngrx', 'more concise and convenient to use; `@` feels redundant'],
   rules: {
     'avoid-combining-component-store-selectors': {disableInCodeBlocks: 'tooStrict'},

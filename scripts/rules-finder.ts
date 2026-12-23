@@ -4,32 +4,23 @@ import path from 'node:path';
 import {styleText} from 'node:util';
 import {cli} from 'cleye';
 import consola from 'consola';
-import {exec} from 'tinyexec';
-import {
-  arrayChunks,
-  compareSemver,
-  isEmptyValue,
-  isSemverInRange,
-  iterableCount,
-  jsonParse,
-  mapGetOrInsertComputed,
-  parseSemver,
-} from 'utilery';
+import {isSemverInRange, parseSemver} from 'utilery';
 import {pathExists, writeJsonFile} from 'utilery/server';
 import {isValidRange} from 'verkit';
-import {stringify as yamlStringify} from 'yaml';
-import * as z from 'zod';
-import type {PackageJson} from 'zod-package-json';
 import {pluralize} from '../src/utils';
-import type {generateEslintPluginsRulesPresence} from './shared';
-import {formatTypescript} from './shared/format';
+import {
+  DEFAULT_BATCH_SIZE,
+  DEFAULT_CONCURRENCY,
+  type PluginVersion,
+  createDependencyOverrides,
+  fetchNpmPackageInfo,
+  loadPluginVersions,
+  mergeRulesPresenceResults,
+} from './shared/plugin-versions';
 
 const logger = consola.withTag('rules-finder');
 
 const NPM_PACKAGE_NAME_REGEX = /^(?:@[*\-0-9a-z~][*\-.0-9_a-z~]*\/)?[*\-0-9a-z~][*\-.0-9_a-z~]*$/;
-
-const DEFAULT_CONCURRENCY = 100;
-const DEFAULT_BATCH_SIZE = 100;
 
 const isStringRegexValid = (regexp: string) => {
   try {
@@ -63,7 +54,7 @@ const main = () => {
       override: {
         type: [String],
         description:
-          'Package names that do not exist on npm anymore and should be overridden with `-` package, or, if specified after `|`, with that version or range',
+          'Package names to leave out of the dependencies, or, if specified after `|`, to override with that version or range. The packages that do not exist on npm anymore are left out automatically',
         alias: 's',
       },
       ignore: {
@@ -199,72 +190,6 @@ if (!mainResult) {
   process.exit(1);
 }
 
-const NpmPackageInfoZod = z.union([
-  z.object({
-    error: z.string(),
-  }),
-  z.object({
-    'dist-tags': z.object({latest: z.string()}),
-    versions: z.record(z.string(), z.object({})),
-    time: z.record(z.string(), z.iso.datetime()),
-  }),
-]);
-
-const getNpmPackageInfo = async (packageName: string) => {
-  const response = await fetch(`https://registry.npmjs.org/${packageName}`);
-  return response.ok
-    ? NpmPackageInfoZod.parse(await response.json())
-    : {error: `${response.status} ${response.statusText}`};
-};
-
-const KNOWN_NPM_PACKAGES_REQUIRING_OVERRIDE: readonly (
-  | string
-  | [override: string, version: string]
-)[] = [
-  ...['debug', 'jsx', 'hooks', 'react-hooks', 'react', 'react-dom', 'naming-convention'].map(
-    (suffix) => `@eslint-react/eslint-plugin-${suffix}`,
-  ),
-  ['@typescript-eslint/experimental-utils@4.33.0', 'latest'],
-  ['@graphql-eslint/parser@>=0.0.1 <0.0.2-0', '0.1.0'],
-  '@local/eff', // Not found, dependency of `@eslint-react/eslint-plugin@3.0.0-next.74`
-];
-const DEFAULT_NPM_PACKAGE_OVERRIDE = 'npm:-';
-
-const PNPM_INSTALL_NOISE_LINE_REGEX = /^(?:Progress: |\s+WARN\s+)/;
-const SLASH_REGEX = /\//g;
-
-const mergeRulesPresenceResults = (
-  rulesPresences: readonly ReturnType<typeof generateEslintPluginsRulesPresence>[],
-): ReturnType<typeof generateEslintPluginsRulesPresence> => {
-  const ruleMap = new Map<string, {versions: string[]; deprecatedVersions: string[]}>();
-
-  rulesPresences.forEach(({rules}) => {
-    rules.forEach(({ruleName, versions, deprecatedVersions}) => {
-      const existing = mapGetOrInsertComputed(ruleMap, ruleName, () => ({
-        versions: [],
-        deprecatedVersions: [],
-      }));
-      existing.versions.push(...versions);
-      existing.deprecatedVersions.push(...deprecatedVersions);
-    });
-  });
-
-  return {
-    rules: Array.from(ruleMap, ([ruleName, {versions, deprecatedVersions}]) => {
-      versions.sort((a, b) => compareSemver(a, b));
-      return {
-        ruleName,
-        minVersion: versions[0],
-        maxVersion: versions.at(-1),
-        totalVersions: versions.length,
-        versions,
-        deprecatedVersions,
-      };
-    }),
-    errors: rulesPresences.flatMap(({errors}) => errors),
-  };
-};
-
 // TODO remove the return type once this is fixed:
 // https://github.com/sindresorhus/eslint-plugin-unicorn/issues/4105
 // With the native TypeScript backends, the rule disabled below can't read an inferred promise
@@ -296,7 +221,7 @@ const run = async ({
     return false;
   }
 
-  const npmPackageInfo = await getNpmPackageInfo(packageName);
+  const npmPackageInfo = await fetchNpmPackageInfo(packageName);
   if ('error' in npmPackageInfo) {
     logger.error(`Failed to fetch package info for ${packageName}: ${npmPackageInfo.error}`);
     return false;
@@ -307,7 +232,7 @@ const run = async ({
   const versionsIgnoredByRange: string[] = [];
   const versionsIgnoredByPrereleaseRegexes: string[] = [];
   const versionsSorted = allVersions
-    .map((version, i) => {
+    .map((version): PluginVersion | null => {
       if (ignoreVersions.some((rangeToIgnore) => isSemverInRange(version, rangeToIgnore))) {
         versionsIgnoredByRange.push(version);
         return null;
@@ -325,185 +250,41 @@ const run = async ({
       return {
         version,
         date: new Date(npmPackageInfo.time[version] || ''),
-        symbol: `$${i}`,
       };
     })
     .filter((value) => value != null)
     .sort((a, b) => a.date.getTime() - b.date.getTime())
-    .filter(({version}) => !packageVersionsRange || isSemverInRange(version, packageVersionsRange));
+    .filter(
+      ({version}) =>
+        !packageVersionsRange ||
+        isSemverInRange(version, packageVersionsRange, {includePrerelease: true}),
+    );
 
   const ignoredVersionsCount = allVersions.length - versionsSorted.length;
   logger.log(
     `${allVersions.length} ${pluralize(allVersions.length, 'version')} found${ignoredVersionsCount > 0 ? `, ${ignoredVersionsCount} ignored (${versionsIgnoredByRange.length} by range, ${versionsIgnoredByPrereleaseRegexes.length} by prerelease regexes)` : ''}`,
   );
 
-  const pnpmOverrides: Record<string, string> = {
-    ...Object.fromEntries(
-      KNOWN_NPM_PACKAGES_REQUIRING_OVERRIDE.map((missingPackage) =>
-        Array.isArray(missingPackage)
-          ? missingPackage
-          : [missingPackage, DEFAULT_NPM_PACKAGE_OVERRIDE],
-      ),
-    ),
-    ...Object.fromEntries(
+  const loadingResult = await loadPluginVersions({
+    packageName,
+    projectDirectory,
+    pluginVersions: versionsSorted,
+    overrides: createDependencyOverrides(
       overridePackages.map(({packageName: missingPackageName, override}) => [
         missingPackageName,
-        override || DEFAULT_NPM_PACKAGE_OVERRIDE,
+        override,
       ]),
     ),
-  };
-
-  const generatedPackageJson: PackageJson = {
-    name: `${packageName}--rules-finder`,
-    version: '',
-    type: 'module',
-    dependencies: {
-      'p-queue': '9.1.2',
-      ...Object.fromEntries(
-        versionsSorted.map(({version}) => [
-          `${packageName}-${version}`,
-          `npm:${packageName}@${version}`,
-        ]),
-      ),
-    },
-  };
-  // Written even when no overrides are needed, so that it anchors the workspace root for the temp
-  // project. Without it, pnpm would walk up and pick up the workspace settings of this repository
-  const pnpmWorkspaceYamlContent = yamlStringify(
-    isEmptyValue(pnpmOverrides) ? {} : {overrides: pnpmOverrides},
-  );
-  const pnpmWorkspaceYamlPath = generatePathInProject('pnpm-workspace.yaml');
-
-  await Promise.all([
-    writeJsonFile(packageJsonPath, generatedPackageJson),
-    fs.writeFile(pnpmWorkspaceYamlPath, pnpmWorkspaceYamlContent, 'utf8'),
-  ]);
-
-  const nodeModulesPath = generatePathInProject('node_modules');
-  const areDependenciesInstalled = await Promise.all(
-    Object.keys(generatedPackageJson.dependencies || {}).map(
-      async (name) => await pathExists(path.join(nodeModulesPath, name)),
-    ),
-  ).then((results) => results.every(Boolean));
-
-  if (skipInstallation === true && !areDependenciesInstalled) {
-    logger.error(
-      '--skip-installation was set but dependencies are not installed. Remove the flag to install them.',
-    );
+    skipInstallation,
+    concurrency,
+    batchSize,
+  });
+  if (!loadingResult) {
     return false;
   }
 
-  if (areDependenciesInstalled) {
-    logger.log('Dependencies already installed, skipping installation.');
-  } else {
-    logger.log('Installing dependencies...');
-
-    const {stdout: dependencyInstallationOutput, exitCode: dependencyInstallationErrorCode} =
-      await exec(
-        'pnpm',
-        [
-          'i',
-          '--shamefully-hoist',
-          'true',
-          '--config.confirmModulesPurge=false', // In case modules directory format changes, do not require interactive confirmation as it is unavailable
-        ],
-        {nodeOptions: {cwd: projectDirectory}},
-      );
-
-    if (dependencyInstallationErrorCode) {
-      logger.error(
-        dependencyInstallationOutput
-          .split('\n')
-          .filter((line) => line && !PNPM_INSTALL_NOISE_LINE_REGEX.test(line))
-          .join('\n'),
-      );
-      return false;
-    }
-  }
-
-  const extraDepth = iterableCount(packageName.matchAll(SLASH_REGEX));
-
-  const batches = arrayChunks(versionsSorted, batchSize);
-
-  const generateRunnerScriptSource = (allBatches: readonly (typeof versionsSorted)[]) => `
-import {createRequire} from 'module';
-import PQueue from 'p-queue';
-import {interopDefault} from '${'../'.repeat(3 + extraDepth)}src/utils';
-import {generateEslintPluginsRulesPresence} from '${'../'.repeat(2 + extraDepth)}shared';
-import {EslintPlugin} from '${'../'.repeat(3 + extraDepth)}src/eslint/eslint-types';
-
-globalThis.__dirname = globalThis.__filename = '';
-globalThis.require = createRequire(import.meta.url);
-
-const toStdout = process.stdout.write.bind(process.stdout);
-
-/** @ts-expect-error Picks up the wrong overload */
-process.stdout.write = (chunk, encodingOrCallback, callback) => {
-  typeof encodingOrCallback === 'function' /** @ts-expect-error Same reason as above */
-    ? encodingOrCallback()
-    : callback?.();
-  return true;
-};
-
-const batches: [string, string][][] = [
-  ${allBatches.map((batch) => `[${batch.map(({version}) => `['${packageName}-${version}', '${version}']`).join(', ')}]`).join(',\n')}
-];
-
-const batchIndex = Number(process.argv[process.argv.indexOf('--batch') + 1]);
-const batchVersions = batches[batchIndex]!;
-
-const queue = new PQueue({concurrency: ${concurrency}});
-
-const modules = await Promise.all(
-  batchVersions.map(([name, version]) =>
-    queue.add(() =>
-      interopDefault<Promise<EslintPlugin>>(import(name))
-        .then((plugin) => ({plugin, version}))
-        .catch((error: unknown) => ({error: JSON.stringify(error, Object.getOwnPropertyNames(error)), version})),
-    ),
-  ),
-);
-
-toStdout(JSON.stringify(generateEslintPluginsRulesPresence(modules), null, 2));
-`;
-
-  const runnerScriptPath = generatePathInProject('run.ts');
-
-  await formatTypescript(generateRunnerScriptSource(batches)).then((source) =>
-    fs.writeFile(runnerScriptPath, source, 'utf8'),
-  );
-
-  const batchResults: ReturnType<typeof generateEslintPluginsRulesPresence>[] = [];
-
-  for (const [batchIndex, batchVersions] of batches.entries()) {
-    const versionsCount = batchIndex * batchSize + batchVersions.length;
-    logger.log(
-      `Running batch ${batchIndex + 1}/${batches.length} (${versionsCount} ${pluralize(versionsCount, 'version')})...`,
-    );
-
-    const {
-      stdout: batchStdout,
-      stderr: batchStderr,
-      exitCode: batchExitCode,
-    } = await exec('node', [
-      '--import',
-      'tsx/esm',
-      runnerScriptPath,
-      '--batch',
-      String(batchIndex),
-    ]);
-
-    if (batchExitCode) {
-      logger.error(`Batch ${batchIndex + 1}/${batches.length} failed:\n${batchStderr}`);
-      return false;
-    }
-
-    batchResults.push(
-      jsonParse<ReturnType<typeof generateEslintPluginsRulesPresence>>(batchStdout),
-    );
-  }
-
-  const {rules: rulesInfo, errors: pluginLoadingErrors} = mergeRulesPresenceResults(batchResults);
+  const {rulesPresences, errors: pluginLoadingErrors} = loadingResult;
+  const rulesInfo = mergeRulesPresenceResults(rulesPresences, versionsSorted);
 
   if (pluginLoadingErrors.length > 0) {
     console.warn(
@@ -565,10 +346,12 @@ toStdout(JSON.stringify(generateEslintPluginsRulesPresence(modules), null, 2));
     );
 
     const dataRows = sortedRules.map(
-      ({ruleName, minVersion = '', maxVersion, deprecatedVersions}) => [
+      ({ruleName, first, stable, maxVersion, deprecatedVersions}) => [
         ...(hasDeprecated ? [deprecatedVersions.includes(latestVersion) ? '⛔' : '  '] : []),
         ruleName,
-        minVersion,
+        ...[first || stable, stable].map((release) =>
+          release ? `${release.version} (${release.date})` : '-',
+        ),
         `${
           maxVersion === latestVersion
             ? '✅(latest)'
@@ -580,7 +363,13 @@ toStdout(JSON.stringify(generateEslintPluginsRulesPresence(modules), null, 2));
       ],
     );
 
-    const headerRow = [...(hasDeprecated ? ['  '] : []), 'Rule name', 'Min version', 'Max version'];
+    const headerRow = [
+      ...(hasDeprecated ? ['  '] : []),
+      'Rule name',
+      'First version',
+      'First stable version',
+      'Max version',
+    ];
 
     const table: readonly (readonly string[])[] = [headerRow, ...dataRows];
 

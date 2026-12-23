@@ -32,23 +32,23 @@ export default defineUnConfig<AwsCdkEslintConfigOptions>('awsCdk', {
         filesDefault: [GLOB_TS_X],
       },
     ])
-    .addRule('construct-constructor-property', ERROR) /** @since 4.0.0 */
-    .addRule('no-construct-in-interface', ERROR) /** @since 4.0.0 */
-    .addRule('no-construct-in-public-property-of-construct', ERROR) /** @since 4.0.0 */
-    .addRule('no-construct-stack-suffix', ERROR) /** @since 4.0.0 */
-    .addRule('no-import-private', OFF) /** @since 4.0.0 */ // 🔴
-    .addRule('no-mutable-property-of-props-interface', WARNING) /** @since 4.0.0 */
-    .addRule('no-mutable-public-property-of-construct', WARNING) /** @since 4.0.0 */
-    .addRule('no-parent-name-construct-id-match', ERROR) /** @since 4.0.0 */
-    .addRule('no-unused-props', ERROR) /** @since 4.0.0 */
-    .addRule('no-variable-construct-id', ERROR) /** @since 4.0.0 */
-    .addRule('pascal-case-construct-id', ERROR) /** @since 4.0.0 */
-    .addRule('prefer-grants-property', WARNING) /** @since 4.1.0 */
-    .addRule('prevent-construct-id-collision', OFF) /** @since 4.3.0 */ // 🔴
-    .addRule('props-name-convention', OFF) /** @since 4.0.0 */ // 🔴
-    .addRule('require-jsdoc', OFF) /** @since 4.0.0 */ // 🔴
-    .addRule('require-passing-this', ERROR) /** @since 4.0.0 */
-    .addRule('require-props-default-doc', OFF) /** @since 4.0.0 */ // 🔴
+    .addRule('construct-constructor-property', ERROR)
+    .addRule('no-construct-in-interface', ERROR)
+    .addRule('no-construct-in-public-property-of-construct', ERROR)
+    .addRule('no-construct-stack-suffix', ERROR)
+    .addRule('no-import-private', OFF) // 🔴
+    .addRule('no-mutable-property-of-props-interface', WARNING)
+    .addRule('no-mutable-public-property-of-construct', WARNING)
+    .addRule('no-parent-name-construct-id-match', ERROR)
+    .addRule('no-unused-props', ERROR)
+    .addRule('no-variable-construct-id', ERROR)
+    .addRule('pascal-case-construct-id', ERROR)
+    .addRule('prefer-grants-property', WARNING)
+    .addRule('prevent-construct-id-collision', OFF) // 🔴
+    .addRule('props-name-convention', OFF) // 🔴
+    .addRule('require-jsdoc', OFF) // 🔴
+    .addRule('require-passing-this', ERROR)
+    .addRule('require-props-default-doc', OFF) // 🔴
     .enableConfigTesterForPlugin('awscdk')
     .addOverrides();
 });

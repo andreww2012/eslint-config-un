@@ -5,6 +5,7 @@ export default definePluginMetadata('rxjs', {
   docsUrl: 'https://github.com/DaveMBush/eslint-plugin-rxjs/blob/HEAD/README.md',
   ruleDocsUrl: (ruleName) =>
     `https://github.com/DaveMBush/eslint-plugin-rxjs/blob/HEAD/packages/eslint-plugin-rxjs/docs/rules/${ruleName}.md`,
+  predecessorPackage: 'eslint-plugin-rxjs',
   suggestedPrefix: ['@smarttools/rxjs', 'more concise and convenient to use; `@` feels redundant'],
   rules: {
     'ban-observables': {disableInCodeBlocks: 'tooStrict'},

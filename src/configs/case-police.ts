@@ -26,7 +26,7 @@ export default defineUnConfig<CasePoliceEslintConfigOptions>(
 
   configBuilder
     ?.addConfig(['case-police', {ignoresInternal: false}])
-    .addRule('string-check', ERROR) /** @since 0.6.0 */
+    .addRule('string-check', ERROR)
     .enableConfigTesterForPlugin('case-police')
     .addOverrides();
 });
