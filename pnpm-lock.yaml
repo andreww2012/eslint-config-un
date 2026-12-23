@@ -797,8 +797,8 @@ importers:
         specifier: 29.18.3
         version: 29.18.3(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       eslint-plugin-jest-dom:
-        specifier: 5.12.4
-        version: 5.12.4(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+        specifier: 5.12.5
+        version: 5.12.5(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-jest-extended:
         specifier: 3.0.1
         version: 3.0.1(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
@@ -9797,8 +9797,8 @@ packages:
       '@typescript-eslint/utils': ^8.35.1
       eslint: '>=9'
 
-  eslint-plugin-jest-dom@5.12.4:
-    resolution: {integrity: sha512-MkCzeD6NlXTW3wQDrSG9/x3g4eKEKIuyc/WK7qVg+DwU6vW9IkWnE34rksdWQHFuA6SUzWF6VhdSIuwPxDVzYA==}
+  eslint-plugin-jest-dom@5.12.5:
+    resolution: {integrity: sha512-h+mZZotpo4YFb/GxjNV+DFOEKoQFPd8E/jbtk3KyFYIYVhKWN0rK63tcQtd5i3kojYc3yn8wPGozq7Bt0dlGCA==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0, npm: '>=6', yarn: '>=1'}
     peerDependencies:
       '@testing-library/dom': ^8.0.0 || ^9.0.0 || ^10.0.0
@@ -24289,7 +24289,7 @@ snapshots:
       '@typescript-eslint/utils': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  eslint-plugin-jest-dom@5.12.4(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
+  eslint-plugin-jest-dom@5.12.5(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       requireindex: 1.2.0
