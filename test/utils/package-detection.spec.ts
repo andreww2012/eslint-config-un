@@ -2,14 +2,14 @@ import fs from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
-import {PACKAGES_INSTALLED_THROUGH} from '../../src/constants';
-import type {PackageJson} from '../../src/types';
-import {mapValues} from '../../src/utils';
+import {PACKAGES_INSTALLED_THROUGH} from '#src/constants';
+import type {PackageJson} from '#src/types';
+import {mapValues} from '#src/utils';
 import {SHARED_STORE_PACKAGE_JSON_PATH} from '../helpers/shared-store';
 
-type PackageDetectionModule = typeof import('../../src/utils/package-detection');
+type PackageDetectionModule = typeof import('#src/utils/package-detection');
 
-const MODULE_PATH = '../../src/utils/package-detection';
+const MODULE_PATH = '#src/utils/package-detection';
 
 // The functions looking packages up are replaced by mocks in the setup file, so the real
 // implementations have to be imported explicitly

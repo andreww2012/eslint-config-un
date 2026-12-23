@@ -1,5 +1,5 @@
-import {GLOB_CSS} from '../../../src/constants';
-import {packagesLoaders} from '../../../src/loaders';
+import {GLOB_CSS} from '#src/constants';
+import {packagesLoaders} from '#src/loaders';
 
 describe('basic tests', () => {
   it('creates `css` eslint config and loads `css` plugin if set to `true`', async () => {

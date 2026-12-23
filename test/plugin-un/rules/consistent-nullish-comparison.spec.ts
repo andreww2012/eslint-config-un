@@ -2,7 +2,7 @@
 import path from 'node:path';
 import {RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
-import {consistentNullishComparison} from '../../../src/plugin-un/rules/consistent-nullish-comparison';
+import {consistentNullishComparison} from '#src/plugin-un/rules/consistent-nullish-comparison';
 
 const RULE_NAME = 'consistent-nullish-comparison';
 

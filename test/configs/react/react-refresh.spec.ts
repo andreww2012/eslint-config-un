@@ -1,5 +1,5 @@
-import {NEXT_EXPORTS} from '../../../src/configs/shared';
-import {objectFromKeys} from '../../../src/utils';
+import {NEXT_EXPORTS} from '#src/configs/shared';
+import {objectFromKeys} from '#src/utils';
 
 const FIXTURES = {
   reactComponentFileMixedExports: 'react-component-file-mixed-exports.jsx',

@@ -1,4 +1,4 @@
-import {GLOB_SOML} from '../../../src/constants';
+import {GLOB_SOML} from '#src/constants';
 
 const FIXTURES = {
   keyWithTodoComment: 'key-with-todo-comment.soml',

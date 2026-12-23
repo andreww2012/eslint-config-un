@@ -1,4 +1,4 @@
-import {GLOB_HTM, GLOB_HTML, GLOB_HTM_HTML} from '../../../src/constants';
+import {GLOB_HTM, GLOB_HTML, GLOB_HTM_HTML} from '#src/constants';
 
 describe('basic tests', () => {
   it('creates `html` eslint config and loads `html` plugin if set to `true`', async () => {

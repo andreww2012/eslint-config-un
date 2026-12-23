@@ -1,4 +1,4 @@
-import {eslintConfig} from '../../../src/index';
+import {eslintConfig} from '#src';
 
 describe('`perfectionist/sortConstructorParameters` sub-config (type level)', () => {
   it('allows `false` and `options` with `useConfigurationIf`', () => {

@@ -1,4 +1,4 @@
-import {GLOB_HTM_HTML} from '../../../src/constants';
+import {GLOB_HTM_HTML} from '#src/constants';
 
 const FIXTURES = {
   fileInputWithImageAccept: 'file-input-with-image-accept.html',

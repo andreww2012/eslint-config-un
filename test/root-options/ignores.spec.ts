@@ -1,5 +1,5 @@
 import {ESLint} from 'eslint';
-import {DEFAULT_GLOBAL_IGNORES} from '../../src/constants';
+import {DEFAULT_GLOBAL_IGNORES} from '#src/constants';
 
 const IGNORES = ['**/coverage', '**/temp'] as const;
 

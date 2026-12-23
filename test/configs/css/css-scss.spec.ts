@@ -1,5 +1,5 @@
-import {GLOB_SCSS, SASS_PACKAGES} from '../../../src/constants';
-import {packagesLoaders} from '../../../src/loaders';
+import {GLOB_SCSS, SASS_PACKAGES} from '#src/constants';
+import {packagesLoaders} from '#src/loaders';
 
 const FIXTURES = {
   scssEmptyBlock: 'scss-empty-block.scss',

@@ -1,5 +1,5 @@
-import type {SveltePluginSettings} from '../../../src/configs/svelte';
-import {GLOB_SVELTE} from '../../../src/constants';
+import type {SveltePluginSettings} from '#src/configs/svelte';
+import {GLOB_SVELTE} from '#src/constants';
 
 beforeEach(() => {
   addInstalledPackages({svelte: '5.34.3'});

@@ -1,5 +1,5 @@
 import {setImmediate} from 'node:timers/promises';
-import {MODULE_NOT_FOUND_ERROR_CODES, generateModuleLoader} from '../src/loaders/shared';
+import {MODULE_NOT_FOUND_ERROR_CODES, generateModuleLoader} from '#src/loaders/shared';
 import {SHARED_STORE_PACKAGE_JSON_PATH} from './helpers/shared-store';
 
 const LOADED_PACKAGE = 'eslint-config-un-loaded-package';
@@ -147,7 +147,7 @@ describe('module loaders', () => {
     // aube's global virtual store may hoist another project's copy where the import would find it
     it('does not import an optional peer dependency that is not linked next to it', async () => {
       // The setup file's mock would keep serving the package lookup evaluated outside the store
-      vi.doUnmock(import('../src/utils/package-detection'));
+      vi.doUnmock(import('#src/utils/package-detection'));
       vi.resetModules();
 
       vi.doMock(import('empathic/package'), async (importOriginal) => ({
@@ -156,7 +156,7 @@ describe('module loaders', () => {
       }));
 
       const {generateModuleLoader: generateModuleLoaderFromStore} =
-        await import('../src/loaders/shared');
+        await import('#src/loaders/shared');
       const importModule = vi.fn<() => Record<string, unknown>>(() => ({}));
       const missingPackages = new Map<string, Set<string>>();
 

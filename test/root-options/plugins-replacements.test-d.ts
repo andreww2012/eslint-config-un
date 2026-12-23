@@ -1,7 +1,7 @@
 import type {TSESLint} from '@typescript-eslint/utils';
 import type {JSRuleDefinition, Rule} from 'eslint';
-import type {RuleReplacementTraits} from '../../src/config-un/rule-replacement-types';
-import {defineRuleReplacements, eslintConfig} from '../../src/index';
+import {defineRuleReplacements, eslintConfig} from '#src';
+import type {RuleReplacementTraits} from '#src/config-un/rule-replacement-types';
 
 declare const coreTypedRule: JSRuleDefinition<{RuleOptions: [{extra?: number}]}>;
 declare const tsEslintTypedRule: TSESLint.RuleModule<'message', [{foo?: string}]>;

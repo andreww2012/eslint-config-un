@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import http from 'node:http';
 import https from 'node:https';
 import {pipeline} from 'node:stream/promises';
-import {invariant, omit} from '../../src/utils';
+import {invariant, omit} from '#src/utils';
 
 // Package managers wait much longer before retrying a stalled download
 const UPSTREAM_IDLE_TIMEOUT_MS = 30_000;

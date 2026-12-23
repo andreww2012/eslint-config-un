@@ -6,7 +6,7 @@ import {
   expandBraces,
   getPatternsOfClientScriptsOwners,
   getPatternsOfFilesEslintSkips,
-} from '../../src/config-un/oxlint/globs';
+} from '#src/config-un/oxlint/globs';
 
 describe('convertExtglobs', () => {
   it('turns the extglobs listing alternatives into braces', () => {

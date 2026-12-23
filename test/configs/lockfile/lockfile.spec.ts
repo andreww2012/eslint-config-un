@@ -1,5 +1,5 @@
-import type {NonEmptyTuple} from '../../../src/types';
-import {substringAfter} from '../../../src/utils';
+import type {NonEmptyTuple} from '#src/types';
+import {substringAfter} from '#src/utils';
 import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
 const ENABLED_PARSERS: readonly string[] = ['json', 'jsonc', 'plain', 'yaml'].sort();

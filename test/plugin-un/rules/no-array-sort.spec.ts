@@ -4,7 +4,7 @@ import markdown from '@eslint/markdown';
 import {RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
 import * as vueParser from 'vue-eslint-parser';
-import {noArraySort} from '../../../src/plugin-un/rules/no-array-sort';
+import {noArraySort} from '#src/plugin-un/rules/no-array-sort';
 
 const RULE_NAME = 'no-array-sort';
 

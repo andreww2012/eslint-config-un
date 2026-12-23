@@ -1,4 +1,4 @@
-import type {MochaPluginSettings} from '../../../src/configs/mocha';
+import type {MochaPluginSettings} from '#src/configs/mocha';
 
 beforeEach(() => {
   addInstalledPackages({mocha: '10.0.0'});

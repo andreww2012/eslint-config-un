@@ -1,4 +1,4 @@
-import {objectFromKeys} from '../../../src/utils';
+import {objectFromKeys} from '#src/utils';
 
 describe('basic tests', () => {
   it('creates `tests` eslint config if set to `true`', async () => {

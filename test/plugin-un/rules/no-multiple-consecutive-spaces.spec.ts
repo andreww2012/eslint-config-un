@@ -2,7 +2,7 @@
 /* eslint-disable un/no-multiple-consecutive-spaces -- The test cases are made of them */
 /* eslint-disable no-template-curly-in-string -- Some test cases are template literals with expressions */
 import {RuleTester} from 'eslint';
-import {noMultipleConsecutiveSpaces} from '../../../src/plugin-un/rules/no-multiple-consecutive-spaces';
+import {noMultipleConsecutiveSpaces} from '#src/plugin-un/rules/no-multiple-consecutive-spaces';
 
 const errorWithSuggestion = (output: string, messageId = 'noMultipleConsecutiveSpaces') => ({
   messageId,

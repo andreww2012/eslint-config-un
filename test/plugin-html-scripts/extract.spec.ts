@@ -1,5 +1,5 @@
-import type {TagNode} from '../../src/plugin-html-scripts/css-selector';
-import {type IndentDescriptor, extract} from '../../src/plugin-html-scripts/extract';
+import type {TagNode} from '#src/plugin-html-scripts/css-selector';
+import {type IndentDescriptor, extract} from '#src/plugin-html-scripts/extract';
 
 const INDENTATION_REGEX = /^[\t ]*/;
 

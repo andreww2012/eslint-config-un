@@ -1,11 +1,11 @@
-import ourPackageJson from '../../package.json' with {type: 'json'};
 import {
   BUILTIN_RULE_REPLACEMENTS_DOCS_URL,
   RULE_REPLACEMENTS_VERSION_SUFFIX,
-} from '../../src/config-un/replace-plugin-rules';
-import type {EslintPlugin} from '../../src/eslint/eslint-types';
-import type {EslintPluginRule} from '../../src/eslint/eslint-utils';
-import {mapValues, objectFromKeys} from '../../src/utils';
+} from '#src/config-un/replace-plugin-rules';
+import type {EslintPlugin} from '#src/eslint/eslint-types';
+import type {EslintPluginRule} from '#src/eslint/eslint-utils';
+import {mapValues, objectFromKeys} from '#src/utils';
+import ourPackageJson from '../../package.json' with {type: 'json'};
 import {getLoadedPluginsWithExtraPlugins} from '../helpers/extra-plugins';
 import {filterRulesReplacedByBuiltins} from '../helpers/rule-replacements';
 
@@ -78,7 +78,7 @@ describe('option: `plugins.<pluginName>.replacements`', () => {
     });
 
     it('use the replacing rule with its own schema', async () => {
-      const {default: unPlugin} = await import('../../src/plugin-un');
+      const {default: unPlugin} = await import('#src/plugin-un');
 
       await expect(getUnicornRule('no-array-sort')).resolves.toMatchObject({
         meta: {schema: unPlugin.rules?.['no-array-sort']?.meta?.schema},
@@ -551,7 +551,7 @@ describe('option: `plugins.<pluginName>.replacements`', () => {
   });
 
   it('leaves the version of `eslint-plugin-un` at our own version', async () => {
-    const {default: unPlugin} = await import('../../src/plugin-un');
+    const {default: unPlugin} = await import('#src/plugin-un');
 
     expect(unPlugin.meta?.version).toBe(ourPackageJson.version);
   });

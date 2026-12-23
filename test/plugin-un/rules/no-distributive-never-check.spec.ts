@@ -2,7 +2,7 @@
 import {parseForESLint as parseWithTypescriptParser} from '@typescript-eslint/parser';
 import {RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
-import {noDistributiveNeverCheck} from '../../../src/plugin-un/rules/no-distributive-never-check';
+import {noDistributiveNeverCheck} from '#src/plugin-un/rules/no-distributive-never-check';
 
 const RULE_NAME = 'no-distributive-never-check';
 

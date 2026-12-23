@@ -3,7 +3,7 @@
 import path from 'node:path';
 import {Linter, RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
-import {consistentEmptyStringCheck} from '../../../src/plugin-un/rules/consistent-empty-string-check';
+import {consistentEmptyStringCheck} from '#src/plugin-un/rules/consistent-empty-string-check';
 
 const FIXTURES_DIRECTORY = path.join(import.meta.dirname, 'fixtures');
 

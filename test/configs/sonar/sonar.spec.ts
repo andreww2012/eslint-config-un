@@ -1,4 +1,4 @@
-import type {SonarPluginSettings} from '../../../src/configs/sonar';
+import type {SonarPluginSettings} from '#src/configs/sonar';
 
 describe('basic tests', () => {
   it('creates `sonar` eslint config and loads `sonar` plugin if set to `true`', async () => {

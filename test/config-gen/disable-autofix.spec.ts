@@ -113,7 +113,7 @@ describe('`disable-autofix` plugin only holds the rules with an enabled counterp
   });
 });
 
-const GENERATED_MODULE_PATH = '../../src/eslint-types-fixable-only.gen';
+const GENERATED_MODULE_PATH = '#src/eslint-types-fixable-only.gen';
 
 it('skips the `disable-autofix` counterpart when the fixable-rules data fails to load', async () => {
   vi.resetModules();

@@ -1,7 +1,7 @@
 import {
   TSCONFIG_COMPILER_OPTIONS_KEYS,
   TSCONFIG_COMPILER_OPTIONS_ORDER_PRESETS,
-} from '../../../src/configs/ts';
+} from '#src/configs/ts';
 
 const FIXTURES = {
   unsortedTsconfig: 'tsconfig.unsorted.json',

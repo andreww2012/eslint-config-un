@@ -22,6 +22,8 @@ When you add or remove Configs or rules within them, it's a good idea to update 
 
 To run the `t` package.json script, use `pnpm run t run <paths>`, because `pnpm t` is short for `pnpm test`.
 
+In tests, import from `src` through the `#src` aliases instead of relative paths.
+
 Don't typecheck with TypeScript 6, which only exists for ESLint to work.
 Use TypeScript 7 only.
 After changing types, typecheck from a clean build (an incremental one can miss errors in tests) and run the type tests through Vitest too.

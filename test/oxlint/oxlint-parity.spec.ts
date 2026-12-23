@@ -3,15 +3,15 @@ import {createRequire} from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {getOxlintPluginName} from '#src/config-un/oxlint/plugins';
+import type {EslintConfigUnOptions} from '#src/config-un/shared';
+import {exec, jsonParseSafe, toForwardSlashes} from '#src/utils';
 import {
   OXLINT_BIN_PATH,
   getLinterProcessEnv,
   getOxlintDiagnosticRuleId,
   parseOxlintJsonOutput,
 } from '../../scripts/shared/oxlint';
-import {getOxlintPluginName} from '../../src/config-un/oxlint/plugins';
-import type {EslintConfigUnOptions} from '../../src/config-un/shared';
-import {exec, jsonParseSafe, toForwardSlashes} from '../../src/utils';
 
 const toOxlintRuleName = (ruleId: string) => {
   if (ruleId.startsWith('disable-autofix/')) {

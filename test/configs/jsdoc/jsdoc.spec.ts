@@ -1,5 +1,5 @@
-import {DEFAULT_MULTILINE_COMMENTS_STARTING_WITH_TO_IGNORE} from '../../../src/configs/jsdoc';
-import {objectFromKeys, objectKeysUnsafe} from '../../../src/utils';
+import {DEFAULT_MULTILINE_COMMENTS_STARTING_WITH_TO_IGNORE} from '#src/configs/jsdoc';
+import {objectFromKeys, objectKeysUnsafe} from '#src/utils';
 
 describe('basic tests', () => {
   it('creates `jsdoc` eslint config and loads `jsdoc` plugin if set to `true`', async () => {

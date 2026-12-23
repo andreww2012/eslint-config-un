@@ -1,4 +1,4 @@
-import type {PlaywrightPluginSettings} from '../../../src/configs/playwright';
+import type {PlaywrightPluginSettings} from '#src/configs/playwright';
 
 beforeEach(() => {
   addInstalledPackages({'@playwright/test': '1.45.0'});

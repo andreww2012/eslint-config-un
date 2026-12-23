@@ -1,7 +1,7 @@
 /* eslint-disable vitest/require-hook -- `RuleTester` generates its own `describe`/`it` blocks */
 import {RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
-import {noTypeofLikeComparison} from '../../../src/plugin-un/rules/no-typeof-like-comparisons';
+import {noTypeofLikeComparison} from '#src/plugin-un/rules/no-typeof-like-comparisons';
 
 const RULE_NAME = 'no-typeof-like-comparisons';
 

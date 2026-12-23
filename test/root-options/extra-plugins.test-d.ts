@@ -1,7 +1,7 @@
 import type {RuleDefinition} from '@eslint/core';
-import type {ExtraPluginsType} from '../../src/config-un/shared';
-import type {UnExtraPluginsRules} from '../../src/eslint/eslint-types';
-import {createNoRestrictedSyntaxRule} from '../../src/snippets';
+import type {ExtraPluginsType} from '#src/config-un/shared';
+import type {UnExtraPluginsRules} from '#src/eslint/eslint-types';
+import {createNoRestrictedSyntaxRule} from '#src/snippets';
 
 interface ExtraPlugin {
   rules: {'my-rule': RuleDefinition};

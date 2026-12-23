@@ -18,6 +18,15 @@
   "license": "MIT",
   "author": "andreww2012",
   "type": "module",
+  "imports": {
+    "#src": "./src/index.ts",
+    "#src/configs": "./src/configs/index.ts",
+    "#src/loaders": "./src/loaders/index.ts",
+    "#src/plugin-format": "./src/plugin-format/index.ts",
+    "#src/plugin-html-scripts": "./src/plugin-html-scripts/index.ts",
+    "#src/plugin-un": "./src/plugin-un/index.ts",
+    "#src/*": "./src/*.ts"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",

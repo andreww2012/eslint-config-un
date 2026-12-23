@@ -1,4 +1,4 @@
-import type {ReturnTypeAwaited} from '../../src/types';
+import type {ReturnTypeAwaited} from '#src/types';
 
 const FIXTURES = {
   plainObjectJson: 'plain-object.json',

@@ -1,5 +1,5 @@
-import {noRestrictedHtmlElementsDefault} from '../../../src/configs/shared';
-import {GLOB_VUE} from '../../../src/constants';
+import {noRestrictedHtmlElementsDefault} from '#src/configs/shared';
+import {GLOB_VUE} from '#src/constants';
 
 const FIXTURES = {
   allTagsDisallowedByDefault: 'all-tags-disallowed-by-default.vue',

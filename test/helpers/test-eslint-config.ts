@@ -2,13 +2,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {ESLint} from 'eslint';
 import pathe from 'pathe';
-import type {
-  EslintConfigUnInternalOptions,
-  EslintConfigUnOptions,
-} from '../../src/config-un/shared';
-import type {PluginPrefix} from '../../src/loaders';
-import type {NonEmptyTuple, OmitStrict, Prettify} from '../../src/types';
-import {arrayify, isObject, mapValues, substringAfter} from '../../src/utils';
+import type {EslintConfigUnInternalOptions, EslintConfigUnOptions} from '#src/config-un/shared';
+import type {PluginPrefix} from '#src/loaders';
+import type {NonEmptyTuple, OmitStrict, Prettify} from '#src/types';
+import {arrayify, isObject, mapValues, substringAfter} from '#src/utils';
 
 /**
  * Lets specs pass read-only arrays (CONSTANT_CASE constants) as `files` and `ignores`, including
@@ -65,7 +62,7 @@ export const computeEslintConfig = async (
 ) => {
   // Imported dynamically so that `vi.mock()` calls in spec files can intercept the modules it
   // loads. A static import would be resolved by the setup files before the mocks are registered
-  const {eslintConfigInternal: eslintConfig} = await import('../../src/config-un/config-eslint');
+  const {eslintConfigInternal: eslintConfig} = await import('#src/config-un/config-eslint');
 
   const unOptions = options?.un;
 
@@ -213,7 +210,7 @@ export const testEslintConfig = async <const FixturePaths extends string | NonEm
       }
 > => {
   // See the comment in `computeEslintConfig` for why this is a dynamic import
-  const {eslintConfigInternal: eslintConfig} = await import('../../src/config-un/config-eslint');
+  const {eslintConfigInternal: eslintConfig} = await import('#src/config-un/config-eslint');
 
   const config = await eslintConfig(
     asEslintConfigUnOptions({

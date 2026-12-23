@@ -1,4 +1,4 @@
-import {GLOB_ASTRO, GLOB_SVELTE, GLOB_TS_X, GLOB_VUE} from '../../src/constants';
+import {GLOB_ASTRO, GLOB_SVELTE, GLOB_TS_X, GLOB_VUE} from '#src/constants';
 
 beforeEach(() => {
   addInstalledPackages({astro: '5.0.0', svelte: '5.34.3', vue: '3.5.0'});

@@ -1,4 +1,4 @@
-import {objectFromKeys} from '../../../src/utils';
+import {objectFromKeys} from '#src/utils';
 
 beforeEach(() => {
   addInstalledPackages({rxjs: '7.8.2'});

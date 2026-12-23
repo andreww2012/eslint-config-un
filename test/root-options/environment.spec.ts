@@ -1,5 +1,5 @@
-import type {Environment, EslintConfigUnOptions} from '../../src/config-un/shared';
-import * as utils from '../../src/utils';
+import type {Environment, EslintConfigUnOptions} from '#src/config-un/shared';
+import * as utils from '#src/utils';
 
 const IMPORT_INTEGRITY_SETTINGS = {packageRootDir: expect.any(String) as unknown} as const;
 

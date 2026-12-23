@@ -1,4 +1,4 @@
-import type {ReactPluginSettings} from '../../../src/configs/react';
+import type {ReactPluginSettings} from '#src/configs/react';
 
 const INSTALLED_REACT_VERSION = '19.0.0';
 

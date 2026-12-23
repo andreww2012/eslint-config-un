@@ -1,5 +1,5 @@
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
-import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
+import type {GetRuleOptions} from '#src/eslint/eslint-types';
 import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
 const DETECTED_PACKAGE_MANAGER = {name: 'pnpm', agent: 'pnpm', version: '11.0.0'} as const;

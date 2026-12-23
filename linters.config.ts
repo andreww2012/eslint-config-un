@@ -318,6 +318,13 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
         },
       },
       {
+        name: 'enforce-src-aliases-in-tests',
+        files: ['test/**/*.ts'],
+        // The plugin exits the process without it
+        settings: {'import-integrity': {packageRootDir: import.meta.dirname}},
+        rules: {'import-integrity/prefer-alias-imports': 2},
+      },
+      {
         name: 'forbid-utility-package-imports',
         ignores: [
           'src/utils.ts',

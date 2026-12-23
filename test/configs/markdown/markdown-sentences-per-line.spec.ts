@@ -1,4 +1,4 @@
-import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
+import type {GetRuleOptions} from '#src/eslint/eslint-types';
 
 const FIXTURES = {
   lineWithAbbreviation: 'line-with-abbreviation.md',

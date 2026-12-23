@@ -3,13 +3,13 @@ import type {ParserOptions} from '@typescript-eslint/parser';
 import {Linter} from 'eslint';
 import {exec} from 'tinyexec';
 import {parser as typescriptParser} from 'typescript-eslint';
-import type {EslintPlugin} from '../../src/eslint/eslint-types';
-import type {EslintPluginRule} from '../../src/eslint/eslint-utils';
+import type {EslintPlugin} from '#src/eslint/eslint-types';
+import type {EslintPluginRule} from '#src/eslint/eslint-utils';
 import {
   type TypescriptNativeBackendName,
   createTypescriptNativeBackend,
-} from '../../src/eslint/typescript-native-backend';
-import {allUnionMembers} from '../../src/utils';
+} from '#src/eslint/typescript-native-backend';
+import {allUnionMembers} from '#src/utils';
 import type {TypescriptNativeBackendLintResult} from './typescript-native-backend-linter';
 
 interface TypeChecker {

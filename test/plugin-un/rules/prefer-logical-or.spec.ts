@@ -3,7 +3,7 @@
 import path from 'node:path';
 import {Linter, RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
-import {preferLogicalOr} from '../../../src/plugin-un/rules/prefer-logical-or';
+import {preferLogicalOr} from '#src/plugin-un/rules/prefer-logical-or';
 
 const withFix = (code: string, output: string, errorCount = 1, messageId = 'preferLogicalOr') => ({
   code,

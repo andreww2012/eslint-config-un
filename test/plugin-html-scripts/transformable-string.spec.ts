@@ -2,7 +2,7 @@ import {
   TransformableString,
   getLineStarts,
   indexToLocation,
-} from '../../src/plugin-html-scripts/transformable-string';
+} from '#src/plugin-html-scripts/transformable-string';
 
 const LINE_SEPARATOR = '\u{2028}';
 const PARAGRAPH_SEPARATOR = '\u{2029}';

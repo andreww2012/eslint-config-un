@@ -1,13 +1,13 @@
 import {createRequire} from 'node:module';
 import {createTypeScriptImportResolver} from 'eslint-import-resolver-typescript';
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
-import {TESTS_CONFIG_DEFAULT_FILES} from '../../../src/configs/shared';
+import {TESTS_CONFIG_DEFAULT_FILES} from '#src/configs/shared';
 import {
   GLOB_CONFIG_FILES,
   GLOB_MARKDOWN_ALL_CODE_BLOCKS,
   GLOB_MD_X_CODE_BLOCKS,
-} from '../../../src/constants';
-import type {ReturnTypeAwaited} from '../../../src/types';
+} from '#src/constants';
+import type {ReturnTypeAwaited} from '#src/types';
 
 vi.mock(import('package-manager-detector/detect'), {spy: true});
 

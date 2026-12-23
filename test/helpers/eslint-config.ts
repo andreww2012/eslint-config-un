@@ -1,8 +1,8 @@
-import type {EslintFlatConfigEntry} from '../../src/eslint/eslint-types';
-import type {Nullable} from '../../src/types';
-import {arrayUnique} from '../../src/utils';
+import type {EslintFlatConfigEntry} from '#src/eslint/eslint-types';
+import type {Nullable} from '#src/types';
+import {arrayUnique} from '#src/utils';
 
-export {getRuleSeverityFromEslintRuleEntry} from '../../src/eslint/eslint-utils';
+export {getRuleSeverityFromEslintRuleEntry} from '#src/eslint/eslint-utils';
 
 export const getAllRulesSeverities = (
   config: Nullable<EslintFlatConfigEntry>,

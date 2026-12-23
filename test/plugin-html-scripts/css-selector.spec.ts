@@ -1,4 +1,4 @@
-import {parseCssSelector} from '../../src/plugin-html-scripts/css-selector';
+import {parseCssSelector} from '#src/plugin-html-scripts/css-selector';
 
 const doesDivMatch = (selector: string, attributes: Record<string, string> = {}) =>
   parseCssSelector(selector)({tagName: 'div', attributes});

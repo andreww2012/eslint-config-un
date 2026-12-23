@@ -1,12 +1,12 @@
-import {resolveRuleReplacements} from '../../src/config-un/rule-replacements';
-import type {EslintPluginRule} from '../../src/eslint/eslint-utils';
-import {RULES_REQUIRING_TYPE_INFORMATION, RULES_STYLISTIC} from '../../src/plugins.gen';
+import {resolveRuleReplacements} from '#src/config-un/rule-replacements';
+import type {EslintPluginRule} from '#src/eslint/eslint-utils';
+import {RULES_REQUIRING_TYPE_INFORMATION, RULES_STYLISTIC} from '#src/plugins.gen';
 
 // The mock factory runs before the imports, so the constants it reads must be hoisted too
 const {RULE_NAME} = vi.hoisted(() => ({RULE_NAME: 'no-instanceof-builtins'}) as const);
 
 // A replacement on by default whose rule has other traits than the original one
-vi.mock(import('../../src/plugins.gen'), async (importOriginal) => {
+vi.mock(import('#src/plugins.gen'), async (importOriginal) => {
   const original = await importOriginal();
   return {
     ...original,

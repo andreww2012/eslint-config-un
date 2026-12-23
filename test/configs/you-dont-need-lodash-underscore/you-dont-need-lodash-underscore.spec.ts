@@ -1,4 +1,4 @@
-import {CHECKED_LODASH_METHODS} from '../../../src/constants';
+import {CHECKED_LODASH_METHODS} from '#src/constants';
 
 beforeEach(() => {
   addInstalledPackages({lodash: '4.17.21'});

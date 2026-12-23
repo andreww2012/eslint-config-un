@@ -3,8 +3,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {exec} from 'tinyexec';
 import type {TestProject} from 'vitest/node';
+import {invariant, isPlainObject, readAndParseJson, writeJsonFile} from '#src/utils';
 import packageJson from '../../package.json' with {type: 'json'};
-import {invariant, isPlainObject, readAndParseJson, writeJsonFile} from '../../src/utils';
 import {startRegistry} from './registry-server';
 
 declare module 'vitest' {

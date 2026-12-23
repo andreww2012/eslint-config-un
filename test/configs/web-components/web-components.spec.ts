@@ -1,4 +1,4 @@
-import type {WebComponentsPluginSettings} from '../../../src/configs/web-components';
+import type {WebComponentsPluginSettings} from '#src/configs/web-components';
 
 describe('basic tests', () => {
   it('creates `web-components` eslint config and loads `wc` plugin if set to `true`', async () => {

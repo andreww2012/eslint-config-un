@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import type {GitignoreSourcesOptions} from 'gitignore-reader-x';
-import {resolveGitignore} from '../../src/config-un/gitignore';
+import {resolveGitignore} from '#src/config-un/gitignore';
 
 const createTemporaryDirectory = async () => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'eslint-config-un-gitignore-spec-'));

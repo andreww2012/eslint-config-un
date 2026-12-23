@@ -31,7 +31,7 @@ declare module 'vitest' {
   > extends jest.Matchers<R> {}
 }
 
-vi.mock(import('../src/utils/package-detection'), async (importOriginal) => {
+vi.mock(import('#src/utils/package-detection'), async (importOriginal) => {
   // `vi.mock` is hoisted above the imports, so they may not be initialized when the factory runs
   const [{mockPackageDetection}, original] = await Promise.all([
     import('./helpers/installed-packages'),

@@ -1,4 +1,4 @@
-import {GLOB_JSON, GLOB_JSON5, GLOB_JSONC} from '../../../src/constants';
+import {GLOB_JSON, GLOB_JSON5, GLOB_JSONC} from '#src/constants';
 
 const FIXTURES = {
   objectWithTodoComment: 'object-with-todo-comment.jsonc',

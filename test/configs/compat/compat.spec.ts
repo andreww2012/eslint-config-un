@@ -1,4 +1,4 @@
-import type {CompatPluginSettings} from '../../../src/configs/compat';
+import type {CompatPluginSettings} from '#src/configs/compat';
 
 describe('basic tests', () => {
   it('creates `compat` eslint config and loads `compat` plugin if set to `true`', async () => {

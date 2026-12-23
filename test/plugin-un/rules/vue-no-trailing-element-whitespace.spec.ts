@@ -3,7 +3,7 @@ import markdown from '@eslint/markdown';
 import {RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
 import * as vueParser from 'vue-eslint-parser';
-import {vueNoTrailingElementWhitespace} from '../../../src/plugin-un/rules/vue-no-trailing-element-whitespace';
+import {vueNoTrailingElementWhitespace} from '#src/plugin-un/rules/vue-no-trailing-element-whitespace';
 
 const RULE_NAME = 'vue-no-trailing-element-whitespace';
 

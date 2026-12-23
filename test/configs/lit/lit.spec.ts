@@ -1,4 +1,4 @@
-import type {LitPluginSettings} from '../../../src/configs/lit';
+import type {LitPluginSettings} from '#src/configs/lit';
 
 beforeEach(() => {
   addInstalledPackages({lit: '3.0.0'});

@@ -1,4 +1,4 @@
-import {GLOB_YML_YAML} from '../../../src/constants';
+import {GLOB_YML_YAML} from '#src/constants';
 
 const FIXTURES = {
   stringWithLowercaseEscape: 'string-with-lowercase-escape.yaml',

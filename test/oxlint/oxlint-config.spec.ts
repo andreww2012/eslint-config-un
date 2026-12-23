@@ -3,8 +3,8 @@ import {
   IN_PROCESS_OPTIONS_KEY,
   PARSED_BY_COMPONENT_PARSER_GLOBAL,
   PARSED_BY_TYPESCRIPT_ESLINT_GLOBAL,
-} from '../../src/config-un/oxlint/plugins';
-import type {EslintConfigUnOptions} from '../../src/config-un/shared';
+} from '#src/config-un/oxlint/plugins';
+import type {EslintConfigUnOptions} from '#src/config-un/shared';
 
 // The mock factory runs before the imports, so the constants it reads must be hoisted too
 const {RULE_DISABLED_IN_OXLINT} = vi.hoisted(
@@ -12,7 +12,7 @@ const {RULE_DISABLED_IN_OXLINT} = vi.hoisted(
 );
 
 // No rule oxlint runs as its own is disabled there at the moment
-vi.mock(import('../../src/plugins.gen'), async (importOriginal) => {
+vi.mock(import('#src/plugins.gen'), async (importOriginal) => {
   const original = await importOriginal();
   return {
     ...original,
@@ -28,7 +28,7 @@ ARRAY_WITH_HOLE[1] = 'after the hole';
 
 const resolveOxlintConfig = async (options: EslintConfigUnOptions) => {
   // See `computeEslintConfig` for why this is a dynamic import
-  const {resolveOxlintConfig: resolve} = await import('../../src/config-un/config-oxlint');
+  const {resolveOxlintConfig: resolve} = await import('#src/config-un/config-oxlint');
   const result = await resolve({
     defaultConfigsStatus: 'all-disabled',
     offlineMode: false,

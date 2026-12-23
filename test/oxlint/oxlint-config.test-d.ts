@@ -1,5 +1,5 @@
 import type {OxlintConfig} from 'oxlint';
-import {oxlintConfig} from '../../src/index';
+import {oxlintConfig} from '#src';
 
 describe('`oxlintConfig` (type level)', () => {
   it('accepts the options `eslintConfig` accepts', () => {

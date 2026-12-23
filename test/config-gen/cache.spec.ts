@@ -3,10 +3,10 @@ import os from 'node:os';
 import path from 'node:path';
 import * as packageUtils from 'empathic/package';
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
-import type {CacheDataInFs} from '../../src/config-un/cache';
-import type {Environment} from '../../src/config-un/shared';
-import type {Prettify} from '../../src/types';
-import {exec, jsonParseSafe, mapValues, pathExists, writeJsonFile} from '../../src/utils';
+import type {CacheDataInFs} from '#src/config-un/cache';
+import type {Environment} from '#src/config-un/shared';
+import type {Prettify} from '#src/types';
+import {exec, jsonParseSafe, mapValues, pathExists, writeJsonFile} from '#src/utils';
 
 vi.mock(import('empathic/package'), async (importOriginal) => {
   const original = await importOriginal();
@@ -18,7 +18,7 @@ vi.mock(import('package-manager-detector/detect'), async (importOriginal) => {
   return {...original, detect: vi.fn<typeof original.detect>(original.detect)};
 });
 
-vi.mock(import('../../src/utils'), async (importOriginal) => {
+vi.mock(import('#src/utils'), async (importOriginal) => {
   const original = await importOriginal();
   return {...original, exec: vi.fn<typeof original.exec>(original.exec)};
 });
@@ -452,8 +452,7 @@ describe('option: `cacheConfigs`', () => {
     });
 
     it('is still computed when the git command exits with an error', async () => {
-      const {exec: execActual} =
-        await vi.importActual<typeof import('../../src/utils')>('../../src/utils');
+      const {exec: execActual} = await vi.importActual<typeof import('#src/utils')>('#src/utils');
       vi.mocked(exec).mockReturnValueOnce(
         execActual('git', ['rev-parse', '--verify', 'not-a-real-revision'], {
           throwOnNonZeroExitCode: false,

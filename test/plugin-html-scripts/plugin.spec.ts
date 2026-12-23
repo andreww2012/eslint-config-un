@@ -9,9 +9,9 @@ import eslintPluginHtmlScripts, {
   type HtmlProcessorOptions,
   createProcessor,
   parser as eslintPluginHtmlScriptsParser,
-} from '../../src/plugin-html-scripts';
-import {deleteFileScripts, setFileScripts} from '../../src/plugin-html-scripts/scope-sharing';
-import {invariant, pick} from '../../src/utils';
+} from '#src/plugin-html-scripts';
+import {deleteFileScripts, setFileScripts} from '#src/plugin-html-scripts/scope-sharing';
+import {invariant, pick} from '#src/utils';
 
 const PARSER_NOT_USED_MESSAGE =
   "The parser of eslint-plugin-un-html-scripts is not used for this script, so it doesn't see the global variables of the previous scripts. Set it in `languageOptions.parser`, and your parser in `parserOptions.parser`.";

@@ -1,4 +1,4 @@
-import {GLOB_VUE} from '../../../src/constants';
+import {GLOB_VUE} from '#src/constants';
 
 const FIXTURES = {
   componentWithUnusedScopedSelector: 'component-with-unused-scoped-selector.vue',

@@ -1,4 +1,4 @@
-import type {BetterTailwindPluginSettings} from '../../../src/configs/better-tailwind';
+import type {BetterTailwindPluginSettings} from '#src/configs/better-tailwind';
 
 describe('`plugins.better-tailwindcss.settings`', () => {
   type Settings = BetterTailwindPluginSettings;

@@ -1,4 +1,4 @@
-import type {FunctionalPluginSettings} from '../../../src/configs/functional';
+import type {FunctionalPluginSettings} from '#src/configs/functional';
 
 describe('basic tests', () => {
   it('creates `functional` eslint config and loads `functional` plugin if set to `true`', async () => {

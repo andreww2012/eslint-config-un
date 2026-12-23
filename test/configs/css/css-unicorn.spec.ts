@@ -1,4 +1,4 @@
-import {GLOB_CSS} from '../../../src/constants';
+import {GLOB_CSS} from '#src/constants';
 
 const FIXTURES = {
   colorBeforeDisplay: 'color-before-display.css',

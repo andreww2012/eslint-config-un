@@ -2,7 +2,7 @@
 import path from 'node:path';
 import {RuleTester} from 'eslint';
 import * as parserPlain from 'eslint-parser-plain';
-import {formatRules} from '../../src/plugin-format';
+import {formatRules} from '#src/plugin-format';
 
 const FILE_NEXT_TO_PRETTIER_CONFIG = path.join(
   import.meta.dirname,

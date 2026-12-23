@@ -1,4 +1,4 @@
-import type {EslintConfigUnOptions} from '../../src/config-un/shared';
+import type {EslintConfigUnOptions} from '#src/config-un/shared';
 
 /**
  * Checks that the rule reports the JSON file parsed by the `jsonc` Config, and that the reports stay

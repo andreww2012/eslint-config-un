@@ -2,7 +2,7 @@
 import markdown from '@eslint/markdown';
 import {RuleTester} from 'eslint';
 import * as vueParser from 'vue-eslint-parser';
-import {vueNoLeadingTextWhitespace} from '../../../src/plugin-un/rules/vue-no-leading-text-whitespace';
+import {vueNoLeadingTextWhitespace} from '#src/plugin-un/rules/vue-no-leading-text-whitespace';
 
 const RULE_NAME = 'vue-no-leading-text-whitespace';
 

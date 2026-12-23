@@ -1,4 +1,4 @@
-import {GLOB_SQL} from '../../../src/constants';
+import {GLOB_SQL} from '#src/constants';
 
 beforeEach(() => {
   addInstalledPackages({pg: '8.16.0'});

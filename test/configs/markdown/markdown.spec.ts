@@ -1,5 +1,5 @@
-import {GLOB_MARKDOWN} from '../../../src/constants';
-import type {NonEmptyTuple} from '../../../src/types';
+import {GLOB_MARKDOWN} from '#src/constants';
+import type {NonEmptyTuple} from '#src/types';
 
 describe('basic tests', () => {
   it('creates `markdown/markdown` eslint config and loads `markdown` plugin if set to `true`', async () => {

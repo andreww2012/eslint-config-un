@@ -1,4 +1,4 @@
-import {forbid$slotsInsideVueTemplates, forbidImportingFromUtilityLibraries} from '../src/snippets';
+import {forbid$slotsInsideVueTemplates, forbidImportingFromUtilityLibraries} from '#src/snippets';
 
 const buildRegex = (...arguments_: Parameters<typeof forbidImportingFromUtilityLibraries>) =>
   new RegExp(forbidImportingFromUtilityLibraries(...arguments_).regex);

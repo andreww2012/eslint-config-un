@@ -1,4 +1,4 @@
-import type {NonEmptyTuple} from '../../../src/types';
+import type {NonEmptyTuple} from '#src/types';
 
 beforeEach(() => {
   addInstalledPackages({'@angular/core': '19.0.0'});

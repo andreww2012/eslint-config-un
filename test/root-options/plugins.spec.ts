@@ -1,4 +1,4 @@
-import type {EslintPlugin} from '../../src/eslint/eslint-types';
+import type {EslintPlugin} from '#src/eslint/eslint-types';
 
 type PluginsOption = ((Parameters<typeof computeEslintConfig>[1] & {})['un'] & {})['plugins'];
 

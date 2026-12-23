@@ -1,4 +1,4 @@
-import {GLOB_MARKDOWN, GLOB_MDX} from '../../../src/constants';
+import {GLOB_MARKDOWN, GLOB_MDX} from '#src/constants';
 
 const FIXTURES = {
   empty: 'empty.md',

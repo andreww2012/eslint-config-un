@@ -1,4 +1,4 @@
-import {GLOB_MERMAID} from '../../../src/constants';
+import {GLOB_MERMAID} from '#src/constants';
 
 beforeEach(() => {
   addInstalledPackages({mermaid: '11.12.0'});

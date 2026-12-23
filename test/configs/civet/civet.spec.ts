@@ -1,4 +1,4 @@
-import {GLOB_CIVET_COMPILED} from '../../../src/constants';
+import {GLOB_CIVET_COMPILED} from '#src/constants';
 
 beforeEach(() => {
   addInstalledPackages({'@danielx/civet': '0.11.16'});

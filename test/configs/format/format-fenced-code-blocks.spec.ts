@@ -1,4 +1,4 @@
-import {GLOB_HTML_SCRIPTS, GLOB_MD_X_CODE_BLOCKS} from '../../../src/constants';
+import {GLOB_HTML_SCRIPTS, GLOB_MD_X_CODE_BLOCKS} from '#src/constants';
 
 beforeEach(() => {
   addInstalledPackages({prettier: '3.9.9'});

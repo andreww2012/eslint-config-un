@@ -1,4 +1,4 @@
-import {GLOB_MARKDOWN} from '../../../src/constants';
+import {GLOB_MARKDOWN} from '#src/constants';
 
 describe('basic tests', () => {
   it('creates `markdown-links` eslint config and loads `markdown-links` plugin if set to `true`', async () => {

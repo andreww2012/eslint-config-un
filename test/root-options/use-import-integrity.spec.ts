@@ -1,5 +1,5 @@
-import type {EslintPlugin} from '../../src/eslint/eslint-types';
-import type {ReturnTypeAwaited} from '../../src/types';
+import type {EslintPlugin} from '#src/eslint/eslint-types';
+import type {ReturnTypeAwaited} from '#src/types';
 import {filterRulesReplacedByBuiltins} from '../helpers/rule-replacements';
 
 const REPLACED_RULE_NAMES = ['no-cycle', 'no-named-as-default', 'no-unresolved'] as const;

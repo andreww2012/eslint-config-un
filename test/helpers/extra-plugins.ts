@@ -1,10 +1,10 @@
-import {eslintConfigInternal} from '../../src/config-un/config-eslint';
+import {eslintConfigInternal} from '#src/config-un/config-eslint';
 import type {
   EslintConfigUnInternalOptions,
   EslintConfigUnOptions,
   ExtraPluginsType,
-} from '../../src/config-un/shared';
-import type {OmitStrict} from '../../src/types';
+} from '#src/config-un/shared';
+import type {OmitStrict} from '#src/types';
 
 const INTERNAL_OPTIONS: Readonly<OmitStrict<EslintConfigUnInternalOptions, 'testMode'>> = {
   disableWarnings: true,

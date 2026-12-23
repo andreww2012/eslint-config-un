@@ -1,5 +1,5 @@
-import type {EslintConfigUnOptions, ExtraPluginsType} from '../../src/config-un/shared';
-import type {EslintPlugin} from '../../src/eslint/eslint-types';
+import type {EslintConfigUnOptions, ExtraPluginsType} from '#src/config-un/shared';
+import type {EslintPlugin} from '#src/eslint/eslint-types';
 import {getLoadedPluginsWithExtraPlugins} from '../helpers/extra-plugins';
 
 const EXTRA_PLUGIN: Readonly<EslintPlugin> = {

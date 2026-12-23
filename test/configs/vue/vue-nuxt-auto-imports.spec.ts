@@ -6,8 +6,8 @@ import type {
   NuxtAutoImportsResult,
   NuxtLayerDirectories,
   resolveNuxtAutoImports,
-} from '../../../src/config-un/nuxt';
-import {allKeyed, writeJsonFile} from '../../../src/utils';
+} from '#src/config-un/nuxt';
+import {allKeyed, writeJsonFile} from '#src/utils';
 import {SHARED_STORE_PACKAGE_JSON_PATH} from '../../helpers/shared-store';
 
 const {autoImports, resolveNuxtAutoImportsMock} = vi.hoisted(() => {
@@ -21,7 +21,7 @@ const {autoImports, resolveNuxtAutoImportsMock} = vi.hoisted(() => {
   };
 });
 
-vi.mock(import('../../../src/config-un/nuxt'), async (importOriginal) => ({
+vi.mock(import('#src/config-un/nuxt'), async (importOriginal) => ({
   ...(await importOriginal()),
   resolveNuxtAutoImports: resolveNuxtAutoImportsMock,
 }));
@@ -463,9 +463,7 @@ describe('vue: sub config `nuxt` auto-imports', () => {
 });
 
 const importActualNuxt = async () =>
-  await vi.importActual<typeof import('../../../src/config-un/nuxt')>(
-    '../../../src/config-un/nuxt',
-  );
+  await vi.importActual<typeof import('#src/config-un/nuxt')>('#src/config-un/nuxt');
 
 const FIXTURES = {
   nuxtProject: 'nuxt-auto-imports-project',
@@ -796,7 +794,7 @@ describe('vue: `resolveNuxtAutoImports`', () => {
 
     it('does not fall back to the Nuxt of another project when installed in a store shared between projects', async () => {
       // The setup file's mock would keep serving the package lookup evaluated outside the store
-      vi.doUnmock(import('../../../src/utils/package-detection'));
+      vi.doUnmock(import('#src/utils/package-detection'));
       vi.resetModules();
       vi.doMock(import('empathic/package'), async (importOriginal) => ({
         ...(await importOriginal()),

@@ -1,4 +1,4 @@
-import {eslintConfig} from '../../../src/index';
+import {eslintConfig} from '#src';
 
 describe('`unicorn` config `overrides` (type level)', () => {
   it('allows overriding a rule declared in the main config', () => {

@@ -1,5 +1,5 @@
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
-import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
+import type {GetRuleOptions} from '#src/eslint/eslint-types';
 
 vi.mock(import('package-manager-detector/detect'), {spy: true});
 

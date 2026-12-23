@@ -1,4 +1,4 @@
-import {allKeyed} from '../../../src/utils';
+import {allKeyed} from '#src/utils';
 
 beforeEach(() => {
   addInstalledPackages({'ember-source': '5.0.0'});

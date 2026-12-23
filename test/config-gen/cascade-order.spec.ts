@@ -1,5 +1,5 @@
+import {eslintConfigInternal} from '#src/config-un/config-eslint';
 import {PANDACSS_PLUGIN_OPTIONS} from '../../scripts/shared/pandacss';
-import {eslintConfigInternal} from '../../src/config-un/config-eslint';
 
 // The `format` config creates nothing unless its formatter is installed
 beforeEach(() => {

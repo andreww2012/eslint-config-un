@@ -1,6 +1,6 @@
 /* eslint-disable case-police/string-check -- The tests cover intentionally different capitalization styles */
-import {GLOB_MARKDOWN} from '../../../src/constants';
-import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
+import {GLOB_MARKDOWN} from '#src/constants';
+import type {GetRuleOptions} from '#src/eslint/eslint-types';
 
 describe('basic tests', () => {
   it('creates `markdown-preferences` eslint config and loads `markdown-preferences` plugin if set to `true`', async () => {

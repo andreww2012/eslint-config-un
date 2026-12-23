@@ -1,4 +1,4 @@
-import type {ReturnTypeAwaited} from '../../src/types';
+import type {ReturnTypeAwaited} from '#src/types';
 
 /**
  * Packages that the package detection mock reports as installed.
@@ -23,7 +23,7 @@ export const setInstalledPackages = (packages: Record<string, string>) => {
   addInstalledPackages(packages);
 };
 
-type PackageDetectionModule = typeof import('../../src/utils/package-detection');
+type PackageDetectionModule = typeof import('#src/utils/package-detection');
 
 const MAJOR_AND_MINOR_VERSION_REGEX = /^\d+(?:\.\d+)?/;
 

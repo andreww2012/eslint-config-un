@@ -1,5 +1,5 @@
-import type {EslintConfigUnOptions} from '../../src/config-un/shared';
-import {createNoRestrictedSyntaxRule} from '../../src/snippets';
+import type {EslintConfigUnOptions} from '#src/config-un/shared';
+import {createNoRestrictedSyntaxRule} from '#src/snippets';
 
 const tsEslintTypedPlugin = createNoRestrictedSyntaxRule({
   name: 'no-foo',

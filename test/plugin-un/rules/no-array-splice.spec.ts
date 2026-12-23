@@ -2,7 +2,7 @@
 import path from 'node:path';
 import {RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
-import {noArraySplice} from '../../../src/plugin-un/rules/no-array-splice';
+import {noArraySplice} from '#src/plugin-un/rules/no-array-splice';
 
 const RULE_NAME = 'no-array-splice';
 

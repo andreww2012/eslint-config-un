@@ -12,7 +12,7 @@ import {
   resolveArrayOrBooleanRecord,
   styleRuleName,
   styleText,
-} from '../src/utils';
+} from '#src/utils';
 import {pinTerminalStreams} from './helpers/terminal-streams';
 
 const fixturePath = (fixtureName: string) =>

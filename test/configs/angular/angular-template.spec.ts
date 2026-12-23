@@ -1,4 +1,4 @@
-import {GLOB_HTM, GLOB_HTML, GLOB_HTM_HTML} from '../../../src/constants';
+import {GLOB_HTM, GLOB_HTML, GLOB_HTM_HTML} from '#src/constants';
 
 const FIXTURES = {
   twoWayBindingWrong: 'angular-2way-binding-wrong.html',

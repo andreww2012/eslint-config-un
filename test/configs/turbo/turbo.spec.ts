@@ -1,5 +1,5 @@
 import path from 'node:path';
-import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
+import type {GetRuleOptions} from '#src/eslint/eslint-types';
 
 beforeEach(() => {
   addInstalledPackages({turbo: '2.5.4'});

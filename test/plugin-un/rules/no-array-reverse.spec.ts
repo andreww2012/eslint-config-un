@@ -1,6 +1,6 @@
 /* eslint-disable vitest/require-hook -- `RuleTester` generates its own `describe`/`it` blocks */
 import {RuleTester} from 'eslint';
-import {noArrayReverse} from '../../../src/plugin-un/rules/no-array-reverse';
+import {noArrayReverse} from '#src/plugin-un/rules/no-array-reverse';
 
 const RULE_NAME = 'no-array-reverse';
 

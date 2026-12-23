@@ -3,7 +3,7 @@ import path from 'node:path';
 import {RuleTester} from 'eslint';
 import {parser as mdxParser} from 'eslint-mdx';
 import {parser as typescriptParser} from 'typescript-eslint';
-import {preferArrayForEach} from '../../../src/plugin-un/rules/prefer-array-for-each';
+import {preferArrayForEach} from '#src/plugin-un/rules/prefer-array-for-each';
 
 const RULE_NAME = 'prefer-array-for-each';
 

@@ -1,5 +1,5 @@
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
-import {GLOB_YAML, GLOB_YML, GLOB_YML_YAML} from '../../../src/constants';
+import {GLOB_YAML, GLOB_YML, GLOB_YML_YAML} from '#src/constants';
 
 vi.mock(import('package-manager-detector/detect'));
 

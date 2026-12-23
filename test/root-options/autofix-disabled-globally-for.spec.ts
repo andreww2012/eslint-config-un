@@ -1,4 +1,4 @@
-import type {ReturnTypeAwaited} from '../../src/types';
+import type {ReturnTypeAwaited} from '#src/types';
 
 // A rule is left autofixable <=> its `meta.fixable` survives in the registered plugin
 const isAutofixable = (

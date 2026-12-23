@@ -2,8 +2,8 @@ import {
   GLOB_ASTRO_CLIENT_SCRIPTS,
   GLOB_CIVET_COMPILED,
   GLOB_MD_X_CODE_BLOCKS,
-} from '../../../src/constants';
-import {arrayUnique} from '../../../src/utils';
+} from '#src/constants';
+import {arrayUnique} from '#src/utils';
 
 describe('ts: how the files it lints are parsed', () => {
   describe('`parsing/ts`', () => {

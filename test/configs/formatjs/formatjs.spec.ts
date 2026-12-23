@@ -1,4 +1,4 @@
-import type {FormatjsPluginSettings} from '../../../src/configs/formatjs';
+import type {FormatjsPluginSettings} from '#src/configs/formatjs';
 
 beforeEach(() => {
   addInstalledPackages({'@formatjs/icu-messageformat-parser': '6.0.0'});

@@ -1,4 +1,4 @@
-import {GLOB_TOML} from '../../../src/constants';
+import {GLOB_TOML} from '#src/constants';
 
 describe('basic tests', () => {
   it('creates `toml` eslint config and loads `toml` plugin if set to `true`', async () => {

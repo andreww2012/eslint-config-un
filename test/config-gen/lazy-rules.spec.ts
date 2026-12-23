@@ -1,5 +1,5 @@
-import type {EslintPlugin, EslintRuleMetaWithLanguages} from '../../src/eslint/eslint-types';
-import {mapValues, objectFromKeys} from '../../src/utils';
+import type {EslintPlugin, EslintRuleMetaWithLanguages} from '#src/eslint/eslint-types';
+import {mapValues, objectFromKeys} from '#src/utils';
 
 // Its autofix is disabled by default
 const RULE_WITH_AUTOFIX_DISABLED = 'string-check';

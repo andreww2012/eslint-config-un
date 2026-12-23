@@ -1,4 +1,4 @@
-import {eslintConfig} from '../src/index';
+import {eslintConfig} from '#src';
 
 describe('option: `noWarnings` (type level)', () => {
   describe('when disabled (default)', () => {

@@ -1,5 +1,5 @@
+import {LOADABLE_PLUGIN_PREFIXES_LIST} from '#src/loaders';
 import {PANDACSS_PLUGIN_OPTIONS} from '../../scripts/shared/pandacss';
-import {LOADABLE_PLUGIN_PREFIXES_LIST} from '../../src/loaders';
 
 const getPluginPrefixes = async (
   loadPluginsOnDemand: ((Parameters<

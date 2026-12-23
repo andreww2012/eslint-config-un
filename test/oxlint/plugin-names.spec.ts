@@ -2,10 +2,10 @@
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import {RESERVED_PLUGIN_NAMES, getOxlintPluginName} from '#src/config-un/oxlint/plugins';
+import {PLUGIN_PREFIXES_LIST} from '#src/loaders';
+import {arrayUnique, exec} from '#src/utils';
 import {OXLINT_BIN_PATH} from '../../scripts/shared/oxlint';
-import {RESERVED_PLUGIN_NAMES, getOxlintPluginName} from '../../src/config-un/oxlint/plugins';
-import {PLUGIN_PREFIXES_LIST} from '../../src/loaders';
-import {arrayUnique, exec} from '../../src/utils';
 
 const REPORT_MESSAGE = 'Reported by a JS plugin';
 

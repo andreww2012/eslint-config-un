@@ -1,5 +1,5 @@
 import path from 'node:path';
-import {GLOB_CSS} from '../../../src/constants';
+import {GLOB_CSS} from '#src/constants';
 
 const OPTIONS = {
   un: {

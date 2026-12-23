@@ -1,4 +1,4 @@
-import {GLOB_TOML} from '../../../src/constants';
+import {GLOB_TOML} from '#src/constants';
 
 const FIXTURES = {
   floatWithZeroFraction: 'float-with-zero-fraction.toml',

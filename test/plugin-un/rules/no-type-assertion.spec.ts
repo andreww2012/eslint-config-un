@@ -8,7 +8,7 @@ import {
 import {RuleTester} from 'eslint';
 import {parser as typescriptParser} from 'typescript-eslint';
 import * as vueParser from 'vue-eslint-parser';
-import {noTypeAssertion} from '../../../src/plugin-un/rules/no-type-assertion';
+import {noTypeAssertion} from '#src/plugin-un/rules/no-type-assertion';
 
 const RULE_NAME = 'no-type-assertion';
 

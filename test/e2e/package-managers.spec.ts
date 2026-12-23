@@ -4,14 +4,14 @@ import path from 'node:path';
 import {exec} from 'tinyexec';
 import {inject} from 'vitest';
 import * as z from 'zod';
-import packageJson from '../../package.json' with {type: 'json'};
 import {
   arrayWithoutFalsy,
   arrayify,
   objectFromKeys,
   pathExists,
   substringAfterLast,
-} from '../../src/utils';
+} from '#src/utils';
+import packageJson from '../../package.json' with {type: 'json'};
 
 const PrintConfigZod = z.object({rules: z.record(z.string(), z.unknown())});
 

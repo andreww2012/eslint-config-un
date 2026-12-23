@@ -1,5 +1,5 @@
 import path from 'node:path';
-import {GLOB_MDX} from '../../../src/constants';
+import {GLOB_MDX} from '#src/constants';
 
 describe('basic tests', () => {
   it('creates `mdx/mdx` eslint config with a processor and loads `mdx` plugin if set to `true`', async () => {

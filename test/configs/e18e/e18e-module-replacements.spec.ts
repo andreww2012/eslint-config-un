@@ -1,4 +1,4 @@
-import {OPTIONAL_PEER_DEPENDENCIES} from '../../../src/constants';
+import {OPTIONAL_PEER_DEPENDENCIES} from '#src/constants';
 
 const FIXTURES = {
   packageJsonWithEslintPluginReact: 'package-json-with-eslint-plugin-react/package.json',

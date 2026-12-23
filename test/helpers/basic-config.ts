@@ -1,6 +1,6 @@
-import type {UnConfigs} from '../../src/configs';
-import type {Prettify, ReturnTypeAwaited} from '../../src/types';
-import {type MaybeReadonlyArray, arrayify} from '../../src/utils';
+import type {UnConfigs} from '#src/configs';
+import type {Prettify, ReturnTypeAwaited} from '#src/types';
+import {type MaybeReadonlyArray, arrayify} from '#src/utils';
 import {computeEslintConfig} from './test-eslint-config';
 
 /**

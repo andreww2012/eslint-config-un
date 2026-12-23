@@ -1,4 +1,4 @@
-import {GLOB_HTM_HTML, GLOB_YML_YAML} from '../../../src/constants';
+import {GLOB_HTM_HTML, GLOB_YML_YAML} from '#src/constants';
 
 const FIXTURES = {
   licenseAndBundlerAnnotationComments: 'license-and-bundler-annotation-comments.js',

@@ -1,4 +1,4 @@
-import {eslintConfig} from '../src';
+import {eslintConfig} from '#src';
 
 describe('eslintConfig', () => {
   it('generates a config when called without arguments', async () => {

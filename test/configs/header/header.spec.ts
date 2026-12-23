@@ -1,4 +1,4 @@
-import type {NonEmptyTuple} from '../../../src/types';
+import type {NonEmptyTuple} from '#src/types';
 
 describe('basic tests', () => {
   it('creates `header` eslint config and loads `header` plugin if set to `true`', async () => {

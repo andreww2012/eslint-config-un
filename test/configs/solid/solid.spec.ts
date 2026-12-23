@@ -1,4 +1,4 @@
-import {ERROR, OFF, type RuleSeverity, WARNING} from '../../../src/constants';
+import {ERROR, OFF, type RuleSeverity, WARNING} from '#src/constants';
 
 beforeEach(() => {
   addInstalledPackages({'solid-js': '1.8.0'});

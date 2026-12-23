@@ -2,8 +2,8 @@ import path from 'node:path';
 import type {IGraphQLConfig} from '@graphql-eslint/eslint-plugin';
 import {any as findUpAny} from 'empathic/find';
 import {up as findUpPackageJson} from 'empathic/package';
-import {GLOB_GRAPHQL} from '../../../src/constants';
-import {objectFromKeys} from '../../../src/utils';
+import {GLOB_GRAPHQL} from '#src/constants';
+import {objectFromKeys} from '#src/utils';
 
 vi.mock(import('empathic/find'), async (importOriginal) => {
   const original = await importOriginal();

@@ -1,4 +1,4 @@
-import {GLOB_SOML} from '../../../src/constants';
+import {GLOB_SOML} from '#src/constants';
 
 beforeEach(() => {
   addInstalledPackages({'soml-lang': '0.0.5'});

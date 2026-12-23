@@ -6,8 +6,8 @@ import {Linter, type Rule} from 'eslint';
 import type * as ESTree from 'estree';
 import type * as ts from 'typescript';
 import {parser as typescriptParser} from 'typescript-eslint';
-import {createTypescriptNativeBackend} from '../../src/eslint/typescript-native-backend';
-import {getTypeInformation} from '../../src/plugin-un/rule-utils';
+import {createTypescriptNativeBackend} from '#src/eslint/typescript-native-backend';
+import {getTypeInformation} from '#src/plugin-un/rule-utils';
 
 export interface TypescriptNativeBackendLintResult {
   messages: string[];

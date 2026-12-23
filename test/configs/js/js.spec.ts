@@ -1,6 +1,6 @@
 import path from 'node:path';
 import {up as findUpPackageJson} from 'empathic/package';
-import {GLOB_TS_X} from '../../../src/constants';
+import {GLOB_TS_X} from '#src/constants';
 
 vi.mock(import('empathic/package'), async (importOriginal) => {
   const original = await importOriginal();

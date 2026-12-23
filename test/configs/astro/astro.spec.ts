@@ -1,4 +1,4 @@
-import {GLOB_ASTRO} from '../../../src/constants';
+import {GLOB_ASTRO} from '#src/constants';
 
 const FIXTURES = {
   astroCodeBlockWithConflictingSetDirectivesMd:

@@ -1,6 +1,6 @@
 import type {ESLint, Linter} from 'eslint';
 import pathe from 'pathe';
-import {type MaybeReadonlyArray, substringAfterLast} from '../../src/utils';
+import {type MaybeReadonlyArray, substringAfterLast} from '#src/utils';
 
 export function findLintMessageFromLintResults(
   lintResult: readonly ESLint.LintResult[],

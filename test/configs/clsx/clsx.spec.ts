@@ -1,4 +1,4 @@
-import type {ClsxPluginSettings} from '../../../src/configs/clsx';
+import type {ClsxPluginSettings} from '#src/configs/clsx';
 
 beforeEach(() => {
   addInstalledPackages({clsx: '2.1.1'});

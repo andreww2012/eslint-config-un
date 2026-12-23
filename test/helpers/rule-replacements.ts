@@ -1,5 +1,5 @@
-import {BUILTIN_RULE_REPLACEMENTS_DOCS_URL} from '../../src/config-un/replace-plugin-rules';
-import type {EslintPlugin} from '../../src/eslint/eslint-types';
+import {BUILTIN_RULE_REPLACEMENTS_DOCS_URL} from '#src/config-un/replace-plugin-rules';
+import type {EslintPlugin} from '#src/eslint/eslint-types';
 
 /**
  * Returns the given rules of the plugin that a built-in replacement implements

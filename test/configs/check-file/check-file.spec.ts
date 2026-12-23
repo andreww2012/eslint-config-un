@@ -1,6 +1,6 @@
-import {GLOB_HTML_SCRIPTS} from '../../../src/constants';
-import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
-import type {NonEmptyTuple} from '../../../src/types';
+import {GLOB_HTML_SCRIPTS} from '#src/constants';
+import type {GetRuleOptions} from '#src/eslint/eslint-types';
+import type {NonEmptyTuple} from '#src/types';
 
 describe('basic tests', () => {
   it('creates `check-file` eslint config and does not load `check-file` plugin if set to `true`', async () => {

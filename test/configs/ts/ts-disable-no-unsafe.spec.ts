@@ -1,4 +1,4 @@
-import {objectFromKeys} from '../../../src/utils';
+import {objectFromKeys} from '#src/utils';
 
 const NO_UNSAFE_RULES = [
   'ts/no-unsafe-argument',

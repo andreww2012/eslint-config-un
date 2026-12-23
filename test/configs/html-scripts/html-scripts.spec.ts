@@ -1,6 +1,6 @@
 import type {Linter} from 'eslint';
 import globals from 'globals';
-import {GLOB_HTM_HTML} from '../../../src/constants';
+import {GLOB_HTM_HTML} from '#src/constants';
 
 const FIXTURES = {
   withEval: 'with-eval.html',

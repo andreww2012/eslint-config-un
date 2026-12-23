@@ -6,7 +6,7 @@ import {
   GLOB_TSRX,
   GLOB_VUE,
   GLOB_YML_YAML,
-} from '../../src/constants';
+} from '#src/constants';
 
 const IGNORES = ['vendor/**', '**/*.generated.css'] as const;
 

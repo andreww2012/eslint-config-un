@@ -1,4 +1,4 @@
-import type {GetRuleOptions} from '../../../src/eslint/eslint-types';
+import type {GetRuleOptions} from '#src/eslint/eslint-types';
 
 describe('basic tests', () => {
   it('creates `tree-shaking` eslint config and loads `tree-shaking` plugin if set to `true`', async () => {

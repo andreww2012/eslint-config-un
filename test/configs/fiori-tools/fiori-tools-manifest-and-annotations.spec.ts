@@ -1,6 +1,6 @@
 import path from 'node:path';
-import {GLOB_FIORI, GLOB_FIORI_MANIFEST} from '../../../src/constants';
-import {allKeyed} from '../../../src/utils';
+import {GLOB_FIORI, GLOB_FIORI_MANIFEST} from '#src/constants';
+import {allKeyed} from '#src/utils';
 
 const FIXTURES = {
   appWithFlexibilityDisabled: 'fiori-app-with-flexibility-disabled',
