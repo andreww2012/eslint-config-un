@@ -60,6 +60,21 @@ minimumReleaseAgeExclude: # []
   - '@rolldown/binding-win32-x64-msvc@1.6.0'
   - rolldown@1.6.0
   - tsdown@0.23.12
+  - '@nx/devkit@24.2.0'
+  - '@nx/eslint-plugin@24.2.0'
+  - '@nx/js@24.2.0'
+  - '@nx/nx-darwin-arm64@24.2.0'
+  - '@nx/nx-darwin-x64@24.2.0'
+  - '@nx/nx-freebsd-x64@24.2.0'
+  - '@nx/nx-linux-arm-gnueabihf@24.2.0'
+  - '@nx/nx-linux-arm64-gnu@24.2.0'
+  - '@nx/nx-linux-arm64-musl@24.2.0'
+  - '@nx/nx-linux-x64-gnu@24.2.0'
+  - '@nx/nx-linux-x64-musl@24.2.0'
+  - '@nx/nx-win32-arm64-msvc@24.2.0'
+  - '@nx/nx-win32-x64-msvc@24.2.0'
+  - '@nx/workspace@24.2.0'
+  - nx@24.2.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
