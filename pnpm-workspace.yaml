@@ -41,6 +41,7 @@ minimumReleaseAgeExclude: # []
   - '@effect/platform-node-shared@4.2.2'
   - '@effect/platform-node@4.2.2'
   - effect@4.2.2
+  - knip@6.58.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
