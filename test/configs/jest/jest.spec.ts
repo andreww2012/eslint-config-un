@@ -355,6 +355,16 @@ describe('options', () => {
         {alwaysAwait: true, asyncMatchers: []},
       ]);
     });
+
+    it('merges `asyncMatchers` with the default ones of `jest/valid-expect` when provided as object', async () => {
+      const configResult = await computeEslintConfig({
+        jest: {asyncMatchers: {toResolve: false, toResolveWith: true}},
+      });
+
+      expect(configResult.getRuleEntryOptions('jest', 'jest/valid-expect')).toStrictEqual([
+        {alwaysAwait: true, asyncMatchers: ['toReject', 'toResolveWith']},
+      ]);
+    });
   });
 
   describe('option: `minAndMaxExpectArgs`', () => {

@@ -224,6 +224,7 @@ describe('options', () => {
     it.each([
       ['string', 'node', ['node']],
       ['array', ['cloudflare', 'node'], ['cloudflare', 'node']],
+      ['object', {cloudflare: true, node: true, virtual: false}, ['cloudflare', 'node']],
     ] as const)(
       'adds `allow` to `import-integrity/no-builtin-modules` rule when provided as %s',
       async (_type, allowedBuiltinModuleProviders, allow) => {
@@ -291,6 +292,18 @@ describe('options', () => {
       expect(
         configResult.getRuleEntryOptions('import-integrity', 'import-integrity/no-builtin-modules'),
       ).toStrictEqual([{allow: ['astro', 'bun', 'node']}]);
+    });
+
+    it('does not allow the detected providers set to `false`', async () => {
+      addInstalledPackages({'@types/bun': '1.2.0', astro: '5.0.0'});
+
+      const configResult = await computeEslintConfig({
+        importIntegrity: {allowedBuiltinModuleProviders: {bun: false, node: true}},
+      });
+
+      expect(
+        configResult.getRuleEntryOptions('import-integrity', 'import-integrity/no-builtin-modules'),
+      ).toStrictEqual([{allow: ['astro', 'node']}]);
     });
 
     it.each([

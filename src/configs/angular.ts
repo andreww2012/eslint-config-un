@@ -1,10 +1,17 @@
 import {ERROR, GLOB_HTML, GLOB_JS_TS_X, OFF, type RuleSeverity, WARNING} from '../constants';
 import {generatePackageToLoadProperty, pluginsLoaders} from '../loaders';
 import type {NonEmptyTuple, Prettify} from '../types';
-import {allKeyed, allUnionMembers, arrayIncludes, arrayLast} from '../utils';
+import {
+  allKeyed,
+  allUnionMembers,
+  arrayIncludes,
+  arrayLast,
+  resolveArrayOrBooleanRecord,
+} from '../utils';
 import type {fetchPackageInfo} from '../utils/package-detection';
 import {generateUseBaselineRuleOptions, resolveFilesOption, resolveIgnoresOption} from './shared';
 import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type GetRuleNamesInPlugin,
   type GetRuleOptions,
@@ -141,13 +148,16 @@ export interface AngularEslintConfigOptions<
 
   /**
    * Valid class name suffixes for classes decorated with `@Component`.
-   * Passing empty array disables the check.
+   *
+   * An array *replaces* the default list, and an object is *merged* with it, so you can remove a
+   * default suffix by setting it to `false`.
+   * An empty resulting list disables the check.
    *
    * Affected rule:
    * - [`angular/component-class-suffix`](https://github.com/angular-eslint/angular-eslint/blob/HEAD/packages/eslint-plugin/docs/rules/component-class-suffix.md)
    * @default ['Component']
    */
-  componentClassSuffixes?: string[];
+  componentClassSuffixes?: ArrayOrBooleanRecord;
 
   /**
    * Enforces component selector style.
@@ -175,13 +185,16 @@ export interface AngularEslintConfigOptions<
 
   /**
    * Valid class name suffixes for classes decorated with `@Directive`.
-   * Passing empty array disables the check.
+   *
+   * An array *replaces* the default list, and an object is *merged* with it, so you can remove a
+   * default suffix by setting it to `false`.
+   * An empty resulting list disables the check.
    *
    * Affected rule:
    * - [`angular/directive-class-suffix`](https://github.com/angular-eslint/angular-eslint/blob/HEAD/packages/eslint-plugin/docs/rules/directive-class-suffix.md)
    * @default ['Directive']
    */
-  directiveClassSuffixes?: string[];
+  directiveClassSuffixes?: ArrayOrBooleanRecord;
 
   /**
    * Enforces directive selector style.
@@ -213,11 +226,15 @@ export interface AngularEslintConfigOptions<
   /**
    * Disallow the following prefixes for input bindings, including aliases.
    *
+   * An array *replaces* the default list, and an object is *merged* with it, so you can allow a
+   * default prefix by setting it to `false`.
+   * An empty resulting list allows all prefixes.
+   *
    * Affected rule:
    * - [`angular/no-input-prefix`](https://github.com/angular-eslint/angular-eslint/blob/HEAD/packages/eslint-plugin/docs/rules/no-input-prefix.md)
    * @default ['on']
    */
-  disallowedInputPrefixes?: string[];
+  disallowedInputPrefixes?: ArrayOrBooleanRecord;
 
   /**
    * Affected rule:
@@ -259,6 +276,10 @@ const SUPPORTED_ANGULAR_VERSIONS = allUnionMembers<SupportedAngularVersion, {rea
 ]);
 const LATEST_SUPPORTED_ANGULAR_VERSION = arrayLast(SUPPORTED_ANGULAR_VERSIONS);
 
+const DEFAULT_COMPONENT_CLASS_SUFFIXES: readonly string[] = ['Component'];
+const DEFAULT_DIRECTIVE_CLASS_SUFFIXES: readonly string[] = ['Directive'];
+const DEFAULT_DISALLOWED_INPUT_PREFIXES: readonly string[] = ['on'];
+
 export default defineUnConfig<AngularEslintConfigOptions>('angular', {
   enabledBy: {package: '@angular/core'},
   phase: 'late',
@@ -267,12 +288,9 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
   const optionsResolved = assignDefaults(optionsRaw, {
     configTemplate: true,
     processInlineTemplates: true,
-    componentClassSuffixes: ['Component'],
     componentSelector: true,
     componentStylesStyle: true,
-    directiveClassSuffixes: ['Directive'],
     directiveSelector: true,
-    disallowedInputPrefixes: ['on'],
     disallowAttributeDecorator: false,
     disallowForwardRef: false,
   });
@@ -332,17 +350,26 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
   const {
     configTemplate,
     processInlineTemplates,
-    componentClassSuffixes,
     componentSelector,
     componentStylesStyle,
-    directiveClassSuffixes,
     directiveSelector,
-    disallowedInputPrefixes,
     disallowAttributeDecorator,
     disallowForwardRef,
     pipePrefixes,
     preferStandaloneComponents,
   } = optionsResolved;
+  const componentClassSuffixes = resolveArrayOrBooleanRecord(
+    optionsResolved.componentClassSuffixes,
+    DEFAULT_COMPONENT_CLASS_SUFFIXES,
+  );
+  const directiveClassSuffixes = resolveArrayOrBooleanRecord(
+    optionsResolved.directiveClassSuffixes,
+    DEFAULT_DIRECTIVE_CLASS_SUFFIXES,
+  );
+  const disallowedInputPrefixes = resolveArrayOrBooleanRecord(
+    optionsResolved.disallowedInputPrefixes,
+    DEFAULT_DISALLOWED_INPUT_PREFIXES,
+  );
   const forbiddenMetadataProperties: typeof optionsResolved.forbiddenMetadataProperties = {
     inputs: true,
     outputs: true,

@@ -9,8 +9,10 @@ import {
   arrayify,
   isNonEmptyArray,
   maybeCall,
+  mergeArrayOrBooleanRecords,
   objectEntriesUnsafe,
   objectFromKeys,
+  resolveArrayOrBooleanRecord,
   toKebabCase,
 } from '../utils';
 import {
@@ -19,6 +21,7 @@ import {
   resolveFilesOption,
 } from './shared';
 import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type GetRuleOptions,
   type UnFlatConfigEntryBase,
@@ -42,10 +45,13 @@ interface ExtraneousDependenciesCheckOptions {
   /**
    * Whether the imports of the packages declared in `devDependencies` will be flagged.
    * Use the object notation to exempt the files matching the given glob patterns from this check.
-   * These patterns are never merged with the default ones - use the function form of the parent
-   * option to extend them
+   *
+   * An array of patterns *replaces* the default ones, which the function form of the parent option
+   * receives, and an object is *merged* with them, so you can remove a default pattern by setting
+   * it to `false`.
+   * An empty resulting list is the same as `true`
    */
-  checkDevDependencies?: boolean | {ignorePatterns: string[]};
+  checkDevDependencies?: boolean | {ignorePatterns: ArrayOrBooleanRecord};
 
   /**
    * Directories containing the `package.json` files the dependencies are looked up in.
@@ -157,15 +163,18 @@ export interface ImportEslintConfigOptions<
    * Regular expressions of the import paths that are never reported as unresolved.
    *
    * The virtual modules of these tools are never reported either, if the tool is detected:
-   * - Astro (`astro` is installed): `astro:*`
-   * - Bun (`bun` is the package manager, or `@types/bun` or `bun-types` is installed): `bun`,
-   *   `bun:*`
-   * - SvelteKit (`@sveltejs/kit` is installed): `$app/*`, `$env/*`, `$service-worker`
+   * - Astro (`astro` is installed): `^astro:`
+   * - Bun (`bun` is the package manager, or `@types/bun` or `bun-types` is installed):
+   *   `^bun(:|$)`
+   * - SvelteKit (`@sveltejs/kit` is installed): `^\$(app|env)/`, `^\$service-worker$`
+   *
+   * Using the object notation, you can exclude any of these patterns by setting it to `false`,
+   * spelling the pattern exactly as above.
    *
    * Affected rule:
    * - [`import/no-unresolved`](https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/no-unresolved.md)
    */
-  importPatternsToIgnoreWhenTryingToResolve?: MaybeReadonlyArray<string>;
+  importPatternsToIgnoreWhenTryingToResolve?: string | ArrayOrBooleanRecord;
 
   /**
    * - `false` - never require extensions
@@ -239,12 +248,12 @@ export default defineUnConfig<ImportEslintConfigOptions>(
 
   const pluginSettings = context.getPluginSettings('import');
 
-  const noUnresolvedIgnores = [
-    ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).flatMap(([provider, isUsed]) =>
-      isUsed ? VIRTUAL_MODULE_PATTERNS[provider] : [],
+  const noUnresolvedIgnores = mergeArrayOrBooleanRecords<string>(
+    ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).map(
+      ([provider, isUsed]) => isUsed && VIRTUAL_MODULE_PATTERNS[provider],
     ),
-    ...arrayify(optionsResolved.importPatternsToIgnoreWhenTryingToResolve),
-  ];
+    optionsResolved.importPatternsToIgnoreWhenTryingToResolve,
+  );
 
   const {
     configAllowDefaultExport,
@@ -373,7 +382,10 @@ export default defineUnConfig<ImportEslintConfigOptions>(
             {
               devDependencies:
                 typeof devDependenciesCheck === 'object'
-                  ? devDependenciesCheck.ignorePatterns
+                  ? resolveArrayOrBooleanRecord(
+                      devDependenciesCheck.ignorePatterns,
+                      extraneousDependenciesDefaultIgnorePatterns,
+                    )
                   : !devDependenciesCheck,
               ...(isNonEmptyArray(packageDirectories) && {packageDir: packageDirectories}),
               ...(isNonEmptyArray(extraneousDependenciesCheckObject?.whitelist) && {

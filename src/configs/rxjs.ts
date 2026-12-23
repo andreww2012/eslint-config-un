@@ -1,5 +1,5 @@
 import {ERROR, OFF} from '../constants';
-import {getKeysOfTruthyValues, isEmptyValue, objectFromKeys} from '../utils';
+import {getKeysOfTruthyValues, isArray, isEmptyValue, objectFromKeys} from '../utils';
 import {
   type ArrayOrBooleanRecord,
   type ExtraPluginsType,
@@ -31,6 +31,7 @@ export interface RxjsEslintConfigOptions<
   /**
    * Will be merged with the default value ONLY IF object notation is used; otherwise all array
    * elements will be mapped to `value: true` object properties.
+   * An empty resulting list disables the rule.
    *
    * Affected rule:
    * - [`rxjs/ban-operators`](https://github.com/DaveMBush/eslint-plugin-rxjs/blob/HEAD/packages/eslint-plugin-rxjs/docs/rules/ban-operators.md)
@@ -78,7 +79,7 @@ export default defineUnConfig<RxjsEslintConfigOptions>('rxjs', {enabledBy: {pack
 
   const banObservables = getKeysOfTruthyValues(banObservablesRaw, 'object');
 
-  const banOperators = Array.isArray(banOperatorsRaw)
+  const banOperators = isArray(banOperatorsRaw)
     ? objectFromKeys(banOperatorsRaw, () => true)
     : getKeysOfTruthyValues({tap: true, ...banOperatorsRaw}, 'object');
   const hasBannedObservables = !isEmptyValue(banObservables);

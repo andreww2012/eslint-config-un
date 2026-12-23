@@ -23,6 +23,7 @@ import {
   isVersionAtLeast,
   maybeCall,
   omit,
+  resolveArrayOrBooleanRecord,
 } from '../utils';
 import {
   CORE_RULES_HANDLED_BY_TS_COMPILER,
@@ -32,6 +33,7 @@ import {
   withAllowDefaultProject,
 } from './shared';
 import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type GetRuleOptions,
   type UnFlatConfigEntryBase,
@@ -505,10 +507,16 @@ export interface TsEslintConfigOptions<
   parserOptions?: MaybeFn<TsEslintParserOptions, readonly [isForTypeAwareConfig: boolean]>;
 
   /**
-   * Do not put `.` (dot) before an extension
+   * Extensions of the non-standard files TypeScript should process.
+   * Do not put `.` (dot) before an extension.
+   *
+   * An array *replaces* the default list, and an object is *merged* with it, so you can remove a
+   * default extension by setting it to `false`.
+   * With an empty resulting list, this option adds no extensions
+   * @default // `astro`, `svelte` and `vue`, each only if the config of the same name is enabled
    * @example ['vue']
    */
-  extraFileExtensions?: readonly string[];
+  extraFileExtensions?: ArrayOrBooleanRecord;
 
   /**
    * Which special variable types should be removed by the autofix if unused.
@@ -607,6 +615,8 @@ const mergeParserOptions = (
   return merged;
 };
 
+const CONFIGS_WITH_EXTRA_FILE_EXTENSIONS = ['astro', 'svelte', 'vue'] as const;
+
 export default defineUnConfig<
   TsEslintConfigOptions,
   readonly ['js', 'astro', 'vue', 'svelte'],
@@ -620,11 +630,6 @@ export default defineUnConfig<
     configTypeAware: true,
     configDisableNoUnsafe: false,
     configSortTsconfigKeys: false,
-    extraFileExtensions: [
-      context.configsMeta.astro.enabled && 'astro',
-      context.configsMeta.svelte.enabled && 'svelte',
-      context.configsMeta.vue.enabled && 'vue',
-    ].filter((value) => value !== false),
     inheritBaseRuleSeverityAndOptionsForExtensionRules: true,
   });
 
@@ -697,11 +702,15 @@ export default defineUnConfig<
     configTypeAware,
     configDisableNoUnsafe,
     configSortTsconfigKeys,
-    extraFileExtensions,
     inheritBaseRuleSeverityAndOptionsForExtensionRules: inheritFromBase,
     allowDefaultProject,
     extraVariableTypesToRemove,
   } = optionsResolved;
+
+  const extraFileExtensions = resolveArrayOrBooleanRecord<string>(
+    optionsResolved.extraFileExtensions,
+    CONFIGS_WITH_EXTRA_FILE_EXTENSIONS.filter((name) => context.configsMeta[name].enabled),
+  );
 
   const filesNONTypeAwareDefault = [...userFiles];
   const configTypeAwareOptions = typeof configTypeAware === 'object' ? configTypeAware : {};

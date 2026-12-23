@@ -1,11 +1,11 @@
 import type {Falsy} from '../types';
-import {isArray} from '../utils';
+import {arrayWithoutFalsy, arrayify, isArray, objectEntriesUnsafe} from '../utils';
 
 export type ArrayOrBooleanRecord<
   Key extends PropertyKey = string,
   Mode extends 'boolean' | 'booleanOrMessage' | 'message' = 'boolean',
 > =
-  | Key[]
+  | readonly Key[]
   | Partial<
       Record<
         Key,
@@ -19,20 +19,21 @@ export type ArrayOrBooleanRecord<
 
 /**
  * Applies the given lists in order, where the object notation additionally allows removing an entry
- * that an earlier list added by setting its value to a falsy value
+ * that an earlier list added by setting its value to a falsy value.
+ * A string is the same as an array with only this string
  */
-export const mergeArrayOrBooleanRecords = (
-  ...sources: readonly (ArrayOrBooleanRecord | readonly string[] | Falsy)[]
-): string[] => {
-  const enabledKeys = new Set<string>();
+export const mergeArrayOrBooleanRecords = <Key extends string>(
+  ...sources: readonly (Key | ArrayOrBooleanRecord<Key> | Falsy)[]
+) => {
+  const enabledKeys = new Set<Key>();
 
-  sources.forEach((source) => {
-    if (source) {
-      (isArray(source) ? source : Object.entries(source)).forEach((entry) => {
-        const isEntryPlainKey = typeof entry === 'string';
-
-        const key = isEntryPlainKey ? entry : entry[0];
-        const isEnabled = isEntryPlainKey || entry[1];
+  arrayWithoutFalsy(sources).forEach((source) => {
+    if (typeof source === 'string' || isArray(source)) {
+      arrayify(source).forEach((key) => {
+        enabledKeys.add(key);
+      });
+    } else {
+      objectEntriesUnsafe(source).forEach(([key, isEnabled]) => {
         if (isEnabled) {
           enabledKeys.add(key);
         } else {
@@ -44,3 +45,12 @@ export const mergeArrayOrBooleanRecords = (
 
   return [...enabledKeys];
 };
+
+/**
+ * Resolves an option whose array notation replaces the default list, and the object one is merged
+ * with it
+ */
+export const resolveArrayOrBooleanRecord = <Key extends string>(
+  value: ArrayOrBooleanRecord<Key> | undefined,
+  defaultKeys: readonly Key[],
+) => mergeArrayOrBooleanRecords(!isArray(value) && defaultKeys, value);

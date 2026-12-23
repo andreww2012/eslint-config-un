@@ -3,15 +3,23 @@ import {ERROR, GLOB_JS_TS_X_EXTENSION, GLOB_TS_X_EXTENSION, OFF, WARNING} from '
 import {RULE_CATEGORIES_PER_PLUGIN} from '../eslint-rule-categories.gen';
 import {pluginsLoaders} from '../loaders';
 import type {Prettify} from '../types';
-import {allUnionMembers, isEmptyValue, objectFromKeys} from '../utils';
+import {
+  allUnionMembers,
+  isEmptyValue,
+  mergeArrayOrBooleanRecords,
+  objectFromKeys,
+  resolveArrayOrBooleanRecord,
+} from '../utils';
 import type {JestEslintConfigOptions} from './jest';
 import {
+  DEFAULT_ASYNC_MATCHERS,
   type NoOnlyTestsSubConfigDisabledByDefault,
   generateConfigNoOnlyTests,
   generateConsistentTestItOptions,
   generateDefaultTestFiles,
 } from './shared';
 import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type FlatConfigEntryForBuilder,
   type GetRuleOptions,
@@ -69,10 +77,12 @@ export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * Names that will be treated as assertions in addition to the rule defaults (`expect`, `assert`),
    * a shortcut for setting the `assertFunctionNames` option of the affected rule.
    *
+   * Using the object notation, you can exclude any of the rule defaults by setting it to `false`.
+   *
    * Affected rule:
    * - [`vitest/expect-expect`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/expect-expect.md)
    */
-  additionalAssertions?: readonly string[];
+  additionalAssertions?: ArrayOrBooleanRecord;
 
   /**
    * Names of custom functions that declare groups of tests, like `describe` does.
@@ -103,10 +113,13 @@ export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * Allows specifying which matchers return promises, and so should be considered async when
    * checking if an `expect` should be returned or awaited.
    *
+   * An array *replaces* the default list, and an object is *merged* with it, so you can remove a
+   * default matcher by setting it to `false`.
    * With an empty list, only the assertions with `.resolves` or `.rejects` are considered async.
    *
    * Affected rule:
    * - [`vitest/valid-expect`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/valid-expect.md)
+   * @default ['toReject', 'toResolve']
    */
   asyncMatchers?: JestEslintConfigOptions<ExtraPlugins>['asyncMatchers'];
 
@@ -358,11 +371,11 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
   const hasRestrictedMatchers = !isEmptyValue(restrictedMatchers);
 
   const expectExpectOptions = {
-    ...(additionalAssertions?.length && {
-      assertFunctionNames: [
-        ...EXPECT_EXPECT_DEFAULT_ASSERT_FUNCTION_NAMES,
-        ...additionalAssertions,
-      ],
+    ...(!isEmptyValue(additionalAssertions) && {
+      assertFunctionNames: mergeArrayOrBooleanRecords<string>(
+        EXPECT_EXPECT_DEFAULT_ASSERT_FUNCTION_NAMES,
+        additionalAssertions,
+      ),
     }),
     ...(additionalTestFunctions?.length && {
       additionalTestBlockFunctions: [...additionalTestFunctions],
@@ -562,7 +575,9 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
     .addRule('valid-expect', ERROR, [
       {
         alwaysAwait: true, // Default: false
-        ...(asyncMatchers && {asyncMatchers}),
+        ...(asyncMatchers && {
+          asyncMatchers: resolveArrayOrBooleanRecord(asyncMatchers, DEFAULT_ASYNC_MATCHERS),
+        }),
         ...(minAndMaxExpectArgs?.[0] != null &&
           minAndMaxExpectArgs[0] >= 0 && {
             minArgs: minAndMaxExpectArgs[0],

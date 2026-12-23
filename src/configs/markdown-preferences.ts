@@ -270,7 +270,7 @@ export default defineUnConfig<
     wordsToPreserveCasingOf,
   );
 
-  const defaultIgnorePatterns = mergeArrayOrBooleanRecords(
+  const defaultIgnorePatterns = mergeArrayOrBooleanRecords<string>(
     DEFAULT_IGNORE_PATTERNS,
     casingEnforcementIgnorePatterns,
   );

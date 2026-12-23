@@ -467,6 +467,16 @@ describe('options', () => {
       );
     });
 
+    it('merges an object with the rule defaults, removing the ones set to `false`', async () => {
+      const configResult = await computeEslintConfig({
+        vitest: {additionalAssertions: {assert: false, assertThat: true}},
+      });
+
+      expect(configResult.getRuleEntryOptions('vitest', 'vitest/expect-expect')).toStrictEqual([
+        {assertFunctionNames: ['expect', 'assertThat']},
+      ]);
+    });
+
     it('does not pass options to `expect-expect` when set to an empty array', async () => {
       const configResult = await computeEslintConfig({
         vitest: {additionalAssertions: []},
@@ -610,6 +620,16 @@ describe('options', () => {
 
       expect(configResult.getRuleEntryOptions('vitest', 'vitest/valid-expect')).toStrictEqual([
         {alwaysAwait: true, asyncMatchers: []},
+      ]);
+    });
+
+    it('merges `asyncMatchers` with the default ones of `vitest/valid-expect` when provided as object', async () => {
+      const configResult = await computeEslintConfig({
+        vitest: {asyncMatchers: {toResolve: false, toResolveWith: true}},
+      });
+
+      expect(configResult.getRuleEntryOptions('vitest', 'vitest/valid-expect')).toStrictEqual([
+        {alwaysAwait: true, asyncMatchers: ['toReject', 'toResolveWith']},
       ]);
     });
   });

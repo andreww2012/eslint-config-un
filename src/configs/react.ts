@@ -10,7 +10,12 @@ import {
 } from '../constants';
 import type {EslintFlatConfigEntry} from '../eslint/eslint-types';
 import type {OmitStrict, Prettify} from '../types';
-import {type MaybeReadonlyArray, allUnionMembers, isVersionAtLeast} from '../utils';
+import {
+  type MaybeReadonlyArray,
+  allUnionMembers,
+  isVersionAtLeast,
+  mergeArrayOrBooleanRecords,
+} from '../utils';
 import {
   JSX_FILE_EXTENSIONS,
   NEXT_EXPORTS,
@@ -21,6 +26,7 @@ import {
   resolveIgnoresOption,
 } from './shared';
 import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type GetRuleNamesInPlugin,
   type GetRuleOptions,
@@ -304,6 +310,8 @@ interface RefreshSubConfigOptions<
    *
    * Note that we detect some frameworks and add their exports to this list automatically.
    * Names specified here will be added to the final list, not overwrite it.
+   * Using the object notation, you can also exclude any of the detected exports by setting it to
+   * `false`.
    * - **Remix** and **React Router**: the route module exports which their Vite plugins either
    *   strip from the client bundle or accept on refresh.
    *   Note that the "supported exports" sections of the
@@ -318,7 +326,7 @@ interface RefreshSubConfigOptions<
    * Affected rule:
    * - [`react-refresh/only-export-components`](https://github.com/ArnaudBarre/eslint-plugin-react-refresh/blob/HEAD/README.md#options)
    */
-  allowExportNames?: readonly string[];
+  allowExportNames?: ArrayOrBooleanRecord;
 
   /**
    * Other rule's options.
@@ -1396,11 +1404,11 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     ])
     .addRule('only-export-components', ERROR, [
       {
-        allowExportNames: [
-          ...(isRemixOrReactRouterInstalled ? REMIX_AND_REACT_ROUTER_EXPORTS : []),
-          ...(context.packagesInfo.next ? NEXT_EXPORTS : []),
-          ...(configReactRefreshOptions.allowExportNames || []),
-        ],
+        allowExportNames: mergeArrayOrBooleanRecords(
+          isRemixOrReactRouterInstalled && REMIX_AND_REACT_ROUTER_EXPORTS,
+          context.packagesInfo.next && NEXT_EXPORTS,
+          configReactRefreshOptions.allowExportNames,
+        ),
         allowConstantExport: isViteInstalled,
         ...configReactRefreshOptions.options,
       },

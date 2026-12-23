@@ -1,9 +1,10 @@
 import type {EslintConfigUnOptions} from '../config-un/shared';
 import {ERROR, GLOB_CSS, OFF, WARNING} from '../constants';
 import type {PathsBracketed, RequireExactlyOne} from '../types';
-import {allUnionMembers, arrayWithoutFalsy} from '../utils';
+import {allUnionMembers, arrayWithoutFalsy, getKeysOfTruthyValues} from '../utils';
 import {resolveFilesOption, resolveIgnoresOption} from './shared';
 import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type GetRuleOptions,
   type UnFlatConfigEntryBase,
@@ -159,11 +160,15 @@ export interface BetterTailwindEslintConfigOptions<
 
   /**
    * Class names, as regular expressions, that are not allowed to be used.
+   * Using the object notation, you can specify a string instead of `true` to set the message
+   * reported for the class.
+   *
+   * Nothing is restricted by default, in which case the rule is disabled.
    *
    * Affected rule:
    * - [`better-tailwindcss/no-restricted-classes`](https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/HEAD/docs/rules/no-restricted-classes.md)
    */
-  restrictedClasses?: string[];
+  restrictedClasses?: ArrayOrBooleanRecord<string, 'booleanOrMessage'>;
 }
 
 const SUPPORTED_TAILWIND_VERSIONS: ReadonlySet<number> = new Set(
@@ -214,7 +219,16 @@ export default defineUnConfig<BetterTailwindEslintConfigOptions, readonly ['css'
     );
   }
 
-  const {breakUpClassesIntoMultipleLines, classOrder, restrictedClasses} = optionsResolved;
+  const {
+    breakUpClassesIntoMultipleLines,
+    classOrder,
+    restrictedClasses: restrictedClassesRaw,
+  } = optionsResolved;
+  const restrictedClasses = Object.entries(
+    getKeysOfTruthyValues(restrictedClassesRaw, 'object'),
+  ).map(([pattern, maybeMessage]) =>
+    typeof maybeMessage === 'string' ? {pattern, message: maybeMessage} : pattern,
+  );
   const cssFiles = cssFilesFromCssConfig.length > 0 ? cssFilesFromCssConfig : [GLOB_CSS];
   const isV3 = tailwindMajorVersion === 3;
 
@@ -282,8 +296,8 @@ export default defineUnConfig<BetterTailwindEslintConfigOptions, readonly ['css'
       .addRule('no-conflicting-classes', ERROR) /** @since 3.0.0 */ // 🟢
       .addRule(
         'no-restricted-classes',
-        restrictedClasses?.length ? ERROR : OFF,
-        restrictedClasses?.length ? [{restrict: restrictedClasses}] : [],
+        restrictedClasses.length > 0 ? ERROR : OFF,
+        restrictedClasses.length > 0 ? [{restrict: restrictedClasses}] : [],
       ) /** @since 3.0.0 */ // 4️⃣
       .addRule('no-unknown-classes', OFF) /** @since 3.0.0 */ /** @aka no-unregistered-classes */ // 🟢
       .enableConfigTesterForPlugin('better-tailwindcss')

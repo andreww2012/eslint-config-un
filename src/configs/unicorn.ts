@@ -19,9 +19,11 @@ import type {MergeObjects, OmitIndexSignature, OmitStrict, Prettify} from '../ty
 import {
   arrayIncludes,
   arrayPartition,
+  isArray,
   isNonEmptyArray,
   objectEntriesUnsafe,
   objectKeysUnsafe,
+  resolveArrayOrBooleanRecord,
 } from '../utils';
 import type {ConfigKey} from './index.gen';
 import {
@@ -65,7 +67,9 @@ type ConsistentBooleanNameOptions = MergeObjects<
     /**
      * Boolean name prefixes to allow (`true`) or disallow (`false`).
      * - *object*: merged with the default prefixes;
-     * - *array*: completely replaces the default prefixes
+     * - *array*: completely replaces the default prefixes.
+     *
+     * An empty resulting list disables the check
      * @default {is: true, are: true, was: true, were: true, has: true, have: true, had: true,
      * can: true, cannot: true, should: true, must: true, may: true, does: true, did: true,
      * will: true, needs: true, requires: true, allows: true, supports: true, contains: true,
@@ -329,6 +333,8 @@ export interface UnicornEslintConfigOptions<
    * - object form will be merged with the default value;
    * - array form completely overrides the default value.
    *
+   * An empty resulting list disables the rule.
+   *
    * Affected rule:
    * - [`unicorn/no-non-function-verb-prefix`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-non-function-verb-prefix.md)
    * @default {get: true, set: true, unset: true, delete: true, add: true, remove: true,
@@ -508,16 +514,16 @@ const DEFAULT_BOOLEAN_VALUE_WRAPPERS = {
 } as const satisfies Partial<Record<ConfigKey, Record<string, string>>>;
 
 // ⚠️ DO NOT FORGET to sync this list with the corresponding option's jsdoc
-const DEFAULT_CALLABLE_OR_CONSTRUCTABLE_PREFIXES = {
-  get: true,
-  set: true,
-  unset: true,
-  delete: true,
-  add: true,
-  remove: true,
-  destroy: true,
-  create: true,
-} as const satisfies Partial<Record<string, boolean>>;
+const DEFAULT_CALLABLE_OR_CONSTRUCTABLE_PREFIXES: readonly string[] = [
+  'get',
+  'set',
+  'unset',
+  'delete',
+  'add',
+  'remove',
+  'destroy',
+  'create',
+];
 
 const DEFAULT_NUMBER_PROPERTIES: Readonly<UnicornEslintConfigOptions['numberProperties']> =
   'namespace';
@@ -606,7 +612,7 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
       {
         checkFunctions: 'prohibit',
         ...restOptions,
-        prefixes: Array.isArray(prefixes)
+        prefixes: isArray(prefixes)
           ? Object.fromEntries([
               ...Array.from(
                 DEFAULT_PLUGIN_ALLOWED_BOOLEAN_PREFIXES,
@@ -621,15 +627,12 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
   })();
 
   const functionPrefixesToDisallowForCallables = functionPrefixesToDisallowForCallablesInitial
-    ? Array.isArray(functionPrefixesToDisallowForCallablesInitial)
-      ? functionPrefixesToDisallowForCallablesInitial
-      : Object.entries({
-          ...DEFAULT_CALLABLE_OR_CONSTRUCTABLE_PREFIXES,
-          ...(functionPrefixesToDisallowForCallablesInitial !== true &&
-            functionPrefixesToDisallowForCallablesInitial),
-        } satisfies Record<string, boolean> as Record<string, boolean>)
-          .filter(([, active]) => active)
-          .map(([prefix]) => prefix)
+    ? resolveArrayOrBooleanRecord(
+        functionPrefixesToDisallowForCallablesInitial === true
+          ? undefined
+          : functionPrefixesToDisallowForCallablesInitial,
+        DEFAULT_CALLABLE_OR_CONSTRUCTABLE_PREFIXES,
+      )
     : null;
 
   const compoundWordsOptions: ConsistentCompoundWordsOptions = Array.isArray(

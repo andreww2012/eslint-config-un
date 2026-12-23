@@ -114,6 +114,7 @@ export const isObject = (value: unknown): value is object =>
 export {
   type ArrayOrBooleanRecord,
   mergeArrayOrBooleanRecords,
+  resolveArrayOrBooleanRecord,
 } from './utils/array-or-boolean-record';
 export {assignDefaults} from './utils/assign-defaults';
 
@@ -217,19 +218,22 @@ export const readAndParseJson = async <Result>(
     : null;
 
 export function getKeysOfTruthyValues<
-  ObjectOrArray extends string[] | Partial<Record<string, boolean | string>>,
+  ObjectOrArray extends readonly string[] | Partial<Record<string, boolean | string>>,
 >(objectOrArray: Nullable<ObjectOrArray>): (keyof ObjectOrArray & string)[];
 export function getKeysOfTruthyValues<
-  ObjectOrArray extends string[] | Partial<Record<string, boolean | string>>,
+  ObjectOrArray extends readonly string[] | Partial<Record<string, boolean | string>>,
 >(
   objectOrArray: Nullable<ObjectOrArray>,
   mode: 'nonEmptyArray',
 ): [keyof ObjectOrArray & string, ...(keyof ObjectOrArray & string)[]] | undefined;
 export function getKeysOfTruthyValues<
-  ObjectOrArray extends string[] | Partial<Record<string, boolean | string>>,
->(objectOrArray: Nullable<ObjectOrArray>, mode: 'object'): Exclude<ObjectOrArray, string[]>;
+  ObjectOrArray extends readonly string[] | Partial<Record<string, boolean | string>>,
+>(
+  objectOrArray: Nullable<ObjectOrArray>,
+  mode: 'object',
+): Exclude<ObjectOrArray, readonly string[]>;
 export function getKeysOfTruthyValues<
-  ObjectOrArray extends string[] | Partial<Record<string, boolean | string>>,
+  ObjectOrArray extends readonly string[] | Partial<Record<string, boolean | string>>,
 >(objectOrArray: Nullable<ObjectOrArray>, mode?: 'array' | 'nonEmptyArray' | 'object') {
   if (Array.isArray(objectOrArray)) {
     return mode === 'nonEmptyArray' && objectOrArray.length === 0

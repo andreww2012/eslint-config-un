@@ -10,7 +10,13 @@ import {
   REMIX_PACKAGES,
   WARNING,
 } from '../constants';
-import {arrayWithoutFalsy, isVersionAtLeast, objectEntriesUnsafe, objectKeysUnsafe} from '../utils';
+import {
+  arrayWithoutFalsy,
+  isVersionAtLeast,
+  objectEntriesUnsafe,
+  objectKeysUnsafe,
+  resolveArrayOrBooleanRecord,
+} from '../utils';
 import {
   JSX_FILE_EXTENSIONS,
   NEXT_EXPORTS,
@@ -20,6 +26,7 @@ import {
   resolveIgnoresOption,
 } from './shared';
 import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
   assignDefaults,
@@ -168,12 +175,15 @@ export interface ReactDoctorPluginSettings {
    * A rule requiring a capability that is not listed does nothing, and so does a rule disabled by
    * a listed one.
    *
-   * Replaces the list this config detects.
-   * It always has `react`, and the rest comes from the framework (like `vite` or `client-only`),
-   * the enabled sub-configs, the installed packages and their versions (like `react:19`, `ssr`,
-   * `react-compiler`, `three` or `zustand`), and the `components.json` file of shadcn/ui
+   * An array *replaces* the list this config detects, and an object is *merged* with it, so you can
+   * remove a detected capability by setting it to `false`.
+   * With an empty resulting list, all the rules requiring a capability do nothing.
+   * The detected list always has `react`, and the rest comes from the framework (like `vite` or
+   * `client-only`), the enabled sub-configs, the installed packages and their versions (like
+   * `react:19`, `ssr`, `react-compiler`, `three` or `zustand`), and the `components.json` file of
+   * shadcn/ui
    */
-  capabilities?: readonly ReactDoctorCapability[];
+  capabilities?: ArrayOrBooleanRecord<ReactDoctorCapability>;
 
   /**
    * The framework the project is built with.
@@ -904,9 +914,12 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
         allowConstantExport: packagesInfo.vite != null,
       },
       framework,
-      capabilities: detectCapabilities(context, framework, subConfigCapabilities),
       ...(shopifyFlashListMajorVersion != null && {shopifyFlashListMajorVersion}),
       ...userPluginSettings,
+      capabilities: resolveArrayOrBooleanRecord(
+        userPluginSettings?.capabilities,
+        detectCapabilities(context, framework, subConfigCapabilities),
+      ),
     } satisfies ReactDoctorPluginSettings,
   };
 

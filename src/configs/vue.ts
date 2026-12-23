@@ -16,7 +16,6 @@ import type {OmitStrict, PickKeysStartingWith} from '../types';
 import {
   type MaybeReadonlyArray,
   allUnionMembers,
-  arrayUnique,
   getKeysOfTruthyValues,
   isVersionAtLeast,
   joinPaths,
@@ -522,13 +521,20 @@ export interface VueEslintConfigOptions<
   noPropertyAccessFromIndexSignatureSetInTsconfigForVueFiles?: boolean;
 
   /**
-   * Files exempted from having multi-word component names, in addition to the ones our config
-   * exempts already.
+   * Glob patterns of the files exempted from having multi-word component names.
+   *
+   * Will be merged with these patterns, prefixed with `vueOrNuxtProjectDir` if it is not empty:
+   * - `pages/**\/*.vue` and `views/**\/*.vue`;
+   * - if `nuxt` sub-config is enabled, also `layouts/**\/*.vue`, `app.vue` and `error.vue`, and the
+   *   same files of the other Nuxt layers.
+   *
+   * Using the object notation, you can exclude any of these patterns by setting it to `false`,
+   * for example `{'views/**\/*.vue': false}`.
    *
    * Affected rule:
    * - [`vue/multi-word-component-names`](https://eslint.vuejs.org/rules/multi-word-component-names.html)
    */
-  doNotRequireComponentNamesToBeMultiWordForPatterns?: MaybeReadonlyArray<string>;
+  doNotRequireComponentNamesToBeMultiWordForPatterns?: string | ArrayOrBooleanRecord;
 
   /**
    * By default, all deprecated or non-standard HTML tags are disallowed.
@@ -1419,27 +1425,25 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     optionsResolved.vueOrNuxtProjectDir,
   );
 
-  configBuilder
-    ?.addConfig(['vue/allow-single-word-component-names', {applyUserFilesAndIgnores: false}], {
-      files: arrayUnique(
-        [
-          resolvePathInVueOrNuxtProjectDir('pages/**/*.vue'),
-          resolvePathInVueOrNuxtProjectDir('views/**/*.vue'),
-          configNuxt &&
-            nuxtLayers.flatMap((layer) => [
-              joinPaths(layer.app, layer.pages, '**/*.vue'),
-              joinPaths(layer.app, layer.layouts, '**/*.vue'),
-              joinPaths(layer.app, 'app.vue'),
-              joinPaths(layer.app, 'error.vue'),
-            ]),
-
-          optionsResolved.doNotRequireComponentNamesToBeMultiWordForPatterns,
-        ]
-          .flat()
-          .filter((value) => typeof value === 'string'),
-      ),
-    })
-    .addRule('multi-word-component-names', OFF);
+  const filesAllowingSingleWordComponentNames = mergeArrayOrBooleanRecords(
+    resolvePathInVueOrNuxtProjectDir('pages/**/*.vue'),
+    resolvePathInVueOrNuxtProjectDir('views/**/*.vue'),
+    configNuxt &&
+      nuxtLayers.flatMap((layer) => [
+        joinPaths(layer.app, layer.pages, '**/*.vue'),
+        joinPaths(layer.app, layer.layouts, '**/*.vue'),
+        joinPaths(layer.app, 'app.vue'),
+        joinPaths(layer.app, 'error.vue'),
+      ]),
+    optionsResolved.doNotRequireComponentNamesToBeMultiWordForPatterns,
+  );
+  if (filesAllowingSingleWordComponentNames.length > 0) {
+    configBuilder
+      ?.addConfig(['vue/allow-single-word-component-names', {applyUserFilesAndIgnores: false}], {
+        files: filesAllowingSingleWordComponentNames,
+      })
+      .addRule('multi-word-component-names', OFF);
+  }
 
   configBuilder
     ?.addConfig(['vue/allow-implicit-slots', {applyUserFilesAndIgnores: false}], {

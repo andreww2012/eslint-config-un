@@ -323,6 +323,32 @@ describe('options', () => {
       ).toStrictEqual([{devDependencies: IGNORE_PATTERNS}]);
     });
 
+    it.each([undefined, 'lib'] as const)(
+      'merges `ignorePatterns` with the default ones when provided as object and `mode` is `%s`',
+      async (mode) => {
+        const [removedPattern, ...restDefaultPatterns] = TESTS_CONFIG_DEFAULT_FILES;
+
+        const configResult = await computeEslintConfig(
+          {
+            import: {
+              extraneousDependenciesCheck: {
+                checkDevDependencies: {
+                  ignorePatterns: {[String(removedPattern)]: false, [IGNORE_PATTERNS[0]]: true},
+                },
+              },
+            },
+          },
+          {un: {mode}},
+        );
+
+        expect(
+          configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
+        ).toStrictEqual([
+          {devDependencies: [...restDefaultPatterns, ...GLOB_CONFIG_FILES, IGNORE_PATTERNS[0]]},
+        ]);
+      },
+    );
+
     it('does not merge `ignorePatterns` with the default ones when `mode` is `lib`', async () => {
       const configResult = await computeEslintConfig(
         {
@@ -525,6 +551,16 @@ describe('options', () => {
       ]);
     });
 
+    it('adds `ignore` to `import/no-unresolved` rule when provided as object', async () => {
+      const configResult = await computeEslintConfig({
+        import: {importPatternsToIgnoreWhenTryingToResolve: {'virtual:*': true, 'bun:*': false}},
+      });
+
+      expect(configResult.getRuleEntryOptions('import', 'import/no-unresolved')).toStrictEqual([
+        {ignore: ['virtual:*']},
+      ]);
+    });
+
     describe('virtual modules', () => {
       it.each([
         ['astro', ['^astro:']],
@@ -563,6 +599,18 @@ describe('options', () => {
 
         expect(configResult.getRuleEntryOptions('import', 'import/no-unresolved')).toStrictEqual([
           {ignore: ['^astro:', 'virtual:*']},
+        ]);
+      });
+
+      it('does not ignore the virtual modules whose pattern is set to `false`', async () => {
+        addInstalledPackages({astro: '5.0.0', '@types/bun': '1.2.0'});
+
+        const configResult = await computeEslintConfig({
+          import: {importPatternsToIgnoreWhenTryingToResolve: {'^astro:': false}},
+        });
+
+        expect(configResult.getRuleEntryOptions('import', 'import/no-unresolved')).toStrictEqual([
+          {ignore: ['^bun(:|$)']},
         ]);
       });
 

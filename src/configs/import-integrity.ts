@@ -2,15 +2,10 @@ import {withDefaultPackageRootDirectory} from '../config-un/import-integrity';
 import type {Environment} from '../config-un/shared';
 import {ERROR, OFF} from '../constants';
 import type {Prettify} from '../types';
-import {
-  type MaybeReadonlyArray,
-  arrayUnique,
-  arrayify,
-  isNonEmptyArray,
-  objectEntriesUnsafe,
-} from '../utils';
+import {isNonEmptyArray, mergeArrayOrBooleanRecords, objectEntriesUnsafe} from '../utils';
 import {detectVirtualModuleProviders} from './shared';
 import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type GetRuleOptions,
   type UnFlatConfigEntryBase,
@@ -166,16 +161,18 @@ export interface ImportIntegrityEslintConfigOptions<
    *
    * The built-in modules of all other providers, including Node.js, are reported.
    *
-   * The providers of these tools are always allowed, if the tool is detected:
+   * The providers of these tools are allowed too, if the tool is detected:
    * - Astro (`astro` is installed): `astro`
    * - Bun (`bun` is the package manager, or `@types/bun` or `bun-types` is installed): `bun`
    * - SvelteKit (`@sveltejs/kit` is installed): `sveltekit`
+   *
+   * Using the object notation, you can disallow a detected provider by setting it to `false`.
    *
    * Affected rule:
    * - [`import-integrity/no-builtin-modules`](https://nebrius.github.io/import-integrity-lint/rules/no-builtin-modules)
    * @example ['cloudflare', 'node']
    */
-  allowedBuiltinModuleProviders?: MaybeReadonlyArray<string>;
+  allowedBuiltinModuleProviders?: string | ArrayOrBooleanRecord;
 
   /**
    * Restricts which files can import specific first-party files, third-party packages or built-in
@@ -209,12 +206,12 @@ export default defineUnConfig<ImportIntegrityEslintConfigOptions>(
 
   const {environment} = context.meta;
 
-  const allowedBuiltinModuleProviders = arrayUnique([
-    ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).flatMap(([tool, isUsed]) =>
-      isUsed ? BUILTIN_MODULE_PROVIDERS[tool] : [],
+  const allowedBuiltinModuleProviders = mergeArrayOrBooleanRecords<string>(
+    ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).map(
+      ([tool, isUsed]) => isUsed && BUILTIN_MODULE_PROVIDERS[tool],
     ),
-    ...arrayify(optionsResolved.allowedBuiltinModuleProviders),
-  ]);
+    optionsResolved.allowedBuiltinModuleProviders,
+  );
 
   const pluginSettings = context.getPluginSettings('import-integrity');
   const {restrictImports} = optionsResolved;

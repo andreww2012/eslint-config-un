@@ -613,7 +613,6 @@ describe('options', () => {
       ).toHaveProperty('extraFileExtensions', ['.svelte']);
     });
 
-    // TODO should merge?
     it('explicit `extraFileExtensions` overrides auto-detected extensions from enabled configs', async () => {
       const configResult = await computeEslintConfig({
         ts: {extraFileExtensions: ['mdx']},
@@ -623,6 +622,18 @@ describe('options', () => {
       expect(
         configResult.getConfigByUnPostfix('parsing/ts')?.languageOptions?.['parserOptions'],
       ).toHaveProperty('extraFileExtensions', ['.mdx']);
+    });
+
+    it('merges `extraFileExtensions` provided as object with the auto-detected extensions', async () => {
+      const configResult = await computeEslintConfig({
+        ts: {extraFileExtensions: {astro: false, mdx: true}},
+        astro: true,
+        vue: true,
+      });
+
+      expect(
+        configResult.getConfigByUnPostfix('parsing/ts')?.languageOptions?.['parserOptions'],
+      ).toHaveProperty('extraFileExtensions', ['.vue', '.mdx']);
     });
   });
 

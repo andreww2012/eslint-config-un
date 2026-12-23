@@ -1,3 +1,6 @@
+import {NEXT_EXPORTS} from '../../../src/configs/shared';
+import {objectFromKeys} from '../../../src/utils';
+
 const FIXTURES = {
   reactComponentFileMixedExports: 'react-component-file-mixed-exports.jsx',
   reactComponentFileSingleExport: 'react-component-file-single-export.jsx',
@@ -176,6 +179,26 @@ describe('react: sub config `refresh`', () => {
         expect(
           configResult.getRuleEntryOptions('react/refresh', 'react-refresh/only-export-components'),
         ).toMatchObject([{allowExportNames: ALLOW_EXPORT_NAMES}]);
+      });
+
+      it('excludes the detected names set to `false` from `allowExportNames` when provided as object', async () => {
+        addInstalledPackages({next: '15.0.0'});
+
+        const configResult = await computeEslintConfig({
+          react: {
+            configRefresh: {
+              allowExportNames: {
+                ...objectFromKeys(NEXT_EXPORTS, () => false),
+                config: true,
+                myCustomExport: true,
+              },
+            },
+          },
+        });
+
+        expect(
+          configResult.getRuleEntryOptions('react/refresh', 'react-refresh/only-export-components'),
+        ).toMatchObject([{allowExportNames: ['config', 'myCustomExport']}]);
       });
     });
 

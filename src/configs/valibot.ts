@@ -25,7 +25,7 @@ export interface ValibotEslintConfigOptions<
   /**
    * Specify which object schema types will be allowed.
    * - If object is used, it will be merged with the default value.
-   * - Disallowing all types will be ignored.
+   * - Disallowing all types, including with an empty array, will be ignored.
    *
    * Affected rule:
    * - [`valibot/no-loose-object`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/no-loose-object.md)

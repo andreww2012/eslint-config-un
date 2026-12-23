@@ -2,8 +2,14 @@
 import type {UnConfigContext} from '../config-un/shared';
 import {ERROR, GLOB_JSX_TSX, OFF, WARNING} from '../constants';
 import type {OmitIndexSignature, OmitStrict, Prettify} from '../types';
-import {type MaybeFn, getKeysOfTruthyValues, maybeCall} from '../utils';
 import {
+  type MaybeFn,
+  getKeysOfTruthyValues,
+  maybeCall,
+  resolveArrayOrBooleanRecord,
+} from '../utils';
+import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type GetRuleOptions,
   type UnFlatConfigEntryBase,
@@ -49,11 +55,11 @@ export interface JsxA11yPluginSettings {
   polymorphicAllowList?: readonly string[];
 }
 
-interface WordsListAndOptionalSeverity {
+interface WordsListAndOptionalSeverity<Words = readonly string[]> {
   /**
    * The words themselves
    */
-  words: readonly string[];
+  words: Words;
 
   /**
    * The severity the affected rule is reported with
@@ -119,7 +125,10 @@ export interface JsxA11yEslintConfigOptions<
    * Can be either an object or a function to which the default words will be passed as the only
    * argument.
    * Setting to `true` is the same as the default value, `false` disables the rule.
-   * An empty list of words disables the rule too.
+   *
+   * An array of words *replaces* the default ones, and an object is *merged* with them, so you can
+   * remove a default word by setting it to `false`.
+   * An empty resulting list disables the rule.
    *
    * Default rule severity is `warn` and the list of words is the same as listed in the rule docs.
    *
@@ -127,7 +136,7 @@ export interface JsxA11yEslintConfigOptions<
    * - [`jsx-a11y/anchor-ambiguous-text`](https://github.com/eslint-community/eslint-plugin-jsx-a11y-x/blob/HEAD/docs/rules/anchor-ambiguous-text.md)
    */
   ambiguousWordsForAnchorText?: MaybeFn<
-    boolean | WordsListAndOptionalSeverity,
+    boolean | WordsListAndOptionalSeverity<ArrayOrBooleanRecord>,
     readonly [defaultWords: readonly string[]]
   >;
 
@@ -396,8 +405,11 @@ export const buildJsxA11yConfigs = (
     'nonEmptyArray',
   );
 
-  const ambiguousWords: false | WordsListAndOptionalSeverity =
-    ambiguousWordsRaw === true ? {words: DEFAULT_AMBIGUOUS_WORDS} : ambiguousWordsRaw;
+  const ambiguousWordsOptions = typeof ambiguousWordsRaw === 'object' ? ambiguousWordsRaw : null;
+  const ambiguousWords =
+    ambiguousWordsRaw === false
+      ? []
+      : resolveArrayOrBooleanRecord(ambiguousWordsOptions?.words, DEFAULT_AMBIGUOUS_WORDS);
 
   // `rn` means "rule name"
   const rn = <RuleName extends string>(ruleName: RuleName) =>
@@ -454,14 +466,14 @@ export const buildJsxA11yConfigs = (
       rn('anchor-ambiguous-text'),
       isForLit
         ? null
-        : ambiguousWords === false || ambiguousWords.words.length === 0
+        : ambiguousWords.length === 0
           ? OFF
-          : ambiguousWords.severity === 'error'
+          : ambiguousWordsOptions?.severity === 'error'
             ? ERROR
             : WARNING,
       [
         {
-          ...(ambiguousWords && ambiguousWords.words.length > 0 && {words: ambiguousWords.words}),
+          ...(ambiguousWords.length > 0 && {words: ambiguousWords}),
         },
       ],
     ) /** @since 6.7.0 */ // 🔴

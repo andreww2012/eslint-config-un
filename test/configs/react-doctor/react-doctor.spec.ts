@@ -352,6 +352,22 @@ describe('plugin settings', () => {
       }),
     ).resolves.toMatchObject(SETTINGS);
   });
+
+  it('merges the capabilities provided as object with the detected ones', async () => {
+    await expect(
+      getPluginSettings('reactDoctor', {
+        un: {
+          plugins: {
+            'react-doctor': {
+              settings: {capabilities: {unknown: false, 'react:17': false, zod: true}},
+            },
+          },
+        },
+      }),
+    ).resolves.toMatchObject({
+      capabilities: ['react', 'react:19.2', 'react:18', 'react:19', 'zod'],
+    });
+  });
 });
 
 describe('un options', () => {

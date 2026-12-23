@@ -4,14 +4,16 @@ import {ERROR, GLOB_JS_TS_X_EXTENSION, GLOB_TS_X_EXTENSION, OFF, WARNING} from '
 import {RULE_CATEGORIES_PER_PLUGIN} from '../eslint-rule-categories.gen';
 import {pluginsLoaders} from '../loaders';
 import type {ObjectValues, Prettify} from '../types';
-import {isEmptyValue} from '../utils';
+import {isEmptyValue, resolveArrayOrBooleanRecord} from '../utils';
 import {
+  DEFAULT_ASYNC_MATCHERS,
   type NoOnlyTestsSubConfigDisabledByDefault,
   generateConfigNoOnlyTests,
   generateConsistentTestItOptions,
   generateDefaultTestFiles,
 } from './shared';
 import {
+  type ArrayOrBooleanRecord,
   type ExtraPluginsType,
   type FlatConfigEntryForBuilder,
   type GetRuleNamesInPlugin,
@@ -223,12 +225,15 @@ export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
    * *(from
    * [`eslint-plugin-jest` docs](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/valid-expect.md#asyncmatchers))*
    *
+   * An array *replaces* the default list, and an object is *merged* with it, so you can remove a
+   * default matcher by setting it to `false`.
    * With an empty list, only the assertions with `.resolves` or `.rejects` are considered async.
    *
    * Affected rule:
    * - [`jest/valid-expect`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/valid-expect.md)
+   * @default ['toReject', 'toResolve']
    */
-  asyncMatchers?: string[];
+  asyncMatchers?: ArrayOrBooleanRecord;
 
   /**
    * Enforces the minimum and maximum number of arguments that `expect` can take, and is required to
@@ -421,7 +426,9 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
     .addRule('valid-expect', ERROR, [
       {
         alwaysAwait: true, // Default: false
-        ...(asyncMatchers && {asyncMatchers}),
+        ...(asyncMatchers && {
+          asyncMatchers: resolveArrayOrBooleanRecord(asyncMatchers, DEFAULT_ASYNC_MATCHERS),
+        }),
         ...(minAndMaxExpectArgs?.[0] != null &&
           minAndMaxExpectArgs[0] >= 0 && {
             minArgs: minAndMaxExpectArgs[0],

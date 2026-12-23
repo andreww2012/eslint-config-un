@@ -294,6 +294,20 @@ describe('options', () => {
       expect(rule).toMatchInlineSnapshot('[1, {"words": ["read more"]}]');
     });
 
+    it('merges the words provided as object with the default ones', async () => {
+      const configResult = await computeEslintConfig({
+        jsxA11y: {
+          ambiguousWordsForAnchorText: {
+            words: {here: false, link: false, 'learn more': false, 'read more': true},
+          },
+        },
+      });
+
+      expect(
+        configResult.getRuleEntryOptions('jsx-a11y', 'jsx-a11y/anchor-ambiguous-text'),
+      ).toStrictEqual([{words: ['click here', 'a link', 'read more']}]);
+    });
+
     it('disables `jsx-a11y/anchor-ambiguous-text` rule when the words list is empty', async () => {
       const configResult = await computeEslintConfig({
         jsxA11y: {ambiguousWordsForAnchorText: {words: []}},

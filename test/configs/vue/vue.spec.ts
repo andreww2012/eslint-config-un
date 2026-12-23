@@ -684,6 +684,39 @@ describe('options', () => {
         configResult.getConfigByUnPostfix('vue/allow-single-word-component-names')?.files,
       ).toIncludeAllMembers([PATTERN]);
     });
+
+    it('excludes the default patterns set to `false` from `vue/allow-single-word-component-names` eslint config files', async () => {
+      const PATTERN = 'src/widgets/**/*.vue';
+
+      const configResult = await computeEslintConfig({
+        vue: {
+          vueOrNuxtProjectDir: 'src',
+          doNotRequireComponentNamesToBeMultiWordForPatterns: {
+            'src/views/**/*.vue': false,
+            [PATTERN]: true,
+          },
+        },
+      });
+
+      expect(
+        configResult.getConfigByUnPostfix('vue/allow-single-word-component-names')?.files,
+      ).toStrictEqual(['src/pages/**/*.vue', PATTERN]);
+    });
+
+    it('does not create `vue/allow-single-word-component-names` eslint config when all patterns are set to `false`', async () => {
+      const configResult = await computeEslintConfig({
+        vue: {
+          doNotRequireComponentNamesToBeMultiWordForPatterns: {
+            'pages/**/*.vue': false,
+            'views/**/*.vue': false,
+          },
+        },
+      });
+
+      expect(
+        configResult.getConfigByUnPostfix('vue/allow-single-word-component-names'),
+      ).toBeUndefined();
+    });
   });
 
   describe('option: `disallowedHtmlTags`', () => {

@@ -6,8 +6,10 @@ import {
   getKeysOfTruthyValues,
   isNonEmptyArray,
   isVersionAtLeast,
+  mergeArrayOrBooleanRecords,
   pluralize,
   readAndParseJson,
+  resolveArrayOrBooleanRecord,
   styleRuleName,
   styleText,
 } from '../src/utils';
@@ -247,6 +249,47 @@ describe('getKeysOfTruthyValues', () => {
     it('returns `undefined` for `undefined` in `nonEmptyArray` mode', () => {
       expect(getKeysOfTruthyValues(undefined, 'nonEmptyArray')).toBeUndefined();
     });
+  });
+});
+
+describe('mergeArrayOrBooleanRecords', () => {
+  it('merges strings, arrays and objects in order without duplicates', () => {
+    expect(mergeArrayOrBooleanRecords<string>('a', ['b', 'a'], {c: true, b: true})).toStrictEqual([
+      'a',
+      'b',
+      'c',
+    ]);
+  });
+
+  it('removes the entries of the earlier sources set to `false` in an object', () => {
+    expect(mergeArrayOrBooleanRecords<string>('a', ['b', 'c'], {a: false, c: false})).toStrictEqual(
+      ['b'],
+    );
+  });
+
+  it('skips falsy sources', () => {
+    expect(mergeArrayOrBooleanRecords(undefined, null, false, '', ['a'])).toStrictEqual(['a']);
+  });
+});
+
+describe('resolveArrayOrBooleanRecord', () => {
+  const DEFAULT_KEYS: readonly string[] = ['a', 'b'];
+
+  it('returns the default keys when the value is not provided', () => {
+    expect(resolveArrayOrBooleanRecord(undefined, DEFAULT_KEYS)).toStrictEqual(DEFAULT_KEYS);
+  });
+
+  it('replaces the default keys with an array', () => {
+    expect(resolveArrayOrBooleanRecord(['c'], DEFAULT_KEYS)).toStrictEqual(['c']);
+    expect(resolveArrayOrBooleanRecord([], DEFAULT_KEYS)).toStrictEqual([]);
+  });
+
+  it('merges an object with the default keys', () => {
+    expect(resolveArrayOrBooleanRecord({a: false, c: true}, DEFAULT_KEYS)).toStrictEqual([
+      'b',
+      'c',
+    ]);
+    expect(resolveArrayOrBooleanRecord({}, DEFAULT_KEYS)).toStrictEqual(DEFAULT_KEYS);
   });
 });
 

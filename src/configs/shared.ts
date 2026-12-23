@@ -23,6 +23,7 @@ import {
   allUnionMembers,
   arrayUnique,
   arrayify,
+  isArray,
   isNonEmptyArray,
   maybeCall,
   objectEntriesUnsafe,
@@ -414,6 +415,8 @@ export const withAllowDefaultProject = (
       }
     : parserOptions;
 
+export const DEFAULT_ASYNC_MATCHERS: readonly string[] = ['toReject', 'toResolve'];
+
 /**
  * Picks the allowed values out of all the possible ones: an array lists them, and an object
  * disallows the ones set to a falsy value.
@@ -423,7 +426,7 @@ export const resolveAllowedValues = <Value extends string>(
   allowedValuesRaw: ArrayOrBooleanRecord<Value> | undefined,
   allValues: readonly Value[],
 ) => {
-  const allowedValues = Array.isArray(allowedValuesRaw)
+  const allowedValues = isArray(allowedValuesRaw)
     ? arrayUnique(allowedValuesRaw)
     : allValues.filter((value) =>
         objectHasOwn(allowedValuesRaw, value) ? allowedValuesRaw[value] : true,

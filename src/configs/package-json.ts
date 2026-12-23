@@ -2,7 +2,7 @@ import type {AgentName} from 'package-manager-detector';
 import {coerce, satisfies} from 'verkit';
 import type {UnConfigContext} from '../config-un/shared';
 import {ERROR, GLOB_PACKAGE_JSON, OFF} from '../constants';
-import {getKeysOfTruthyValues, isEmptyValue} from '../utils';
+import {getKeysOfTruthyValues, isEmptyValue, resolveArrayOrBooleanRecord} from '../utils';
 import {
   type ArrayOrBooleanRecord,
   type ExtraPluginsType,
@@ -137,15 +137,19 @@ export interface PackageJsonEslintConfigOptions<ExtraPlugins extends ExtraPlugin
    * Disallows unnecessary properties in private packages (marked as `"private": true`).
    *
    * Possible values:
-   * - `true`: disallow some properties included by default (see the rule docs).
+   * - `true`: disallow `files` and `publishConfig`.
    * - `false`: do not disallow any properties.
-   * - `string[]`: custom list of disallowed properties.
+   * - array: disallow only the listed properties.
+   * - object: *merged* with the default list, so you can allow a default property by setting it to
+   *   `false` (e.g. `{files: false}`).
+   *
+   * An empty resulting list disallows nothing.
    *
    * Affected rule:
    * - [`package-json/restrict-private-properties`](https://github.com/michaelfaith/eslint-plugin-package-json/blob/HEAD/docs/rules/restrict-private-properties.md)
    * @default false
    */
-  disallowUnnecessaryPropertiesInPrivatePackages?: boolean | readonly string[];
+  disallowUnnecessaryPropertiesInPrivatePackages?: boolean | ArrayOrBooleanRecord;
 
   /**
    * Disallow certain top-level properties in `package.json`.
@@ -154,6 +158,8 @@ export interface PackageJsonEslintConfigOptions<ExtraPlugins extends ExtraPlugin
    *
    * You can set this to a special value `'popularTools'` to bulk disallow top-level properties for
    * popular tools (`prettier`, `eslintConfig`, `stylelint`, `pnpm`, `babel`, etc).
+   *
+   * Nothing is disallowed by default, in which case the rule is disabled.
    *
    * Affected rule:
    * - [`package-json/restrict-top-level-properties`](https://github.com/michaelfaith/eslint-plugin-package-json/blob/HEAD/docs/rules/restrict-top-level-properties.md)
@@ -222,9 +228,12 @@ const DEFAULT_COLLECTIONS_TO_SORT: Readonly<PackageJsonCollectionsToSort> = {
   'pnpm.peerDependencyRules.allowedVersions': true,
 };
 
-const DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY: Readonly<Partial<Record<string, boolean>>> = {
-  browserslist: true,
-};
+const DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY: readonly string[] = ['browserslist'];
+
+const DEFAULT_UNNECESSARY_PROPERTIES_IN_PRIVATE_PACKAGES: readonly string[] = [
+  'files',
+  'publishConfig',
+];
 
 const POPULAR_TOOLS_TOP_LEVEL_PACKAGE_JSON_PROPERTIES = {
   ava: 'AVA',
@@ -316,10 +325,9 @@ export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
 
   const pluginSettings = context.getPluginSettings('package-json');
 
-  const propertiesAllowedToBeEmptyList = getKeysOfTruthyValues(
-    Array.isArray(propertiesAllowedToBeEmpty)
-      ? propertiesAllowedToBeEmpty
-      : {...DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY, ...propertiesAllowedToBeEmpty},
+  const propertiesAllowedToBeEmptyList = resolveArrayOrBooleanRecord(
+    propertiesAllowedToBeEmpty,
+    DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY,
   );
 
   const hasBannedTopLevelProperties = !isEmptyValue(banTopLevelProperties);
@@ -415,8 +423,15 @@ export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
     .addRule(
       'restrict-private-properties',
       disallowUnnecessaryPropertiesInPrivatePackages ? ERROR : OFF,
-      Array.isArray(disallowUnnecessaryPropertiesInPrivatePackages)
-        ? [{blockedProperties: disallowUnnecessaryPropertiesInPrivatePackages}]
+      typeof disallowUnnecessaryPropertiesInPrivatePackages === 'object'
+        ? [
+            {
+              blockedProperties: resolveArrayOrBooleanRecord(
+                disallowUnnecessaryPropertiesInPrivatePackages,
+                DEFAULT_UNNECESSARY_PROPERTIES_IN_PRIVATE_PACKAGES,
+              ),
+            },
+          ]
         : [],
     ) /** @since 0.63.0 */
     .addRule(

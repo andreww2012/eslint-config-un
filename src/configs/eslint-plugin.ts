@@ -1,7 +1,13 @@
 import {ERROR, GLOB_JS_TS_EXTENSION, OFF, WARNING} from '../constants';
 import {RULE_CATEGORIES_PER_PLUGIN} from '../eslint-rule-categories.gen';
 import type {ConditionalKeys, NonEmptyTuple} from '../types';
-import {allUnionMembers, arrayIncludes, getKeysOfTruthyValues, objectFromKeys} from '../utils';
+import {
+  allUnionMembers,
+  arrayIncludes,
+  getKeysOfTruthyValues,
+  isArray,
+  objectFromKeys,
+} from '../utils';
 import {generateDefaultTestFiles} from './shared';
 import {
   type ArrayOrBooleanRecord,
@@ -119,7 +125,7 @@ export interface EslintPluginEslintConfigOptions<
    * - `true`: enforce the default list of checks;
    * - `false`: do not enforce any check, effectively disabling the rule;
    * - `'all'`: enforce all the checks (the rule's own default);
-   * - array form completely overrides the default list;
+   * - array form completely overrides the default list, and an empty one is the same as `false`;
    * - object form will be merged with the default list.
    *
    * Affected rule:
@@ -159,7 +165,7 @@ export default defineUnConfig<EslintPluginEslintConfigOptions>(
       ? SCHEMA_COMPLETENESS_CHECKS
       : schemaCompletenessChecks
         ? getKeysOfTruthyValues(
-            Array.isArray(schemaCompletenessChecks)
+            isArray(schemaCompletenessChecks)
               ? schemaCompletenessChecks
               : {
                   ...DEFAULT_SCHEMA_COMPLETENESS_CHECKS,

@@ -254,6 +254,26 @@ describe('options', () => {
         configResult.getRuleEntryOptions('angular/general', 'angular/component-class-suffix'),
       ).toStrictEqual([{suffixes: SUFFIXES}]);
     });
+
+    it('merges an object with the default suffix on `angular/component-class-suffix` rule', async () => {
+      const configResult = await computeEslintConfig({
+        angular: {componentClassSuffixes: {Page: true}},
+      });
+
+      expect(
+        configResult.getRuleEntryOptions('angular/general', 'angular/component-class-suffix'),
+      ).toStrictEqual([{suffixes: ['Component', 'Page']}]);
+    });
+
+    it('disables `angular/component-class-suffix` rule when an object removes the only suffix', async () => {
+      const configResult = await computeEslintConfig({
+        angular: {componentClassSuffixes: {Component: false}},
+      });
+
+      expect(
+        configResult.getRuleEntrySeverity('angular/general', 'angular/component-class-suffix'),
+      ).toBe(0);
+    });
   });
 
   describe('option: `componentSelector`', () => {
@@ -367,6 +387,26 @@ describe('options', () => {
       expect(
         configResult.getRuleEntryOptions('angular/general', 'angular/directive-class-suffix'),
       ).toStrictEqual([{suffixes: SUFFIXES}]);
+    });
+
+    it('merges an object with the default suffix on `angular/directive-class-suffix` rule', async () => {
+      const configResult = await computeEslintConfig({
+        angular: {directiveClassSuffixes: {Behavior: true}},
+      });
+
+      expect(
+        configResult.getRuleEntryOptions('angular/general', 'angular/directive-class-suffix'),
+      ).toStrictEqual([{suffixes: ['Directive', 'Behavior']}]);
+    });
+
+    it('disables `angular/directive-class-suffix` rule when an object removes the only suffix', async () => {
+      const configResult = await computeEslintConfig({
+        angular: {directiveClassSuffixes: {Directive: false}},
+      });
+
+      expect(
+        configResult.getRuleEntrySeverity('angular/general', 'angular/directive-class-suffix'),
+      ).toBe(0);
     });
   });
 
@@ -588,6 +628,20 @@ describe('options', () => {
         configResult.getRuleEntryOptions('angular/general', 'angular/no-input-prefix'),
       ).toStrictEqual([{prefixes: PREFIXES}]);
     });
+
+    it.each([
+      ['adds a prefix to the default one', {handle: true}, ['on', 'handle']],
+      ['removes the default prefix', {handle: true, on: false}, ['handle']],
+    ] as const)(
+      '%s of `angular/no-input-prefix` rule when provided as object',
+      async (_effect, disallowedInputPrefixes, prefixes) => {
+        const configResult = await computeEslintConfig({angular: {disallowedInputPrefixes}});
+
+        expect(
+          configResult.getRuleEntryOptions('angular/general', 'angular/no-input-prefix'),
+        ).toStrictEqual([{prefixes}]);
+      },
+    );
   });
 
   describe('option: `disallowAttributeDecorator`', () => {

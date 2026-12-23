@@ -412,6 +412,18 @@ describe('options', () => {
         ),
       ).toStrictEqual([{blockedProperties: PROPERTIES}]);
     });
+
+    it('merges an object with the default blocked properties of `package-json/restrict-private-properties` rule', async () => {
+      const configResult = await computeEslintConfig({
+        packageJson: {
+          disallowUnnecessaryPropertiesInPrivatePackages: {files: false, funding: true},
+        },
+      });
+
+      expect(
+        configResult.getRuleEntry('package-json', 'package-json/restrict-private-properties'),
+      ).toStrictEqual([2, {blockedProperties: ['publishConfig', 'funding']}]);
+    });
   });
 
   describe('option: `banTopLevelProperties`', () => {

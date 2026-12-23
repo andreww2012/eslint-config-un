@@ -417,6 +417,36 @@ describe('options', () => {
         configResult.getRuleEntry('better-tailwindcss', 'better-tailwindcss/no-restricted-classes'),
       ).toMatchInlineSnapshot('[2, {"restrict": ["flex", "block"]}]');
     });
+
+    it('sets the messages in `better-tailwindcss/no-restricted-classes` rule when provided as object', async () => {
+      const MESSAGE = 'Use `grid` instead';
+
+      const configResult = await computeEslintConfig(
+        {betterTailwind: {restrictedClasses: {flex: MESSAGE, block: true, hidden: false}}},
+        {un: {plugins: {'better-tailwindcss': {settings: TW3_SETTINGS}}}},
+      );
+
+      expect(
+        configResult.getRuleEntryOptions(
+          'better-tailwindcss',
+          'better-tailwindcss/no-restricted-classes',
+        ),
+      ).toStrictEqual([{restrict: [{pattern: 'flex', message: MESSAGE}, 'block']}]);
+    });
+
+    it('disables `better-tailwindcss/no-restricted-classes` rule when an object has no enabled classes', async () => {
+      const configResult = await computeEslintConfig(
+        {betterTailwind: {restrictedClasses: {flex: false}}},
+        {un: {plugins: {'better-tailwindcss': {settings: TW3_SETTINGS}}}},
+      );
+
+      expect(
+        configResult.getRuleEntrySeverity(
+          'better-tailwindcss',
+          'better-tailwindcss/no-restricted-classes',
+        ),
+      ).toBe(0);
+    });
   });
 
   describe('option: `breakUpClassesIntoMultipleLines`', () => {
