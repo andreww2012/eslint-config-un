@@ -599,8 +599,8 @@ importers:
         specifier: 3.1.1
         version: 3.1.1(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       '@sap-ux/eslint-plugin-fiori-tools':
-        specifier: 10.18.8
-        version: 10.18.8(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript-eslint@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))
+        specifier: 10.18.11
+        version: 10.18.11(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript-eslint@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))
       '@smarttools/eslint-plugin-rxjs':
         specifier: 1.0.22
         version: 1.0.22(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
@@ -6587,8 +6587,8 @@ packages:
       eslint: '>=8.0.0'
       typescript: '>=4.3.5'
 
-  '@sap-ux/eslint-plugin-fiori-tools@10.18.8':
-    resolution: {integrity: sha512-UjuxbBUU3RsEoGWCMrTv7lstVfmcZqNPtwBxvrF5dDJiAVar3ecrajOlmqPioGD9e5xrD6xIV8oVTg5KpXns/Q==}
+  '@sap-ux/eslint-plugin-fiori-tools@10.18.11':
+    resolution: {integrity: sha512-7EU3wewRAIZEd6+pwjQODdQ1QIKhnlIlokiftah86GXN4ptXRnKaX0X09PhYE2BciW+snTOWfZAUWSdKLYqkrQ==}
     engines: {node: '>=22.x'}
     peerDependencies:
       eslint: ^9 || ^10
@@ -20709,7 +20709,7 @@ snapshots:
       - supports-color
       - tsrs
 
-  '@sap-ux/eslint-plugin-fiori-tools@10.18.8(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript-eslint@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))':
+  '@sap-ux/eslint-plugin-fiori-tools@10.18.11(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript-eslint@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))':
     dependencies:
       '@typescript-eslint/eslint-plugin': 8.61.1(@typescript-eslint/parser@8.61.1(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       '@typescript-eslint/parser': 8.61.1(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
