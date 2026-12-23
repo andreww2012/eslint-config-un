@@ -2,8 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('lit-a11y', {
   configs: ['lit'],
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/open-wc/open-wc/blob/HEAD/packages/eslint-plugin-lit-a11y/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/open-wc/open-wc',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/packages/eslint-plugin-lit-a11y/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-lit-a11y/lib/rules/${ruleName}.js`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   gitTag: (tag) => `eslint-plugin-lit-a11y@${tag}`,
   rules: {
     'accessible-emoji': {disableInCodeBlocks: 'runtimeOnly'},

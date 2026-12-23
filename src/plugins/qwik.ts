@@ -1,11 +1,19 @@
-import {definePluginMetadata} from './shared';
+import {definePluginMetadata, ruleNameToCamelCase} from './shared';
 
 export default definePluginMetadata('qwik', {
   configs: ['qwik'],
-  docsUrl: 'https://qwik.dev/docs/advanced/eslint',
-  ruleDocsUrl: (ruleName) => `https://qwik.dev/docs/advanced/eslint#${ruleName}`,
-  ruleDocsRefs: {
-    'no-async-prevent-default': null,
+  locations: {
+    repoUrl: 'https://github.com/QwikDev/qwik',
+    docsUrl: 'https://qwik.dev/docs/advanced/eslint',
+    ruleDocsRefs: {
+      'no-async-prevent-default': null,
+    },
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://qwik.dev/docs/advanced/eslint#${ruleName}`,
+      // cspell:disable-next-line
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-qwik/src/${ruleName === 'jsx-a' ? 'jsxAtag' : ruleNameToCamelCase(ruleName)}.ts`,
+      published: 'dist/index.js',
+    }),
   },
   gitTag: (version) => `eslint-plugin-qwik@${version}`,
   rules: {

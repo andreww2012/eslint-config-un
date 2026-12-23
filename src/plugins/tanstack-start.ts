@@ -2,9 +2,15 @@ import {definePluginMetadata, gitTagUnknown} from './shared';
 
 export default definePluginMetadata('tanstack-start', {
   configs: ['tanstackStart'],
-  docsUrl: {label: 'docs (not plugin-specific)', url: 'https://tanstack.com/start/latest'},
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/TanStack/router/blob/HEAD/packages/eslint-plugin-start/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/TanStack/router',
+    docsUrl: {label: 'docs (not plugin-specific)', url: 'https://tanstack.com/start/latest'},
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/packages/eslint-plugin-start/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-start/src/rules/${ruleName}/${ruleName}.rule.ts`,
+      published: `dist/esm/rules/${ruleName}/${ruleName}.rule.js`,
+    }),
+  },
   gitTag: gitTagUnknown,
   suggestedPrefix: ['@tanstack/start', 'more concise and convenient to use; `@` feels redundant'],
   rules: {

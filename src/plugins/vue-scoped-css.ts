@@ -2,8 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('vue-scoped-css', {
   configs: ['vue'],
-  ruleDocsUrl: (ruleName) =>
-    `https://future-architect.github.io/eslint-plugin-vue-scoped-css/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/future-architect/eslint-plugin-vue-scoped-css',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://future-architect.github.io/eslint-plugin-vue-scoped-css/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   rules: {
     'enforce-style-type': {disableInCodeBlocks: 'tooStrict'},
     'no-unused-keyframes': {disableInCodeBlocks: 'unused'},

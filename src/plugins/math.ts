@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('math', {
   configs: ['math'],
-  docsUrl: 'https://ota-meshi.github.io/eslint-plugin-math',
-  ruleDocsUrl: (ruleName) =>
-    `https://ota-meshi.github.io/eslint-plugin-math/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/ota-meshi/eslint-plugin-math',
+    docsUrl: 'https://ota-meshi.github.io/eslint-plugin-math',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://ota-meshi.github.io/eslint-plugin-math/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'lib/index.mjs',
+    }),
+  },
   rules: {
     abs: {
       requiresTypeInfo: 'optional',

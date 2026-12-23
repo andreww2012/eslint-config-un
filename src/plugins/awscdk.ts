@@ -2,8 +2,18 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('awscdk', {
   configs: ['awsCdk'],
-  docsUrl: 'https://awscdk-lint.dev',
-  ruleDocsUrl: (ruleName) => `https://awscdk-lint.dev/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/ren-yamanashi/awscdk-lint',
+    docsUrl: 'https://awscdk-lint.dev',
+    rules: (ruleName, {repoUrl, ref}) => {
+      const filePath = `src/rules/${ruleName}${ruleName === 'no-unused-props' ? '/index' : ''}.ts`;
+      return {
+        docs: `https://awscdk-lint.dev/rules/${ruleName}.html`,
+        source: `${repoUrl}/blob/${ref}/packages/eslint/${filePath}`,
+        published: filePath,
+      };
+    },
+  },
   gitTag: (version) => `eslint-plugin-awscdk@${version}`,
   predecessorPackage: 'eslint-cdk-plugin',
   rules: {

@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('eslint-comments', {
   configs: ['eslintComments'],
-  docsUrl: 'https://eslint-community.github.io/eslint-plugin-eslint-comments',
-  ruleDocsUrl: (ruleName) =>
-    `https://eslint-community.github.io/eslint-plugin-eslint-comments/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/eslint-community/eslint-plugin-eslint-comments',
+    docsUrl: 'https://eslint-community.github.io/eslint-plugin-eslint-comments',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://eslint-community.github.io/eslint-plugin-eslint-comments/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.js`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   predecessorPackage: 'eslint-plugin-eslint-comments',
   suggestedPrefix: [
     '@eslint-community/eslint-comments',

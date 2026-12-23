@@ -2,8 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('unused-imports', {
   configs: ['unusedImports'],
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/sweepline/eslint-plugin-unused-imports/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/sweepline/eslint-plugin-unused-imports',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   rules: {
     'no-unused-imports': {
       disableInCodeBlocks: 'unused',

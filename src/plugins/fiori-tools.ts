@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('fiori-tools', {
   configs: ['fioriTools'],
-  docsUrl: 'https://github.com/SAP/open-ux-tools/tree/HEAD/packages/eslint-plugin-fiori-tools',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/SAP/open-ux-tools/blob/HEAD/packages/eslint-plugin-fiori-tools/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/SAP/open-ux-tools',
+    docsUrl: ({repoUrl}) => `${repoUrl}/tree/HEAD/packages/eslint-plugin-fiori-tools`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/packages/eslint-plugin-fiori-tools/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-fiori-tools/src/rules/${ruleName}.ts`,
+      published: 'lib/index.js',
+    }),
+  },
   gitTag: (version) => `@sap-ux/eslint-plugin-fiori-tools@${version}`,
   suggestedPrefix: [
     '@sap-ux/fiori-tools',

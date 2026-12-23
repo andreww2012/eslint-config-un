@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('es', {
   configs: ['es'],
-  docsUrl: 'https://eslint-community.github.io/eslint-plugin-es-x',
-  ruleDocsUrl: (ruleName) =>
-    `https://eslint-community.github.io/eslint-plugin-es-x/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/eslint-community/eslint-plugin-es-x',
+    docsUrl: 'https://eslint-community.github.io/eslint-plugin-es-x',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://eslint-community.github.io/eslint-plugin-es-x/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   predecessorPackage: 'eslint-plugin-es',
   suggestedPrefix: [
     'es-x',

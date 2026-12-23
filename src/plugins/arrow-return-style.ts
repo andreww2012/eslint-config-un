@@ -2,10 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('arrow-return-style', {
   configs: ['arrowReturnStyle'],
-  docsUrl:
-    'https://github.com/christopher-buss/eslint-plugin-arrow-return-style-x/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/christopher-buss/eslint-plugin-arrow-return-style-x/blob/HEAD/src/rules/${ruleName}/documentation.md`,
+  locations: {
+    repoUrl: 'https://github.com/christopher-buss/eslint-plugin-arrow-return-style-x',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/src/rules/${ruleName}/documentation.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}/rule.ts`,
+      published: 'dist/src/index.mjs',
+    }),
+  },
   predecessorPackage: 'eslint-plugin-arrow-return-style',
   suggestedPrefix: [
     'arrow-return-style-x',

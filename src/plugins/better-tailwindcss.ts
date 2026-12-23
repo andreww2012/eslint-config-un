@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('better-tailwindcss', {
   configs: ['betterTailwind'],
-  docsUrl: 'https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/schoero/eslint-plugin-better-tailwindcss/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/schoero/eslint-plugin-better-tailwindcss',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   predecessorPackage: 'eslint-plugin-readable-tailwind',
   rules: {
     'enforce-canonical-classes': {stylistic: true},

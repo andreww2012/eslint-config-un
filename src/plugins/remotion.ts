@@ -18,10 +18,23 @@ const RULE_DOCS_PATHS: Readonly<Partial<Record<string, string>>> = {
   'valid-tone-frequency': 'audio/pitch',
 };
 
+const RULE_FILE_NAMES: Readonly<Partial<Record<string, string>>> = {
+  'duration-in-frames': 'no-duration-frames-infinity',
+  'from-0': 'no-from-0',
+  'v4-config-import': 'v4-import',
+};
+
 export default definePluginMetadata('remotion', {
   configs: ['remotion'],
-  docsUrl: `${DOCS_URL}/eslint-plugin`,
-  ruleDocsUrl: (ruleName) => `${DOCS_URL}/${RULE_DOCS_PATHS[ruleName] || 'eslint-plugin'}`,
+  locations: {
+    repoUrl: 'https://github.com/remotion-dev/remotion',
+    docsUrl: `${DOCS_URL}/eslint-plugin`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${DOCS_URL}/${RULE_DOCS_PATHS[ruleName] || 'eslint-plugin'}`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin/src/rules/${RULE_FILE_NAMES[ruleName] || ruleName}.ts`,
+      published: 'dist/esm/index.mjs',
+    }),
+  },
   suggestedPrefix: ['@remotion', 'more concise and convenient to use; `@` feels redundant'],
   rules: {
     'deterministic-randomness': {disableInCodeBlocks: 'runtimeOnly', disableInTestFiles: true},

@@ -2,8 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('zod-mini', {
   configs: ['zod'],
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod-mini/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/marcalexiei/eslint-zod',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/plugins/eslint-plugin-zod-mini/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/plugins/eslint-plugin-zod-mini/src/rules/${ruleName}.ts`,
+      published: `dist/rules/${ruleName}.mjs`,
+    }),
+  },
   gitTag: (version) => `eslint-plugin-zod-mini@${version}`,
   rules: {
     'consistent-import': {stylistic: true},

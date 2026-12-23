@@ -3,9 +3,15 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('markdown', {
   configs: ['markdown'],
   isMainPlugin: true,
-  docsUrl: 'https://github.com/eslint/markdown/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/eslint/markdown/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/eslint/markdown',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.js`,
+      published: `dist/rules/${ruleName}.js`,
+    }),
+  },
   rules: {
     'fenced-code-meta': {disableInCodeBlocks: 'tooStrict'},
     'heading-increment': {disableInCodeBlocks: 'fragment'},

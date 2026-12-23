@@ -4,8 +4,15 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('svelte', {
   configs: ['svelte'],
   isMainPlugin: true,
-  docsUrl: 'https://sveltejs.github.io/eslint-plugin-svelte',
-  ruleDocsUrl: (ruleName) => `https://sveltejs.github.io/eslint-plugin-svelte/rules/${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/sveltejs/eslint-plugin-svelte',
+    docsUrl: 'https://sveltejs.github.io/eslint-plugin-svelte',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://sveltejs.github.io/eslint-plugin-svelte/rules/${ruleName}`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-svelte/src/rules/${ruleName}.ts`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   gitTag: (version) => `eslint-plugin-svelte@${version}`,
   predecessorPackage: '@ota-meshi/eslint-plugin-svelte', // cspell:disable-line
   prettierLanguage: 'svelte',

@@ -2,10 +2,15 @@ import {definePluginMetadata, gitTagAsVersion} from './shared';
 
 export default definePluginMetadata('erasable-syntax-only', {
   configs: ['erasableSyntaxOnly'],
-  docsUrl:
-    'https://github.com/JoshuaKGoldberg/eslint-plugin-erasable-syntax-only/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/JoshuaKGoldberg/eslint-plugin-erasable-syntax-only/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/JoshuaKGoldberg/eslint-plugin-erasable-syntax-only',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: `dist/rules/${ruleName}.js`,
+    }),
+  },
   gitTag: gitTagAsVersion,
   rules: {
     enums: {disableInCodeBlocks: 'runtimeOnly'},

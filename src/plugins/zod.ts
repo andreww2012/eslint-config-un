@@ -3,10 +3,15 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('zod', {
   configs: ['zod'],
   isMainPlugin: true,
-  docsUrl:
-    'https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/marcalexiei/eslint-zod/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/marcalexiei/eslint-zod',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/plugins/eslint-plugin-zod/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/plugins/eslint-plugin-zod/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/plugins/eslint-plugin-zod/src/rules/${ruleName}.ts`,
+      published: `dist/rules/${ruleName}.mjs`,
+    }),
+  },
   gitTag: (version) => `eslint-plugin-zod@${version}`,
   predecessorPackage: 'eslint-plugin-zod-x',
   rules: {

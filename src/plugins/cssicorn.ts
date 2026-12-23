@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('cssicorn', {
   configs: ['css'],
-  docsUrl: 'https://github.com/sindresorhus/eslint-cssicorn/blob/HEAD/readme.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/sindresorhus/eslint-cssicorn/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/sindresorhus/eslint-cssicorn',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/readme.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/rules/${ruleName}.js`,
+      published: `rules/${ruleName}.js`,
+    }),
+  },
   rules: {
     'consistent-compound-selector-order': {stylistic: true},
     'consistent-custom-property-fallbacks': {

@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('node', {
   configs: ['node'],
-  docsUrl: 'https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/eslint-community/eslint-plugin-n',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.js`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   predecessorPackage: 'eslint-plugin-node',
   suggestedPrefix: [
     'n',

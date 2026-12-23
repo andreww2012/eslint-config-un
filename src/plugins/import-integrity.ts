@@ -2,8 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('import-integrity', {
   configs: ['importIntegrity'],
-  docsUrl: 'https://github.com/nebrius/import-integrity-lint/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) => `https://nebrius.github.io/import-integrity-lint/rules/${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/nebrius/import-integrity-lint',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://nebrius.github.io/import-integrity-lint/rules/${ruleName}`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}/rule.ts`,
+      published: `dist/rules/${ruleName}/rule.js`,
+    }),
+  },
   predecessorPackage: 'eslint-plugin-fast-import',
   rules: {
     'no-builtin-modules': {disableInCodeBlocks: 'runtimeOnly'},

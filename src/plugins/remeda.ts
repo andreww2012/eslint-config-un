@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('remeda', {
   configs: ['remeda'],
-  docsUrl: 'https://github.com/AndreaPontrandolfo/eslint-plugin-remeda/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/AndreaPontrandolfo/eslint-plugin-remeda/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/AndreaPontrandolfo/eslint-plugin-remeda',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   rules: {
     'collection-method-value': {disableInCodeBlocks: 'unused'},
     'prefer-constant': {stylistic: true},

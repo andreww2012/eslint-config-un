@@ -2,8 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('astro', {
   configs: ['astro'],
-  docsUrl: 'https://ota-meshi.github.io/eslint-plugin-astro',
-  ruleDocsUrl: (ruleName) => `https://ota-meshi.github.io/eslint-plugin-astro/rules/${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/ota-meshi/eslint-plugin-astro',
+    docsUrl: 'https://ota-meshi.github.io/eslint-plugin-astro',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://ota-meshi.github.io/eslint-plugin-astro/rules/${ruleName}`,
+      source: `${repoUrl}/blob/${ref}/src/${ruleName.startsWith('jsx-a11y/') ? 'a11y/rules' : `rules/${ruleName}`}.ts`,
+      published: 'lib/index.mjs',
+    }),
+  },
   prettierLanguage: 'astro',
   rules: {
     'jsx-a11y/alt-text': {disableInCodeBlocks: 'runtimeOnly'},

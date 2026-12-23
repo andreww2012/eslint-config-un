@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('regexp', {
   configs: ['regexp'],
-  docsUrl: 'https://ota-meshi.github.io/eslint-plugin-regexp',
-  ruleDocsUrl: (ruleName) =>
-    `https://ota-meshi.github.io/eslint-plugin-regexp/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/ota-meshi/eslint-plugin-regexp',
+    docsUrl: 'https://ota-meshi.github.io/eslint-plugin-regexp',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://ota-meshi.github.io/eslint-plugin-regexp/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.ts`,
+      published: 'dist/index.js',
+    }),
+  },
   rules: {
     'grapheme-string-literal': {stylistic: true},
     'hexadecimal-escape': {stylistic: true},

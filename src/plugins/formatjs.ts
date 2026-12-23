@@ -2,8 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('formatjs', {
   configs: ['formatJs'],
-  docsUrl: 'https://formatjs.github.io/docs/tooling/linter',
-  ruleDocsUrl: (ruleName) => `https://formatjs.github.io/docs/tooling/linter#${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/formatjs/formatjs',
+    docsUrl: 'https://formatjs.github.io/docs/tooling/linter',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://formatjs.github.io/docs/tooling/linter#${ruleName}`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-formatjs/rules/${ruleName}.ts`,
+      published: 'index.js',
+    }),
+  },
   gitTag: (tag) => `eslint-plugin-formatjs@${tag}`,
   rules: {
     'blocklist-elements': {disableInCodeBlocks: 'tooStrict'},

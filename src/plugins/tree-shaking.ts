@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('tree-shaking', {
   configs: ['treeShaking'],
-  docsUrl: 'https://github.com/lukastaegert/eslint-plugin-tree-shaking/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/lukastaegert/eslint-plugin-tree-shaking/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/lukastaegert/eslint-plugin-tree-shaking',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   rules: {
     'no-side-effects-in-initialization': {
       disableInCodeBlocks: 'runtimeOnly',

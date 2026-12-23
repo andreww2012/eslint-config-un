@@ -2,7 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('tsrx', {
   configs: ['tsrx'],
-  docsUrl: 'https://github.com/tsrx-org/tsrx/blob/HEAD/packages/eslint-plugin/README.md',
+  locations: {
+    repoUrl: 'https://github.com/tsrx-org/tsrx',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/packages/eslint-plugin/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin/src/rules/${ruleName}.ts`,
+      published: 'dist/index.js',
+    }),
+  },
   gitTag: (version) => `@tsrx/eslint-plugin@${version}`,
   predecessorPackage: '@ripple-ts/eslint-plugin',
   rules: {

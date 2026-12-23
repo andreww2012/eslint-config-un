@@ -3,16 +3,21 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('angular', {
   configs: ['angular'],
   isMainPlugin: true,
-  docsUrl:
-    'https://github.com/angular-eslint/angular-eslint/blob/HEAD/packages/eslint-plugin/README.md',
-  ruleDocsUrl: (ruleName, ref = 'HEAD') =>
-    `https://github.com/angular-eslint/angular-eslint/blob/${ref}/packages/eslint-plugin/docs/rules/${ruleName}.md`,
-  // Removed rules
-  ruleDocsRefs: {
-    'no-conflicting-lifecycle': 'v21.4.0',
-    'no-host-metadata-property': 'v18.4.3',
-    'prefer-standalone-component': 'v18.4.3',
-    'sort-ngmodule-metadata-arrays': 'v18.4.3',
+  locations: {
+    repoUrl: 'https://github.com/angular-eslint/angular-eslint',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/packages/eslint-plugin/README.md`,
+    // Removed rules
+    ruleDocsRefs: {
+      'no-conflicting-lifecycle': 'v21.4.0',
+      'no-host-metadata-property': 'v18.4.3',
+      'prefer-standalone-component': 'v18.4.3',
+      'sort-ngmodule-metadata-arrays': 'v18.4.3',
+    },
+    rules: (ruleName, {repoUrl, docsRef = 'HEAD', ref}) => ({
+      docs: `${repoUrl}/blob/${docsRef}/packages/eslint-plugin/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin/src/rules/${ruleName}.ts`,
+      published: `dist/rules/${ruleName}.js`,
+    }),
   },
   suggestedPrefix: ['@angular-eslint', 'more concise and convenient to use; `@` feels redundant'],
   rules: {

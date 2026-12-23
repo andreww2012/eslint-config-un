@@ -5,11 +5,18 @@ const EXPERIMENTAL_PREFIX_REGEX = /^exp-/;
 
 export default definePluginMetadata('stylistic', {
   configs: ['stylistic'],
-  docsUrl: 'https://eslint.style',
-  ruleDocsUrl: (ruleName, ref) =>
-    ref
-      ? `https://github.com/eslint-stylistic/eslint-stylistic/blob/${ref}/packages/eslint-plugin/rules/${ruleName}/README.md`
-      : `https://eslint.style/rules/${ruleName.replace(EXPERIMENTAL_PREFIX_REGEX, '')}`,
+  locations: {
+    repoUrl: 'https://github.com/eslint-stylistic/eslint-stylistic',
+    docsUrl: 'https://eslint.style',
+    rules: (ruleName, {repoUrl, ref}) => {
+      const stableRuleName = ruleName.replace(EXPERIMENTAL_PREFIX_REGEX, '');
+      return {
+        docs: `https://eslint.style/rules/${stableRuleName}`,
+        source: `${repoUrl}/blob/${ref}/packages/eslint-plugin/rules/${stableRuleName}/${stableRuleName}.ts`,
+        published: 'dist/index.js',
+      };
+    },
+  },
   suggestedPrefix: ['@stylistic', 'more concise and convenient to use; `@` feels redundant'],
   prettierLanguage: 'js',
   allRulesStylistic: true,

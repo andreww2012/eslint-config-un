@@ -3,8 +3,14 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('react', {
   configs: ['react'],
   isMainPlugin: true,
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/jsx-eslint/eslint-plugin-react',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.js`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   prettierLanguage: 'js',
   rules: {
     'boolean-prop-naming': {stylistic: true},

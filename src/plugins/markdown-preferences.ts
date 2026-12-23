@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('markdown-preferences', {
   configs: ['markdownPreferences'],
-  docsUrl: 'https://ota-meshi.github.io/eslint-plugin-markdown-preferences',
-  ruleDocsUrl: (ruleName) =>
-    `https://ota-meshi.github.io/eslint-plugin-markdown-preferences/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/ota-meshi/eslint-plugin-markdown-preferences',
+    docsUrl: 'https://ota-meshi.github.io/eslint-plugin-markdown-preferences',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://ota-meshi.github.io/eslint-plugin-markdown-preferences/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'lib/index.js',
+    }),
+  },
   prettierLanguage: 'markdown',
   rules: {
     'atx-heading-closing-sequence': {stylistic: true, prettierIncompatible: true},

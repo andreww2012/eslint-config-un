@@ -28,6 +28,7 @@ import {
   renderRuleName,
   ruleEntries,
 } from '../../shared/plugin-metadata';
+import {findRuleFile} from '../../shared/rule-files';
 
 const styleTrait = (trait: RuleTrait) => styleText('cyan', trait);
 const styleFileName = (fileName: string) => styleText('yellow', fileName);
@@ -550,13 +551,33 @@ const writeAutofixDefaultsJsdoc = async (plugins: readonly DiscoveredPlugin[]) =
   );
 };
 
+/**
+ * Returns an error for every rule whose file is not known or does not exist
+ */
+const validateRuleFiles = (plugins: readonly DiscoveredPlugin[]) =>
+  plugins.flatMap((plugin) =>
+    (RULE_NAMES_PER_PLUGIN[plugin.prefix] || []).flatMap((ruleName) => {
+      const file = findRuleFile(plugin, ruleName);
+      if (!file.isMissing) {
+        return [];
+      }
+
+      const styledRuleName = styleRuleName(prefixRuleName(plugin.prefix, ruleName));
+      const styledKeys = `${styleText('cyan', 'source')} and ${styleText('cyan', 'published')} in ${styleText('cyan', 'locations.rules')}`;
+      return file.pathPattern
+        ? `${styledRuleName} is not in ${styleFileName(file.pathPattern)} (anymore): check ${styledKeys}`
+        : `${styledRuleName} is in an unknown file: set ${styleText('cyan', 'locations.rules')}`;
+    }),
+  );
+
 export const writePluginMetadataArtifacts = async (format: (code: string) => Promise<string>) => {
   const {plugins, oxlintNativeRules} = await allKeyed({
     plugins: readPluginMetadata(),
     oxlintNativeRules: readOxlintNativeRules(),
   });
 
-  const {errors, warnings} = validate(plugins, oxlintNativeRules);
+  const {errors: metadataErrors, warnings} = validate(plugins, oxlintNativeRules);
+  const errors = [...metadataErrors, ...validateRuleFiles(plugins)];
   invariant(
     errors.length === 0,
     `Invalid plugin metadata:\n${errors.map((error) => `- ${error}`).join('\n')}`,

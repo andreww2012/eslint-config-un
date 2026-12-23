@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('zod-openapi', {
   configs: ['zodOpenapi'],
-  docsUrl: 'https://github.com/samchungy/eslint-plugin-zod-openapi/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/samchungy/eslint-plugin-zod-openapi/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/samchungy/eslint-plugin-zod-openapi',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}/rule.ts`,
+      published: `lib-commonjs/rules/${ruleName}/rule.js`,
+    }),
+  },
   rules: {
     'prefer-meta-last': {requiresTypeInfo: true},
     'prefer-zod-default': {requiresTypeInfo: true},

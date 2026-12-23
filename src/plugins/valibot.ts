@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('valibot', {
   configs: ['valibot'],
-  docsUrl: 'https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/nimaebra/eslint-plugin-valibot',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   rules: {
     'consistent-import': {stylistic: true},
     'no-any-schema': {disableInCodeBlocks: 'typeStrictness'},

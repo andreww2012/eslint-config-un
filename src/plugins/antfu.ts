@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('antfu', {
   configs: ['antfu'],
-  docsUrl: 'https://github.com/antfu/eslint-plugin-antfu/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/antfu/eslint-plugin-antfu/blob/HEAD/src/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/antfu/eslint-plugin-antfu',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/src/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   prettierLanguage: 'js',
   rules: {
     'consistent-chaining': {stylistic: true, prettierIncompatible: true},

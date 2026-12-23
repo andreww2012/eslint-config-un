@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('promise', {
   configs: ['promise'],
-  docsUrl: 'https://github.com/eslint-community/eslint-plugin-promise/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/eslint-community/eslint-plugin-promise/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/eslint-community/eslint-plugin-promise',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/rules/${ruleName}.js`,
+      published: `rules/${ruleName}.js`,
+    }),
+  },
   rules: {
     'catch-or-return': {disableInCodeBlocks: 'tooStrict'},
     'no-callback-in-promise': {disableInCodeBlocks: 'runtimeOnly'},

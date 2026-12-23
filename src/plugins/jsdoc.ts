@@ -1,10 +1,22 @@
-import {definePluginMetadata} from './shared';
+import {definePluginMetadata, ruleNameToCamelCase} from './shared';
+
+const GENERATED_RULE_REGEX =
+  /^reject-|^require-(?:next|template|throws|yields)-(?:description|type)$/;
 
 export default definePluginMetadata('jsdoc', {
   configs: ['jsdoc'],
-  docsUrl: 'https://github.com/gajus/eslint-plugin-jsdoc/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/gajus/eslint-plugin-jsdoc/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/gajus/eslint-plugin-jsdoc',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => {
+      const filePath = `src/${GENERATED_RULE_REGEX.test(ruleName) ? 'index' : `rules/${ruleNameToCamelCase(ruleName)}`}.js`;
+      return {
+        docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+        source: `${repoUrl}/blob/${ref}/${filePath}`,
+        published: filePath,
+      };
+    },
+  },
   rules: {
     'check-alignment': {stylistic: true},
     'check-examples': {disableInCodeBlocks: 'runtimeOnly'},

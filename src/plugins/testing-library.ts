@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('testing-library', {
   configs: ['testingLibrary'],
-  docsUrl: 'https://github.com/testing-library/eslint-plugin-testing-library/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/testing-library/eslint-plugin-testing-library/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/testing-library/eslint-plugin-testing-library',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   rules: {
     'consistent-data-testid': {disableInCodeBlocks: 'tooStrict'},
     'no-container': {disableInCodeBlocks: 'tooStrict'},

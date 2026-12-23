@@ -2,7 +2,11 @@ import {definePluginMetadata, gitTagUnknown} from './shared';
 
 export default definePluginMetadata('civet', {
   configs: ['civet'],
-  docsUrl: 'https://github.com/DanielXMoore/Civet/blob/HEAD/integration/eslint/README.md',
+  locations: {
+    repoUrl: 'https://github.com/DanielXMoore/Civet',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/integration/eslint/README.md`,
+    rules: null,
+  },
   gitTag: gitTagUnknown,
   rules: {},
 });

@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('solid', {
   configs: ['solid'],
-  docsUrl: 'https://github.com/solidjs/eslint-plugin-solid/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/solidjs/eslint-plugin-solid/blob/HEAD/packages/eslint-plugin-solid/docs/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/solidjs/eslint-plugin-solid',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/packages/eslint-plugin-solid/docs/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-solid/src/rules/${ruleName}.ts`,
+      published: `src/rules/${ruleName}.ts`,
+    }),
+  },
   rules: {
     imports: {stylistic: true},
     'jsx-no-undef': {disableInCodeBlocks: 'tooStrict'},

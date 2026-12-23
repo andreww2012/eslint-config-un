@@ -2,7 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('you-dont-need-lodash-underscore', {
   configs: ['youDontNeedLodashUnderscore'],
-  docsUrl: 'https://github.com/you-dont-need/You-Dont-Need-Lodash-Underscore/blob/HEAD/README.md',
+  locations: {
+    repoUrl: 'https://github.com/you-dont-need/You-Dont-Need-Lodash-Underscore',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      source: `${repoUrl}/blob/${ref}/lib/rules/all.js`,
+      published: 'lib/rules/all.js',
+    }),
+  },
   rules: {
     all: {disableInCodeBlocks: 'tooStrict'},
     any: {disableInCodeBlocks: 'tooStrict'},

@@ -3,9 +3,15 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('jest', {
   configs: ['jest'],
   isMainPlugin: true,
-  docsUrl: 'https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/jest-community/eslint-plugin-jest',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   rules: {
     'consistent-test-it': {stylistic: true},
     'expect-expect': {disableInCodeBlocks: 'emptiness'},

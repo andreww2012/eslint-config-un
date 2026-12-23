@@ -2,7 +2,15 @@ import {definePluginMetadata, gitTagAsVersion} from './shared';
 
 export default definePluginMetadata('e18e', {
   configs: ['e18e'],
-  docsUrl: 'https://github.com/e18e/eslint-plugin/blob/HEAD/README.md',
+  locations: {
+    repoUrl: 'https://github.com/e18e/eslint-plugin',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: null,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   gitTag: gitTagAsVersion,
   rules: {
     'ban-dependencies': {disableInCodeBlocks: 'imports'},

@@ -1,9 +1,54 @@
 import {definePluginMetadata} from './shared';
 
+const RULES_FROM_GRAPHQL_JS: ReadonlySet<string> = new Set([
+  'executable-definitions',
+  'fields-on-correct-type',
+  'fragments-on-composite-type',
+  'known-argument-names',
+  'known-directives',
+  'known-fragment-names',
+  'known-type-names',
+  'lone-anonymous-operation',
+  'lone-schema-definition',
+  'no-fragment-cycles',
+  'no-undefined-variables',
+  'no-unused-fragments',
+  'no-unused-variables',
+  'one-field-subscriptions',
+  'overlapping-fields-can-be-merged',
+  'possible-fragment-spread',
+  'possible-type-extension',
+  'provided-required-arguments',
+  'scalar-leafs',
+  'unique-argument-names',
+  'unique-directive-names',
+  'unique-directive-names-per-location',
+  'unique-field-definition-names',
+  'unique-input-field-names',
+  'unique-operation-types',
+  'unique-type-names',
+  'unique-variable-names',
+  'value-literals-of-correct-type',
+  'variables-are-input-types',
+  'variables-in-allowed-position',
+]);
+
 export default definePluginMetadata('graphql', {
   configs: ['graphql'],
-  docsUrl: 'https://the-guild.dev/graphql/eslint/docs',
-  ruleDocsUrl: (ruleName) => `https://the-guild.dev/graphql/eslint/rules/${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/graphql-hive/graphql-eslint',
+    docsUrl: 'https://the-guild.dev/graphql/eslint/docs',
+    rules: (ruleName, {repoUrl, ref}) => {
+      const fileName = RULES_FROM_GRAPHQL_JS.has(ruleName)
+        ? 'graphql-js-validation'
+        : `${ruleName}/index`;
+      return {
+        docs: `https://the-guild.dev/graphql/eslint/rules/${ruleName}`,
+        source: `${repoUrl}/blob/${ref}/packages/plugin/src/rules/${fileName}.ts`,
+        published: `esm/rules/${fileName}.js`,
+      };
+    },
+  },
   gitTag: (tag) => `@graphql-eslint/eslint-plugin@${tag}`,
   suggestedPrefix: ['@graphql-eslint', 'more concise and convenient to use; `@` feels redundant'],
   rules: {

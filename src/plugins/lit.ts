@@ -3,9 +3,15 @@ import {definePluginMetadata, gitTagAsVersion} from './shared';
 export default definePluginMetadata('lit', {
   configs: ['lit'],
   isMainPlugin: true,
-  docsUrl: 'https://github.com/43081j/eslint-plugin-lit/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/43081j/eslint-plugin-lit/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/43081j/eslint-plugin-lit',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   gitTag: gitTagAsVersion,
   rules: {
     'ban-attributes': {disableInCodeBlocks: 'tooStrict'},

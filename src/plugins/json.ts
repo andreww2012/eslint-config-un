@@ -2,8 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('json', {
   configs: ['json'],
-  docsUrl: 'https://github.com/eslint/json/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) => `https://github.com/eslint/json/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/eslint/json',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.js`,
+      published: `dist/rules/${ruleName}.js`,
+    }),
+  },
   gitTag: (version) => `json-v${version}`,
   rules: {
     'no-duplicate-keys': {disableInCodeBlocks: 'alternatives'},

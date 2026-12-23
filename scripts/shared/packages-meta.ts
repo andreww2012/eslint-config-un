@@ -1,7 +1,7 @@
 import {objectFromEntriesUnsafe} from 'utilery';
 import type {UnConfigs} from '../../src/configs';
 import {type LoadablePluginPrefix, pluginsLoaders} from '../../src/loaders';
-import {getRuleDocsUrl, readPluginMetadata} from './plugin-metadata';
+import {getPluginDocs, getRulePageUrl, readPluginMetadata} from './plugin-metadata';
 
 type GitTagResult = string | {url: string};
 
@@ -41,18 +41,17 @@ export const PLUGIN_PACKAGES_META: Readonly<Record<string, PluginPackageMeta>> =
     }
 
     const {packageName} = pluginsLoaders[prefix];
+    const pluginDocsUrl = getPluginDocs(metadata);
     return [
       [
         packageName,
         {
           configs: metadata.configs || [],
           pluginPrefix: prefix,
-          ruleDocsUrl: metadata.ruleDocsUrl
-            ? (ruleName) => getRuleDocsUrl(metadata, ruleName)
-            : null,
+          ruleDocsUrl: (ruleName) => getRulePageUrl(metadata, ruleName),
           ...(metadata.gitTag != null && {gitTag: metadata.gitTag}),
           ...(metadata.isMainPlugin && {isMainPlugin: metadata.isMainPlugin}),
-          ...(metadata.docsUrl != null && {pluginDocsUrl: metadata.docsUrl}),
+          ...(pluginDocsUrl != null && {pluginDocsUrl}),
           ...(metadata.directDependencyReason != null && {
             directDependencyReason: metadata.directDependencyReason,
           }),

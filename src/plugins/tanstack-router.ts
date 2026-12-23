@@ -2,10 +2,17 @@ import {definePluginMetadata, gitTagUnknown} from './shared';
 
 export default definePluginMetadata('tanstack-router', {
   configs: ['tanstackRouter'],
-  docsUrl: 'https://tanstack.com/router/latest/docs/eslint/eslint-plugin-router',
-  ruleDocsUrl: (ruleName) => `https://tanstack.com/router/latest/docs/eslint/${ruleName}`,
-  ruleDocsRefs: {
-    'route-param-names': null,
+  locations: {
+    repoUrl: 'https://github.com/TanStack/router',
+    docsUrl: 'https://tanstack.com/router/latest/docs/eslint/eslint-plugin-router',
+    ruleDocsRefs: {
+      'route-param-names': null,
+    },
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://tanstack.com/router/latest/docs/eslint/${ruleName}`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-router/src/rules/${ruleName}/${ruleName}.rule.ts`,
+      published: `dist/esm/rules/${ruleName}/${ruleName}.rule.js`,
+    }),
   },
   gitTag: gitTagUnknown,
   suggestedPrefix: ['@tanstack/router', 'more concise and convenient to use; `@` feels redundant'],

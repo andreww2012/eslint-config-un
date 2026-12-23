@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('ava', {
   configs: ['ava'],
-  docsUrl: 'https://github.com/avajs/eslint-plugin-ava/blob/HEAD/readme.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/avajs/eslint-plugin-ava/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/avajs/eslint-plugin-ava',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/readme.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/rules/${ruleName}.js`,
+      published: `rules/${ruleName}.js`,
+    }),
+  },
   rules: {
     'failing-test-url': {disableInCodeBlocks: 'tooStrict'},
     'hooks-order': {stylistic: true},

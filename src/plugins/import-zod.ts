@@ -2,8 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('import-zod', {
   configs: ['importZod'],
-  docsUrl: 'https://github.com/samchungy/eslint-plugin-import-zod/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/samchungy/eslint-plugin-import-zod/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/samchungy/eslint-plugin-import-zod',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   rules: {},
 });

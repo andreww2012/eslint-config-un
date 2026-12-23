@@ -2,8 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('pinia', {
   configs: ['vue'],
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/lisilinhart/eslint-plugin-pinia/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/lisilinhart/eslint-plugin-pinia',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   rules: {
     'no-duplicate-store-ids': {disableInCodeBlocks: 'tooStrict'},
     'no-store-to-refs-in-store': {disableInCodeBlocks: 'tooStrict'},

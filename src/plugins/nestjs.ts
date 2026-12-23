@@ -1,12 +1,39 @@
-import {definePluginMetadata} from './shared';
+import {definePluginMetadata, ruleNameToCamelCase} from './shared';
+
+const RULE_FILE_PATHS: Readonly<Partial<Record<string, string>>> = {
+  'api-method-should-specify-api-operation':
+    'apiMethodsShouldSpecifyApiOperation/apiMethodsShouldSpecifyApiOperation',
+  'api-method-should-specify-api-response':
+    'apiMethodsShouldSpecifyApiResponse/apiMethodsShouldSpecifyApiResponse',
+  'controllers-should-supply-api-tags':
+    'controllerDecoratedHasApiTags/controllerDecoratedHasApiTags',
+  // cspell:disable-next-line
+  'injectable-should-be-provided': 'injectablesShouldBeProvided/injectableShouldBeProvided',
+  'provided-injected-should-match-factory-parameters':
+    'providerInjectedShouldMatchFactory/ProviderInjectedShouldMatchFactory',
+  'validated-non-primitive-property-needs-type-decorator':
+    'validateNonPrimitiveNeedsTypeDecorator/validateNonPrimitiveNeedsDecorators',
+  'validation-pipe-should-use-forbid-unknown':
+    'shouldSpecifyForbidUnknownValues/shouldSpecifyForbidUnknownValuesRule',
+};
 
 export default definePluginMetadata('nestjs', {
   configs: [
     'nestJs', // eslint-disable-line case-police/string-check -- Preserve the public option name
   ],
-  docsUrl: 'https://github.com/darraghoriordan/eslint-plugin-nestjs-typed/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/darraghoriordan/eslint-plugin-nestjs-typed/blob/HEAD/src/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/darraghoriordan/eslint-plugin-nestjs-typed',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => {
+      const camelCasedRuleName = ruleNameToCamelCase(ruleName);
+      const fileName = RULE_FILE_PATHS[ruleName] || `${camelCasedRuleName}/${camelCasedRuleName}`;
+      return {
+        docs: `${repoUrl}/blob/HEAD/src/docs/rules/${ruleName}.md`,
+        source: `${repoUrl}/blob/${ref}/src/rules/${fileName}.ts`,
+        published: `dist/rules/${fileName}.js`,
+      };
+    },
+  },
   suggestedPrefix: [
     '@darraghor/nestjs-typed',
     'more concise and convenient to use; `@` feels redundant',

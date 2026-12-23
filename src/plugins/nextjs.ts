@@ -4,8 +4,15 @@ export default definePluginMetadata('nextjs', {
   configs: [
     'nextJs', // eslint-disable-line case-police/string-check -- Preserve the public option name
   ],
-  docsUrl: 'https://nextjs.org/docs/app/api-reference/config/eslint',
-  ruleDocsUrl: (ruleName) => `https://nextjs.org/docs/messages/${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/vercel/next.js',
+    docsUrl: 'https://nextjs.org/docs/app/api-reference/config/eslint',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://nextjs.org/docs/messages/${ruleName}`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-next/src/rules/${ruleName}.ts`,
+      published: `dist/rules/${ruleName}.js`,
+    }),
+  },
   suggestedPrefix: ['@next/next', '`@next/next` is redundant; consistent with the framework name'],
   rules: {
     'google-font-display': {disableInCodeBlocks: 'performance'},

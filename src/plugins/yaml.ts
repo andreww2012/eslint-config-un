@@ -2,8 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('yaml', {
   configs: ['yaml'],
-  docsUrl: 'https://ota-meshi.github.io/eslint-plugin-yml',
-  ruleDocsUrl: (ruleName) => `https://ota-meshi.github.io/eslint-plugin-yml/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/ota-meshi/eslint-plugin-yml',
+    docsUrl: 'https://ota-meshi.github.io/eslint-plugin-yml',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://ota-meshi.github.io/eslint-plugin-yml/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'lib/index.mjs',
+    }),
+  },
   suggestedPrefix: [
     'yml',
     'consistent with the official language name (and `eslint-plugin-yaml` is far less popular)',

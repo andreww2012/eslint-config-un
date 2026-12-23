@@ -13,9 +13,18 @@ const orderingRuleMetadata = createUnsafeFixMetadata(
 
 export default definePluginMetadata('vanilla-extract', {
   configs: ['vanillaExtract'],
-  docsUrl: 'https://github.com/antebudimir/eslint-plugin-vanilla-extract/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/antebudimir/eslint-plugin-vanilla-extract/blob/HEAD/README.md#vanilla-extract${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/antebudimir/eslint-plugin-vanilla-extract',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => {
+      const directoryPath = `css-rules/${ruleName === 'no-empty-style-blocks' ? 'no-empty-blocks' : ruleName}`;
+      return {
+        docs: `${repoUrl}/blob/HEAD/README.md#vanilla-extract${ruleName}`,
+        source: `${repoUrl}/blob/${ref}/src/${directoryPath}/rule-definition.ts`,
+        published: `dist/${directoryPath}/rule-definition.js`,
+      };
+    },
+  },
   rules: {
     'alphabetical-order': orderingRuleMetadata,
     'concentric-order': orderingRuleMetadata,

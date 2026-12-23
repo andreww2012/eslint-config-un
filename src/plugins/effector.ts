@@ -2,9 +2,16 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('effector', {
   configs: ['effector'],
-  docsUrl: 'https://eslint.effector.dev',
-  // The site redirects the URLs with uppercase letters
-  ruleDocsUrl: (ruleName) => `https://eslint.effector.dev/rules/${ruleName.toLowerCase()}`,
+  locations: {
+    repoUrl: 'https://github.com/effector/eslint-plugin',
+    docsUrl: 'https://eslint.effector.dev',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      // The site redirects the URLs with uppercase letters
+      docs: `https://eslint.effector.dev/rules/${ruleName.toLowerCase()}`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   rules: {
     'enforce-effect-naming-convention': {requiresTypeInfo: true},
     'enforce-gate-naming-convention': {requiresTypeInfo: true},

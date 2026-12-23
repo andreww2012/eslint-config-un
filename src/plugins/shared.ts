@@ -225,6 +225,87 @@ export interface TypeInfoRequirement {
   extraFileExtensions?: readonly `.${string}`[];
 }
 
+/**
+ * The locations of the docs and the code of a rule
+ */
+export interface RuleLocations {
+  /**
+   * The URL of the docs page of the rule.
+   * Left out if the rule is only described in the docs of the plugin, and `null` if the plugin gives
+   * its rules a one-line description at most
+   */
+  docs?: string | null;
+
+  /**
+   * The URL of the file with the source code of the rule in the repository of the plugin. Several rules
+   * may be in one file.
+   * An object for a plugin built into this package, with the path of the file from the root of our own
+   * repository.
+   * `null` if the name of the rule doesn't tell where its file is
+   */
+  source: string | {isOwn: true; path: string} | null;
+
+  /**
+   * The file with the code of the rule in the published package, as a path from its root. Several rules
+   * may be in one file.
+   * `*` stands for a hash in the name of a file, which is different in every release
+   */
+  published: string;
+
+  /**
+   * The package `published` is about, when the package of the plugin takes the rule from another one
+   */
+  publishedPackage?: string;
+}
+
+interface RuleLocationsContext {
+  repoUrl: string;
+
+  /**
+   * The branch, tag or commit to link the source code at
+   */
+  ref: string;
+
+  /**
+   * The entry of the rule in `ruleDocsRefs`, `undefined` for a rule documented on the default branch
+   */
+  docsRef: string | undefined;
+}
+
+type PluginDocs = string | {label: string; url: string};
+
+/**
+ * The locations of the docs and the code of a plugin and its rules
+ */
+export interface PluginLocations<Prefix extends PluginPrefix = PluginPrefix> {
+  /**
+   * The URL of the repository, which the functions below get.
+   * `null` for a plugin built into this package
+   */
+  repoUrl: string | null;
+
+  /**
+   * The docs of the plugin itself
+   */
+  docsUrl?: PluginDocs | ((context: Pick<RuleLocationsContext, 'repoUrl'>) => PluginDocs);
+
+  /**
+   * Rules whose docs page is gone from the default branch: the git ref of the last release that had
+   * it.
+   * `null` for a rule that was never documented, which then links to `docsUrl`
+   */
+  ruleDocsRefs?: Partial<Record<GetRuleNamesInPlugin<Prefix>, string | null>>;
+
+  /**
+   * An object if all the rules have the same locations.
+   * `null` only for a plugin without rules
+   */
+  rules:
+    | RuleLocations
+    | ((ruleName: string, context: RuleLocationsContext) => RuleLocations)
+    | null;
+}
+
 export interface PluginMetadata<Prefix extends PluginPrefix = PluginPrefix> {
   /**
    * The Configs this plugin serves.
@@ -238,20 +319,7 @@ export interface PluginMetadata<Prefix extends PluginPrefix = PluginPrefix> {
    */
   isMainPlugin?: true;
 
-  docsUrl?: string | {label: string; url: string};
-
-  /**
-   * `ref` is the rule's entry in `ruleDocsRefs`, `undefined` for a rule documented on the default
-   * branch
-   */
-  ruleDocsUrl?: (ruleName: string, ref: string | undefined) => string;
-
-  /**
-   * Rules whose docs page is gone from the default branch: the git ref of the last release that had
-   * it.
-   * `null` for a rule that never had a page of its own, which then links to `docsUrl`
-   */
-  ruleDocsRefs?: Partial<Record<GetRuleNamesInPlugin<Prefix>, string | null>>;
+  locations: PluginLocations<Prefix>;
 
   gitTag?: string | ((version: string) => string | {url: string});
 
@@ -315,17 +383,25 @@ export const definePluginMetadata = <const Prefix extends PluginPrefix>(
 ) => ({prefix, ...metadata});
 
 /**
- * The order the metadata keys are authored in, `typeInfo`'s own keys included
+ * The order the metadata keys are authored in, the own keys of `locations` and `typeInfo` included
  */
 export const PLUGIN_METADATA_KEY_ORDER = allUnionMembers<
-  keyof PluginMetadata | keyof NonNullable<PluginMetadata['typeInfo']>,
+  | keyof PluginMetadata
+  | keyof PluginLocations
+  | keyof RuleLocations
+  | keyof NonNullable<PluginMetadata['typeInfo']>,
   {readonly: true}
 >()([
   'configs',
   'isMainPlugin',
+  'locations',
+  'repoUrl',
   'docsUrl',
-  'ruleDocsUrl',
   'ruleDocsRefs',
+  'docs',
+  'source',
+  'published',
+  'publishedPackage',
   'gitTag',
   'predecessorPackage',
   'suggestedPrefix',
@@ -350,6 +426,17 @@ export const gitTagAsVersion = (version: string) => version;
  */
 export const gitTagUnknown = () => '';
 
+/**
+ * Turns the name of a rule into the camel case name some plugins give its file
+ */
+export const ruleNameToCamelCase = (ruleName: string) =>
+  ruleName.replaceAll(/-./g, (match) => match.slice(1).toUpperCase());
+
+/**
+ * Turns the name of a rule into the Pascal case name some plugins give its file
+ */
+export const ruleNameToPascalCase = (ruleName: string) => ruleNameToCamelCase(`-${ruleName}`);
+
 const HTML_ESLINT_RULES_WITHOUT_FRAMEWORK_PAGE: ReadonlySet<string> = new Set([
   'id-naming-convention',
   'no-restricted-tags',
@@ -360,7 +447,7 @@ const HTML_ESLINT_RULES_WITHOUT_FRAMEWORK_PAGE: ReadonlySet<string> = new Set([
  * The docs of the html-eslint framework plugins have no pages for some rules, so those link to the
  * page of the same rule of the HTML plugin
  */
-export const htmlEslintFrameworkRuleDocsUrl = (framework: string) => (ruleName: string) =>
+export const getHtmlEslintFrameworkRuleDocsUrl = (framework: string, ruleName: string) =>
   HTML_ESLINT_RULES_WITHOUT_FRAMEWORK_PAGE.has(ruleName)
     ? `https://html-eslint.org/docs/rules/${ruleName}`
     : `https://html-eslint.org/docs/${framework}/rules/${ruleName}`;

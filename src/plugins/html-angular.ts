@@ -1,9 +1,16 @@
-import {definePluginMetadata, htmlEslintFrameworkRuleDocsUrl} from './shared';
+import {definePluginMetadata, getHtmlEslintFrameworkRuleDocsUrl} from './shared';
 
 export default definePluginMetadata('html-angular', {
   configs: ['angular'],
-  docsUrl: 'https://html-eslint.org/docs/angular-template/getting-started',
-  ruleDocsUrl: htmlEslintFrameworkRuleDocsUrl('angular-template'),
+  locations: {
+    repoUrl: 'https://github.com/yeonjuan/html-eslint',
+    docsUrl: 'https://html-eslint.org/docs/angular-template/getting-started',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: getHtmlEslintFrameworkRuleDocsUrl('angular-template', ruleName),
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-angular-template/lib/rules/${ruleName}.js`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   suggestedPrefix: [
     '@html-eslint/angular-template',
     'more concise and convenient to use; `@` feels redundant',

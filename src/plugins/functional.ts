@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('functional', {
   configs: ['functional'],
-  docsUrl: 'https://github.com/eslint-functional/eslint-plugin-functional/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/eslint-functional/eslint-plugin-functional/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/eslint-functional/eslint-plugin-functional',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'lib/index.js',
+    }),
+  },
   predecessorPackage: 'eslint-plugin-ts-immutable',
   rules: {
     'functional-parameters': {requiresTypeInfo: 'optional', disableInCodeBlocks: 'tooStrict'},

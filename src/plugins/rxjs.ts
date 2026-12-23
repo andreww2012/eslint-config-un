@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('rxjs', {
   configs: ['rxjs'],
-  docsUrl: 'https://github.com/DaveMBush/eslint-plugin-rxjs/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/DaveMBush/eslint-plugin-rxjs/blob/HEAD/packages/eslint-plugin-rxjs/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/DaveMBush/eslint-plugin-rxjs',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/packages/eslint-plugin-rxjs/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-rxjs/src/lib/rules/${ruleName}.ts`,
+      published: 'index.cjs',
+    }),
+  },
   predecessorPackage: 'eslint-plugin-rxjs',
   suggestedPrefix: ['@smarttools/rxjs', 'more concise and convenient to use; `@` feels redundant'],
   rules: {

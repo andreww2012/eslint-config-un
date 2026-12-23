@@ -1,14 +1,18 @@
 import {definePluginMetadata} from './shared';
 
-const DOCS_URL =
-  'https://github.com/react/react-native/blob/HEAD/packages/eslint-plugin-react-native/README.md';
-
 export default definePluginMetadata('react-native', {
   configs: ['reactNative'],
-  docsUrl: DOCS_URL,
-  ruleDocsUrl: (ruleName) => `${DOCS_URL}#${ruleName}`,
-  ruleDocsRefs: {
-    'no-deep-imports': null,
+  locations: {
+    repoUrl: 'https://github.com/react/react-native',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/packages/eslint-plugin-react-native/README.md`,
+    ruleDocsRefs: {
+      'no-deep-imports': null,
+    },
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/packages/eslint-plugin-react-native/README.md#${ruleName}`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin-react-native/${ruleName}.js`,
+      published: `${ruleName}.js`,
+    }),
   },
   predecessorPackage: '@react-native-community/eslint-plugin',
   suggestedPrefix: ['@react-native', 'more concise and convenient to use; `@` feels redundant'],

@@ -3,12 +3,33 @@ import {definePluginMetadata} from './shared';
 // `x-` rules are aliases documented on the page of the rule they alias
 const ALIAS_PREFIX_REGEX = /^x-/;
 
+const PLUGIN_PREFIX_REGEX = /^(x|jsx|rsc|dom|web-api|naming-convention)-/;
+
 export default definePluginMetadata('eslint-react', {
   configs: ['react'],
-  ruleDocsUrl: (ruleName) =>
-    ruleName === 'unstable-exhaustive-deps'
-      ? 'https://github.com/Rel1cx/eslint-react/blob/HEAD/plugins/eslint-plugin/src/rules/exhaustive-deps/exhaustive-deps.mdx'
-      : `https://eslint-react.xyz/docs/rules/${ruleName.replace(ALIAS_PREFIX_REGEX, '')}`,
+  locations: {
+    repoUrl: 'https://github.com/Rel1cx/eslint-react',
+    rules: (ruleName, {repoUrl, ref}) => {
+      if (ruleName === 'unstable-exhaustive-deps') {
+        const filePath = 'plugins/eslint-plugin/src/rules/exhaustive-deps/exhaustive-deps';
+        return {
+          docs: `${repoUrl}/blob/HEAD/${filePath}.mdx`,
+          source: `${repoUrl}/blob/${ref}/${filePath}.ts`,
+          published: 'dist/index.js',
+          publishedPackage: '@eslint-react/eslint-plugin',
+        };
+      }
+
+      const packageName = `eslint-plugin-react-${PLUGIN_PREFIX_REGEX.exec(ruleName)?.[1] || 'x'}`;
+      const fileName = ruleName.replace(PLUGIN_PREFIX_REGEX, '');
+      return {
+        docs: `https://eslint-react.xyz/docs/rules/${ruleName.replace(ALIAS_PREFIX_REGEX, '')}`,
+        source: `${repoUrl}/blob/${ref}/plugins/${packageName}/src/rules/${fileName}/${fileName}.ts`,
+        published: 'dist/index.js',
+        publishedPackage: packageName,
+      };
+    },
+  },
   suggestedPrefix: [
     '@eslint-react',
     'more concise and convenient to use; `@` feels redundant; `react` is already taken by `eslint-plugin-react`',

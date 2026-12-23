@@ -18,21 +18,55 @@ export interface DiscoveredPlugin {
 }
 
 /**
- * The docs page of a rule, unless the rule has no page of its own or the plugin documents all its
- * rules on a single page
+ * The older releases of the plugins that the lists of their rules take the removed rules from, by the
+ * names they are installed under
  */
-export const getRulePageUrl = (metadata: PluginMetadata, ruleName: string) => {
-  const ruleDocsRefs: Partial<Record<string, string | null>> = metadata.ruleDocsRefs || {};
-  const ref = ruleDocsRefs[ruleName];
-  return (ref !== null && metadata.ruleDocsUrl?.(ruleName, ref)) || undefined;
+export const OLDER_PLUGIN_PACKAGES: Readonly<Partial<Record<PluginPrefix, string>>> = {
+  angular: 'angular-eslint-plugin18',
+  'angular-template': 'angular-eslint-plugin-template15',
 };
+
+export const getRuleDocsRef = (metadata: Pick<PluginMetadata, 'locations'>, ruleName: string) => {
+  const docsRefs: Partial<Record<string, string | null>> = metadata.locations.ruleDocsRefs || {};
+  return docsRefs[ruleName];
+};
+
+/**
+ * The locations of the docs and the code of a rule, `null` for a plugin without rules
+ */
+export const getRuleLocations = ({locations}: PluginMetadata, ruleName: string) =>
+  typeof locations.rules === 'function'
+    ? locations.rules(ruleName, {
+        repoUrl: locations.repoUrl || '',
+        ref: 'HEAD',
+        docsRef: getRuleDocsRef({locations}, ruleName) || undefined,
+      })
+    : locations.rules;
+
+/**
+ * The docs of the plugin itself
+ */
+export const getPluginDocs = ({locations: {repoUrl, docsUrl}}: PluginMetadata) =>
+  typeof docsUrl === 'function' ? docsUrl({repoUrl: repoUrl || ''}) : docsUrl;
+
+/**
+ * The docs page of a rule, unless the rule has no docs or the plugin documents all its rules on a
+ * single page
+ */
+export const getRulePageUrl = (metadata: PluginMetadata, ruleName: string) =>
+  (getRuleDocsRef(metadata, ruleName) !== null && getRuleLocations(metadata, ruleName)?.docs) ||
+  undefined;
 
 /**
  * Falls back to `docsUrl` for a rule without a page from {@link getRulePageUrl}
  */
-export const getRuleDocsUrl = (metadata: PluginMetadata, ruleName: string) =>
-  getRulePageUrl(metadata, ruleName) ||
-  (typeof metadata.docsUrl === 'string' ? metadata.docsUrl : metadata.docsUrl?.url);
+export const getRuleDocsUrl = (metadata: PluginMetadata, ruleName: string) => {
+  const pluginDocs = getPluginDocs(metadata);
+  return (
+    getRulePageUrl(metadata, ruleName) ||
+    (typeof pluginDocs === 'string' ? pluginDocs : pluginDocs?.url)
+  );
+};
 
 /**
  * Renders the rule name in Markdown, as a link when a URL is given

@@ -2,8 +2,16 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('ts', {
   configs: ['ts'],
-  docsUrl: 'https://typescript-eslint.io',
-  ruleDocsUrl: (ruleName) => `https://typescript-eslint.io/rules/${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/typescript-eslint/typescript-eslint',
+    docsUrl: 'https://typescript-eslint.io',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://typescript-eslint.io/rules/${ruleName}`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin/src/rules/${ruleName}.ts`,
+      published: `dist/rules/${ruleName}.js`,
+      publishedPackage: '@typescript-eslint/eslint-plugin',
+    }),
+  },
   predecessorPackage: 'eslint-plugin-typescript',
   suggestedPrefix: [
     '@typescript-eslint',

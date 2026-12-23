@@ -2,8 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('vuejs-accessibility', {
   configs: ['vue'],
-  ruleDocsUrl: (ruleName) =>
-    `https://vue-a11y.github.io/eslint-plugin-vuejs-accessibility/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/vue-a11y/eslint-plugin-vuejs-accessibility',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://vue-a11y.github.io/eslint-plugin-vuejs-accessibility/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: `dist/rules/${ruleName}.js`,
+    }),
+  },
   predecessorPackage: 'eslint-plugin-vue-a11y',
   rules: {
     'alt-text': {disableInCodeBlocks: 'runtimeOnly'},

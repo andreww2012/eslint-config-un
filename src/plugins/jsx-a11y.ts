@@ -2,8 +2,14 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('jsx-a11y', {
   configs: ['jsxA11y'],
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/eslint-community/eslint-plugin-jsx-a11y-x/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/eslint-community/eslint-plugin-jsx-a11y-x',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.js`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   predecessorPackage: 'eslint-plugin-jsx-a11y',
   suggestedPrefix: [
     'jsx-a11y-x',

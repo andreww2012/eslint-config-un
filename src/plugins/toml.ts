@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('toml', {
   configs: ['toml'],
-  docsUrl: 'https://ota-meshi.github.io/eslint-plugin-toml',
-  ruleDocsUrl: (ruleName) =>
-    `https://ota-meshi.github.io/eslint-plugin-toml/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/ota-meshi/eslint-plugin-toml',
+    docsUrl: 'https://ota-meshi.github.io/eslint-plugin-toml',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://ota-meshi.github.io/eslint-plugin-toml/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'lib/index.mjs',
+    }),
+  },
   prettierLanguage: 'toml',
   rules: {
     'array-bracket-newline': {stylistic: true, prettierIncompatible: true},

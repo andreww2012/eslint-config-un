@@ -2,8 +2,18 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('html', {
   configs: ['html'],
-  docsUrl: 'https://html-eslint.org/docs/getting-started',
-  ruleDocsUrl: (ruleName) => `https://html-eslint.org/docs/rules/${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/yeonjuan/html-eslint',
+    docsUrl: 'https://html-eslint.org/docs/getting-started',
+    rules: (ruleName, {repoUrl, ref}) => {
+      const filePath = `lib/rules/${ruleName === 'indent' ? 'indent/' : ''}${ruleName}.js`;
+      return {
+        docs: `https://html-eslint.org/docs/rules/${ruleName}`,
+        source: `${repoUrl}/blob/${ref}/packages/eslint-plugin/${filePath}`,
+        published: filePath,
+      };
+    },
+  },
   suggestedPrefix: ['@html-eslint', 'more concise and convenient to use; `@` feels redundant'],
   prettierLanguage: 'html',
   rules: {

@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('jsonc', {
   configs: ['jsonc'],
-  docsUrl: 'https://ota-meshi.github.io/eslint-plugin-jsonc',
-  ruleDocsUrl: (ruleName) =>
-    `https://ota-meshi.github.io/eslint-plugin-jsonc/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/ota-meshi/eslint-plugin-jsonc',
+    docsUrl: 'https://ota-meshi.github.io/eslint-plugin-jsonc',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://ota-meshi.github.io/eslint-plugin-jsonc/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.ts`,
+      published: 'dist/rules-*.mjs',
+    }),
+  },
   prettierLanguage: 'json',
   rules: {
     'array-bracket-newline': {stylistic: true, prettierIncompatible: true},

@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('import', {
   configs: ['import'],
-  docsUrl: 'https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/un-ts/eslint-plugin-import-x',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   predecessorPackage: 'eslint-plugin-import',
   suggestedPrefix: [
     'import-x',

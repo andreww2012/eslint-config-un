@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('security', {
   configs: ['security'],
-  docsUrl: 'https://github.com/eslint-community/eslint-plugin-security/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/eslint-community/eslint-plugin-security/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/eslint-community/eslint-plugin-security',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/rules/${ruleName}.js`,
+      published: `rules/${ruleName}.js`,
+    }),
+  },
   gitTag: (version) => `eslint-plugin-security-v${version}`,
   rules: {
     'detect-eval-with-expression': {disableInCodeBlocks: 'eval'},

@@ -1,8 +1,15 @@
 import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('', {
-  docsUrl: 'https://eslint.org/docs/latest/rules',
-  ruleDocsUrl: (ruleName) => `https://eslint.org/docs/latest/rules/${ruleName}`,
+  locations: {
+    repoUrl: 'https://github.com/eslint/eslint',
+    docsUrl: 'https://eslint.org/docs/latest/rules',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://eslint.org/docs/latest/rules/${ruleName}`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.js`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   prettierLanguage: 'js',
   rules: {
     'array-bracket-newline': {prettierIncompatible: true},

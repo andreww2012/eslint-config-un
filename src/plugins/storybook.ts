@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('storybook', {
   configs: ['storybook'],
-  docsUrl: 'https://storybook.js.org/docs/configure/integration/eslint-plugin',
-  ruleDocsUrl: (ruleName, ref = 'HEAD') =>
-    `https://github.com/storybookjs/storybook/blob/${ref}/code/lib/eslint-plugin/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/storybookjs/storybook',
+    docsUrl: 'https://storybook.js.org/docs/configure/integration/eslint-plugin',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/code/lib/eslint-plugin/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/code/lib/eslint-plugin/src/rules/${ruleName}.ts`,
+      published: 'dist/index.js',
+    }),
+  },
   rules: {
     'csf-component': {disableInCodeBlocks: 'tooStrict'},
     'default-exports': {disableInCodeBlocks: 'imports'},

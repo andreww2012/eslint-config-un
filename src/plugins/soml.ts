@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('soml', {
   configs: ['soml'],
-  docsUrl: 'https://github.com/soml-lang/eslint-soml/blob/HEAD/readme.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/soml-lang/eslint-soml/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/soml-lang/eslint-soml',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/readme.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/rules/${ruleName}.js`,
+      published: `rules/${ruleName}.js`,
+    }),
+  },
   rules: {
     format: {stylistic: true},
     'key-name-casing': {disableInCodeBlocks: 'tooStrict'},

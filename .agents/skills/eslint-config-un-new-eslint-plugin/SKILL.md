@@ -49,7 +49,7 @@ If you installed new packages for that, make sure to add them to `src/loaders/{p
 
 ### Step 2: Updating generated artifacts
 
-For every new plugin, create `src/plugins/<plugin prefix>.ts` with `configs` and an empty `rules` object first, otherwise the next command fails.
+For every new plugin, create `src/plugins/<plugin prefix>.ts` with `configs`, `locations: {repoUrl: null, rules: null}` and an empty `rules` object first, otherwise the next command fails.
 
 Then run the `prep` script.
 It generates two kinds of artifacts:
@@ -142,6 +142,8 @@ Run the `oxlint-rules` script to find the rules that fail or report differently 
 It can't find the rules that report more without type information: record one with `'typedFiles'` when oxlint reports in our own code what ESLint does not.
 The `check:oxlint-rules` script fails for a recorded rule that lints the fixtures in oxlint as in ESLint: add code the rule goes wrong on to `FIXTURE_FILES_FOR_RULES_DISABLED_IN_OXLINT` in `scripts/src/oxlint/fixtures.ts`, or drop the trait if the rule works in oxlint now.
 If oxlint has its own versions of the rules of the plugin, set `oxlintNativePlugin` to the name of that oxlint plugin.
+
+Fill in `locations` with the links to the docs and the code of the plugin and its rules.
 
 Set `gitTag` from the tags the plugin's repo really has.
 You may list all of them with `git ls-remote --tags --refs <repo URL>`, because the GitHub tags API returns one page at a time, and in a monorepo its first page may hold only the tags of other packages.

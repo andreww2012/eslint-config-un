@@ -1,12 +1,17 @@
 import {definePluginMetadata} from './shared';
 
-const DOCS_URL = 'https://github.com/chakra-ui/panda/blob/HEAD/packages/eslint-plugin/README.md';
-
 export default definePluginMetadata('pandacss', {
   configs: ['pandacss'],
-  docsUrl: DOCS_URL,
-  // The rules have no docs pages of their own
-  ruleDocsUrl: () => `${DOCS_URL}#rules`,
+  locations: {
+    repoUrl: 'https://github.com/chakra-ui/panda',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/packages/eslint-plugin/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      // The rules have no docs pages of their own
+      docs: `${repoUrl}/blob/HEAD/packages/eslint-plugin/README.md#rules`,
+      source: `${repoUrl}/blob/${ref}/packages/eslint-plugin/src/rules/${ruleName === 'no-invalid-token-paths' ? 'tokens' : ruleName}.ts`,
+      published: 'dist/chunk-*.js',
+    }),
+  },
   gitTag: (version) => `@pandacss/eslint-plugin@${version}`,
   suggestedPrefix: ['@pandacss', 'more concise and convenient to use; `@` feels redundant'],
   rules: {

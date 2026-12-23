@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('ember', {
   configs: ['ember'],
-  docsUrl: 'https://github.com/ember-cli/eslint-plugin-ember/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/ember-cli/eslint-plugin-ember/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/ember-cli/eslint-plugin-ember',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.js`,
+      published: `lib/rules/${ruleName}.js`,
+    }),
+  },
   rules: {
     'classic-decorator-hooks': {disableInCodeBlocks: 'tooStrict'},
     'classic-decorator-no-classic-methods': {disableInCodeBlocks: 'tooStrict'},

@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('node-dependencies', {
   configs: ['nodeDependencies'],
-  docsUrl: 'https://ota-meshi.github.io/eslint-plugin-node-dependencies',
-  ruleDocsUrl: (ruleName) =>
-    `https://ota-meshi.github.io/eslint-plugin-node-dependencies/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/ota-meshi/eslint-plugin-node-dependencies',
+    docsUrl: 'https://ota-meshi.github.io/eslint-plugin-node-dependencies',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://ota-meshi.github.io/eslint-plugin-node-dependencies/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.ts`,
+      published: 'dist/index.mjs',
+    }),
+  },
   rules: {
     'compat-engines': {requiresNetwork: true},
     'no-deprecated': {requiresNetwork: true},

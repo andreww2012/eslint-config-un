@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('mocha', {
   configs: ['mocha'],
-  docsUrl: 'https://github.com/lo1tuma/eslint-plugin-mocha/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/lo1tuma/eslint-plugin-mocha/blob/HEAD/documentation/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/lo1tuma/eslint-plugin-mocha',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/documentation/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/source/rules/${ruleName}.ts`,
+      published: `rules/${ruleName}.js`,
+    }),
+  },
   gitTag: (tag) => `eslint-plugin-mocha@${tag}`,
   rules: {
     'consistent-spacing-between-blocks': {stylistic: true},

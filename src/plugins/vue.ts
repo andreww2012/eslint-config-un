@@ -3,8 +3,15 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('vue', {
   configs: ['vue'],
   isMainPlugin: true,
-  docsUrl: 'https://eslint.vuejs.org',
-  ruleDocsUrl: (ruleName) => `https://eslint.vuejs.org/rules/${ruleName}.html`,
+  locations: {
+    repoUrl: 'https://github.com/vuejs/eslint-plugin-vue',
+    docsUrl: 'https://eslint.vuejs.org',
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `https://eslint.vuejs.org/rules/${ruleName}.html`,
+      source: `${repoUrl}/blob/${ref}/lib/rules/${ruleName}.ts`,
+      published: `dist/rules/${ruleName}.js`,
+    }),
+  },
   prettierLanguage: 'vue',
   rules: {
     'array-bracket-newline': {prettierIncompatible: true},

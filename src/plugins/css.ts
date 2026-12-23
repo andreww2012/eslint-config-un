@@ -3,8 +3,15 @@ import {definePluginMetadata} from './shared';
 export default definePluginMetadata('css', {
   configs: ['css'],
   isMainPlugin: true,
-  docsUrl: 'https://github.com/eslint/css/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) => `https://github.com/eslint/css/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/eslint/css',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.js`,
+      published: `dist/rules/${ruleName}.js`,
+    }),
+  },
   gitTag: (version) => `css-v${version}`,
   rules: {
     'font-family-fallbacks': {disableInCodeBlocks: 'runtimeOnly'},

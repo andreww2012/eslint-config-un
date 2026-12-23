@@ -2,9 +2,15 @@ import {definePluginMetadata} from './shared';
 
 export default definePluginMetadata('playwright', {
   configs: ['playwright'],
-  docsUrl: 'https://github.com/mskelton/eslint-plugin-playwright/blob/HEAD/README.md',
-  ruleDocsUrl: (ruleName) =>
-    `https://github.com/mskelton/eslint-plugin-playwright/blob/HEAD/docs/rules/${ruleName}.md`,
+  locations: {
+    repoUrl: 'https://github.com/mskelton/eslint-plugin-playwright',
+    docsUrl: ({repoUrl}) => `${repoUrl}/blob/HEAD/README.md`,
+    rules: (ruleName, {repoUrl, ref}) => ({
+      docs: `${repoUrl}/blob/HEAD/docs/rules/${ruleName}.md`,
+      source: `${repoUrl}/blob/${ref}/src/rules/${ruleName}.ts`,
+      published: 'dist/index.cjs',
+    }),
+  },
   rules: {
     'consistent-spacing-between-blocks': {stylistic: true},
     'expect-expect': {disableInCodeBlocks: 'emptiness'},

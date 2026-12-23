@@ -2,6 +2,13 @@ import {REPORTS_MORE_WITHOUT_TYPE_INFO, definePluginMetadata} from './shared';
 
 export default definePluginMetadata('un', {
   configs: ['un'],
+  locations: {
+    repoUrl: null,
+    rules: (ruleName) => ({
+      source: {isOwn: true, path: `src/plugin-un/rules/${ruleName}.ts`},
+      published: `dist/plugin-un/rules/${ruleName}.mjs`,
+    }),
+  },
   rules: {
     'consistent-empty-string-check': {requiresTypeInfo: true, stylistic: true},
     'consistent-nullish-comparison': {requiresTypeInfo: 'optional', stylistic: true},
