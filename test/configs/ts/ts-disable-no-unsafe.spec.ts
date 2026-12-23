@@ -6,6 +6,7 @@ const NO_UNSAFE_RULES = [
   'ts/no-unsafe-call',
   'ts/no-unsafe-enum-comparison',
   'ts/no-unsafe-member-access',
+  'ts/no-unsafe-operand',
   'ts/no-unsafe-return',
 ] as const;
 

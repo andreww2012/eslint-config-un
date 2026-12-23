@@ -330,6 +330,7 @@ type TsPluginNoUnsafeRules =
   | 'no-unsafe-call'
   | 'no-unsafe-enum-comparison'
   | 'no-unsafe-member-access'
+  | 'no-unsafe-operand'
   | 'no-unsafe-return'
   | 'no-unsafe-type-assertion';
 
@@ -451,6 +452,7 @@ export interface TsEslintConfigOptions<
    * - [`ts/no-unsafe-call`](https://typescript-eslint.io/rules/no-unsafe-call)
    * - [`ts/no-unsafe-enum-comparison`](https://typescript-eslint.io/rules/no-unsafe-enum-comparison)
    * - [`ts/no-unsafe-member-access`](https://typescript-eslint.io/rules/no-unsafe-member-access)
+   * - [`ts/no-unsafe-operand`](https://typescript-eslint.io/rules/no-unsafe-operand)
    * - [`ts/no-unsafe-return`](https://typescript-eslint.io/rules/no-unsafe-return)
    * - [`ts/no-unsafe-type-assertion`](https://typescript-eslint.io/rules/no-unsafe-type-assertion)
    * @default false
@@ -558,6 +560,7 @@ const TS_PLUGIN_NO_UNSAFE_RULES_SET: ReadonlySet<string> = new Set(
     'no-unsafe-call',
     'no-unsafe-enum-comparison',
     'no-unsafe-member-access',
+    'no-unsafe-operand',
     'no-unsafe-return',
     'no-unsafe-type-assertion',
   ] satisfies readonly GetRuleNamesInPlugin<'ts'>[]),
@@ -1146,9 +1149,11 @@ export default defineUnConfig<
     .addRule('no-unsafe-enum-assignment', ERROR) // 🟣
     .addRule('no-unsafe-enum-comparison', WARNING) // 🟣
     .addRule('no-unsafe-member-access', WARNING) // 🟣
+    .addRule('no-unsafe-operand', WARNING)
     .addRule('no-unsafe-return', WARNING) // 🟣
     .addRule('no-unsafe-type-assertion', OFF)
     .addRule('no-unsafe-unary-minus', ERROR) // 🟣
+    .addRule('no-unused-destructure-type-properties', ERROR) // 🟣
     .addRule('no-useless-default-assignment', ERROR) // 🟣
     .addRule('prefer-reduce-type-parameter', ERROR) // 🟣
     .addRule('prefer-return-this-type', ERROR) // 🟣
@@ -1268,6 +1273,7 @@ export default defineUnConfig<
     .addRule('no-unsafe-call', OFF)
     .addRule('no-unsafe-enum-comparison', OFF)
     .addRule('no-unsafe-member-access', OFF)
+    .addRule('no-unsafe-operand', OFF)
     .addRule('no-unsafe-return', OFF)
     .addRule('no-unsafe-type-assertion', OFF)
     .enableConfigTesterForPlugin('ts', {
