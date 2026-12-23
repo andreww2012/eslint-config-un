@@ -113,8 +113,8 @@ export interface PackageJsonEslintConfigOptions<ExtraPlugins extends ExtraPlugin
    *
    * When provided as an array, it *replaces* the default list.
    * When provided as an object, it is *merged* with the default list, so you can disable a default
-   * entry by setting it to `false` (e.g.
-   * `{browserslist: false}`).
+   * entry by setting it to `false` (e.g. `{browserslist: false}`).
+   * With an empty resulting list, no property is allowed to be empty.
    *
    * Affected rule:
    * - [`package-json/no-empty-fields`](https://github.com/michaelfaith/eslint-plugin-package-json/blob/HEAD/docs/rules/no-empty-fields.md)
@@ -349,17 +349,9 @@ export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
     ) /** @since 1.11.0 */
     .addRule('consistent-property-aliases', ERROR) /** @since 1.11.0 */
     .addRule('exports-subpaths-style', ERROR) /** @since 0.59.0 */ // 🎨
-    .addRule(
-      'no-empty-fields',
-      ERROR,
-      propertiesAllowedToBeEmptyList.length > 0
-        ? [
-            {
-              ignoreProperties: propertiesAllowedToBeEmptyList /** @since 0.47.0 */,
-            },
-          ]
-        : [],
-    ) /** @since 0.21.0 */ // 🟢
+    .addRule('no-empty-fields', ERROR, [
+      {ignoreProperties: propertiesAllowedToBeEmptyList /** @since 0.47.0 */},
+    ]) /** @since 0.21.0 */ // 🟢
     .addRule('no-local-dependencies', ERROR) /** @since 1.3.0 */
     .addRule('no-nonportable-scripts', ERROR) /** @since 1.15.0 */
     .addRule('no-redundant-files', ERROR) /** @since 0.20.0 */ // 🟢

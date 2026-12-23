@@ -294,6 +294,16 @@ describe('options', () => {
       expect(rule).toMatchInlineSnapshot('[1, {"words": ["read more"]}]');
     });
 
+    it('disables `jsx-a11y/anchor-ambiguous-text` rule when the words list is empty', async () => {
+      const configResult = await computeEslintConfig({
+        jsxA11y: {ambiguousWordsForAnchorText: {words: []}},
+      });
+
+      expect(configResult.getRuleEntrySeverity('jsx-a11y', 'jsx-a11y/anchor-ambiguous-text')).toBe(
+        0,
+      );
+    });
+
     it('uses `warn` severity (default) when no severity is specified in option', async () => {
       const configResult = await computeEslintConfig({
         jsxA11y: {ambiguousWordsForAnchorText: {words: ['read more']}},

@@ -347,6 +347,14 @@ describe('options', () => {
         {alwaysAwait: true, asyncMatchers: ASYNC_MATCHERS},
       ]);
     });
+
+    it('replaces the default async matchers of `jest/valid-expect` when `asyncMatchers` is an empty array', async () => {
+      const configResult = await computeEslintConfig({jest: {asyncMatchers: []}});
+
+      expect(configResult.getRuleEntryOptions('jest', 'jest/valid-expect')).toStrictEqual([
+        {alwaysAwait: true, asyncMatchers: []},
+      ]);
+    });
   });
 
   describe('option: `minAndMaxExpectArgs`', () => {

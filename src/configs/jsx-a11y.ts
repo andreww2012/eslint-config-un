@@ -119,6 +119,7 @@ export interface JsxA11yEslintConfigOptions<
    * Can be either an object or a function to which the default words will be passed as the only
    * argument.
    * Setting to `true` is the same as the default value, `false` disables the rule.
+   * An empty list of words disables the rule too.
    *
    * Default rule severity is `warn` and the list of words is the same as listed in the rule docs.
    *
@@ -453,7 +454,7 @@ export const buildJsxA11yConfigs = (
       rn('anchor-ambiguous-text'),
       isForLit
         ? null
-        : ambiguousWords === false
+        : ambiguousWords === false || ambiguousWords.words.length === 0
           ? OFF
           : ambiguousWords.severity === 'error'
             ? ERROR

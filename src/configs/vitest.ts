@@ -103,6 +103,8 @@ export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * Allows specifying which matchers return promises, and so should be considered async when
    * checking if an `expect` should be returned or awaited.
    *
+   * With an empty list, only the assertions with `.resolves` or `.rejects` are considered async.
+   *
    * Affected rule:
    * - [`vitest/valid-expect`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/valid-expect.md)
    */
@@ -560,7 +562,7 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
     .addRule('valid-expect', ERROR, [
       {
         alwaysAwait: true, // Default: false
-        ...(asyncMatchers?.length && {asyncMatchers}),
+        ...(asyncMatchers && {asyncMatchers}),
         ...(minAndMaxExpectArgs?.[0] != null &&
           minAndMaxExpectArgs[0] >= 0 && {
             minArgs: minAndMaxExpectArgs[0],

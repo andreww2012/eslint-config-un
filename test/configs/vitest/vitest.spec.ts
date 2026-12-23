@@ -604,5 +604,13 @@ describe('options', () => {
         '[2, {"alwaysAwait": true, "asyncMatchers": ["toResolveWith"], "maxArgs": 2, "minArgs": 1}]',
       );
     });
+
+    it('replaces the default async matchers of `vitest/valid-expect` when `asyncMatchers` is an empty array', async () => {
+      const configResult = await computeEslintConfig({vitest: {asyncMatchers: []}});
+
+      expect(configResult.getRuleEntryOptions('vitest', 'vitest/valid-expect')).toStrictEqual([
+        {alwaysAwait: true, asyncMatchers: []},
+      ]);
+    });
   });
 });

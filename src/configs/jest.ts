@@ -223,6 +223,8 @@ export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
    * *(from
    * [`eslint-plugin-jest` docs](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/valid-expect.md#asyncmatchers))*
    *
+   * With an empty list, only the assertions with `.resolves` or `.rejects` are considered async.
+   *
    * Affected rule:
    * - [`jest/valid-expect`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/valid-expect.md)
    */
@@ -419,7 +421,7 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
     .addRule('valid-expect', ERROR, [
       {
         alwaysAwait: true, // Default: false
-        ...(asyncMatchers?.length && {asyncMatchers}),
+        ...(asyncMatchers && {asyncMatchers}),
         ...(minAndMaxExpectArgs?.[0] != null &&
           minAndMaxExpectArgs[0] >= 0 && {
             minArgs: minAndMaxExpectArgs[0],

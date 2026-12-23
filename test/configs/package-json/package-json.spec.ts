@@ -273,14 +273,14 @@ describe('options', () => {
       ).toMatchInlineSnapshot('[2, {"ignoreProperties": ["config"]}]');
     });
 
-    it('passes no options to `package-json/no-empty-fields` rule when set to empty array', async () => {
+    it('does not allow any empty properties in `package-json/no-empty-fields` rule when set to empty array', async () => {
       const configResult = await computeEslintConfig({
         packageJson: {propertiesAllowedToBeEmpty: []},
       });
 
       expect(
         configResult.getRuleEntryOptions('package-json', 'package-json/no-empty-fields'),
-      ).toStrictEqual([]);
+      ).toStrictEqual([{ignoreProperties: []}]);
     });
 
     it('merges a record with the default list in `package-json/no-empty-fields` rule', async () => {
@@ -303,14 +303,14 @@ describe('options', () => {
       ).toMatchInlineSnapshot('[2, {"ignoreProperties": ["config"]}]');
     });
 
-    it('passes no options to `package-json/no-empty-fields` rule when the default is disabled via the record form', async () => {
+    it('does not allow any empty properties in `package-json/no-empty-fields` rule when the default is disabled via the record form', async () => {
       const configResult = await computeEslintConfig({
         packageJson: {propertiesAllowedToBeEmpty: {browserslist: false}},
       });
 
       expect(
         configResult.getRuleEntryOptions('package-json', 'package-json/no-empty-fields'),
-      ).toStrictEqual([]);
+      ).toStrictEqual([{ignoreProperties: []}]);
     });
   });
 
