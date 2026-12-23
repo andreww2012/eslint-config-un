@@ -1039,6 +1039,8 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
       allowedHtmlTags.length > 0 ? [{ignores: allowedHtmlTags}] : [],
     )
     .addRule('no-deprecated-model-definition', vue3Severity(ERROR)) // 3️⃣
+    // Why warning: `$el` may be the only way to get the root element of a component from a library
+    .addRule('no-dollar-el', WARNING)
     .addRule('no-duplicate-attr-inheritance', ERROR)
     .addRule('no-empty-component-block', ERROR)
     .addRule('no-import-compiler-macros', ERROR)

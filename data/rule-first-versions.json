@@ -6569,6 +6569,7 @@
       "no-deprecated-v-on-native-modifier": {"first": {"version": "7.0.0-alpha.3", "date": "2020-05-17"}, "stable": {"version": "7.0.0", "date": "2020-09-30"}},
       "no-deprecated-v-on-number-modifiers": {"first": {"version": "7.0.0-alpha.1", "date": "2020-04-21"}, "stable": {"version": "7.0.0", "date": "2020-09-30"}},
       "no-deprecated-vue-config-keycodes": {"first": {"version": "7.0.0-alpha.2", "date": "2020-05-10"}, "stable": {"version": "7.0.0", "date": "2020-09-30"}},
+      "no-dollar-el": {"stable": {"version": "10.14.0", "date": "2026-12-21"}},
       "no-dupe-keys": {"stable": {"version": "3.9.0", "date": "2017-08-04"}},
       "no-dupe-v-else-if": {"first": {"version": "7.0.0-alpha.10", "date": "2020-07-15"}, "stable": {"version": "7.0.0", "date": "2020-09-30"}},
       "no-duplicate-attr-inheritance": {"first": {"version": "7.0.0-alpha.4", "date": "2020-05-24"}, "stable": {"version": "7.0.0", "date": "2020-09-30"}},
