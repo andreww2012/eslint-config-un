@@ -1,5 +1,6 @@
 const FIXTURES = {
   dupKeysJsonc: 'dup-keys.jsonc',
+  trailingCommasAndComment: 'trailing-commas-and-comment.jsonc',
 } as const;
 
 describe('json: sub config `jsonc`', () => {
@@ -43,6 +44,18 @@ describe('json: sub config `jsonc`', () => {
       );
 
       expect(error?.message).toMatchInlineSnapshot('"Duplicate key "key" found."');
+    });
+  });
+
+  describe('parsing', () => {
+    it('allows comments and trailing commas', async () => {
+      const results = await testEslintConfig(
+        'json',
+        FIXTURES.trailingCommasAndComment,
+        import.meta.dirname,
+      );
+
+      expect(results.flatMap(({messages}) => messages)).toStrictEqual([]);
     });
   });
 

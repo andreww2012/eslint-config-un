@@ -170,6 +170,7 @@ export const PARSING_LANGUAGES = defineParsingLanguages({
       jsonc: {
         mechanism: {language: ['json', 'jsonc']},
         filesDefault: [GLOB_JSONC],
+        languageOptionsDefault: () => ({allowTrailingCommas: true}),
       },
       json5: {
         mechanism: {language: ['json', 'json5']},
