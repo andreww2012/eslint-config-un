@@ -31,5 +31,6 @@ export default definePluginMetadata('pandacss', {
     'no-dynamic-styling': {
       disableInCodeBlocks: ['fragment', 'snippets often style with values declared elsewhere'],
     },
+    'sort-properties': {stylistic: true},
   },
 });

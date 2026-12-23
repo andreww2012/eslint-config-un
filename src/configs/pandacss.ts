@@ -70,6 +70,7 @@ export default defineUnConfig<PandacssEslintConfigOptions>('pandacss', {
     .addRule('no-unsafe-token-fn-usage', ERROR) // 🟡
     .addRule('prefer-text-style', OFF)
     .addRule('prefer-token', WARNING, [{categories: ['colors']}]) // 🟡
+    .addRule('sort-properties', OFF)
     .enableConfigTesterForPlugin('pandacss')
     .addOverrides();
 });
