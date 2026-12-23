@@ -23,6 +23,7 @@ minimumReleaseAgeExclude: # []
   - '@unocss/config@66.15.0'
   - '@unocss/core@66.15.0'
   - '@unocss/eslint-plugin@66.15.0'
+  - eslint-plugin-ember@13.11.15
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
