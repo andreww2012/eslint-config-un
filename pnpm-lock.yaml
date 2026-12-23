@@ -593,8 +593,8 @@ importers:
         specifier: 0.89.1
         version: 0.89.1
       '@remotion/eslint-plugin':
-        specifier: 4.0.550
-        version: 4.0.550(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+        specifier: 4.0.551
+        version: 4.0.551(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       '@rx-angular/eslint-plugin':
         specifier: 3.1.1
         version: 3.1.1(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
@@ -5952,8 +5952,8 @@ packages:
     peerDependencies:
       '@redis/client': ^6.4.0
 
-  '@remotion/eslint-plugin@4.0.550':
-    resolution: {integrity: sha512-jI9xi9vF8BttFNgQOlOVO6umIRG0EEztSgSv3nJgnEElmbycTQlEdXTAGfLzcE8Pnr+qJ2dF0DlD2hY5Uis3WA==}
+  '@remotion/eslint-plugin@4.0.551':
+    resolution: {integrity: sha512-QJ7gh2erpCpouwMJLJnnfkzq+R54xiVgQ35Nu320mbjTo6svpB3zhhuUytKgskO/lC1hZJFYzOVNC9Vfg0d1WQ==}
     peerDependencies:
       eslint: '>=7.0.0'
 
@@ -20349,7 +20349,7 @@ snapshots:
     dependencies:
       '@redis/client': 6.4.0(@opentelemetry/api@1.9.1)
 
-  '@remotion/eslint-plugin@4.0.550(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@remotion/eslint-plugin@4.0.551(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
       '@typescript-eslint/utils': 5.19.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@5.9.3)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
