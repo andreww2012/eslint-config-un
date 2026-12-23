@@ -14,20 +14,7 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeExclude: # []
-  - console-table-printer@2.16.4
-  - eslint-plugin-effector@0.20.1
-  - import-integrity-lint@3.1.0
-  - browserslist@4.30.0
-  - '@shikijs/core@4.7.0'
-  - '@shikijs/engine-javascript@4.7.0'
-  - '@shikijs/engine-oniguruma@4.7.0'
-  - '@shikijs/langs@4.7.0'
-  - '@shikijs/primitive@4.7.0'
-  - '@shikijs/themes@4.7.0'
-  - '@shikijs/types@4.7.0'
-  - shiki@4.7.0
-  - '@antfu/ni@30.7.0'
-  - svelte@5.63.0
+  - '@stylistic/eslint-plugin@6.1.1'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
