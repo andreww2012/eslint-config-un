@@ -321,6 +321,7 @@ export default defineUnConfig<EmberEslintConfigOptions>('ember', {
     .addRule('classic-decorator-hooks', ERROR) // 🟢
     .addRule('classic-decorator-no-classic-methods', ERROR) // 🟢
     .addRule('no-actions-hash', ERROR) // 🟢
+    .addRule('no-args-in-class-fields', ERROR)
     .addRule('no-classic-classes', ERROR) // 🟢
     .addRule('no-ember-super-in-es-classes', ERROR) // 🟢
     .addRule('no-empty-glimmer-component-classes', ERROR) // 🟢

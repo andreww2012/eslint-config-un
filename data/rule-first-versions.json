@@ -886,6 +886,7 @@
       "named-functions-in-promises": {"stable": {"version": "2.0.0", "date": "2017-01-12"}},
       "new-module-imports": {"stable": {"version": "4.2.0", "date": "2017-08-03"}},
       "no-actions-hash": {"stable": {"version": "7.3.0", "date": "2019-10-30"}},
+      "no-args-in-class-fields": {"stable": {"version": "13.12.0", "date": "2026-12-23"}},
       "no-array-prototype-extensions": {"stable": {"version": "10.6.0", "date": "2022-04-08"}},
       "no-arrow-function-computed-properties": {"stable": {"version": "6.8.0", "date": "2019-08-08"}},
       "no-assignment-of-untracked-properties-used-in-tracking-contexts": {"stable": {"version": "8.8.0", "date": "2020-06-25"}},
