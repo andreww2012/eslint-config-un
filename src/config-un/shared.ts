@@ -404,7 +404,6 @@ export interface EslintConfigUnOptions<
    * - `all-disabled`: consider all top level configs disabled unless explicitly enabled.
    * - `misc-enabled`: consider some configs disabled by default, conversely enabled:
    *   - `e18e`
-   *   - `jsonc`
    *   - `jsonSchemaValidator`
    *   - `lockfile`
    *   - `nodeDependencies`

@@ -32,16 +32,35 @@ describe('basic tests', () => {
   });
 
   describe('mode: all configs are not explicitly enabled or disabled', () => {
-    it('does not create `jsonc/all` eslint config', async () => {
-      await expectConfigState({}, 'jsonc/all', false, 'default');
+    it('creates `jsonc/all` eslint config by default (when `json` config is disabled)', async () => {
+      await expectConfigState({}, 'jsonc/all', true, 'default');
     });
 
-    it('creates `jsonc/all` eslint config if explicitly enabled', async () => {
-      await expectConfigState('jsonc', 'jsonc/all', true, 'default');
+    it('creates `jsonc/all` eslint config and prints a warning if explicitly enabled', async () => {
+      await expectConfigState('jsonc', 'jsonc/all', ['jsonc', true], 'default');
     });
 
-    it('does not create `jsonc/all` eslint config and prints a warning if explicitly disabled', async () => {
-      await expectConfigState({jsonc: false}, 'jsonc/all', ['jsonc', false], 'default');
+    it('does not create `jsonc/all` eslint config if explicitly disabled', async () => {
+      await expectConfigState({jsonc: false}, 'jsonc/all', false, 'default');
+    });
+
+    describe('`json` config is enabled', () => {
+      it('does not create `jsonc/all` eslint config', async () => {
+        await expectConfigState({json: true}, 'jsonc/all', false, 'default');
+      });
+
+      it('creates `jsonc/all` eslint config if explicitly enabled', async () => {
+        await expectConfigState({json: true, jsonc: true}, 'jsonc/all', true, 'default');
+      });
+
+      it('does not create `jsonc/all` eslint config and prints a warning if explicitly disabled', async () => {
+        await expectConfigState(
+          {json: true, jsonc: false},
+          'jsonc/all',
+          ['jsonc', false],
+          'default',
+        );
+      });
     });
   });
 

@@ -50,10 +50,9 @@ export interface JsoncEslintConfigOptions<
   configJson5?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'jsonc'>;
 }
 
-export default defineUnConfig<JsoncEslintConfigOptions>('jsonc', {enabledBy: {group: 'misc'}})((
-  context,
-  optionsRaw,
-) => {
+export default defineUnConfig<JsoncEslintConfigOptions>('jsonc', {
+  enabledBy: {configDisabled: 'json'},
+})((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {
     configJson: false,
     configJsonc: false,

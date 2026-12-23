@@ -69,7 +69,7 @@ The [list of all configs](/configs) shows the default status of every Config, an
 
 The [`defaultConfigsStatus`](/reference/root-options#defaultconfigsstatus) root option changes the default status of many Configs:
 
-- `'misc-enabled'` enables a group of Configs that are otherwise disabled by default: [`e18e`](/configs/e18e), [`jsonc`](/configs/jsonc), [`jsonSchemaValidator`](/configs/json-schema-validator), [`lockfile`](/configs/lockfile), [`nodeDependencies`](/configs/node-dependencies), [`security`](/configs/security), [`sonar`](/configs/sonar), [`toml`](/configs/toml) and [`yaml`](/configs/yaml).
+- `'misc-enabled'` enables a group of Configs that are otherwise disabled by default: [`e18e`](/configs/e18e), [`jsonSchemaValidator`](/configs/json-schema-validator), [`lockfile`](/configs/lockfile), [`nodeDependencies`](/configs/node-dependencies), [`security`](/configs/security), [`sonar`](/configs/sonar), [`toml`](/configs/toml) and [`yaml`](/configs/yaml).
 - `'all-disabled'` treats every top-level Config as disabled, unless you enable it explicitly.
   This is handy when you want to pick every Config yourself.
 
