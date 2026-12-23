@@ -899,8 +899,8 @@ importers:
         specifier: 4.4.1
         version: 4.4.1(@typescript-eslint/eslint-plugin@8.77.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-valibot:
-        specifier: 1.7.1
-        version: 1.7.1(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(valibot@1.6.0(@typescript/typescript6@6.0.2))
+        specifier: 1.7.2
+        version: 1.7.2(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(valibot@1.6.0(@typescript/typescript6@6.0.2))
       eslint-plugin-vue:
         specifier: 10.13.0
         version: 10.13.0(@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(oxlint@1.98.0(oxlint-tsgolint@7.1.2000)))(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0))
@@ -10241,8 +10241,8 @@ packages:
       '@typescript-eslint/eslint-plugin':
         optional: true
 
-  eslint-plugin-valibot@1.7.1:
-    resolution: {integrity: sha512-2PK3xB3QtUiYvZitQJPWoJU2mzA0ZwjiN7qGkYzUpcLO80oW5WNDlFzRvCY1YdNSQ47W73RS/8dRD+ZlA9sy5A==}
+  eslint-plugin-valibot@1.7.2:
+    resolution: {integrity: sha512-Y1CzCjWSexkOG8FxUhKiLIggq45JXcII/1chUetCPxkgAAipxcfYpGwId+E6skU/Awy5RqfmeKyDpvfVq55IIw==}
     engines: {node: ^22.13.0 || >=24.0.0}
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
@@ -24997,7 +24997,7 @@ snapshots:
     optionalDependencies:
       '@typescript-eslint/eslint-plugin': 8.77.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
 
-  eslint-plugin-valibot@1.7.1(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(valibot@1.6.0(@typescript/typescript6@6.0.2)):
+  eslint-plugin-valibot@1.7.2(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(valibot@1.6.0(@typescript/typescript6@6.0.2)):
     dependencies:
       '@typescript-eslint/utils': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
