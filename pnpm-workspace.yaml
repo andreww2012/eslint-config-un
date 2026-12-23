@@ -38,6 +38,9 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-react-rsc@5.30.10
   - eslint-plugin-react-web-api@5.30.10
   - eslint-plugin-react-x@5.30.10
+  - '@effect/platform-node-shared@4.2.2'
+  - '@effect/platform-node@4.2.2'
+  - effect@4.2.2
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
