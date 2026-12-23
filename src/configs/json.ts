@@ -13,6 +13,12 @@ import {
  * [`@eslint/json`](https://npmx.dev/@eslint/json) language plugin.
  *
  * 📁 Default `files`: <code>**&#47;*.{json,jsonc,json5}</code>
+ *
+ * ❌ Default `ignores`: <code>**&#47;package-lock.json</code>,
+ * <code>**&#47;npm-shrinkwrap.json</code>
+ *
+ * ⚠️ Will be merged with the user provided `ignores`.
+ * Use the function form of `ignores` to replace them instead
  */
 export interface JsonEslintConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
@@ -42,6 +48,9 @@ const JSON_SUB_CONFIGS_FILES: Readonly<
   json5: [GLOB_JSON5],
 };
 
+// npm generates these files and uses an empty key in them, which would be reported
+const NPM_LOCKFILES_GLOBS = ['**/package-lock.json', '**/npm-shrinkwrap.json'] as const;
+
 export default defineUnConfig<JsonEslintConfigOptions>(
   'json',
   false,
@@ -70,6 +79,10 @@ export default defineUnConfig<JsonEslintConfigOptions>(
         `json/${languageName}`,
         {
           filesDefault,
+          ...(languageName === 'json' && {
+            ignoresDefault: NPM_LOCKFILES_GLOBS,
+            ignoresDefaultMergedWithUserIgnores: true,
+          }),
           parseWith: ['json', languageName],
         },
       ])
