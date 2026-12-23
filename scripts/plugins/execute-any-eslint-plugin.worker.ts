@@ -31,7 +31,7 @@ try {
     nodeOptions: {cwd: tempDirectoryPath},
   });
 
-  if (exitCode) {
+  if (exitCode !== 0) {
     const cause = stderr || stdout;
     sendMessageToParent({
       error: {

@@ -179,7 +179,7 @@ const installDependencies = async (
     ],
     {nodeOptions: {cwd: projectDirectory}},
   );
-  if (!exitCode) {
+  if (exitCode === 0) {
     return null;
   }
 
@@ -367,7 +367,7 @@ const loadPluginVersionsInEnvironment = async ({
       String(batchIndex),
     ]);
 
-    if (batchExitCode) {
+    if (batchExitCode !== 0) {
       consola.error(`Batch ${batchIndex + 1}/${batches.length} failed:\n${batchStderr}`);
       return null;
     }
