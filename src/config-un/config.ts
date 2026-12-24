@@ -75,6 +75,7 @@ import {
 } from './import-integrity';
 import {resolveNuxtAutoImports} from './nuxt';
 import {createRequestParsing, resolveParsingConfigs} from './parsing';
+import {replaceVanillaRulesWithDisabledAutofix} from './resolve-config-async-data';
 import {isRuleReplacementSourcePlugin, resolveRuleReplacements} from './rule-replacements';
 import {
   type ConfigsOptionResolved,
@@ -796,6 +797,8 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
       rules: objectFromEntriesUnsafe(rulesRequiringNetwork.map((ruleName) => [ruleName, OFF])),
     });
   }
+
+  replaceVanillaRulesWithDisabledAutofix(context, configsResolved);
 
   return configsResolved;
 };

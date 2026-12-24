@@ -553,6 +553,9 @@ export interface EslintConfigUnOptions<
   /**
    * Defines for which rules and/or plugins autofix will be disabled globally.
    *
+   * The rules keep their names, except for ESLint's own ones: ESLint doesn't allow replacing them, so
+   * they become `disable-autofix/<rule name>`, like `disable-autofix/prefer-const`.
+   *
    * If you set `plugins.<pluginName>: false` (default), all the fixable plugin's rules will remain
    * autofixable, except for the ones set to `true` in `rules`.
    *
@@ -621,14 +624,16 @@ export interface EslintConfigUnOptions<
    * - [`yaml/plain-scalar`](https://ota-meshi.github.io/eslint-plugin-yml/rules/plain-scalar.html)
    *
    * Other special values:
-   * - `true`: autofix will be disabled for all the fixable rules in all the plugins.
+   * - `true`: autofix will be disabled for all the fixable rules of ESLint itself and all the
+   * plugins.
    * - `false`: no autofixes will be disabled
    */
   autofixDisabledGloballyFor?:
     | boolean
     | {
         /**
-         * Disables autofix for every fixable rule of the listed plugins
+         * Disables autofix for every fixable rule of the listed plugins.
+         * An empty string stands for ESLint's own rules
          */
         plugins?: Partial<Record<PluginPrefix, boolean>>;
 

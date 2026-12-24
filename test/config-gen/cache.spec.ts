@@ -255,6 +255,24 @@ describe('option: `cacheConfigs`', () => {
       expect(configResult.getLoadedPlugin('unicorn')).toBeDefined();
     });
 
+    it('puts back the rules with autofix disabled', async () => {
+      const optionsOfCachedConfig: Parameters<typeof computeCachedConfig> = [
+        {js: {overrides: {'prefer-template': {severity: 2, disableAutofix: true}}}},
+        {autofixDisabledGloballyFor: {rules: {'prefer-const': true}}},
+      ];
+      await computeCachedConfig(...optionsOfCachedConfig);
+      await markStoredConfigs();
+
+      const configResult = await computeCachedConfig(...optionsOfCachedConfig);
+      const ruleNames = Object.keys(
+        configResult.getConfigByUnPostfix('global-setup/plugins')?.plugins?.['disable-autofix']
+          ?.rules || {},
+      );
+
+      expect(configResult.getConfigByUnPostfix(MARKER_CONFIG_POSTFIX)).toBeDefined();
+      expect(ruleNames).toStrictEqual(expect.arrayContaining(['prefer-const', 'prefer-template']));
+    });
+
     it('are restored even when they hold no config to put the plugins into', async () => {
       await computeCachedConfig('unicorn');
       const cacheFile = await readCacheFile();

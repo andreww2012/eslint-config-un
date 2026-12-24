@@ -181,6 +181,7 @@ export async function eslintConfigInternal<const ExtraPlugins extends ExtraPlugi
     await saveCacheToFs(context, {
       configs: configsToCache,
       usedPlugins: usedPluginPrefixes,
+      disabledAutofixes: context.disabledAutofixes,
       packageRequesters: context.packageRequesters,
       usedParsers: mapMapValues(context.usedParsers, (configs) =>
         configs.map((config) => config.name).filter((name) => typeof name === 'string'),

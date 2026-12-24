@@ -113,6 +113,17 @@ describe('plugins', () => {
     expect(getRuleEntries('eslint-js/prefer-template')).toStrictEqual([]);
   });
 
+  it("registers ESLint's own rules with autofix disabled globally under it too", async () => {
+    const {plugins, getRuleEntries} = await resolveOxlintConfig({
+      configs: {js: true},
+      autofixDisabledGloballyFor: {rules: {'prefer-template': true}},
+    });
+
+    expect(plugins.get('disable-autofix')?.ruleNames).toStrictEqual(['prefer-template']);
+    expect(getRuleEntries('disable-autofix/prefer-template')).toMatchObject([{entry: 'error'}]);
+    expect(getRuleEntries('eslint-js/prefer-template')).toStrictEqual([]);
+  });
+
   it('registers the plugins of `extraConfigs` entries, and leaves out the rules they lack', async () => {
     const processOutput = spyOnProcessOutput();
     const plugin = {rules: {rule: {create: () => ({})}}};

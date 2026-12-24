@@ -1,3 +1,4 @@
+import {ESLint} from 'eslint';
 import type {ReturnTypeAwaited} from '#src/types';
 
 // A rule is left autofixable <=> its `meta.fixable` survives in the registered plugin
@@ -78,5 +79,82 @@ describe('option: `autofixDisabledGloballyFor`', () => {
     expect(
       configResult.getLoadedPlugin('unicorn')?.rules?.[NOT_DISABLED_BY_DEFAULT_RULE]?.meta?.fixable,
     ).toBeUndefined();
+  });
+
+  // They can't be registered with another implementation under the same name
+  describe('vanilla rules', () => {
+    const RULE = 'prefer-const';
+    const RULE_COPY = `disable-autofix/${RULE}`;
+
+    it('replaces a rule set to `true` in `rules` with its copy without the autofix', async () => {
+      const configResult = await computeEslintConfig('js', {
+        un: {autofixDisabledGloballyFor: {rules: {[RULE]: true}}},
+      });
+      const eslint = new ESLint({
+        overrideConfigFile: true,
+        overrideConfig: configResult.config,
+        ruleFilter: ({ruleId}) => ruleId.endsWith(RULE),
+        fix: true,
+      });
+      const [lintResult] = await eslint.lintText('let value = 1;\nexport {value};\n');
+
+      expect(lintResult?.messages.map(({ruleId}) => ruleId)).toStrictEqual([RULE_COPY]);
+      expect(lintResult?.output).toBeUndefined();
+    });
+
+    it('keeps the severity and the options of the rule', async () => {
+      const {getRuleEntry: getRuleEntryByDefault} = await computeEslintConfig('js');
+      const {getRuleEntry} = await computeEslintConfig('js', {
+        un: {autofixDisabledGloballyFor: {rules: {[RULE]: true}}},
+      });
+
+      expect(getRuleEntry('js', RULE)).toBeUndefined();
+      expect(getRuleEntry('js', RULE_COPY)).toStrictEqual(getRuleEntryByDefault('js', RULE));
+    });
+
+    it('replaces the rule in every config, so that it can still be turned off', async () => {
+      const {getRuleSeveritiesForFile} = await computeEslintConfig('js', {
+        un: {
+          autofixDisabledGloballyFor: {rules: {[RULE]: true}},
+          extraConfigs: [{files: ['**/*.generated.js'], rules: {[RULE]: 0}}],
+        },
+      });
+      const [severities, severitiesInGeneratedFile] = await Promise.all([
+        getRuleSeveritiesForFile('file.js'),
+        getRuleSeveritiesForFile('file.generated.js'),
+      ]);
+
+      expect(severities[RULE_COPY]).toBe(2);
+      expect(severitiesInGeneratedFile[RULE_COPY]).toBe(0);
+    });
+
+    it('respects a rule entry that disables the autofix as well', async () => {
+      const {getRuleEntry} = await computeEslintConfig(
+        {js: {overrides: {[RULE]: {severity: 1, disableAutofix: true}}}},
+        {un: {autofixDisabledGloballyFor: {rules: {[RULE]: true}}}},
+      );
+
+      expect(getRuleEntry('js', RULE)).toBeUndefined();
+      expect(getRuleEntry('js', RULE_COPY)).toBe(1);
+    });
+
+    it('replaces only the fixable rules when set to `true`, except for the ones set to `false`', async () => {
+      const {getRuleSeverities} = await computeEslintConfig('js', {
+        un: {autofixDisabledGloballyFor: {plugins: {'': true}, rules: {curly: false}}},
+      });
+      const severities = getRuleSeverities('js');
+
+      expect(severities).toHaveProperty([RULE_COPY]);
+      expect(severities).toHaveProperty(['no-undef']);
+      expect(severities).toHaveProperty(['curly']);
+      expect(severities).not.toHaveProperty(['disable-autofix/no-undef']);
+      expect(severities).not.toHaveProperty(['disable-autofix/curly']);
+
+      const {getRuleEntry} = await computeEslintConfig('js', {
+        un: {autofixDisabledGloballyFor: true},
+      });
+
+      expect(getRuleEntry('js', RULE_COPY)).toBeDefined();
+    });
   });
 });

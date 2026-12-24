@@ -58,6 +58,7 @@ export const getCacheDirectory = (projectDirectory = process.cwd()) =>
 export interface CacheDataInFs<Serialized extends boolean = true> {
   configs: EslintFlatConfigEntry[];
   usedPlugins: readonly string[];
+  disabledAutofixes: UnConfigContext['disabledAutofixes'];
   packageRequesters: Serialized extends true
     ? Record<string /* Package name */, readonly PackageRequester[]>
     : ReadonlyMap<string /* Package name */, ReadonlySet<PackageRequester>>;

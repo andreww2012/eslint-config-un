@@ -9,10 +9,10 @@ This config fills that gap.
 
 You can turn a rule's autofix off in two ways:
 
-| Way                       | Rule name                             | Use it when                                   |
-| ------------------------- | ------------------------------------- | --------------------------------------------- |
-| [Globally](#globally)     | Stays the same                        | The autofix should be off everywhere          |
-| [Per Config](#per-config) | Becomes `disable-autofix/<rule name>` | The autofix should be off for some files only |
+| Way                       | Rule name                                     | Use it when                                   |
+| ------------------------- | --------------------------------------------- | --------------------------------------------- |
+| [Globally](#globally)     | Stays the same, except for ESLint's own rules | The autofix should be off everywhere          |
+| [Per Config](#per-config) | Becomes `disable-autofix/<rule name>`         | The autofix should be off for some files only |
 
 ## Globally
 
@@ -32,6 +32,12 @@ export default eslintConfig({
 ```
 
 The rule keeps its name, so `eslint-disable` comments and your overrides stay the same.
+
+:::caution
+ESLint doesn't allow replacing its own rules, so they are renamed.
+For example, [`prefer-const`](https://eslint.org/docs/latest/rules/prefer-const) becomes `disable-autofix/prefer-const`.
+Use the new name in `eslint-disable` comments, but keep the original one in your overrides.
+:::
 
 ### Autofixes disabled by default
 
@@ -71,7 +77,7 @@ export default eslintConfig({
 
 The option also accepts a boolean:
 
-- `true` disables the autofix of every fixable rule of every plugin;
+- `true` disables the autofix of every fixable rule of ESLint itself and every plugin;
 - `false` disables no autofixes at all, including the ones disabled by default.
 
 ## Per Config
@@ -85,7 +91,7 @@ export default eslintConfig({
   configs: {
     unicorn: {
       overrides: {
-        'unicorn/prefer-spread': {
+        'unicorn/prefer-ternary': {
           severity: 2,
           disableAutofix: true,
         },
@@ -98,7 +104,7 @@ export default eslintConfig({
 Add `files` or `ignores` to the same object to narrow it down further.
 
 :::caution
-The rule is renamed to `disable-autofix/<rule name>`, here `disable-autofix/unicorn/prefer-spread`.
+The rule is renamed to `disable-autofix/<rule name>`, here `disable-autofix/unicorn/prefer-ternary`.
 This is the price of doing it per file.
 Use the new name in `eslint-disable` comments.
 :::

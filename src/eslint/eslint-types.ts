@@ -101,7 +101,7 @@ interface DisabledAutofixOption {
    * prepended with `disable-autofix/`.
    *
    * If you'd like to disable autofix without changing the rule name, it's only currently possible
-   * to do so globally (for all configs at once).
+   * to do so globally (for all configs at once), and not for ESLint's own rules.
    * For that, please use `autofixDisabledGloballyFor` root option
    */
   disableAutofix?: boolean;

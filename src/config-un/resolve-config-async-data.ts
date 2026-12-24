@@ -4,13 +4,19 @@ import {renderTable} from 'console-table-printer';
 import {getUserAgent} from 'package-manager-detector/detect';
 import {satisfies} from 'verkit';
 import ourPackageJson from '../../package.json' with {type: 'json'};
-import {type DisableAutofixPrefix, OPTIONAL_PEER_DEPENDENCIES} from '../constants';
+import {
+  DISABLE_AUTOFIX_WITH_SLASH,
+  type DisableAutofixPrefix,
+  OFF,
+  OPTIONAL_PEER_DEPENDENCIES,
+} from '../constants';
 import {eslintPluginVanillaRules} from '../eslint/eslint-shared';
-import type {EslintFlatConfigEntry, EslintPlugin} from '../eslint/eslint-types';
+import type {EslintFlatConfigEntry, EslintPlugin, EslintRuleEntry} from '../eslint/eslint-types';
 import {
   disableAutofixForAllRulesInPlugin,
   disableRuleAutofix,
   getRuleNameAndPluginPrefixByFullName,
+  getRuleSeverityFromEslintRuleEntry,
   mapPluginRules,
   removeRuleLanguagesFromPlugin,
   resolvePluginPrefix,
@@ -31,6 +37,7 @@ import {
 import {
   allKeyed,
   arrayPartition,
+  arrayUnique,
   arrayWithoutFalsy,
   arrayify,
   callAll,
@@ -99,7 +106,6 @@ export const resolveAutofixDisabledGlobally = (
         ...getRuleNameAndPluginPrefixByFullName(context, ruleName),
         isAutofixDisabled,
       })),
-      /* v8 ignore next The rules listed in the option are always prefixed */
       (item) => item.pluginPrefixCanonical || '',
     ),
     (rules = []): Partial<Record<string, boolean>> =>
@@ -127,6 +133,54 @@ export const resolveAutofixDisabledGlobally = (
       rulesAutofixDisabledStatuses[pluginPrefixCanonical]?.[ruleName] ??
       isAutofixDisabledForAllRules(pluginPrefixCanonical),
   };
+};
+
+/**
+ * Replaces ESLint's own rules whose autofix is disabled globally with their copies from the
+ * `disable-autofix` plugin
+ */
+// ESLint refuses to register another implementation of its own rules under the same names
+export const replaceVanillaRulesWithDisabledAutofix = (
+  context: UnConfigContext,
+  configs: readonly EslintFlatConfigEntry[],
+) => {
+  const {isAutofixDisabled} = resolveAutofixDisabledGlobally(context);
+  const ruleNames = Object.keys(context.fixableRulesPerPlugin[''] || {}).filter((ruleName) =>
+    isAutofixDisabled('', ruleName),
+  );
+  const enabledRuleNames = new Set<string>();
+
+  configs.forEach((config) => {
+    const ruleNamesToReplace = ruleNames.filter((ruleName) => config.rules?.[ruleName] != null);
+    if (ruleNamesToReplace.length === 0) {
+      return;
+    }
+
+    const rules: Partial<Record<string, EslintRuleEntry>> = {...config.rules};
+    ruleNamesToReplace.forEach((ruleName) => {
+      const ruleEntry = rules[ruleName];
+      const isEnabled = getRuleSeverityFromEslintRuleEntry(ruleEntry) !== OFF;
+      const copyName = `${DISABLE_AUTOFIX_WITH_SLASH}${ruleName}`;
+
+      // A rule entry may have already replaced the rule with the copy, or turned both of them off
+      if (isEnabled || rules[copyName] == null) {
+        rules[copyName] = ruleEntry;
+      }
+
+      Reflect.deleteProperty(rules, ruleName);
+      if (isEnabled) {
+        enabledRuleNames.add(ruleName);
+      }
+    });
+    config.rules = rules;
+  });
+
+  if (enabledRuleNames.size > 0) {
+    context.disabledAutofixes[''] = arrayUnique([
+      ...(context.disabledAutofixes[''] || []),
+      ...enabledRuleNames,
+    ]);
+  }
 };
 
 const PACKAGE_REQUESTER_RENDERERS = {
@@ -501,7 +555,7 @@ ${renderInstallationCommand(
   }
 
   const disableAutofixPluginsWithPrefixedMethod = objectEntriesUnsafe(
-    context.disabledAutofixes,
+    (cacheData || context).disabledAutofixes,
   ).map(([pluginPrefix, ruleNames = []]) => ({
     pluginPrefix,
     ruleNames,
