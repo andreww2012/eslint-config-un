@@ -333,7 +333,9 @@ export const PARSING_LANGUAGES = defineParsingLanguages({
         mechanism: {parser: 'ember-eslint-parser'},
         filesDefault: [GLOB_EMBER_GLIMMER],
         // ESLint doesn't pass `settings` to parsers, so the version goes in as a parser option
-        languageOptionsDefault: (context) => {
+        // Without the explicit return type, the type of this object depends on the type of the root
+        // options, which depends on it too, so TypeScript may resolve both to `any`
+        languageOptionsDefault: (context): Record<string, unknown> | null => {
           const version = context.getPluginSettings('ember')?.version;
           return version == null ? null : {parserOptions: {emberSourceVersion: version}};
         },
