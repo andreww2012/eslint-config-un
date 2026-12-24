@@ -367,7 +367,9 @@ const loadPluginVersionsInEnvironment = async ({
       String(batchIndex),
     ]);
 
-    if (batchExitCode !== 0) {
+    // The result is printed right before exiting, so a crash after that is harmless. For example, a
+    // native addon may abort the process if the worker thread loading it is stopped
+    if (batchExitCode !== 0 && batchStdout.length === 0) {
       consola.error(`Batch ${batchIndex + 1}/${batches.length} failed:\n${batchStderr}`);
       return null;
     }
