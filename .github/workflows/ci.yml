@@ -290,6 +290,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      pull-requests: write
     environment:
       name: website-preview
       url: ${{ steps.preview.outputs.url }}
@@ -314,6 +315,16 @@ jobs:
             tee "${RUNNER_TEMP}/preview.json"
           url="$(jq -er '.preview.urls[0]' "${RUNNER_TEMP}/preview.json")"
           echo "url=${url}" >> "$GITHUB_OUTPUT"
+      # The preview keeps its URL, so every next run only updates the comment
+      - name: Comment with the link to the preview
+        env:
+          COMMIT_HASH: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+          PULL_REQUEST_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr comment "${PULL_REQUEST_URL}" --edit-last --create-if-none \
+            --body "🔎 Website preview: ${PREVIEW_URL} (built from ${COMMIT_HASH})"
 
   release-main:
     name: Create release PR / Publish on merge
