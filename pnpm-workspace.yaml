@@ -14,7 +14,6 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeExclude: # []
-  - diff@10.0.1
   - '@intlify/core-base@11.6.0'
   - '@intlify/devtools-types@11.6.0'
   - '@intlify/message-compiler@11.6.0'
@@ -23,8 +22,8 @@ minimumReleaseAgeExclude: # []
   - basic-ftp@6.2.7
   - node-releases@2.0.71
   - seroval@1.9.6
-  - update-browserslist-db@1.4.1
   - vite@8.4.6
+  - eslint-plugin-jsdoc@65.10.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
