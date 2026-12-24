@@ -8,6 +8,7 @@ import type {CollectionEntry} from 'astro:content';
 import satori from 'satori';
 import sharp from 'sharp';
 import rootPackageJson from '../../package.json' with {type: 'json'};
+import {fillPluginCount} from './data/plugin-count';
 import {SOCIAL_PREVIEW_SIZE} from './data/social-previews';
 
 type Style = Readonly<Record<string, number | string>>;
@@ -134,6 +135,8 @@ const renderPage = async ({data: frontmatter}: CollectionEntry<'docs'>) => {
   );
 };
 
+const HTML_TAG_REGEX = /<[^<>]+>/g;
+
 const renderLandingPage = async ({data}: CollectionEntry<'docs'>) =>
   box(
     {justifyContent: 'space-between', alignItems: 'center', width: '100%', height: '100%'},
@@ -141,7 +144,10 @@ const renderLandingPage = async ({data}: CollectionEntry<'docs'>) =>
       {width: 660},
       renderText(
         box({color: COLORS.title, fontFamily: TITLE_FONT, fontSize: 80}, data.title),
-        data.hero?.tagline || data.description || '',
+        // It may have links
+        fillPluginCount(
+          data.hero?.tagline?.replaceAll(HTML_TAG_REGEX, '') || data.description || '',
+        ),
       ),
     ),
     image(await readLogo(), 320, 410),

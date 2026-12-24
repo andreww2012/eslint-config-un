@@ -1357,13 +1357,34 @@ sl-sidebar-state-persist {
     content: '';
   }
 
-  .sl-badge.config-key {
+  .sl-badge.config-key,
+  .sl-badge.heading-count {
     border: none;
     border-radius: 0;
     background: none;
     padding: 0;
-    font-size: 0.875em;
     line-height: inherit;
+  }
+
+  .sl-badge.config-key {
+    font-size: 0.875em;
+  }
+
+  .sl-badge.heading-count {
+    color: var(--un-color-config-key);
+    font-size: 0.75em;
+    font-family: inherit;
+  }
+
+  .group-label:has(> .heading-count) {
+    font-size: var(--sl-text-lg);
+    @media (width >= 50rem) {
+      font-size: var(--sl-text-base);
+    }
+  }
+
+  [aria-current='page'] > .heading-count {
+    color: inherit;
   }
 }
 
@@ -1481,6 +1502,83 @@ the heading says what it means */
   color: var(--sl-color-gray-2);
 }
 
+/* The clipping only lasts as long as the animation, as it would also cut the focus rings */
+
+/* eslint-disable css/use-baseline -- Where it is not supported, the blocks open at once */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --un-details-duration: 0.2s;
+
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    opacity: 0;
+  }
+
+  details[open]::details-content {
+    opacity: 1;
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content {
+      block-size: 0;
+      overflow-y: clip;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+      overflow-y: visible;
+    }
+  }
+
+  /* The first click or key press turns it on, since the menu restores its open sections while the page
+  loads */
+  [data-interacted]:root {
+    details::details-content {
+      transition:
+        block-size var(--un-details-duration),
+        opacity var(--un-details-duration),
+        content-visibility var(--un-details-duration) allow-discrete,
+        overflow-y var(--un-details-duration) step-start allow-discrete;
+    }
+
+    details[open]::details-content {
+      transition-timing-function: ease, ease, ease, step-end;
+    }
+  }
+}
+
+/* eslint-enable css/use-baseline -- See above */
+
+/* Opening and closing something quickly would otherwise count as a double click, which selects the
+text */
+
+summary {
+  -webkit-user-select: none;
+  /* eslint-disable-next-line css/use-baseline -- Safari only supports the prefixed one above */
+  user-select: none;
+}
+
+/* The layer lets any other transition win over this one */
+
+@layer starlight.base {
+  a,
+  button,
+  input,
+  select,
+  summary,
+  .catalog-item,
+  .twoslash-hover,
+  .pagefind-ui__search-clear::before,
+  mobile-starlight-toc .toggle {
+    transition:
+      color var(--un-hover-duration),
+      background-color var(--un-hover-duration),
+      border-color var(--un-hover-duration);
+  }
+}
+
 /* Hover states of the elements that Starlight and its search leave without one */
 
 .sl-skip-link:hover,
@@ -1552,6 +1650,62 @@ site-search {
   .pagefind-ui__search-clear:hover::before {
     background-color: var(--sl-color-white);
   }
+
+  /* `display` and `overlay` keep the dialog visible above the page until it is gone */
+  @media (prefers-reduced-motion: no-preference) {
+    dialog {
+      translate: 0 -1rem;
+
+      &,
+      &::backdrop {
+        opacity: 0;
+        transition:
+          opacity 0.2s ease-out,
+          translate 0.2s ease-out,
+          display 0.2s allow-discrete,
+          overlay 0.2s allow-discrete;
+      }
+
+      &[open] {
+        translate: none;
+        /* eslint-disable-next-line css/use-baseline -- Where it is not supported, the dialog shows at once */
+        @starting-style {
+          translate: 0 -1rem;
+        }
+
+        &,
+        &::backdrop {
+          opacity: 1;
+          /* eslint-disable-next-line css/use-baseline -- As above */
+          @starting-style {
+            opacity: 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* The 404 page is the only one with a hero but without the logo in it */
+
+[data-has-hero]:root:not(:has(.hero-logo)) {
+  main {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - var(--sl-nav-height));
+  }
+
+  .content-panel,
+  .content-panel > .sl-container {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero {
+    margin-block: auto;
+  }
 }
 
 /* Landing page: the title has a font of its own, which comes in a single weight, and the cards take
@@ -1560,6 +1714,13 @@ the colors of the logo */
 .hero h1 {
   font-weight: 400;
   font-family: var(--un-font-display);
+}
+
+.hero .tagline a {
+  color: var(--sl-color-text-accent);
+  &:hover {
+    color: var(--sl-color-white);
+  }
 }
 
 .landing-cards .card {

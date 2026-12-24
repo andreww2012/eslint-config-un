@@ -1,9 +1,16 @@
 ---
 title: eslint-config-un
-description: An ESLint config that supports 100+ plugins. Every rule is already configured, and every default is easy to change.
+description: An ESLint config that supports %PLUGIN_COUNT% plugins. Every rule is already configured, and every default is easy to change.
 template: splash
+head:
+  - tag: title
+    content: &title 'eslint-config-un: one strict ESLint config for %PLUGIN_COUNT% plugins'
+  - tag: meta
+    attrs:
+      property: 'og:title'
+      content: *title
 hero:
-  tagline: One ESLint config for 100+ plugins. Every rule is already configured, and every default is easy to change.
+  tagline: One ESLint config for <a href="/plugins">%PLUGIN_COUNT% plugins</a>. Every rule is already configured, and every default is easy to change.
   image:
     file: ../../assets/eslint-config-un.svg
     alt: eslint-config-un logo
@@ -17,6 +24,7 @@ hero:
 ---
 
 import {Card, CardGrid, LinkCard} from '@astrojs/starlight/components';
+import {ROUNDED_PLUGIN_COUNT} from '../../data/plugin-count';
 
 ```ts
 // eslint.config.ts
@@ -33,9 +41,10 @@ It finds out which frameworks and tools your project uses, and turns on the matc
 <div class="landing-cards">
 
 <CardGrid>
-  <Card title="100+ plugins" icon="puzzle">
-    Vanilla ESLint rules, [`typescript-eslint`](https://npmx.dev/typescript-eslint), `unicorn`, `regexp`, Vue, React, Angular, Svelte, Tailwind, CSS, Markdown, YAML and many more.
+  <Card title={`${ROUNDED_PLUGIN_COUNT} plugins`} icon="puzzle">
+    Vanilla ESLint rules, [`typescript-eslint`](/plugins/ts), `unicorn`, `regexp`, Vue, React, Angular, Svelte, Tailwind, CSS, Markdown, YAML and many more.
     The most common ones come with the package, the rest you install only when you need them.
+    See [all plugins](/plugins).
   </Card>
   <Card title="Zero configuration" icon="rocket">
     Configs for the packages you have installed are enabled automatically.

@@ -1,6 +1,7 @@
 import {type StarlightRouteData, defineRouteMiddleware} from '@astrojs/starlight/route-data';
 import {getConfigsLists} from './configs-navigation';
 import {CONFIGS_TOPIC_LINK} from './data/configs-sidebar';
+import {fillPluginCount} from './data/plugin-count';
 import {SOCIAL_PREVIEW_SIZE, getSocialPreviewPath} from './data/social-previews';
 
 // Not a page of its own, so it has no image
@@ -23,8 +24,32 @@ const addSocialPreview = ({entry, head}: StarlightRouteData, site: URL | undefin
   }
 };
 
+const addPluginCount = (route: StarlightRouteData) => {
+  const {entry, head} = route;
+  const {description, hero} = entry.data;
+  if (!hero) {
+    return;
+  }
+
+  route.entry = {
+    ...entry,
+    data: {
+      ...entry.data,
+      ...(description && {description: fillPluginCount(description)}),
+      hero: {...hero, ...(hero.tagline && {tagline: fillPluginCount(hero.tagline)})},
+    },
+  };
+  head.forEach((tag) => {
+    tag.content &&= fillPluginCount(tag.content);
+    if (typeof tag.attrs?.content === 'string') {
+      tag.attrs.content = fillPluginCount(tag.attrs.content);
+    }
+  });
+};
+
 export const onRequest = defineRouteMiddleware(async (context, next) => {
   const {starlightRoute, starlightSidebarTopics} = context.locals;
+  addPluginCount(starlightRoute);
   addSocialPreview(starlightRoute, context.site);
 
   // The sidebar of the current topic is only known once the other middleware has run

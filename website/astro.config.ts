@@ -265,6 +265,7 @@ export default defineConfig({
         Footer: './src/components/footer.astro',
         Head: './src/components/head.astro',
         Header: './src/components/header.astro',
+        Hero: './src/components/hero.astro',
         MarkdownContent: './src/components/markdown-content.astro',
         Pagination: './src/components/pagination.astro',
         PageTitle: './src/components/page-title.astro',
@@ -281,6 +282,7 @@ export default defineConfig({
             items: [
               {
                 label: 'Start here',
+                collapsed: true,
                 items: [
                   {label: 'Introduction', slug: 'getting-started/introduction'},
                   {label: 'Installation', slug: 'getting-started/installation'},
@@ -290,6 +292,7 @@ export default defineConfig({
               },
               {
                 label: 'Core concepts',
+                collapsed: true,
                 items: [
                   {label: 'Configs and Sub-configs', slug: 'concepts/configs'},
                   {label: 'Files and ignores', slug: 'concepts/files-and-ignores'},
@@ -300,6 +303,7 @@ export default defineConfig({
               },
               {
                 label: 'Guides',
+                collapsed: true,
                 items: [
                   {label: 'Adding your own flat configs', slug: 'guides/custom-flat-configs'},
                   {label: 'Disabling rule autofix', slug: 'guides/disabling-autofix'},
@@ -318,12 +322,14 @@ export default defineConfig({
               },
               {
                 label: 'Reference',
+                collapsed: true,
                 items: [
                   {label: 'Root options', slug: 'reference/root-options'},
                   {label: 'Config options', slug: 'reference/config-options'},
                   {label: 'Environment variables', slug: 'reference/environment-variables'},
                   {
                     label: 'Entrypoints',
+                    collapsed: true,
                     items: [
                       {label: 'Main', slug: 'reference/main-entrypoint'},
                       {label: 'Snippets', slug: 'reference/snippets'},
@@ -337,6 +343,7 @@ export default defineConfig({
               },
               {
                 label: 'Help',
+                collapsed: true,
                 items: [
                   {label: 'FAQ', slug: 'help/faq'},
                   {label: 'Troubleshooting', slug: 'help/troubleshooting'},

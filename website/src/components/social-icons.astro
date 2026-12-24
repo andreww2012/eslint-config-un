@@ -2,10 +2,12 @@
 // Replaces Starlight's links, which can't open in a new tab
 import {Icon} from '@astrojs/starlight/components';
 import {REPOSITORY_URL} from '../data/repository';
+
+const LABEL = 'GitHub repository (opens in a new tab)';
 ---
 
-<a class="sl-flex" href={REPOSITORY_URL} rel="me noopener" target="_blank">
-  <span class="sr-only">GitHub (opens in a new tab)</span>
+<a class="sl-flex" href={REPOSITORY_URL} rel="me noopener" target="_blank" title={LABEL}>
+  <span class="sr-only">{LABEL}</span>
   <Icon name="github" />
 </a>
 

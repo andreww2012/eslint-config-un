@@ -1,4 +1,4 @@
-import {CATALOG_CATEGORIES, ESSENTIALS, ESSENTIAL_CONFIG_KEYS} from './catalog';
+import {CATALOG_CATEGORIES, ESSENTIALS, ESSENTIAL_CONFIG_KEYS, TOPIC_CATEGORIES} from './catalog';
 import CONFIG_ENABLED_STATES from './config-enabled-states.json' with {type: 'json'};
 import {CONFIG_NAMES} from './config-names';
 import {type EnabledState, isEnabledState} from './enabled-states';
@@ -48,15 +48,22 @@ const renderConfigItem = (key: string, categoryId: string) => {
   };
 };
 
+const renderCount = (count: number) => ({text: `(${count})`, class: 'heading-count'});
+
 /**
  * The items of the Configs topic of the sidebar. The essential Configs are listed twice: under
  * Essentials, and with a star under their topic category
  */
 export const CONFIGS_SIDEBAR_ITEMS = [
-  {label: 'All configs', slug: 'configs'},
+  {
+    label: 'All configs',
+    slug: 'configs',
+    badge: renderCount(TOPIC_CATEGORIES.flatMap(({configs}) => configs).length),
+  },
   ...CATALOG_CATEGORIES.map(({id, title, configs}) => ({
     label: title,
-    collapsed: false,
+    badge: renderCount(configs.length),
+    collapsed: true,
     items: configs.map((key) => renderConfigItem(key, id)),
   })),
 ];

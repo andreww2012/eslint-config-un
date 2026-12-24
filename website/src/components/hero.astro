@@ -1,0 +1,113 @@
+---
+import Default from '@astrojs/starlight/components/Hero.astro';
+import type {ImageMetadata} from 'astro';
+
+const SPARKLES_COUNT = 5;
+
+const {starlightRoute} = Astro.locals;
+const {entry} = starlightRoute;
+const {hero} = entry.data;
+
+if (hero?.image && 'file' in hero.image) {
+  const {alt} = hero.image;
+  // eslint-disable-next-line ts/no-unsafe-assignment -- The type checker of the linter has no types for the images of the pages
+  const file: ImageMetadata = hero.image.file;
+  const html = `<div class="hero-logo">
+    <img src="${file.src}" alt="${alt}" width="${file.width}" height="${file.height}" fetchpriority="high" decoding="async" />
+    <div class="hero-sparkles" aria-hidden="true">${'<span></span>'.repeat(SPARKLES_COUNT)}</div>
+  </div>`;
+  starlightRoute.entry = {...entry, data: {...entry.data, hero: {...hero, image: {html}}}};
+}
+---
+
+<Default />
+
+<style is:global>
+  .hero-logo {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    > img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  .hero-sparkles {
+    display: none;
+    @media (prefers-reduced-motion: no-preference) {
+      display: block;
+    }
+
+    /* The animation ends in 5 seconds, because a longer one would need a pause button (WCAG 2.2.2).
+    It goes on for as long as the logo is hovered */
+    > span {
+      position: absolute;
+      top: 89%;
+      left: var(--sparkle-left);
+      opacity: 0;
+      background: var(--sparkle-color, #749720);
+      width: var(--sparkle-size);
+      aspect-ratio: 1;
+      animation: hero-sparkle-rise 1.8s var(--sparkle-delay) ease-out 2;
+      clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+      .hero-logo:hover & {
+        animation-iteration-count: infinite;
+      }
+      &:nth-child(1) {
+        --sparkle-left: 74%;
+        --sparkle-size: 7cqi;
+        --sparkle-delay: 0s;
+        --sparkle-drift: 5cqi;
+      }
+      &:nth-child(2) {
+        --sparkle-left: 62%;
+        --sparkle-size: 5cqi;
+        --sparkle-delay: 0.35s;
+        --sparkle-drift: 1cqi;
+        --sparkle-color: #da4eb0;
+      }
+      &:nth-child(3) {
+        --sparkle-left: 79%;
+        --sparkle-size: 4cqi;
+        --sparkle-delay: 0.7s;
+        --sparkle-drift: 9cqi;
+        --sparkle-color: #1196d0;
+      }
+      &:nth-child(4) {
+        --sparkle-left: 68%;
+        --sparkle-size: 6cqi;
+        --sparkle-delay: 1.05s;
+        --sparkle-drift: 7cqi;
+      }
+      &:nth-child(5) {
+        --sparkle-left: 72%;
+        --sparkle-size: 4cqi;
+        --sparkle-delay: 1.4s;
+        --sparkle-drift: -2cqi;
+        --sparkle-color: #da4eb0;
+      }
+    }
+  }
+
+  @keyframes hero-sparkle-rise {
+    from {
+      scale: 0.3;
+      opacity: 0;
+    }
+    25% {
+      scale: 1;
+      opacity: 1;
+    }
+    60% {
+      opacity: 1;
+    }
+    to {
+      rotate: 60deg;
+      scale: 0.4;
+      translate: var(--sparkle-drift) -34cqi;
+      opacity: 0;
+    }
+  }
+</style>
