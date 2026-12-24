@@ -24,11 +24,12 @@ import {eslintPluginVanillaRules} from '../src/eslint/eslint-shared';
 import type {EslintPlugin} from '../src/eslint/eslint-types';
 import {pluginsLoaders} from '../src/loaders/plugins';
 import type {ModuleLoaderContext} from '../src/loaders/shared';
-import {pluralize, styleRuleName} from '../src/utils';
+import {mapValues, pluralize, styleRuleName} from '../src/utils';
 import {generateAngularPluginsWithOldRules} from './shared';
 import {formatTypescript} from './shared/format';
 import {PANDACSS_PLUGIN_OPTIONS} from './shared/pandacss';
 import {collectRuleReplacementsOnByDefault, readPluginMetadata} from './shared/plugin-metadata';
+import {readRuleMeta} from './shared/rule-meta';
 import {writeBaselineArtifacts} from './src/generation/baseline';
 import {writeConfigArtifacts} from './src/generation/configs';
 import {RULE_CATEGORIZATIONS} from './src/rule-categorizations';
@@ -57,6 +58,7 @@ const {
     perPluginCode: perPluginCodeUnformatted,
     fixableRulesOnlyCode,
     allRulesCode,
+    rulesMetaCode,
     ruleCategoriesCode,
   },
   baseline: {featuresCount},
@@ -107,6 +109,7 @@ await Promise.all([
     fs.writeFile(path.join(__dirname, '../src/eslint-types-fixable-only.gen.ts'), formattedCode),
   ),
   fs.writeFile(path.join(__dirname, '../src/eslint-rules.gen.ts'), allRulesCode),
+  fs.writeFile(path.join(__dirname, '../src/eslint-rules-meta.gen.ts'), rulesMetaCode),
   formatTypescript(ruleCategoriesCode).then((formattedCode) =>
     fs.writeFile(path.join(__dirname, '../src/eslint-rule-categories.gen.ts'), formattedCode),
   ),
@@ -310,6 +313,13 @@ ${perPluginCodeRaw
 } as const;
 `;
 
+  const rulesMeta = mapValues(allPlugins, ({rules = {}}) => mapValues(rules, readRuleMeta));
+  const rulesMetaCode = // eslint-disable-line ts/no-shadow -- Fine
+    `import type {RuleMeta, RulesPerPlugin} from './plugins/shared';
+
+export const RULES_META_PER_PLUGIN: RulesPerPlugin<RuleMeta> = ${JSON.stringify(rulesMeta)};
+`;
+
   const categorizedRulesPerPlugin = await Promise.all(
     Object.entries(RULE_CATEGORIZATIONS).map(async ([pluginName, categorizations]) => {
       const plugin = allPlugins[pluginName];
@@ -387,6 +397,7 @@ ${Array.from(
     perPluginCode,
     fixableRulesOnlyCode,
     allRulesCode,
+    rulesMetaCode,
     ruleCategoriesCode: ruleCategoriesCodeRaw,
   };
 }

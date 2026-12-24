@@ -5,3 +5,8 @@ const UPPERCASE_LETTER_REGEX = /[A-Z]/g;
  */
 export const configKeyToSlug = (key: string) =>
   key.replaceAll(UPPERCASE_LETTER_REGEX, (letter) => `-${letter.toLowerCase()}`);
+
+/**
+ * ESLint's own rules have no prefix
+ */
+export const pluginPrefixToSlug = (prefix: string) => prefix || 'eslint';

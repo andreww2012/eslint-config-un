@@ -12,7 +12,7 @@ You can change any of that without rewriting the defaults by hand.
 ## Features
 
 - **100+ plugins supported.**
-  Vanilla ESLint rules, [`typescript-eslint`](https://typescript-eslint.io/rules), [`unicorn`](https://npmx.dev/eslint-plugin-unicorn), [`regexp`](https://npmx.dev/eslint-plugin-regexp), [`node`](https://github.com/eslint-community/eslint-plugin-n), [Vue](https://eslint.vuejs.org), [Angular](https://npmx.dev/angular-eslint), [React](https://github.com/jsx-eslint/eslint-plugin-react) and its sister plugins, [Solid](https://npmx.dev/eslint-plugin-solid), [Tailwind CSS](https://github.com/schoero/eslint-plugin-better-tailwindcss), [CSS](https://github.com/eslint/css), [YAML](https://github.com/ota-meshi/eslint-plugin-yml) and many more.
+  Vanilla ESLint rules, [`typescript-eslint`](/plugins/ts), [`unicorn`](/plugins/unicorn), [`regexp`](/plugins/regexp), [`node`](/plugins/node), [Vue](/plugins/vue), [Angular](/plugins/angular), [React](/plugins/react) and its sister plugins, [Solid](/plugins/solid), [Tailwind CSS](/plugins/better-tailwindcss), [CSS](/plugins/css), [YAML](/plugins/yaml) and many more.
   See [all configs](/configs).
 - **Zero configuration by default.**
   Exporting `eslintConfig()` from your `eslint.config.ts` is enough to get started.

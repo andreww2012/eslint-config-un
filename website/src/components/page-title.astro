@@ -2,7 +2,9 @@
 // The heading has the ID of Starlight's own title, which the table of contents links to
 import {ESSENTIAL_CONFIG_KEYS, ESSENTIAL_LABEL} from '../data/catalog';
 
-const {configKey, heading, title, titleIcon} = Astro.locals.starlightRoute.entry.data;
+const {configKey, heading, headingCount, pluginPrefix, title, titleIcon} =
+  Astro.locals.starlightRoute.entry.data;
+const identifier = configKey ?? pluginPrefix;
 const isEssential = configKey != null && ESSENTIAL_CONFIG_KEYS.has(configKey);
 ---
 
@@ -12,11 +14,22 @@ const isEssential = configKey != null && ESSENTIAL_CONFIG_KEYS.has(configKey);
   )}
   <span>
     {heading ?? title}
-    {configKey && (
+    {headingCount != null && (
       <>
         {' '}
-        <code class="config-key" data-pagefind-ignore>
-          {configKey}
+        <span class="heading-count" data-pagefind-ignore>
+          ({headingCount})
+        </span>
+      </>
+    )}
+    {identifier && (
+      <>
+        {' '}
+        <code
+          class:list={['config-key', {'plugin-prefix': pluginPrefix != null}]}
+          data-pagefind-ignore
+        >
+          {identifier}
         </code>
       </>
     )}
@@ -32,7 +45,7 @@ const isEssential = configKey != null && ESSENTIAL_CONFIG_KEYS.has(configKey);
 <style>
   h1 {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.6rem;
     margin-top: 1rem;
     color: var(--sl-color-white);
@@ -50,6 +63,12 @@ const isEssential = configKey != null && ESSENTIAL_CONFIG_KEYS.has(configKey);
     font-size: 0.5em;
   }
 
+  /* The names of the packages are long, so the prefix always goes below */
+  .plugin-prefix {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
   .essential-star {
     vertical-align: 0;
     width: 0.55em;
@@ -58,6 +77,9 @@ const isEssential = configKey != null && ESSENTIAL_CONFIG_KEYS.has(configKey);
 
   .page-title-icon {
     flex-shrink: 0;
+
+    /* Centers the icon, padding included, on the first line of the heading */
+    margin-top: calc((1lh - 2.05rem) / 2);
     width: 1.75rem;
     height: 1.75rem;
   }

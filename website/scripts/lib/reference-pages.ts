@@ -26,7 +26,7 @@ import {
   resolveAnchors,
 } from './markdown';
 import type {OptionDoc} from './options';
-import {BUILT_IN_PLUGINS, getPluginMetadata, renderBadge} from './plugins';
+import {BUILT_IN_PLUGINS, getPluginMetadata, renderBadge, renderPluginPageLink} from './plugins';
 import {renderOption} from './render-options';
 
 const collator = new Intl.Collator('en');
@@ -370,7 +370,7 @@ export const renderPluginPrefixesPage = async (intro: string) => {
   const table = renderTable(
     ['Plugin', 'Suggested prefix', 'Our prefix', 'Reason'],
     groupByReason(renames).map(({packageName, suggestedPrefix, prefix, reason}) => [
-      `[${codeSpan(packageName)}](https://npmx.dev/${packageName})`,
+      renderPluginPageLink({packageName, prefix}),
       codeSpan(suggestedPrefix),
       codeSpan(prefix),
       escapeTableCell(capitalize(reason)),

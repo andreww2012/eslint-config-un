@@ -11,7 +11,9 @@ import rootPackageJson from '../package.json' with {type: 'json'};
 import {getConfigLinkIcon} from './src/data/config-link-icons';
 import {CONFIGS_LIST_SCRIPT} from './src/data/configs-list';
 import {CONFIGS_SIDEBAR_ITEMS, CONFIGS_TOPIC_LINK} from './src/data/configs-sidebar';
+import {DISPLAY_CHOICES_SCRIPT} from './src/data/display-choices';
 import {NEW_TAB_LINK_ATTRIBUTES, isExternalUrl} from './src/data/external-links';
+import {PLUGINS_SIDEBAR_ITEMS, PLUGINS_TOPIC_LINK} from './src/data/plugins-sidebar';
 import {REPOSITORY_URL} from './src/data/repository';
 
 const HEADING_TAG_REGEX = /^h[1-6]$/;
@@ -255,6 +257,7 @@ export default defineConfig({
       head: [
         {tag: 'script', content: INTERACTION_MARKER_SCRIPT},
         {tag: 'script', content: CONFIGS_LIST_SCRIPT},
+        {tag: 'script', content: DISPLAY_CHOICES_SCRIPT},
       ],
       routeMiddleware: './src/route-middleware.ts',
       components: {
@@ -343,6 +346,7 @@ export default defineConfig({
             ],
           },
           {label: 'Configs', link: CONFIGS_TOPIC_LINK, items: CONFIGS_SIDEBAR_ITEMS},
+          {label: 'Plugins', link: PLUGINS_TOPIC_LINK, items: PLUGINS_SIDEBAR_ITEMS},
         ]),
       ],
     }),

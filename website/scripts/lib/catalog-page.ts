@@ -10,27 +10,18 @@ import {CONFIG_NAMES} from '../../src/data/config-names';
 import type {RenderedConfigPage} from './config-pages';
 import {renderEnabledMarker} from './enabled-states';
 import {renderIcon} from './icons';
-import {codeSpan, frontmatter, markdownToPlainText} from './markdown';
-import {type PluginInfo, renderPluginStatusBadge} from './plugins';
+import {
+  codeSpan,
+  escapeMdx,
+  frontmatter,
+  markdownToPlainText,
+  renderCountedHeading,
+  toSearchText,
+} from './markdown';
+import {type PluginInfo, renderPluginPageLink, renderPluginStatusBadge} from './plugins';
 
-const CODE_SPAN_SPLIT_REGEX = /(`+[^`]*`+)/;
-const MDX_SPECIAL_CHARACTERS_REGEX = /[<>{}]/g;
-const QUOTE_REGEX = /"/g;
-const WHITESPACE_REGEX = /\s+/g;
-
-/**
- * Escapes the characters MDX would read as JSX, except inside code spans
- */
-const escapeMdx = (markdown: string) =>
-  markdown
-    .split(CODE_SPAN_SPLIT_REGEX)
-    .map((part, index) =>
-      index % 2 === 1 ? part : part.replaceAll(MDX_SPECIAL_CHARACTERS_REGEX, (char) => `\\${char}`),
-    )
-    .join('');
-
-const renderPluginShort = ({packageName, prefix, status}: PluginInfo) =>
-  `${status === 'built-in' ? codeSpan(packageName) : `[${codeSpan(packageName)}](https://npmx.dev/${packageName})`}, prefix ${codeSpan(prefix)} ${renderPluginStatusBadge(status)}`;
+const renderPluginShort = (plugin: PluginInfo) =>
+  `${renderPluginPageLink(plugin)}, prefix ${codeSpan(plugin.prefix)} ${renderPluginStatusBadge(plugin.status)}`;
 
 /**
  * The star of an essential Config, for the places where it is listed under its topic category
@@ -39,7 +30,7 @@ const ESSENTIAL_STAR = `<span class="essential-star" role="img" aria-label="${ES
 
 const renderItem = (page: RenderedConfigPage, isStarred: boolean) => {
   const name = CONFIG_NAMES[page.key] || page.key;
-  const searchText = [
+  const searchText = toSearchText([
     name,
     page.key,
     ESSENTIAL_CONFIG_KEYS.has(page.key) && ESSENTIAL_LABEL,
@@ -47,12 +38,7 @@ const renderItem = (page: RenderedConfigPage, isStarred: boolean) => {
     page.plugin?.packageName,
     page.plugin?.prefix,
     ...page.subConfigs.map(({path}) => path),
-  ]
-    .filter(Boolean)
-    .join(' ')
-    .toLowerCase()
-    .replaceAll(QUOTE_REGEX, '')
-    .replaceAll(WHITESPACE_REGEX, ' ');
+  ]);
   const href = `/configs/${page.slug}`;
 
   return [
@@ -130,7 +116,7 @@ export const renderCatalogPage = (pages: readonly RenderedConfigPage[], intro: s
     const isEssentials = id === ESSENTIALS.id;
     return [
       `<section class="catalog-section" data-catalog-section data-category="${id}">`,
-      `## ${title}`,
+      renderCountedHeading(title, configs.length),
       description,
       '<ul class="catalog-list">',
       ...configs.flatMap((key) => {
@@ -145,15 +131,15 @@ export const renderCatalogPage = (pages: readonly RenderedConfigPage[], intro: s
   return [
     frontmatter({
       title: 'All configs',
+      headingCount: pages.length,
       description: 'Every Config and Sub-config of eslint-config-un, grouped by topic.',
       editUrl: false,
     }),
     "import CatalogFilter from '../../../components/catalog-filter.astro';",
     "import CatalogLegend from '../../../components/catalog-legend.astro';",
     intro.trim(),
-    '<CatalogFilter />',
+    '<CatalogFilter label="Filter the Configs" noun="Configs" placeholder="Name, description, plugin or Sub-config" />',
     '<CatalogLegend />',
     ...sections,
-    '<p class="catalog-empty" data-catalog-empty hidden>No Config matches the filter.</p>',
   ].join('\n\n');
 };

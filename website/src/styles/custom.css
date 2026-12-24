@@ -7,15 +7,26 @@
   --sl-color-accent: hsl(198 85% 46%);
   --sl-color-accent-high: hsl(198 90% 83%);
 
+  /* It is pinkish by default, too close to the magenta */
+  --sl-hue-red: 0;
+
   --un-color-magenta-low: hsl(318 40% 20%);
   --un-color-magenta: hsl(318 65% 58%);
   --un-color-magenta-high: hsl(318 85% 88%);
   --un-color-green-low: hsl(78 45% 16%);
   --un-color-green: hsl(78 65% 42%);
   --un-color-green-high: hsl(78 75% 80%);
+  --un-color-yellow-low: hsl(48 50% 15%);
+  --un-color-yellow: hsl(48 80% 45%);
+  --un-color-yellow-high: hsl(48 90% 80%);
 
-  /* The star of the essential Configs */
   --un-color-star: hsl(40 95% 55%);
+
+  --un-color-indigo: hsl(228 90% 74%);
+  --un-color-violet: hsl(262 85% 76%);
+  --un-color-red: hsl(0 90% 70%);
+  --un-color-teal: hsl(168 60% 50%);
+  --un-color-coral: hsl(14 90% 68%);
 
   /* The hover states: the background of an element without one of its own, and of an element filled
   with the accent color. The latter moves away from the background of the page in both themes */
@@ -26,8 +37,12 @@
     var(--sl-color-white)
   );
 
-  /* The keys of the Configs, which are quieter than their names */
+  --un-hover-duration: 0.15s;
+
   --un-color-config-key: color-mix(in srgb, var(--sl-color-gray-2), var(--sl-color-gray-3));
+
+  /* As faint as the contrast of 4.5:1 allows */
+  --un-color-repeated-part: hsl(224 6% 57%);
   --un-color-sidebar-hover: color-mix(
     in srgb,
     var(--sl-color-accent) 20%,
@@ -45,10 +60,19 @@
     --un-color-green-low: hsl(78 70% 90%);
     --un-color-green: hsl(78 92% 25%);
     --un-color-green-high: hsl(78 92% 17%);
+    --un-color-yellow-low: hsl(48 95% 85%);
+    --un-color-yellow: hsl(44 92% 30%);
+    --un-color-yellow-high: hsl(42 92% 18%);
 
     --un-color-star: hsl(28 95% 33%);
+    --un-color-indigo: hsl(228 65% 45%);
+    --un-color-violet: hsl(262 60% 45%);
+    --un-color-red: hsl(0 75% 42%);
+    --un-color-teal: hsl(168 90% 24%);
+    --un-color-coral: hsl(12 80% 40%);
 
     --un-color-config-key: var(--sl-color-gray-3);
+    --un-color-repeated-part: hsl(224 6% 45%);
     --un-color-sidebar-hover: color-mix(
       in srgb,
       var(--sl-color-accent) 18%,
@@ -105,8 +129,8 @@ main a[target='_blank'][href^='https://npmx.dev/']::after {
     overflow-wrap: anywhere;
   }
 
-  /* The catalog filter hides items with the `hidden` attribute, which their `display` overrides */
-  [hidden]:is(.catalog-item, .catalog-section, .catalog-empty) {
+  /* The filters hide elements with the `hidden` attribute, which their `display` overrides */
+  [hidden]:is(.catalog-item, .catalog-section) {
     display: none;
   }
 
@@ -150,7 +174,7 @@ main a[target='_blank'][href^='https://npmx.dev/']::after {
   /* Linked names, like rule names, only break when they are long in a table whose last column
   explains them: that column needs the space more. Tables of four columns and more, and tables with
   names in their last column, have no room for that */
-  table:not(:has(th:nth-child(4))):not(:has(td:last-child > a:first-child)) {
+  table:not(.all-rules > *):not(:has(th:nth-child(4))):not(:has(td:last-child > a:first-child)) {
     --un-name-max-width: 19rem;
 
     /* Two columns of names */
@@ -183,6 +207,11 @@ main a[target='_blank'][href^='https://npmx.dev/']::after {
     .heading-icon {
       vertical-align: -0.1em;
       margin-inline-end: 0.4rem;
+
+      &.plugin-feature {
+        vertical-align: -0.05em;
+        font-size: 0.8em;
+      }
     }
 
     /* Names of options and exports are long: at the full size of a heading most of them would
@@ -243,10 +272,187 @@ main a[target='_blank'][href^='https://npmx.dev/']::after {
       ul {
         padding-inline-start: 1.25rem;
       }
+
+      [data-show-more] {
+        margin-top: 0.5rem;
+      }
+
+      @media (scripting: none) {
+        li[hidden] {
+          display: list-item;
+        }
+
+        [data-show-more] {
+          display: none;
+        }
+      }
     }
 
     tr:last-child > * {
       border-bottom: none;
+    }
+  }
+
+  .all-rules table {
+    &[hidden] {
+      display: none;
+    }
+
+    th,
+    td {
+      vertical-align: top;
+      padding-inline: 0.5rem;
+      min-width: 0;
+
+      /* Long names break anywhere, so that the table fits even on phones and its header sticks */
+      &:first-child {
+        width: 100%;
+        min-width: 10rem;
+        &,
+        code {
+          overflow-wrap: anywhere;
+        }
+      }
+    }
+
+    td {
+      padding-block: 1rem;
+    }
+
+    .rule-heading {
+      display: block;
+
+      code {
+        margin: 0;
+        background: none;
+        padding: 0;
+        font-size: var(--sl-text-base);
+      }
+
+      /* The gap is not on the type itself, which would be indented at the start of a line */
+      > :has(+ .rule-type) {
+        margin-inline-end: 0.5rem;
+      }
+    }
+
+    .rule-type,
+    .rule-notes,
+    .rule-facts {
+      color: var(--un-color-config-key);
+      font-size: var(--sl-text-sm);
+    }
+
+    .rule-notes,
+    .rule-facts {
+      margin-top: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .rule-notes {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .rule-facts {
+      display: block;
+
+      > * {
+        white-space: nowrap;
+
+        /* Not before the next one, so that a line never starts with it */
+        &:not(:last-child)::after {
+          content: ' ·';
+        }
+      }
+
+      a {
+        color: inherit;
+        &:hover {
+          color: var(--sl-color-white);
+        }
+      }
+    }
+
+    .rule-deprecated {
+      color: var(--un-color-red);
+    }
+
+    .rule-treatments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.9rem;
+    }
+
+    .rule-treatment {
+      padding-inline-start: 1.4em;
+      text-indent: -1.4em;
+
+      .plugin-feature {
+        margin-inline-end: 0.1em;
+      }
+    }
+
+    tbody tr {
+      transition: background-color var(--un-hover-duration);
+      &:hover {
+        background-color: var(--un-color-hover);
+      }
+    }
+
+    /* The filter tells what the marks mean, so the header is only left for screen readers */
+    @media (width < 50rem) {
+      thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+
+      /* The rows and the cells get the margins between blocks of text otherwise */
+      tr,
+      td {
+        margin: 0;
+      }
+
+      tbody {
+        display: block;
+        tr:not([hidden]) {
+          display: flex;
+          column-gap: 0.75rem;
+          flex-wrap: wrap;
+          border-bottom: 1px solid var(--sl-color-gray-5);
+          padding: 1rem 0.5rem;
+        }
+      }
+
+      /* Its parts become items next to the marks, which can then go between them */
+      td:first-child {
+        display: contents;
+      }
+
+      .rule-heading,
+      .rule-description,
+      .rule-notes,
+      .rule-facts {
+        flex: 0 0 100%;
+        min-width: 0;
+      }
+
+      td:not(:first-child) {
+        order: 1;
+        border: none;
+        padding: 0.25rem 0 0;
+        &:empty {
+          display: none;
+        }
+      }
+
+      .rule-notes,
+      .rule-facts {
+        order: 2;
+        margin-top: 0.5rem;
+      }
     }
   }
 
@@ -326,6 +532,12 @@ main a[target='_blank'][href^='https://npmx.dev/']::after {
   --un-badge-text: var(--sl-color-red-high);
 }
 
+.un-badge-no-docs {
+  --un-badge-border: var(--un-color-yellow);
+  --un-badge-background: var(--un-color-yellow-low);
+  --un-badge-text: var(--un-color-yellow-high);
+}
+
 /* Icons: some of them are dark on a transparent background, so every icon gets a light chip */
 
 .config-icon {
@@ -370,8 +582,6 @@ A Config without an icon of its own gets a generic one, drawn in the color of th
 .config-link-short {
   white-space: nowrap;
 }
-
-/* The key of a Config, shown after its name like an identifier */
 
 .config-key {
   color: var(--un-color-config-key);
@@ -445,6 +655,632 @@ details:has(a[data-in-essentials]) > summary .group-label::before,
   }
 }
 
+.heading-count {
+  color: var(--un-color-config-key);
+  font-weight: 400;
+  font-size: 0.75em;
+}
+
+.text-button {
+  cursor: pointer;
+  margin: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--sl-color-text-accent);
+  font: inherit;
+  text-decoration: underline;
+  &:hover {
+    color: var(--sl-color-white);
+  }
+}
+
+.filter-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-block: 1.5rem;
+  @media (scripting: none) {
+    display: none;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  input {
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    background: var(--sl-color-black);
+    padding-inline: 0.75rem 2.5rem;
+    padding-block: 0.5rem;
+    width: 100%;
+    color: var(--sl-color-white);
+    font: inherit;
+    &:hover {
+      border-color: var(--sl-color-gray-2);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sl-color-text-accent);
+      outline-offset: 2px;
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+}
+
+.filter-input {
+  position: relative;
+  max-width: 30rem;
+
+  button {
+    display: grid;
+    position: absolute;
+    place-items: center;
+    cursor: pointer;
+    margin-block: auto;
+    inset-block: 0;
+    inset-inline-end: 0.5rem;
+    border: none;
+    border-radius: 0.25rem;
+    background: none;
+    padding: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--sl-color-gray-2);
+
+    &::before {
+      mask: url('../assets/cross.svg') center / contain no-repeat;
+      background-color: currentcolor;
+      width: 1.125rem;
+      height: 1.125rem;
+      content: '';
+      @media (forced-colors: active) {
+        background-color: buttontext;
+        forced-color-adjust: none;
+      }
+    }
+
+    &:hover {
+      background: var(--un-color-hover);
+      color: var(--sl-color-white);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--sl-color-text-accent);
+    }
+  }
+
+  input:placeholder-shown + button {
+    display: none;
+  }
+}
+
+.mark-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 999rem;
+    background: none;
+    padding: 0.2rem 0.75rem;
+    color: var(--sl-color-text);
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    @media (width < 50rem) {
+      padding: 0.1rem 0.6rem;
+      font-size: var(--sl-text-xs);
+    }
+
+    &[data-state]::after {
+      display: inline-block;
+      vertical-align: -0.15em;
+      mask: url('../assets/ring.svg') center / contain no-repeat;
+      margin-inline-start: 0.4em;
+      background-color: currentcolor;
+      width: 1em;
+      height: 1em;
+      content: '';
+      @media (forced-colors: active) {
+        background-color: buttontext;
+        forced-color-adjust: none;
+      }
+    }
+
+    &:hover {
+      border-color: var(--sl-color-gray-2);
+      background: var(--un-color-hover);
+      color: var(--sl-color-white);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--sl-color-text-accent);
+      outline-offset: 2px;
+    }
+
+    &[data-state='true'] {
+      border-color: var(--un-color-green);
+      background: var(--un-color-green-low);
+      color: var(--un-color-green-high);
+      &:hover {
+        border-color: var(--un-color-green-high);
+        background: color-mix(in srgb, var(--un-color-green) 25%, var(--un-color-green-low));
+      }
+      &::after {
+        mask-image: url('../assets/check.svg');
+      }
+    }
+
+    &[data-state='false'] {
+      border-color: var(--un-color-magenta);
+      background: var(--un-color-magenta-low);
+      color: var(--un-color-magenta-high);
+      &:hover {
+        border-color: var(--un-color-magenta-high);
+        background: color-mix(in srgb, var(--un-color-magenta) 25%, var(--un-color-magenta-low));
+      }
+      &::after {
+        mask-image: url('../assets/cross.svg');
+      }
+    }
+  }
+}
+
+.feature-filters button {
+  padding: 0.1rem 0.6rem;
+  font-size: var(--sl-text-xs);
+}
+
+.split-button {
+  display: inline-flex;
+
+  button {
+    position: relative;
+    &:focus-visible {
+      z-index: 1;
+    }
+  }
+
+  > :first-child {
+    border-inline-end: none;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  > :last-child {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    padding-inline: 0.45rem 0.6rem;
+    font-weight: 600;
+  }
+
+  > :first-child:hover + button {
+    border-inline-start-color: var(--sl-color-gray-2);
+  }
+
+  > [data-state='true'] + button {
+    border-inline-start-color: var(--un-color-green);
+  }
+
+  > [data-state='true']:hover + button {
+    border-inline-start-color: var(--un-color-green-high);
+  }
+
+  > [data-state='false'] + button {
+    border-inline-start-color: var(--un-color-magenta);
+  }
+
+  > [data-state='false']:hover + button {
+    border-inline-start-color: var(--un-color-magenta-high);
+  }
+}
+
+.filter-bar {
+  position: sticky;
+  flex-flow: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 2;
+  margin-block: 0;
+  inset-block-end: 0;
+  border: 1px solid var(--sl-color-gray-5);
+  border-bottom: none;
+  border-start-start-radius: 0.75rem;
+  border-start-end-radius: 0.75rem;
+  background: var(--sl-color-bg-nav);
+  padding: 0.5rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  [data-label] {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  &[data-pinned] {
+    position: fixed;
+    inset-inline: var(--un-bar-start) var(--un-bar-end);
+  }
+
+  .filter-input {
+    flex: 11rem;
+    max-width: none;
+  }
+
+  input {
+    padding-block: 0.25rem;
+    font-size: var(--sl-text-sm);
+  }
+
+  .mark-filters {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    margin: 0;
+  }
+
+  [data-parameter] {
+    display: grid;
+    position: relative;
+    place-items: center;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 50%;
+    padding: 0;
+    width: 1.85rem;
+    height: 1.85rem;
+    font-size: var(--sl-text-sm);
+
+    &::after {
+      position: absolute;
+      margin: 0;
+      inset-block-start: -0.25rem;
+      inset-inline-end: -0.25rem;
+      width: 0.85rem;
+      height: 0.85rem;
+    }
+
+    &[data-state='']::after,
+    .plugin-feature + .plugin-feature {
+      display: none;
+    }
+
+    &:not([data-state=''])::before {
+      position: absolute;
+      inset-block-start: -0.3rem;
+      inset-inline-end: -0.3rem;
+      border-radius: 50%;
+      background: var(--sl-color-bg);
+      width: 0.95rem;
+      height: 0.95rem;
+      content: '';
+    }
+  }
+
+  @media (width < 50rem) {
+    justify-content: center;
+    margin-inline: calc(-1 * var(--sl-content-pad-x));
+    border-radius: 0;
+    border-inline: none;
+    padding: 0.5rem var(--sl-content-pad-x);
+
+    .filter-input {
+      flex-basis: 100%;
+    }
+  }
+}
+
+.all-rules,
+.sl-markdown-content {
+  &:has(> [data-pinned]) {
+    padding-bottom: var(--un-bar-height);
+  }
+}
+
+/* Keeps what gets the focus from ending up below the bar */
+:root:has(.filter-bar:not([hidden])) {
+  scroll-padding-bottom: 6rem;
+}
+
+.help-button {
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  margin: 0;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--sl-color-text);
+  font: inherit;
+  font-weight: 600;
+  font-size: var(--sl-text-xs);
+  &:hover {
+    border-color: var(--sl-color-gray-2);
+    color: var(--sl-color-white);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+}
+
+.has-tooltip {
+  cursor: help;
+  margin: 0;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dashed;
+  text-underline-offset: 0.2em;
+  &:hover {
+    color: var(--sl-color-white);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+}
+
+.help-popup,
+.tooltip {
+  box-shadow: var(--sl-shadow-md);
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  background: var(--sl-color-bg-nav);
+  /* Without it, the popup would shrink next to the edge of the screen instead of changing the side */
+  width: max-content;
+  color: var(--sl-color-text);
+  font-size: var(--sl-text-sm);
+
+  @media (prefers-reduced-motion: no-preference) {
+    opacity: 0;
+    transition:
+      opacity 0.15s ease-out,
+      translate 0.15s ease-out,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+    translate: 0 -0.35rem;
+
+    /* eslint-disable-next-line css/use-baseline -- Without it, there are no popups either */
+    &:popover-open {
+      opacity: 1;
+      translate: none;
+      /* eslint-disable-next-line css/use-baseline -- Where it is not supported, the popup shows at once */
+      @starting-style {
+        opacity: 0;
+        translate: 0 -0.35rem;
+      }
+    }
+  }
+}
+
+.tooltip {
+  position: absolute;
+  margin: 0;
+  inset: auto;
+  padding: 0.35rem 0.6rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* Where the anchors are not supported, the popup opens in the middle of the screen */
+
+.help-popup {
+  padding: 0.75rem 1rem;
+  max-width: min(24rem, 100dvw - 2rem);
+
+  @supports (position-area: block-end) {
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      block-end span-inline-start,
+      block-end,
+      flip-block;
+    margin: 0.35rem 0 0;
+    inset: auto;
+    @media (width < 50rem) {
+      position-area: block-end span-all;
+      position-try-fallbacks: flip-block;
+      justify-self: stretch;
+      margin-inline: 1rem;
+      width: auto;
+      max-width: none;
+    }
+  }
+}
+
+/* The place of the text stays reserved when there is none, so that nothing below moves */
+.filter-status {
+  margin: 0;
+  min-height: 1lh;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  &[data-no-matches] {
+    color: var(--un-color-red);
+  }
+}
+
+.filter-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+
+  @media (width < 50rem) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.rules-sort {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+  @media (width >= 50rem) {
+    margin-inline-start: auto;
+  }
+
+  > span {
+    align-self: center;
+  }
+
+  select,
+  button {
+    cursor: pointer;
+    margin: 0;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 0.5rem;
+    background: var(--sl-color-black);
+    padding: 0.2rem 0.4rem;
+    color: var(--sl-color-text);
+    font: inherit;
+    &:enabled:hover {
+      border-color: var(--sl-color-gray-2);
+      color: var(--sl-color-white);
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sl-color-text-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  button::before {
+    display: block;
+    mask: url('../assets/arrow-up.svg') center / contain no-repeat;
+    background-color: currentcolor;
+    width: 1rem;
+    height: 1rem;
+    content: '';
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate 0.15s ease-out;
+    }
+    @media (forced-colors: active) {
+      background-color: buttontext;
+      forced-color-adjust: none;
+    }
+  }
+
+  [data-direction='desc']::before {
+    rotate: 180deg;
+  }
+}
+
+.plugin-feature,
+body:has(#shared-settings > .plugin-feature)
+  :is(starlight-toc, mobile-starlight-toc)
+  a[href='#shared-settings']
+  > span::before {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.15em;
+  mask: center / 1em no-repeat;
+  width: 1em;
+  height: 1em;
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+  }
+}
+
+.plugin-feature[data-plugin-feature='included'] {
+  mask-image: url('../assets/package-included.svg');
+  background: var(--un-color-green);
+}
+
+.plugin-feature[data-plugin-feature='autofixDisabled'] {
+  mask-image: url('../assets/autofix-disabled.svg');
+  background: var(--un-color-magenta);
+}
+
+.plugin-feature[data-plugin-feature='rulesReplaced'] {
+  mask-image: url('../assets/rules-replaced.svg');
+  background: var(--un-color-star);
+}
+
+.plugin-feature[data-plugin-feature='typeInfo'] {
+  mask-image: url('../assets/type-info.svg');
+  background: var(--sl-color-accent);
+}
+
+.plugin-feature[data-plugin-feature='typeInfoOptional'] {
+  mask-image: url('../assets/type-info-optional.svg');
+  background: var(--sl-color-accent);
+}
+
+.plugin-feature[data-plugin-feature='networkRequests'] {
+  mask-image: url('../assets/network-requests.svg');
+  background: var(--un-color-indigo);
+}
+
+.plugin-feature[data-plugin-feature='sharedSettings'],
+body:has(#shared-settings > .plugin-feature)
+  :is(starlight-toc, mobile-starlight-toc)
+  a[href='#shared-settings']
+  > span::before {
+  mask-image: url('../assets/shared-settings.svg');
+  background: var(--un-color-violet);
+  content: '';
+}
+
+.plugin-feature[data-plugin-feature='stylistic'] {
+  mask-image: url('../assets/stylistic-rules.svg');
+  background: var(--un-color-teal);
+}
+
+.plugin-feature[data-plugin-feature='codeBlocks'] {
+  mask-image: url('../assets/code-blocks-disabled.svg');
+  background: var(--un-color-coral);
+}
+
+.plugin-feature[data-plugin-feature='other'] {
+  mask-image: url('../assets/other-treatments.svg');
+  background: var(--sl-color-gray-2);
+}
+
+:root:not([data-extra-plugin-features]) {
+  .catalog-legend,
+  .plugin-link {
+    [data-extra-feature] {
+      display: none;
+    }
+  }
+}
+
+[data-extra-plugin-features]:root [data-choice='extra-plugin-features'] .turn-on,
+:root:not([data-extra-plugin-features]) [data-choice='extra-plugin-features'] .turn-off,
+[data-full-plugin-names]:root [data-choice='full-plugin-names'] .turn-on,
+:root:not([data-full-plugin-names]) [data-choice='full-plugin-names'] .turn-off {
+  display: none;
+}
+
+starlight-toc,
+mobile-starlight-toc {
+  a > span::before {
+    margin-inline-end: 0.35em;
+  }
+}
+
 /* Sidebar: Starlight's list of links, without the links to the sections and the footer of the
 mobile menu */
 
@@ -467,20 +1303,26 @@ sl-sidebar-state-persist {
     border-radius: 0.25rem;
   }
 
-  /* A Config link: the marker, the name and the key, which goes to a line of its own when it
-  doesn't fit next to the name. The link of an essential Config under its topic category ends with
-  the star. The marker and the star are centered on the first line, below the top padding */
-  a[data-enabled-state] {
+  a:has(> .config-key) {
     display: flex;
-    position: relative;
     column-gap: 0.5em;
     flex-wrap: wrap;
     align-items: baseline;
-    padding-inline-start: calc(var(--sl-sidebar-item-padding-inline) + 1.25em);
 
     > * {
       margin-inline-end: 0;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
+
+    &[aria-current='page'] .config-key {
+      color: inherit;
+    }
+  }
+
+  a[data-enabled-state] {
+    position: relative;
+    padding-inline-start: calc(var(--sl-sidebar-item-padding-inline) + 1.25em);
 
     &::before {
       position: absolute;
@@ -489,11 +1331,8 @@ sl-sidebar-state-persist {
       content: '';
     }
 
-    &[aria-current='page'] {
-      &::before,
-      .config-key {
-        color: inherit;
-      }
+    &[aria-current='page']::before {
+      color: inherit;
     }
   }
 
@@ -536,6 +1375,11 @@ sl-sidebar-state-persist {
   gap: 0.5rem;
   font-weight: 600;
   font-size: var(--sl-text-lg);
+
+  > .config-icon {
+    align-self: flex-start;
+    margin-top: calc((1lh - 1.55rem) / 2);
+  }
 }
 
 /* The legend on the catalog page: the filter above it already leaves room for its status line */
@@ -555,6 +1399,48 @@ the heading says what it means */
 
 .catalog-item-title .essential-star {
   margin-inline-start: auto;
+}
+
+.catalog-list > .catalog-item > .catalog-item-rule-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-xs);
+
+  + & {
+    margin-top: -0.2rem;
+    padding-top: 0;
+  }
+
+  a:not(:hover) > .deprecated-count {
+    color: var(--un-color-repeated-part);
+  }
+
+  /* The emojis are wider than the icons */
+  [role='img']:not(.plugin-feature) {
+    font-size: 0.8em;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.25rem;
+    padding-inline: 0.3rem;
+    min-height: 1.5rem;
+    color: inherit;
+    text-decoration: none;
+    &:hover {
+      border-color: var(--sl-color-gray-3);
+      background-color: var(--un-color-hover);
+      color: var(--sl-color-white);
+    }
+  }
 }
 
 .catalog-item-name {

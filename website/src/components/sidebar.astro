@@ -2,25 +2,45 @@
 // The links to the sections are for small screens, where the header has no room for them
 import Default from '@astrojs/starlight/components/Sidebar.astro';
 import {CONFIGS_TOPIC_LINK, sidebarLegendItemId} from '../data/configs-sidebar';
+import {PLUGINS_TOPIC_LINK} from '../data/plugins-sidebar';
 import CatalogLegend from './catalog-legend.astro';
+import ChoiceToggle from './choice-toggle.astro';
+import PluginLegend from './plugin-legend.astro';
+import PluginsMenu from './plugins-menu.astro';
 import SiteSections from './site-sections.astro';
 
-const isConfigsTopic = Astro.locals.starlightSidebarTopics.topics.some(
-  ({isCurrent, link}) => isCurrent && link === CONFIGS_TOPIC_LINK,
-);
+const currentTopicLink = Astro.locals.starlightSidebarTopics.topics.find(
+  ({isCurrent}) => isCurrent,
+)?.link;
 ---
 
 <div class="md:sl-hidden mobile-sections">
   <SiteSections variant="menu" />
 </div>
-{isConfigsTopic && (
+{currentTopicLink === CONFIGS_TOPIC_LINK && (
   <div class="sidebar-legend">
     <CatalogLegend itemId={sidebarLegendItemId} />
   </div>
 )}
-<Default>
-  <slot />
-</Default>
+{currentTopicLink === PLUGINS_TOPIC_LINK && (
+  <div class="sidebar-legend">
+    <PluginLegend />
+    <p class="names-toggle">
+      <ChoiceToggle
+        choice="full-plugin-names"
+        turnOffLabel="Shorten package names"
+        turnOnLabel="Show full package names"
+      />
+    </p>
+  </div>
+)}
+{currentTopicLink === PLUGINS_TOPIC_LINK ? (
+  <PluginsMenu />
+) : (
+  <Default>
+    <slot />
+  </Default>
+)}
 
 <style>
   .mobile-sections,
@@ -28,5 +48,10 @@ const isConfigsTopic = Astro.locals.starlightSidebarTopics.topics.some(
     margin-bottom: 1rem;
     border-bottom: 1px solid var(--sl-color-hairline-light);
     padding-bottom: 1rem;
+  }
+
+  .names-toggle {
+    margin-top: 0.5rem;
+    font-size: var(--sl-text-sm);
   }
 </style>

@@ -14,10 +14,14 @@ export const collections = {
          */
         heading: z.string().optional(),
 
+        headingCount: z.number().optional(),
+
         /**
          * The key of the Config the page is about, shown after the heading
          */
         configKey: z.string().optional(),
+
+        pluginPrefix: z.string().optional(),
 
         /**
          * The URL of the icon shown next to the page heading

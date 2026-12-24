@@ -8,7 +8,7 @@ On this page both are called Configs, unless the difference matters.
 
 A Config is similar to an ESLint flat config object, but with a few useful extensions.
 It is *usually* tied to one or more ESLint plugins, and produces one or more flat config items.
-For example, the [`vue`] Config sets up [`eslint-plugin-vue`](https://npmx.dev/eslint-plugin-vue), its parser and its rules for `.vue` files.
+For example, the [`vue`] Config sets up [`eslint-plugin-vue`](/plugins/vue), its parser and its rules for `.vue` files.
 
 All Configs live in the `configs` root option:
 

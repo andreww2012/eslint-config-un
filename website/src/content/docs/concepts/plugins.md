@@ -5,6 +5,7 @@ description: How eslint-config-un installs, loads and names ESLint plugins, and 
 
 Almost every Config is backed by an ESLint plugin.
 This page explains where the plugins come from and what you can change about them.
+All of them are listed in [All plugins], with their supported versions, shared settings and rules.
 
 All per-plugin options live in the [`plugins`](/reference/root-options#plugins) root option, keyed by the plugin's **canonical prefix**: the prefix this package registers the plugin under by default.
 
@@ -27,7 +28,7 @@ export default eslintConfig({
   These are usually the framework or library specific ones.
   You install them once a Config that needs them is enabled.
 
-The [list of all configs](/configs) and every config page mark each plugin as one or the other.
+The [list of all configs](/configs), the [list of all plugins][All plugins] and the page of every config and plugin mark each plugin as one or the other.
 
 `eslint-config-un` refuses to run when a Config needs a plugin that is not installed, and prints the list of the packages to add.
 See [Installation](/getting-started/installation#plugins-you-install-yourself).
@@ -60,7 +61,7 @@ ESLint plugins are registered under a prefix, such as `unicorn` or `vue`.
 A rule name is then the prefix plus the rule's own name, for example [`unicorn/no-useless-undefined`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/no-useless-undefined.md).
 
 Some plugins are registered here under a different prefix than their own documentation suggests.
-Most often the prefix is shorter: `ts` for [`typescript-eslint`](https://npmx.dev/typescript-eslint), `import` for [`eslint-plugin-import-x`](https://npmx.dev/eslint-plugin-import-x), `node` for [`eslint-plugin-n`](https://npmx.dev/eslint-plugin-n).
+Most often the prefix is shorter: `ts` for [`typescript-eslint`](/plugins/ts), `import` for [`eslint-plugin-import-x`](/plugins/import), `node` for [`eslint-plugin-n`](/plugins/node).
 The full list with reasons is in [Default plugin prefixes](/reference/plugin-prefixes).
 
 You can change the prefix of any registered plugin.
@@ -105,9 +106,10 @@ export default eslintConfig({
 Things to know:
 
 - The option exists only for the plugins that accept settings, and is typed per plugin.
+  The page of each plugin in [All plugins] describes its settings.
 - The settings are applied only when at least one Config using that plugin is enabled.
 - Each Config decides which `settings` property they end up under.
-  The [`eslint-plugin-clsx`](https://npmx.dev/eslint-plugin-clsx) settings, for instance, go to `settings.clsxOptions`.
+  The [`eslint-plugin-clsx`](/plugins/clsx) settings, for instance, go to `settings.clsxOptions`.
 - Some Configs merge their own values in: [`react`](/configs/react), for example, adds the detected React version.
 
 ## Replacing a plugin
@@ -146,3 +148,5 @@ See [Replacing rule implementations](/guides/replacing-rules).
 
 Plugins this package does not know about go to the [`extraPlugins`](/reference/root-options#extraplugins) root option.
 See [Adding your own flat configs](/guides/custom-flat-configs#your-own-plugins).
+
+[All plugins]: /plugins

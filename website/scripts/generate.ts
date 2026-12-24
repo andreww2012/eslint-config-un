@@ -4,7 +4,7 @@ import {discoverConfigs} from '../../scripts/src/generation/configs-reader';
 import {pluginsLoaders} from '../../src/loaders';
 import {allKeyed, mapValues} from '../../src/utils';
 import {CATALOG_ICONS} from '../src/data/catalog';
-import {configKeyToSlug} from '../src/data/slug';
+import {configKeyToSlug, pluginPrefixToSlug} from '../src/data/slug';
 import {renderCatalogPage} from './lib/catalog-page';
 import {
   type LinkTargets,
@@ -20,7 +20,20 @@ import {
 import {ICONS_PATH, getIconUrl} from './lib/icons';
 import {type OptionDoc, type SubConfigDoc, createOptionsReader} from './lib/options';
 import {PACKAGE_NAMES} from './lib/packages';
-import {ALL_RULE_NAMES, BUILT_IN_PLUGINS, RULE_DOCS_URLS} from './lib/plugins';
+import {
+  PLUGIN_CATEGORIES,
+  createPluginPageRenderer,
+  getPluginFeatureIcons,
+  getPluginName,
+  renderPluginsIndexPage,
+} from './lib/plugin-pages';
+import {
+  ALL_RULE_NAMES,
+  BUILT_IN_PLUGINS,
+  DISCOVERED_PLUGINS,
+  RULE_DOCS_URLS,
+  linkPluginPages,
+} from './lib/plugins';
 import {
   renderBuiltInRulesPage,
   renderGlobsPage,
@@ -32,17 +45,20 @@ import {
 const DOCS_DIRECTORY = pathe.join(import.meta.dirname, '..');
 const CONTENT_DIRECTORY = pathe.join(DOCS_DIRECTORY, 'src/content/docs');
 const CONFIGS_PAGES_DIRECTORY = pathe.join(CONTENT_DIRECTORY, 'configs');
+const PLUGINS_PAGES_DIRECTORY = pathe.join(CONTENT_DIRECTORY, 'plugins');
 const NOTES_DIRECTORY = pathe.join(DOCS_DIRECTORY, 'src/config-notes');
 const PARTIALS_DIRECTORY = pathe.join(DOCS_DIRECTORY, 'src/partials');
 const ASSETS_DIRECTORY = pathe.join(DOCS_DIRECTORY, 'src/assets');
 const ICONS_DIRECTORY = pathe.join(DOCS_DIRECTORY, 'public', ICONS_PATH);
-// Read by the site config, which builds the sidebar without the package source
+// These two are read by the site config, which builds the sidebar without the package source
 const ENABLED_STATES_PATH = pathe.join(DOCS_DIRECTORY, 'src/data/config-enabled-states.json');
+const PLUGINS_BY_CATEGORY_PATH = pathe.join(DOCS_DIRECTORY, 'src/data/plugins-by-category.json');
 // Read by the Markdown plugin that puts the icons of the Configs into the links to them
 const CONFIG_LINK_ICONS_PATH = pathe.join(DOCS_DIRECTORY, 'src/data/config-link-icons.json');
 const ROOT_DIRECTORY = pathe.join(DOCS_DIRECTORY, '..');
 
 const ROOT_OPTIONS_SOURCE_PATH = pathe.join(ROOT_DIRECTORY, 'src/config-un/shared.ts');
+const PLUGIN_SETTINGS_SOURCE_PATH = pathe.join(ROOT_DIRECTORY, 'src/config-un/plugin-settings.ts');
 
 const {configs, errors, program} = await discoverConfigs();
 if (errors.length > 0) {
@@ -145,6 +161,7 @@ const readPartial = async (name: string) =>
 
 const {
   configsIntro,
+  pluginsIntro,
   rootOptionsIntro,
   builtInRulesIntro,
   pluginPrefixesIntro,
@@ -154,6 +171,7 @@ const {
   mapValues(
     {
       configsIntro: 'configs-index',
+      pluginsIntro: 'plugins-index',
       rootOptionsIntro: 'root-options',
       builtInRulesIntro: 'built-in-rules',
       pluginPrefixesIntro: 'plugin-prefixes',
@@ -166,9 +184,25 @@ const {
 
 const builtInRulesPage = renderBuiltInRulesPage(builtInRulesIntro, linkCodeSpan);
 
+const pluginSettings = optionsReader.readPluginSettings(
+  PLUGIN_SETTINGS_SOURCE_PATH,
+  'PluginSettingsMap',
+);
+const renderPluginPage = createPluginPageRenderer(linkTargets, pluginSettings);
+
+const getPluginPagePath = (prefix: string) => `plugins/${pluginPrefixToSlug(prefix)}.md`;
+
+const pluginPrefixesByPath: ReadonlyMap<string, string> = new Map(
+  DISCOVERED_PLUGINS.map(({prefix}) => [getPluginPagePath(prefix), prefix]),
+);
+
 const generatedFiles = new Map<string, string>([
   ...configPages.map(({slug, markdown}) => [`configs/${slug}.md`, markdown] as const),
   ['configs/index.mdx', renderCatalogPage(configPages, configsIntro)],
+  ...DISCOVERED_PLUGINS.map(
+    (plugin) => [getPluginPagePath(plugin.prefix), renderPluginPage(plugin)] as const,
+  ),
+  ['plugins/index.mdx', renderPluginsIndexPage(pluginsIntro, pluginSettings)],
   ['reference/root-options.md', renderRootOptionsPage(rootOptions, rootOptionsIntro, linkCodeSpan)],
   ['reference/built-in-rules.md', builtInRulesPage.markdown],
   ['reference/plugin-prefixes.md', await renderPluginPrefixesPage(pluginPrefixesIntro)],
@@ -179,8 +213,12 @@ const generatedFiles = new Map<string, string>([
   ],
 ]);
 
-await fs.rm(CONFIGS_PAGES_DIRECTORY, {recursive: true, force: true});
-await fs.mkdir(CONFIGS_PAGES_DIRECTORY, {recursive: true});
+await Promise.all(
+  [CONFIGS_PAGES_DIRECTORY, PLUGINS_PAGES_DIRECTORY].map(async (directory) => {
+    await fs.rm(directory, {recursive: true, force: true});
+    await fs.mkdir(directory, {recursive: true});
+  }),
+);
 
 const writeJson = (path: string, value: unknown) =>
   fs.writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
@@ -224,11 +262,26 @@ const sectionUrls = new Map([
 
 await Promise.all([
   ...Array.from(generatedFiles, ([path, content]) =>
-    fs.writeFile(pathe.join(CONTENT_DIRECTORY, path), resolveDeferredLinks(content, sectionUrls)),
+    fs.writeFile(
+      pathe.join(CONTENT_DIRECTORY, path),
+      linkPluginPages(resolveDeferredLinks(content, sectionUrls), pluginPrefixesByPath.get(path)),
+    ),
   ),
   writeJson(
     ENABLED_STATES_PATH,
     Object.fromEntries(configPages.map(({key, enabledState}) => [key, enabledState])),
+  ),
+  writeJson(
+    PLUGINS_BY_CATEGORY_PATH,
+    PLUGIN_CATEGORIES.map(({category, plugins}) => ({
+      title: category.title,
+      plugins: plugins.map((plugin) => ({
+        name: getPluginName(plugin.prefix),
+        prefix: plugin.prefix,
+        slug: pluginPrefixToSlug(plugin.prefix),
+        featureIcons: getPluginFeatureIcons(plugin.prefix, pluginSettings),
+      })),
+    })),
   ),
   // The icon of every link target, `null` for a Config without an icon
   writeJson(

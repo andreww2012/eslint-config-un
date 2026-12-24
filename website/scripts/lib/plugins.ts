@@ -1,15 +1,26 @@
 import rootPackageJson from '../../../package.json' with {type: 'json'};
 import {PLUGIN_PACKAGES_META} from '../../../scripts/shared/packages-meta';
-import {getRulePageUrl, readPluginMetadata} from '../../../scripts/shared/plugin-metadata';
+import {
+  type DiscoveredPlugin,
+  OLDER_PLUGIN_PACKAGES,
+  getPluginDocs,
+  getRulePageUrl,
+  isRuleUndocumented,
+  readPluginMetadata,
+} from '../../../scripts/shared/plugin-metadata';
+import {findRuleFile} from '../../../scripts/shared/rule-files';
 import {resolveMainPlugin} from '../../../scripts/src/generation/configs';
 import type {EslintPlugin} from '../../../src/eslint/eslint-types';
 import {prefixRuleName} from '../../../src/eslint/eslint-utils';
 import {ALL_RULES_PER_PLUGIN} from '../../../src/eslint-rules.gen';
-import {pluginsLoaders} from '../../../src/loaders';
+import {type PluginPrefix, pluginsLoaders} from '../../../src/loaders';
 import pluginFormat from '../../../src/plugin-format';
 import pluginHtmlScripts from '../../../src/plugin-html-scripts';
 import pluginUn from '../../../src/plugin-un';
 import {ALWAYS_BUNDLED_DEPENDENCIES} from '../../../tsdown.config';
+import {pluginPrefixToSlug} from '../../src/data/slug';
+import {codeSpan} from './markdown';
+import {npmxCodeUrl, npmxUrl} from './packages';
 
 /**
  * How a user gets the plugin: `dependency` and `inlined` ones come with the package
@@ -59,7 +70,10 @@ export const renderPluginStatusBadge = (status: PluginStatus) => {
   return renderBadge(label, kind, title);
 };
 
-const discoveredPlugins = await readPluginMetadata();
+/**
+ * The metadata of all the plugins, ESLint's own rules included, under the empty prefix
+ */
+export const DISCOVERED_PLUGINS = await readPluginMetadata();
 
 export interface BuiltInPlugin {
   prefix: string;
@@ -75,14 +89,12 @@ const BUILT_IN_PLUGIN_MODULES: Readonly<Record<string, EslintPlugin>> = {
 };
 
 const readBuiltInPlugins = (): readonly BuiltInPlugin[] => {
-  const unknownPrefixes = discoveredPlugins
-    .filter(
-      ({prefix}) =>
-        prefix !== '' &&
-        pluginsLoaders[prefix].packageName === '' &&
-        BUILT_IN_PLUGIN_MODULES[prefix] == null,
-    )
-    .map(({prefix}) => prefix);
+  const unknownPrefixes = DISCOVERED_PLUGINS.filter(
+    ({prefix}) =>
+      prefix !== '' &&
+      pluginsLoaders[prefix].packageName === '' &&
+      BUILT_IN_PLUGIN_MODULES[prefix] == null,
+  ).map(({prefix}) => prefix);
   if (unknownPrefixes.length > 0) {
     throw new Error(
       `Built-in plugins unknown to the docs generator: ${unknownPrefixes.join(', ')}`,
@@ -90,7 +102,9 @@ const readBuiltInPlugins = (): readonly BuiltInPlugin[] => {
   }
 
   return Object.entries(BUILT_IN_PLUGIN_MODULES).map(([prefix, plugin]) => {
-    const metadata = discoveredPlugins.find((discovered) => discovered.prefix === prefix)?.metadata;
+    const metadata = DISCOVERED_PLUGINS.find(
+      (discovered) => discovered.prefix === prefix,
+    )?.metadata;
     if (!metadata || !plugin.meta?.name) {
       throw new Error(`The built-in \`${prefix}\` plugin has no metadata or no name`);
     }
@@ -105,36 +119,56 @@ const readBuiltInPlugins = (): readonly BuiltInPlugin[] => {
 export const BUILT_IN_PLUGINS = readBuiltInPlugins();
 
 export const getPluginMetadata = (prefix: string) =>
-  discoveredPlugins.find((plugin) => plugin.prefix === prefix)?.metadata;
+  DISCOVERED_PLUGINS.find((plugin) => plugin.prefix === prefix)?.metadata;
 
-const RULE_NAMES_PER_PLUGIN: Readonly<Record<string, readonly string[]>> = ALL_RULES_PER_PLUGIN;
+const RULE_NAMES_PER_PLUGIN: Readonly<Partial<Record<string, readonly string[]>>> =
+  ALL_RULES_PER_PLUGIN;
 
 /**
  * The full names of the rules of all the plugins, like `ts/no-explicit-any` or `no-console`
  */
 export const ALL_RULE_NAMES: ReadonlySet<string> = new Set(
-  Object.entries(RULE_NAMES_PER_PLUGIN).flatMap(([prefix, ruleNames]) =>
+  Object.entries(RULE_NAMES_PER_PLUGIN).flatMap(([prefix, ruleNames = []]) =>
     ruleNames.map((ruleName) => prefixRuleName(prefix, ruleName)),
   ),
 );
 
+const getRuleNames = (prefix: string): readonly string[] => RULE_NAMES_PER_PLUGIN[prefix] || [];
+
+export const getPluginDocsUrl = ({metadata}: DiscoveredPlugin) => {
+  const docs = getPluginDocs(metadata);
+  return typeof docs === 'string' ? docs : docs?.url;
+};
+
+const findRuleDocsUrl = (plugin: DiscoveredPlugin, ruleName: string) => {
+  const {prefix, metadata} = plugin;
+  if (isRuleUndocumented(metadata, ruleName)) {
+    return null;
+  }
+
+  return (
+    getRulePageUrl(metadata, ruleName) ||
+    // The docs of a plugin with a single rule are about that rule
+    (getRuleNames(prefix).length === 1 && getPluginDocsUrl(plugin)) ||
+    null
+  );
+};
+
 /**
- * The docs pages of the rules of all the plugins that are not built in, by the full rule names.
- * A rule without a page of its own is left out, like the rules of a plugin with a single page for
- * all of them
+ * The rules of a plugin with a single page for all of them are left out
  */
 export const RULE_DOCS_URLS: ReadonlyMap<string, string> = new Map(
-  discoveredPlugins
-    .filter(({prefix}) => BUILT_IN_PLUGIN_MODULES[prefix] == null)
-    .flatMap(({prefix, metadata}) =>
-      (RULE_NAMES_PER_PLUGIN[prefix] || []).flatMap((ruleName) => {
-        const url = getRulePageUrl(metadata, ruleName);
-        return url ? [[prefixRuleName(prefix, ruleName), url] as const] : [];
+  DISCOVERED_PLUGINS.filter(({prefix}) => BUILT_IN_PLUGIN_MODULES[prefix] == null).flatMap(
+    (plugin) =>
+      getRuleNames(plugin.prefix).flatMap((ruleName) => {
+        const url = findRuleDocsUrl(plugin, ruleName);
+        return url ? [[prefixRuleName(plugin.prefix, ruleName), url] as const] : [];
       }),
-    ),
+  ),
 );
 
 const DEPENDENCIES: Readonly<Record<string, string>> = rootPackageJson.dependencies;
+const DEV_DEPENDENCIES: Readonly<Record<string, string>> = rootPackageJson.devDependencies;
 const PEER_DEPENDENCIES: Readonly<Record<string, string>> = rootPackageJson.peerDependencies;
 
 const getPackageStatus = (packageName: string): PluginStatus => {
@@ -152,6 +186,60 @@ const getPackageStatus = (packageName: string): PluginStatus => {
   }
 
   throw new Error(`\`${packageName}\` is neither a dependency nor a peer dependency`);
+};
+
+/**
+ * `null` for the plugins built into the package
+ */
+export const getPluginPackage = (prefix: PluginPrefix) => {
+  const packageName = prefix === '' ? 'eslint' : pluginsLoaders[prefix].packageName;
+  if (!packageName) {
+    return null;
+  }
+
+  const status = getPackageStatus(packageName);
+  const versions = [DEPENDENCIES, PEER_DEPENDENCIES, DEV_DEPENDENCIES]
+    .map((dependencies) => dependencies[packageName])
+    .find((candidate) => candidate != null);
+  if (versions == null) {
+    throw new Error(`Could not find the supported versions of \`${packageName}\``);
+  }
+
+  return {packageName, status, versions};
+};
+
+const STARTS_WITH_DIGIT_REGEX = /^\d/;
+
+const getInstalledVersion = (packageName: string) => {
+  const specifier = DEV_DEPENDENCIES[packageName] || DEPENDENCIES[packageName] || '';
+  // A package installed under another name has `npm:<name>@<version>` there
+  const version = specifier.slice(specifier.lastIndexOf('@') + 1);
+  if (!STARTS_WITH_DIGIT_REGEX.test(version)) {
+    throw new Error(`\`${packageName}\` is not installed in an exact version`);
+  }
+
+  return version;
+};
+
+/**
+ * Besides the installed version, there is an older one if the list also has the rules removed since
+ * then
+ */
+export const getRulesVersions = (prefix: PluginPrefix, packageName: string) => {
+  const olderRelease = OLDER_PLUGIN_PACKAGES[prefix];
+  return {
+    current: getInstalledVersion(packageName),
+    older: olderRelease == null ? null : getInstalledVersion(olderRelease),
+  };
+};
+
+export const getRuleCodeUrl = (plugin: DiscoveredPlugin, ruleName: string) => {
+  const file = findRuleFile(plugin, ruleName);
+  if (file.isMissing) {
+    throw new Error(`Could not find the code of \`${prefixRuleName(plugin.prefix, ruleName)}\``);
+  }
+
+  return npmxCodeUrl(file.packageName, file.version, file.filePath);
 };
 
 const getPackagePluginInfo = (packageName: string): PluginInfo => {
@@ -202,12 +290,42 @@ export const parseMainPluginLine = (text: string) => {
   return docs ? {...info, docs: {label: docs[1] || 'docs', url: docs[2] || ''}} : info;
 };
 
+export const renderPackageLink = (packageName: string) =>
+  `[${codeSpan(packageName)}](${npmxUrl(packageName)})`;
+
+export const renderPluginPageLink = ({
+  packageName,
+  prefix,
+}: Pick<PluginInfo, 'packageName' | 'prefix'>) =>
+  `[${codeSpan(packageName)}](/plugins/${pluginPrefixToSlug(prefix)})`;
+
 export const renderPlugin = ({packageName, prefix, docs, status}: PluginInfo) =>
   [
-    status === 'built-in'
-      ? `\`${packageName}\``
-      : `[\`${packageName}\`](https://npmx.dev/${packageName})`,
+    renderPluginPageLink({packageName, prefix}),
     docs ? ` ([${docs.label}](${docs.url}))` : '',
-    `, rule prefix \`${prefix}\` `,
+    `, rule prefix ${codeSpan(prefix)} `,
     renderPluginStatusBadge(status),
   ].join('');
+
+/**
+ * Without ESLint, whose package is much more than its rules
+ */
+const PREFIXES_BY_PACKAGE: ReadonlyMap<string, string> = new Map(
+  DISCOVERED_PLUGINS.flatMap(({prefix}) => {
+    const packageName = getPluginPackage(prefix)?.packageName;
+    return packageName && prefix.length > 0 ? [[packageName, prefix] as const] : [];
+  }),
+);
+
+const NPMX_LINK_TARGET_REGEX = /\]\(https:\/\/npmx\.dev\/([^\s)]+)\)/g;
+
+/**
+ * The JSDoc keeps the original links, which also have to work in editors
+ */
+export const linkPluginPages = (markdown: string, pagePrefix?: string) =>
+  markdown.replaceAll(NPMX_LINK_TARGET_REGEX, (link, packageName: string) => {
+    const prefix = PREFIXES_BY_PACKAGE.get(packageName);
+    return prefix == null || prefix === pagePrefix
+      ? link
+      : `](/plugins/${pluginPrefixToSlug(prefix)})`;
+  });

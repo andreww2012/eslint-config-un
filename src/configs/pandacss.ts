@@ -23,7 +23,7 @@ export interface PandacssPluginSettings {
 
   /**
    * The directory relative to which the Panda config file is searched for and resolved
-   * @default process.cwd()
+   * @default // the current working directory
    */
   cwd?: string;
 }

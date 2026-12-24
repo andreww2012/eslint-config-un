@@ -14,14 +14,14 @@ const getLinkList = (link: HTMLElement): ConfigsList | null => {
     return link.dataset.inEssentials == null ? 'topic' : 'essentials';
   }
 
-  const pairList = link.closest<HTMLElement>('[data-pagination-list]')?.dataset.paginationList;
+  const pairList = link.closest('nav[data-pagination-list]')?.dataset.paginationList;
   if (pairList === 'essentials' || pairList === 'topic') {
     return pairList;
   }
 
   const catalogCategory = link
     .closest('[data-catalog-item]')
-    ?.closest<HTMLElement>('[data-catalog-section]')?.dataset.category;
+    ?.closest('section[data-catalog-section]')?.dataset.category;
   if (catalogCategory == null) {
     return null;
   }
@@ -30,8 +30,7 @@ const getLinkList = (link: HTMLElement): ConfigsList | null => {
 };
 
 document.addEventListener('click', (event) => {
-  const link =
-    event.target instanceof Element ? event.target.closest<HTMLElement>('a[href]') : null;
+  const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
   const list = link && getLinkList(link);
   // The current page keeps its links until the next one loads
   if (list != null) {

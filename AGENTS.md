@@ -10,7 +10,7 @@ For usage examples, concepts and API documentation, see the `website` directory 
 
 ## Documentation
 
-The pages of the Configs, the root options and the other reference pages are generated from the JSDoc and the metadata in `src`, so fix a wrong description there.
+The pages of the Configs, the plugins, the root options and the other reference pages are generated from the JSDoc and the metadata in `src`, so fix a wrong description there.
 
 Put the code a sample needs but readers don't into its hidden part (twoslash's cut notations), and opt a block out only with `no-twoslash` in its meta.
 

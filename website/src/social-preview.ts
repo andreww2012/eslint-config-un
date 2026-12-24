@@ -95,7 +95,8 @@ const TITLE_FONT = 'Momo Trust Display';
 const TEXT_FONT = 'DM Sans';
 
 const renderPage = async ({data: frontmatter}: CollectionEntry<'docs'>) => {
-  const {configKey, heading, title, titleIcon} = frontmatter;
+  const {configKey, heading, pluginPrefix, title, titleIcon} = frontmatter;
+  const identifier = configKey ?? pluginPrefix;
   const titleText = heading ?? title;
   return box(
     {flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%'},
@@ -122,8 +123,8 @@ const renderPage = async ({data: frontmatter}: CollectionEntry<'docs'>) => {
             },
             titleText,
           ),
-          ...(configKey
-            ? [box({color: COLORS.quietText, fontSize: 40, fontFamily: CODE_FONT}, configKey)]
+          ...(identifier
+            ? [box({color: COLORS.quietText, fontSize: 40, fontFamily: CODE_FONT}, identifier)]
             : []),
         ),
       ),

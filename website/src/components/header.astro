@@ -89,13 +89,16 @@ import SocialIcons from './social-icons.astro';
       align-content: center;
     }
 
+    /* Right after the switch to this layout, the row has no room to start the search where the page
+    content starts, and for the shortcut */
     .title-wrapper {
-      min-width: calc(
-        var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))
-      );
+      @media (width >= 58rem) {
+        min-width: calc(
+          var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))
+        );
+      }
     }
 
-    /* Right after the switch to this layout, the row has no room for the shortcut */
     .search-group :global(kbd) {
       @media (width < 58rem) {
         display: none;

@@ -1,0 +1,52 @@
+---
+import {
+  EXTRA_PLUGIN_FEATURES,
+  PLUGIN_FEATURE_ICON_LABELS,
+  PLUGIN_FEATURE_LABELS,
+  getFeatureIcons,
+} from '../data/plugin-features';
+import {pluginLegendItemId} from '../data/plugins-sidebar';
+import ChoiceToggle from './choice-toggle.astro';
+import Legend from './legend.astro';
+
+const iconLabels: Readonly<Partial<Record<string, string>>> = PLUGIN_FEATURE_ICON_LABELS;
+
+const features = Object.entries(PLUGIN_FEATURE_LABELS).map(([feature, label]) => {
+  const icons = getFeatureIcons(feature);
+  return {feature, label, icons, hasSeveralIcons: icons.length > 1};
+});
+---
+
+<Legend>
+  {features.map(({feature, label, icons, hasSeveralIcons}) => (
+    // eslint-disable-next-line ts/no-unsafe-return -- The type checker of the linter has no types for the markup of Astro components
+    <li
+      data-extra-feature={EXTRA_PLUGIN_FEATURES.has(feature) ? '' : undefined}
+      id={hasSeveralIcons ? undefined : pluginLegendItemId(feature)}
+    >
+      {icons.map((icon) =>
+        // eslint-disable-next-line ts/no-unsafe-return -- As above
+        hasSeveralIcons ? (
+          <span
+            aria-label={iconLabels[icon]}
+            class="plugin-feature"
+            data-plugin-feature={icon}
+            id={pluginLegendItemId(icon)}
+            role="img"
+            title={iconLabels[icon]}
+          />
+        ) : (
+          <span aria-hidden="true" class="plugin-feature" data-plugin-feature={icon} />
+        ),
+      )}
+      <span>{label}</span>
+    </li>
+  ))}
+  <li>
+    <ChoiceToggle
+      choice="extra-plugin-features"
+      turnOffLabel="Show less"
+      turnOnLabel={`Show ${EXTRA_PLUGIN_FEATURES.size} more`}
+    />
+  </li>
+</Legend>

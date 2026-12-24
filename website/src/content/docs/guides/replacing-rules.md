@@ -133,7 +133,7 @@ These replacements are off by default, and the [`useImportIntegrity`](#faster-im
 ## Faster import rules
 
 The [`useImportIntegrity`](/reference/root-options#useimportintegrity) root option turns on the built-in replacements of the three `import` rules above.
-The implementations come from [`import-integrity-lint`](https://npmx.dev/import-integrity-lint) and are faster.
+The implementations come from [`import-integrity-lint`](/plugins/import-integrity) and are faster.
 
 ```ts
 export default eslintConfig({

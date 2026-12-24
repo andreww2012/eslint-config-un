@@ -69,9 +69,22 @@ const currentPath = Astro.url.pathname;
     outline-offset: 2px;
   }
 
+  /* The header has the least room right after the links appear in it */
+  .header {
+    @media (width < 54rem) {
+      ul {
+        gap: 0.25rem;
+      }
+
+      a {
+        padding-inline: 0.55rem;
+      }
+    }
+  }
+
   .menu ul {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
   }
 
   .menu a:not([aria-current]) {
@@ -80,7 +93,7 @@ const currentPath = Astro.url.pathname;
 
   .menu a {
     border-radius: 0.5rem;
-    padding: 0.6rem 1rem;
+    padding: 0.6rem 0.5rem;
     font-size: var(--sl-text-lg);
     text-align: center;
   }

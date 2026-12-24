@@ -31,10 +31,13 @@ const config: KnipConfig = {
     },
     website: {
       entry: [
-        // Imported by the catalog page, which the generator writes
+        // Imported by the catalog pages, which the generator writes
         'src/components/catalog-filter.astro',
         // Loaded by the `src` of a `<script>` tag
         'src/components/catalog-filter-script.ts',
+        'src/components/choice-toggle-script.ts',
+        'src/components/rules-filter.ts',
+        'src/components/show-more-lists.ts',
         'src/components/sticky-table-headers.ts',
         'src/components/type-popups.ts',
         'src/components/configs-list-script.ts',

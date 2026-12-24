@@ -5,6 +5,7 @@ import type {EnabledState} from '../../src/data/enabled-states';
 import {configKeyToSlug} from '../../src/data/slug';
 import {type LinkTargets, createCodeSpanLinker, subConfigLinkKey} from './code-span-links';
 import {getEnabledState, renderEnabledMarker} from './enabled-states';
+import {type Fact, renderFacts} from './facts';
 import {getIconUrl, renderIcon} from './icons';
 import {
   type DefaultTag,
@@ -20,7 +21,6 @@ import {
   capitalize,
   codeBlock,
   codeSpan,
-  escapeHtml,
   frontmatter,
   markdownToPlainText,
   resolveAnchors,
@@ -79,23 +79,6 @@ const renderPackageList = (packageNames: readonly string[]) => {
     ? `${names.slice(0, MAX_PACKAGES_IN_SHORT_STATUS).join(', ')} or one of ${names.length - MAX_PACKAGES_IN_SHORT_STATUS} more packages is`
     : `${[names.slice(0, -1).join(', '), names.at(-1)].filter(Boolean).join(' or ')} is`;
 };
-
-const CODE_SPAN_REGEX = /`([^`]+)`/g;
-
-/**
- * Turns the code spans of a short label into HTML, for the places where Markdown is not read
- */
-const codeSpansToHtml = (text: string) =>
-  text.replaceAll(CODE_SPAN_REGEX, (_, code: string) => `<code>${escapeHtml(code)}</code>`);
-
-interface Fact {
-  label: string;
-
-  /**
-   * Inline Markdown, or a Markdown list
-   */
-  value: string;
-}
 
 const resolveRootOptionLink =
   (rootOptions: ReadonlySet<string>): LinkResolver =>
@@ -170,29 +153,6 @@ const parseFact = (lines: readonly string[], context: MarkdownContext, where: st
 
   return {label, value: isList ? value : capitalize(value)};
 };
-
-/**
- * The facts as a table with a header cell in every row. The blank lines around a value make it
- * Markdown instead of raw HTML
- */
-const renderFacts = (facts: readonly Fact[], subject: string) =>
-  [
-    '<table class="at-a-glance">',
-    `<caption class="sr-only">${subject} at a glance</caption>`,
-    '<tbody>',
-    ...facts.flatMap(({label, value}) => [
-      '<tr>',
-      `<th scope="row">${codeSpansToHtml(label)}</th>`,
-      '<td>',
-      '',
-      value,
-      '',
-      '</td>',
-      '</tr>',
-    ]),
-    '</tbody>',
-    '</table>',
-  ].join('\n');
 
 const MISC_GROUP_TEXT = "`defaultConfigsStatus: 'misc-enabled'`";
 const MISC_GROUP_LINK = '/concepts/configs#changing-many-defaults-at-once';

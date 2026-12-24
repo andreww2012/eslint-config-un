@@ -49,6 +49,10 @@ export const getRuleLocations = ({locations}: PluginMetadata, ruleName: string) 
 export const getPluginDocs = ({locations: {repoUrl, docsUrl}}: PluginMetadata) =>
   typeof docsUrl === 'function' ? docsUrl({repoUrl: repoUrl || ''}) : docsUrl;
 
+export const isRuleUndocumented = (metadata: PluginMetadata, ruleName: string) =>
+  getRuleDocsRef(metadata, ruleName) === null ||
+  getRuleLocations(metadata, ruleName)?.docs === null;
+
 /**
  * The docs page of a rule, unless the rule has no docs or the plugin documents all its rules on a
  * single page

@@ -55,7 +55,7 @@ oxlint can't run everything ESLint runs, so the following is left out of the gen
   oxlint gives the rules only the script parts of Vue, Svelte and Astro files, without the parsers of these frameworks.
   The rules of the Configs for these frameworks run on the script parts too.
   A rule that reports the missing framework parser before linting anything is left out of the file.
-  The rules of [`eslint-plugin-vue`](https://npmx.dev/eslint-plugin-vue) linting the templates do that, so they report nothing.
+  The rules of [`eslint-plugin-vue`](/plugins/vue) linting the templates do that, so they report nothing.
 - **Most rules requiring type information.**
   The ones of the [`ts`](/configs/ts) Config run as the type-aware rules of oxlint, which follow [`typeInfoRules`](/reference/root-options#typeinforules) like ESLint does.
   oxlint gives no other rule type information, so the rest of the rules that don't work without it are left out.
@@ -124,7 +124,7 @@ oxlint can't run everything ESLint runs, so the following is left out of the gen
 
 - **The ones that run as the rules of oxlint have the names it gives them**, like [`typescript/no-floating-promises`](https://oxc.rs/docs/guide/usage/linter/rules/typescript/no-floating-promises), and some of their messages and positions are different.
   So an `eslint-disable-next-line` comment may be on a line that oxlint does not report.
-  They are written separately from the rules of [`typescript-eslint`](https://npmx.dev/typescript-eslint), so they also differ a bit in what they report.
+  They are written separately from the rules of [`typescript-eslint`](/plugins/ts), so they also differ a bit in what they report.
   For example, [`ts/no-unsafe-member-access`](https://typescript-eslint.io/rules/no-unsafe-member-access) also reports the tag of a JSX element like `<Context.Provider>` if `Context` is `any`.
   The ones known to report or fix what they should not are left out, see [What is left out](#what-is-left-out).
 - **These rules don't run in Vue, Svelte and Astro files**, as oxlint only type-checks TypeScript files.

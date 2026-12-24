@@ -112,10 +112,10 @@ If you don't want to wait for us to update a dependency, or need a different ver
 
 The exceptions are these three dependencies, whose code is inlined into the published package:
 
-| Package name                                                                                                          | Reason                                                                                                                                      |
-| --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`eslint-plugin-file-progress`](https://npmx.dev/eslint-plugin-file-progress)                                         | Patched by us so that it doesn't leave the terminal cursor hidden or erase the end of ESLint's output                                       |
-| [`eslint-plugin-arrow-return-style-x`](https://npmx.dev/eslint-plugin-arrow-return-style-x)                           | Its [`@typescript-eslint/utils`](https://npmx.dev/@typescript-eslint/utils) dependency is overridden to a version that works with ESLint 10 |
-| [`@eslint-community/eslint-plugin-eslint-comments`](https://npmx.dev/@eslint-community/eslint-plugin-eslint-comments) | [Crashes](https://github.com/eslint-community/eslint-plugin-eslint-comments/issues/322) under Yarn Plug'n'Play otherwise                    |
+| Package name                                                                  | Reason                                                                                                                                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`eslint-plugin-file-progress`](/plugins/file-progress)                       | Patched by us so that it doesn't leave the terminal cursor hidden or erase the end of ESLint's output                                       |
+| [`eslint-plugin-arrow-return-style-x`](/plugins/arrow-return-style)           | Its [`@typescript-eslint/utils`](https://npmx.dev/@typescript-eslint/utils) dependency is overridden to a version that works with ESLint 10 |
+| [`@eslint-community/eslint-plugin-eslint-comments`](/plugins/eslint-comments) | [Crashes](https://github.com/eslint-community/eslint-plugin-eslint-comments/issues/322) under Yarn Plug'n'Play otherwise                    |
 
 To use another version of one of these, provide the plugin yourself with [`plugins.<pluginName>.plugin`](/concepts/plugins#replacing-a-plugin).

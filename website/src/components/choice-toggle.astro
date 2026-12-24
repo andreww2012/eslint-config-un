@@ -1,0 +1,19 @@
+---
+// The styles show one of the texts, so that it doesn't change after the first paint
+import type {DisplayChoice} from '../data/display-choices';
+
+interface Props {
+  choice: DisplayChoice;
+  turnOffLabel: string;
+  turnOnLabel: string;
+}
+
+const {choice, turnOffLabel, turnOnLabel} = Astro.props;
+---
+
+<button class="text-button" data-choice={choice} type="button">
+  <span class="turn-on">{turnOnLabel}</span>
+  <span class="turn-off">{turnOffLabel}</span>
+</button>
+
+<script src="./choice-toggle-script.ts"></script>

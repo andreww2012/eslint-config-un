@@ -16,7 +16,7 @@ const answer = 42; // This code is linted
 ## How it works
 
 A code block is not linted as a part of the Markdown file.
-[`@eslint/markdown`](https://npmx.dev/@eslint/markdown) and [`eslint-mdx`](https://npmx.dev/eslint-mdx) cut it out and give it to ESLint as a separate *virtual* file.
+[`@eslint/markdown`](/plugins/markdown) and [`eslint-mdx`](https://npmx.dev/eslint-mdx) cut it out and give it to ESLint as a separate *virtual* file.
 
 The virtual file is named `<Markdown file>/<number>_<name>`, where the name defaults to `<number>.<extension>`: `README.md/0_0.js`, `docs.mdx/1_0.js`.
 The extension comes from the language of the block: `javascript` becomes `js`, and so on.
@@ -125,7 +125,7 @@ If the rule should be off in many blocks, do it in the config:
 ## Matching a single block
 
 Block numbers change as soon as you add or remove a block, so avoid matching them.
-Name the block instead: both [`@eslint/markdown`](https://npmx.dev/@eslint/markdown) and [`eslint-mdx`](https://npmx.dev/eslint-mdx) read the name from the opening fence.
+Name the block instead: both [`@eslint/markdown`](/plugins/markdown) and [`eslint-mdx`](https://npmx.dev/eslint-mdx) read the name from the opening fence.
 
 ````md
 ```ts filename="example.ts"

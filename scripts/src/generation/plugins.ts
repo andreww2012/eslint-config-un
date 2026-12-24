@@ -389,10 +389,11 @@ const renderReplacements = (
     },
   ).join('\n');
 
-const renderArtifacts = (
-  plugins: readonly DiscoveredPlugin[],
-  oxlintNativeRules: readonly OxlintNativeRule[],
-) => {
+/**
+ * In the tables with replacements, a rule replaced by default has the traits of the rule replacing
+ * it
+ */
+export const collectTraitTables = (plugins: readonly DiscoveredPlugin[]) => {
   const typeInfoAuthored = withTypeAwareCategories(
     plugins,
     collectTrait(plugins, 'requiresTypeInfo'),
@@ -415,9 +416,20 @@ const renderArtifacts = (
   };
 
   const defaultReplacements = collectRuleReplacementsOnByDefault(plugins);
-  const tables = mapValues(tablesWithoutReplacements, (rules) =>
-    withDefaultReplacements(rules, defaultReplacements),
-  );
+  return {
+    tablesWithoutReplacements,
+    tables: mapValues(tablesWithoutReplacements, (rules) =>
+      withDefaultReplacements(rules, defaultReplacements),
+    ),
+    defaultReplacements,
+  };
+};
+
+const renderArtifacts = (
+  plugins: readonly DiscoveredPlugin[],
+  oxlintNativeRules: readonly OxlintNativeRule[],
+) => {
+  const {tablesWithoutReplacements, tables, defaultReplacements} = collectTraitTables(plugins);
   const replacements = collectRuleReplacements(plugins);
   // A rejected rule stays configurable through the config's own options, so it stays in the union
   const prettierMentioned = withDefaultReplacements(

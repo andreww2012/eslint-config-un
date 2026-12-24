@@ -35,3 +35,6 @@ export const PACKAGE_NAMES: ReadonlySet<string> = new Set(
  * The page of an npm package on npmx
  */
 export const npmxUrl = (packageName: string) => `https://npmx.dev/${packageName}`;
+
+export const npmxCodeUrl = (packageName: string, version: string, filePath?: string) =>
+  `https://npmx.dev/package-code/${packageName}/v/${version}${filePath ? `/${filePath}` : ''}`;

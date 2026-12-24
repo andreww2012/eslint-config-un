@@ -193,6 +193,25 @@ export interface BuiltinRuleReplacement {
   originalTraits?: RuleTraitValues;
 }
 
+export interface RuleDeprecation {
+  message?: string;
+
+  /**
+   * The rules to use instead, as the plugin itself names them
+   */
+  replacedBy?: readonly {ruleName: string; pluginName?: string; url?: string}[];
+}
+
+export interface RuleMeta {
+  description?: string;
+  type?: 'problem' | 'suggestion' | 'layout';
+  isFixable?: true;
+  hasSuggestions?: true;
+  hasOptions?: true;
+
+  deprecation?: RuleDeprecation;
+}
+
 /**
  * The rules having a trait, keyed by the plugin prefix and then by the rule name, as some of the
  * generated tables list them
