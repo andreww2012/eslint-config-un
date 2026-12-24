@@ -273,7 +273,7 @@
     "cross-env": "10.1.0",
     "cspell": "10.7.0",
     "date-fns": "4.4.0",
-    "diff": "9.0.0",
+    "diff": "10.0.1",
     "effect": "4.2.2",
     "ember-eslint-parser": "0.16.1",
     "eslint": "10.17.0",
