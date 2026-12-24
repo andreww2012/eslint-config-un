@@ -5,7 +5,7 @@ import {jsonParse} from 'utilery';
 
 const DATA_PATH = pathe.join(import.meta.dirname, '../../data/rule-first-versions.json');
 
-interface FirstVersion {
+export interface FirstVersion {
   version: string;
 
   /**

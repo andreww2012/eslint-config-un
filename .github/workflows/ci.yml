@@ -368,6 +368,7 @@ jobs:
         uses: changesets/action@v2.1.2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          version-script: pnpm release:version
           publish-script: pnpm release
           pr-title: 'chore: release v${{ env.NEW_VERSION }}'
           commit-message: 'chore: release v${{ env.NEW_VERSION }}'

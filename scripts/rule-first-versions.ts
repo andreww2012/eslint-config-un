@@ -18,6 +18,7 @@ import {
   mergeRulesPresenceResults,
 } from './shared/plugin-versions';
 import {
+  type FirstVersion,
   type FirstVersions,
   type RuleFirstVersions,
   type RulesFirstVersions,
@@ -134,7 +135,7 @@ const describeDifference = ({
     .join('\n');
 
 const check = async () => {
-  // Our own rules can only be recorded after they are released
+  // Our own rules are only recorded when they are released
   const differences = findDifferences(await readRulesFirstVersions())
     .map((difference) =>
       difference.packageName == null ? {...difference, missingRules: []} : difference,
@@ -503,6 +504,35 @@ const update = async ({
   process.exitCode = 1;
 };
 
+/**
+ * Records the version being released for our own rules that have not been released before
+ */
+const recordOwnRelease = async () => {
+  const {version} = ourPackageJson;
+  const release: FirstVersion = {version, date: new Date().toISOString().slice(0, 10)};
+  // The same version may be prepared several times, and only the date of the last one matters
+  const getRelease = (recorded?: FirstVersion) =>
+    !recorded || recorded.version === version ? release : recorded;
+
+  const rulesFirstVersions = await readRulesFirstVersions();
+  const ownPlugins = Object.entries(CURRENT_RULES)
+    .filter(([prefix]) => getPluginPackageName(prefix) == null)
+    .map(([prefix, currentRules]) => {
+      const recordedRules = rulesFirstVersions[prefix]?.rules || {};
+      const rules = currentRules.map((rule) => {
+        const {first, stable, origin} = recordedRules[rule] || {};
+        const versions: FirstVersions = isPrerelease(version)
+          ? {first: stable ? first : getRelease(first), stable}
+          : {first, stable: getRelease(stable)};
+        return [rule, {...versions, origin}] as const;
+      });
+      return [prefix, {package: ourPackageJson.name, rules: Object.fromEntries(rules)}] as const;
+    });
+  await writeRulesFirstVersions({...rulesFirstVersions, ...Object.fromEntries(ownPlugins)});
+
+  logger.success(`Recorded v${version} for our own rules that have not been released before`);
+};
+
 const argv = cli({
   name: 'rule-first-versions',
   strictFlags: true,
@@ -512,6 +542,12 @@ const argv = cli({
       type: Boolean,
       description:
         'Only check that all the rules are recorded, and exit with a non-zero code if they are not',
+      default: false,
+    },
+    release: {
+      type: Boolean,
+      description:
+        'Only record the current version of this package for its own rules that have not been released before',
       default: false,
     },
     renamed: {
@@ -544,6 +580,8 @@ if (invalidRenamedRule != null) {
   process.exitCode = 1;
 } else if (argv.flags.strict) {
   await check();
+} else if (argv.flags.release) {
+  await recordOwnRelease();
 } else {
   await update({
     renamedRules: new Map(

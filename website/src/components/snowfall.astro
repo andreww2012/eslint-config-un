@@ -1,0 +1,93 @@
+---
+// Its script shows both parts, since only the browser knows whether it is the season
+---
+
+<div aria-hidden="true" class="snowfall"></div>
+
+<button class="snow-toggle" data-choice="snow-off" hidden type="button">
+  <span class="sr-only turn-on">Turn the snow on</span>
+  <span class="sr-only turn-off">Turn the snow off</span>
+</button>
+
+<script src="./choice-toggle-script.ts"></script>
+<script src="./snowfall.ts"></script>
+
+<style>
+  /* It is as wide as the page and starts right under the header, but fades out before the hero ends */
+  .snowfall {
+    position: absolute;
+    transition: opacity 1.5s;
+    opacity: 0;
+    z-index: -1;
+    inset-block: -1.5rem 0;
+    inset-inline-start: 50%;
+    width: 100vw;
+    pointer-events: none;
+    color: var(--sl-color-white);
+    mask: linear-gradient(to bottom, #000 55%, transparent 92%);
+    translate: -50%;
+    :global([data-theme='light']) & {
+      color: var(--sl-color-accent);
+    }
+    &[data-falling] {
+      opacity: 1;
+    }
+  }
+
+  :global(.content-panel:has(.snowfall)) {
+    overflow-x: clip;
+  }
+
+  .snow-toggle {
+    display: grid;
+    position: absolute;
+    place-items: center;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    inset-block-start: 0;
+    inset-inline-end: -0.5rem;
+    width: 2rem;
+    height: 2rem;
+    /* As faint as it can be while still having the contrast of 3:1 that controls need (WCAG 1.4.11) */
+    color: color-mix(in srgb, var(--sl-color-gray-4), var(--sl-color-gray-3) 30%);
+    &[hidden] {
+      display: none;
+    }
+    &:hover,
+    &:focus-visible {
+      color: var(--sl-color-gray-1);
+    }
+
+    &::before {
+      background: currentColor;
+      width: 1.1rem;
+      height: 1.1rem;
+      content: '';
+      mask: url('../assets/snowflake.svg') center / contain no-repeat;
+    }
+
+    /* The line through the snowflake */
+    :global([data-snow-off]) &::after {
+      position: absolute;
+      background: currentColor;
+      width: 1.5rem;
+      height: 1.5px;
+      content: '';
+      rotate: 45deg;
+    }
+  }
+
+  :global(:root:not([data-snow-off])) .turn-on,
+  :global([data-snow-off]) .turn-off {
+    display: none;
+  }
+
+  .snowfall,
+  .snow-toggle {
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+  }
+</style>

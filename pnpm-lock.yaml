@@ -1107,6 +1107,9 @@ importers:
       github-slugger:
         specifier: 2.0.0
         version: 2.0.0
+      let-it-go:
+        specifier: 3.0.0
+        version: 3.0.0
       satori:
         specifier: 0.67.1
         version: 0.67.1
@@ -11827,6 +11830,10 @@ packages:
   lefthook@2.3.3:
     resolution: {integrity: sha512-nUhgDucuyHyaPsDyVDnRsb5RUBIkP1MobSYUU1dDxwyPFj9vEMXOfX7tgja/1Tf7fk+S19HGQP7G8Qt/aQ0+IQ==}
     hasBin: true
+
+  let-it-go@3.0.0:
+    resolution: {integrity: sha512-7Yj2d+GbxYMMsFGD3Biz+wunFeA0s6VHEgQAh34xi0E4YrbN5caBuINzQcUIAQkTgQOTMhdjuGwtEhx6CzSsJA==}
+    engines: {node: '>=22'}
 
   levn@0.4.1:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
@@ -26609,6 +26616,8 @@ snapshots:
       lefthook-openbsd-x64: 2.3.3
       lefthook-windows-arm64: 2.3.3
       lefthook-windows-x64: 2.3.3
+
+  let-it-go@3.0.0: {}
 
   levn@0.4.1:
     dependencies:

@@ -1,6 +1,8 @@
 // cspell:ignore popovertarget
 const PINNED_ATTRIBUTE = 'data-pinned';
 
+const AT_END_ATTRIBUTE = 'data-at-end';
+
 const SLIDE_DURATION_MS = 120;
 
 const createBar = (filter: HTMLElement) => {
@@ -168,6 +170,14 @@ export const setUpFilterBar = ({container, filter, input, scrollToResults}: Filt
   );
   observer.observe(filter);
   observer.observe(input);
+
+  // The bar is only fully above the bottom pixel of the screen at the end of the container
+  new IntersectionObserver(
+    (entries) => {
+      bar.toggleAttribute(AT_END_ATTRIBUTE, entries.at(-1)?.intersectionRatio === 1);
+    },
+    {rootMargin: '0px 0px -1px', threshold: 1},
+  ).observe(bar);
 
   // Only on scroll, since at the end of the container the bar would move from under the pointer
   // eslint-disable-next-line unicorn/prefer-observer-apis -- The layout is only read once, before the bar is pinned

@@ -887,10 +887,10 @@ details:has(a[data-in-essentials]) > summary .group-label::before,
   align-items: center;
   gap: 0.5rem;
   z-index: 2;
-  margin-block: 0;
+  margin-block: 1rem 0;
   inset-block-end: 0;
   border: 1px solid var(--sl-color-gray-5);
-  border-bottom: none;
+  border-block-end-color: transparent;
   border-start-start-radius: 0.75rem;
   border-start-end-radius: 0.75rem;
   background: var(--sl-color-bg-nav);
@@ -907,6 +907,22 @@ details:has(a[data-in-essentials]) > summary .group-label::before,
     height: 1px;
     overflow: hidden;
     white-space: nowrap;
+  }
+
+  /* Under the cards of a catalog it becomes one more card, and under the table it is the last row */
+  &[data-at-end] {
+    border-block-end-color: var(--sl-color-gray-5);
+    @media (width >= 50rem) {
+      border-radius: 0.75rem;
+    }
+  }
+
+  .all-rules > & {
+    margin-block-start: 0;
+    &[data-at-end] {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
   }
 
   &[data-pinned] {
@@ -980,11 +996,12 @@ details:has(a[data-in-essentials]) > summary .group-label::before,
   }
 }
 
-.all-rules,
-.sl-markdown-content {
-  &:has(> [data-pinned]) {
-    padding-bottom: var(--un-bar-height);
-  }
+.all-rules:has(> [data-pinned]) {
+  padding-bottom: var(--un-bar-height);
+}
+
+.sl-markdown-content:has(> [data-pinned]) {
+  padding-bottom: calc(var(--un-bar-height) + 1rem);
 }
 
 /* Keeps what gets the focus from ending up below the bar */
@@ -1602,8 +1619,57 @@ away from the text, and the margin keeps the text in its place */
 
 .site-title:hover {
   color: var(--sl-color-white);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+}
+
+/* On hover, the letters of the title fade into the softened colors of the logo */
+
+/* eslint-disable-next-line css/use-baseline -- Without it, the colors only change at once */
+@property --un-title-gradient {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 0%;
+}
+
+@supports (background-clip: text) {
+  .site-title > span {
+    --un-title-blue: color-mix(in oklab, var(--sl-color-accent), var(--sl-color-accent-high) 35%);
+    --un-title-magenta: color-mix(
+      in oklab,
+      var(--un-color-magenta),
+      var(--un-color-magenta-high) 35%
+    );
+    --un-title-green: color-mix(in oklab, var(--un-color-green), var(--un-color-green-high) 35%);
+    background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--un-title-blue) var(--un-title-gradient), transparent),
+      color-mix(in oklab, var(--un-title-magenta) var(--un-title-gradient), transparent),
+      color-mix(in oklab, var(--un-title-green) var(--un-title-gradient), transparent),
+      color-mix(in oklab, var(--un-title-blue) var(--un-title-gradient), transparent)
+    );
+    background-size: 150% 100%;
+    background-clip: text;
+    @media (prefers-reduced-motion: no-preference) {
+      /* It is paused, not removed, so that the colors don't jump while they fade out */
+      animation: title-gradient-drift 9s linear infinite paused;
+      transition:
+        --un-title-gradient 0.4s ease-out,
+        color 0.4s ease-out;
+    }
+    .site-title:hover > &,
+    .site-title:focus-visible > & {
+      --un-title-gradient: 100%;
+      animation-play-state: running;
+      color: transparent;
+    }
+  }
+}
+
+/* One full repeat of the gradient: a background that is 150% wide moves by half of the width of the
+text, to the other side, for every 100% */
+@keyframes title-gradient-drift {
+  to {
+    background-position-x: -300%;
+  }
 }
 
 .sl-menu-button:hover {

@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-un",
-  "version": "1.0.0-rc.9",
+  "version": "1.0.0",
   "description": "A universal-ish ESLint config aiming to be reasonably strict and easily configurable.",
   "keywords": [
     "eslint",
@@ -45,6 +45,7 @@
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "files": [
+    "CHANGELOG.md",
     "dist",
     "skills"
   ],
@@ -116,6 +117,7 @@
     "ch": "changeset add --message \"___REPLACE_ME___\" --patch eslint-config-un",
     "ch:m": "changeset add --message \"___REPLACE_ME___\" --minor eslint-config-un",
     "release": "changeset publish",
+    "release:version": "changeset version && nr rule-first-versions --release",
     "readme:pin-assets": "node --import tsx/esm scripts/pin-readme-asset-urls.ts",
     "website:prep": "nr -C website prep",
     "website:dev": "nr -C website dev",

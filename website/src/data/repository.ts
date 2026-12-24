@@ -9,3 +9,6 @@ export const REPOSITORY_URL = rootPackageJson.repository.url.replaceAll(
   REPOSITORY_URL_DECORATIONS_REGEX,
   '',
 );
+
+export const getReleaseUrl = (tag: string) =>
+  `${REPOSITORY_URL}/releases/tag/${encodeURIComponent(tag)}`;

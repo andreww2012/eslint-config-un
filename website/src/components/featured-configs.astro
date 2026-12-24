@@ -1,0 +1,77 @@
+---
+// A row of links to the best known Configs, with the number of all the others
+import CONFIG_ENABLED_STATES from '../data/config-enabled-states.json' with {type: 'json'};
+// eslint-disable-next-line module-interop/prefer-json-modules -- It is the TypeScript module, not the JSON file with the same name
+import {getConfigLinkIcon} from '../data/config-link-icons';
+import {CONFIGS_TOPIC_LINK} from '../data/configs-sidebar';
+import {configKeyToSlug} from '../data/slug';
+
+const FEATURED_CONFIGS: Readonly<Partial<Record<keyof typeof CONFIG_ENABLED_STATES, string>>> = {
+  ts: 'TypeScript',
+  node: 'Node.js',
+  vue: 'Vue',
+  react: 'React',
+  angular: 'Angular',
+  svelte: 'Svelte',
+  astro: 'Astro',
+  solid: 'Solid',
+  html: 'HTML',
+  css: 'CSS',
+  betterTailwind: 'Tailwind CSS',
+  markdown: 'Markdown',
+  jsonc: 'JSON',
+  yaml: 'YAML',
+  packageJson: 'package.json',
+  zod: 'Zod',
+  vitest: 'Vitest',
+  playwright: 'Playwright',
+};
+
+const links = Object.entries(FEATURED_CONFIGS).map(([key, name]) => {
+  const href = `${CONFIGS_TOPIC_LINK}/${configKeyToSlug(key)}`;
+  return {href, name, icon: getConfigLinkIcon(href)};
+});
+const otherConfigsCount = Object.keys(CONFIG_ENABLED_STATES).length - links.length;
+---
+
+<ul class="featured-configs not-content">
+  {links.map(({href, name, icon}) => (
+    // eslint-disable-next-line ts/no-unsafe-return -- The type checker of the linter has no types for the markup of Astro components
+    <li>
+      <a href={href}>
+        {icon && (
+          <img alt="" class="config-icon config-link-icon" height="20" src={icon} width="20" />
+        )}
+        {name}
+      </a>
+    </li>
+  ))}
+  <li>
+    <a href={CONFIGS_TOPIC_LINK}>... and {otherConfigsCount} more</a>
+  </li>
+</ul>
+
+<style>
+  .featured-configs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    border: 1px solid var(--sl-color-gray-4);
+    border-radius: 999rem;
+    padding: 0.25rem 0.75rem;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover {
+      border-color: var(--sl-color-accent);
+      background-color: var(--un-color-hover);
+    }
+  }
+</style>

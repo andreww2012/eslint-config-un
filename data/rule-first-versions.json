@@ -1817,9 +1817,9 @@
   "format": {
     "package": "eslint-config-un",
     "rules": {
-      "dprint": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}},
-      "oxfmt": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}},
-      "prettier": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}}
+      "dprint": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "oxfmt": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "prettier": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}}
     }
   },
   "formatjs": {
@@ -2093,7 +2093,7 @@
   "html-scripts": {
     "package": "eslint-config-un",
     "rules": {
-      "scope-sharing": {"first": {"version": "1.0.0-rc.6", "date": "2026-11-07"}}
+      "scope-sharing": {"first": {"version": "1.0.0-rc.6", "date": "2026-11-07"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}}
     }
   },
   "html-svelte": {
@@ -5865,19 +5865,19 @@
   "un": {
     "package": "eslint-config-un",
     "rules": {
-      "consistent-empty-string-check": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}},
-      "consistent-nullish-comparison": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}},
-      "no-array-reverse": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}},
-      "no-array-sort": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}},
-      "no-array-splice": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}},
-      "no-distributive-never-check": {"first": {"version": "1.0.0-rc.0", "date": "2026-09-15"}},
-      "no-multiple-consecutive-spaces": {"first": {"version": "1.0.0-alpha.39", "date": "2025-11-09"}},
-      "no-type-assertion": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}},
-      "no-typeof-like-comparisons": {"first": {"version": "1.0.0-alpha.39", "date": "2025-11-09"}},
-      "prefer-array-for-each": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}},
-      "prefer-logical-or": {"first": {"version": "1.0.0-rc.6", "date": "2026-11-07"}},
-      "vue-no-leading-text-whitespace": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}},
-      "vue-no-trailing-element-whitespace": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}}
+      "consistent-empty-string-check": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "consistent-nullish-comparison": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "no-array-reverse": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "no-array-sort": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "no-array-splice": {"first": {"version": "1.0.0-rc.8", "date": "2026-11-21"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "no-distributive-never-check": {"first": {"version": "1.0.0-rc.0", "date": "2026-09-15"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "no-multiple-consecutive-spaces": {"first": {"version": "1.0.0-alpha.39", "date": "2025-11-09"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "no-type-assertion": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "no-typeof-like-comparisons": {"first": {"version": "1.0.0-alpha.39", "date": "2025-11-09"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "prefer-array-for-each": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "prefer-logical-or": {"first": {"version": "1.0.0-rc.6", "date": "2026-11-07"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "vue-no-leading-text-whitespace": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}},
+      "vue-no-trailing-element-whitespace": {"first": {"version": "1.0.0-rc.5", "date": "2026-10-16"}, "stable": {"version": "1.0.0", "date": "2026-12-24"}}
     }
   },
   "unhead": {

@@ -1,6 +1,6 @@
 ---
 title: eslint-config-un
-description: An ESLint config that supports %PLUGIN_COUNT% plugins. Every rule is already configured, and every default is easy to change.
+description: A strict, typed ESLint config for %PLUGIN_COUNT% plugins. Every rule is already configured, and you change only what you want, down to one option or one autofix.
 template: splash
 head:
   - tag: title
@@ -10,7 +10,7 @@ head:
       property: 'og:title'
       content: *title
 hero:
-  tagline: One ESLint config for <a href="/plugins">%PLUGIN_COUNT% plugins</a>. Every rule is already configured, and every default is easy to change.
+  tagline: One ESLint config for <a href="/plugins">%PLUGIN_COUNT% plugins</a>. Every rule is already configured. Change one thing, keep the rest.
   image:
     file: ../../assets/eslint-config-un.svg
     alt: eslint-config-un logo
@@ -24,6 +24,7 @@ hero:
 ---
 
 import {Card, CardGrid, LinkCard} from '@astrojs/starlight/components';
+import FeaturedConfigs from '../../components/featured-configs.astro';
 import {ROUNDED_PLUGIN_COUNT} from '../../data/plugin-count';
 
 ```ts
@@ -34,38 +35,21 @@ export default eslintConfig();
 ```
 
 That is a complete config.
-It finds out which frameworks and tools your project uses, and turns on the matching rules.
+It checks which frameworks and tools your project uses, and in which versions, then turns on the [Configs](/concepts/configs) that fit.
 
-## What you get
+There are Configs for:
 
-<div class="landing-cards">
+<FeaturedConfigs />
 
-<CardGrid>
-  <Card title={`${ROUNDED_PLUGIN_COUNT} plugins`} icon="puzzle">
-    Vanilla ESLint rules, [`typescript-eslint`](/plugins/ts), `unicorn`, `regexp`, Vue, React, Angular, Svelte, Tailwind, CSS, Markdown, YAML and many more.
-    The most common ones come with the package, the rest you install only when you need them.
-    See [all plugins](/plugins).
-  </Card>
-  <Card title="Zero configuration" icon="rocket">
-    Configs for the packages you have installed are enabled automatically.
-    Files from `.gitignore` are skipped, and rules that conflict with Prettier or oxfmt are turned off.
-  </Card>
-  <Card title="Strictly typed" icon="approve-check">
-    Every option and every rule name is typed, and documented with JSDoc right in your editor.
-    Your own plugins are typed too.
-  </Card>
-  <Card title="Change one thing, keep the rest" icon="setting">
-    Change one option of a rule without repeating the others.
-    Limit a rule to some files, or turn off only its autofix.
-  </Card>
-</CardGrid>
+Parsers and type information are set up for you.
+Files that git ignores are skipped, and the rules that conflict with Prettier or oxfmt are off if you use one of them.
+The most used of the {ROUNDED_PLUGIN_COUNT} plugins come with the package.
+If a Config needs another one, the first run prints the command that installs it.
 
-</div>
+## Change one thing, keep the rest
 
-## Change a default without rewriting it
-
-Every rule override can be a function.
-It gets the severity and the options this config has already set, so you only write the part you want to change:
+In ESLint, changing one option of a rule means repeating all the others, and a config can't turn off the autofix of a single rule.
+Here you write only the difference:
 
 ```ts
 import {eslintConfig} from 'eslint-config-un';
@@ -74,47 +58,69 @@ export default eslintConfig({
   configs: {
     import: {
       overrides: {
+        // Add one option, keep the severity and the other options
         'import/order': (severity, options) => [
           severity,
           {...options?.[0], 'newlines-between': 'always'},
         ],
+        // Turn a rule on for some files, without a new config block
+        'import/no-nodejs-modules': {
+          severity: 'error',
+          files: ['src/client/**'],
+        },
       },
     },
   },
+  // Keep the reports of a rule, but never apply its autofix
+  autofixDisabledGloballyFor: {rules: {'unicorn/prefer-ternary': true}},
 });
 ```
+
+Hover over or tap a name in the sample to see its type and docs.
+[Configuring rules](/concepts/rules) has all the details.
+Many Configs also have [simpler options of their own](/concepts/configs#custom-options), and you can even [replace the implementation of a rule](/guides/replacing-rules).
+
+## What else you get
+
+<div class="landing-cards">
+
+<CardGrid>
+  <Card title="Strictly typed" icon="approve-check">
+    Every option and every rule name is typed and documented in your editor.
+    A typo is a type error, and so is `'warn'` once you set [`noWarnings`](/guides/severity#zero-warnings).
+    The rules of [your own plugins](/guides/custom-flat-configs#your-own-plugins) are typed too, where possible.
+  </Card>
+  <Card title="Type-aware rules without setup" icon="magnifier">
+    Rules that use TypeScript types find bugs that other rules can't, like a promise nobody awaits.
+    They are [on by default](/guides/type-aware-linting) for every plugin, with the parser set up, and one option controls them all.
+  </Card>
+  <Card title="One switch for a kind of rules" icon="setting">
+    Every rule is marked if it is stylistic, uses the network or has an autofix known to be unsafe.
+    So one line turns off [all stylistic rules](/configs/no-stylistic-rules) or [all rules that use the network](/guides/environments#offline-mode), and the unsafe autofixes are [already off](/guides/disabling-autofix#autofixes-disabled-by-default).
+  </Card>
+  <Card title="The same rules in oxlint" icon="rocket">
+    `oxlintConfig()` takes the same options and gives [oxlint](https://oxc.rs/docs/guide/usage/linter) the same rules.
+    oxlint can't run all of them, and its support for ESLint plugins is in alpha, so read [what is left out](/guides/oxlint#what-is-left-out) first.
+  </Card>
+  <Card title="Just a flat config" icon="document">
+    `eslintConfig()` returns a plain array of [flat config](https://eslint.org/docs/latest/use/configure/configuration-files) objects, in a promise.
+    There is no wrapper and no CLI of its own, so you can [put your own configs around it](/guides/custom-flat-configs#full-control-over-the-result) and [inspect it](/guides/inspecting) with the usual tools.
+  </Card>
+  <Card title="Ready for existing projects" icon="code-branch">
+    The [migration guide](/getting-started/migration) moves a codebase in small steps, and a [skill for coding agents](/getting-started/migration#let-an-agent-do-it) that comes with the package takes your agent through them.
+    The [versioning policy](/help/versioning) says what counts as a breaking change.
+  </Card>
+</CardGrid>
+
+</div>
+
+There is more, like [CI and editor detection](/guides/environments), [linting of code blocks in Markdown](/guides/markdown-code-blocks) and [monorepo support](/guides/monorepos).
 
 ## Where to go next
 
 <CardGrid>
-  <LinkCard
-    title="Installation"
-    description="Requirements, the install command and your first run."
-    href="/getting-started/installation"
-  />
-  <LinkCard
-    title="Your first config"
-    description="A short tour: enable configs, narrow them to some files, change a rule."
-    href="/getting-started/first-config"
-  />
-  <LinkCard
-    title="Core concepts"
-    description="Configs, Sub-configs, rule overrides and plugins explained."
-    href="/concepts/configs"
-  />
-  <LinkCard
-    title="All configs"
-    description="Every Config and Sub-config, with its options and defaults."
-    href="/configs"
-  />
-  <LinkCard
-    title="Migrating an existing project"
-    description="A step by step plan for moving a codebase to eslint-config-un."
-    href="/getting-started/migration"
-  />
-  <LinkCard
-    title="Root options"
-    description="Everything you can pass to eslintConfig()."
-    href="/reference/root-options"
-  />
+  <LinkCard title="Installation" href="/getting-started/installation" />
+  <LinkCard title="Your first config" href="/getting-started/first-config" />
+  <LinkCard title="Migrating an existing project" href="/getting-started/migration" />
+  <LinkCard title="All configs" href="/configs" />
 </CardGrid>

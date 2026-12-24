@@ -601,7 +601,7 @@ const renderEarlierVersions = ({first, stable, origin}: RuleFirstVersions) => {
 const renderFirstVersion = (prefix: string, ruleName: string) => {
   const versions = RULES_FIRST_VERSIONS[prefix]?.rules[ruleName];
   const release = versions?.stable || versions?.first;
-  // A rule of our own is only recorded after it is released
+  // A rule of our own is only recorded when it is released
   if (!versions || !release) {
     return null;
   }

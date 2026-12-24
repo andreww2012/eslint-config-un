@@ -1,6 +1,7 @@
 ---
 import Default from '@astrojs/starlight/components/Hero.astro';
 import type {ImageMetadata} from 'astro';
+import Snowfall from './snowfall.astro';
 
 const SPARKLES_COUNT = 5;
 
@@ -8,10 +9,13 @@ const {starlightRoute} = Astro.locals;
 const {entry} = starlightRoute;
 const {hero} = entry.data;
 
-if (hero?.image && 'file' in hero.image) {
-  const {alt} = hero.image;
+// Only the landing page has one, the hero of the 404 page doesn't
+const image = hero?.image && 'file' in hero.image ? hero.image : null;
+
+if (image) {
+  const {alt} = image;
   // eslint-disable-next-line ts/no-unsafe-assignment -- The type checker of the linter has no types for the images of the pages
-  const file: ImageMetadata = hero.image.file;
+  const file: ImageMetadata = image.file;
   const html = `<div class="hero-logo">
     <img src="${file.src}" alt="${alt}" width="${file.width}" height="${file.height}" fetchpriority="high" decoding="async" />
     <div class="hero-sparkles" aria-hidden="true">${'<span></span>'.repeat(SPARKLES_COUNT)}</div>
@@ -20,9 +24,30 @@ if (hero?.image && 'file' in hero.image) {
 }
 ---
 
-<Default />
+{image ? (
+  <div class="landing-hero">
+    <Default />
+    <Snowfall />
+  </div>
+) : (
+  <Default />
+)}
+
+<script src="./hero-sparkles.ts"></script>
 
 <style is:global>
+  .landing-hero {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero-html:has(> .hero-logo) {
+    width: 9rem;
+    @media (width >= 50rem) {
+      width: 14rem;
+    }
+  }
+
   .hero-logo {
     container-type: inline-size;
     position: relative;
@@ -41,7 +66,7 @@ if (hero?.image && 'file' in hero.image) {
     }
 
     /* The animation ends in 5 seconds, because a longer one would need a pause button (WCAG 2.2.2).
-    It goes on for as long as the logo is hovered */
+    It goes on for as long as the logo is hovered, and then until the sparkle ends its flight */
     > span {
       position: absolute;
       top: 89%;
@@ -52,8 +77,11 @@ if (hero?.image && 'file' in hero.image) {
       aspect-ratio: 1;
       animation: hero-sparkle-rise 1.8s var(--sparkle-delay) ease-out 2;
       clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
-      .hero-logo:hover & {
+      .hero-sparkles[data-flight='endless'] > & {
         animation-iteration-count: infinite;
+      }
+      .hero-sparkles[data-flight='stopped'] > & {
+        animation-name: none;
       }
       &:nth-child(1) {
         --sparkle-left: 74%;

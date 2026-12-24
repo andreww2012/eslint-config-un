@@ -25,6 +25,7 @@
     "cross-env": "10.1.0",
     "expressive-code-twoslash": "0.6.2",
     "github-slugger": "2.0.0",
+    "let-it-go": "3.0.0",
     "satori": "0.67.1",
     "satteri": "0.12.0",
     "sharp": "0.35.6",

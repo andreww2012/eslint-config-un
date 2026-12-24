@@ -4,13 +4,30 @@ import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
 import Search from '@astrojs/starlight/components/Search.astro';
 import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import rootPackageJson from '../../../package.json' with {type: 'json'};
+import {NEW_TAB_LINK_ATTRIBUTES} from '../data/external-links';
+import {getReleaseUrl} from '../data/repository';
 import SiteSections from './site-sections.astro';
 import SocialIcons from './social-icons.astro';
+
+const {name, version} = rootPackageJson;
+const VERSION_LABEL = `v${version} release notes (opens in a new tab)`;
 ---
 
 <div class="header">
   <div class="title-wrapper sl-flex">
-    <SiteTitle />
+    <div class="title sl-flex">
+      <SiteTitle />
+      <a
+        class="version"
+        href={getReleaseUrl(`${name}@${version}`)}
+        {...NEW_TAB_LINK_ATTRIBUTES}
+        aria-label={VERSION_LABEL}
+        title={VERSION_LABEL}
+      >
+        v{version}
+      </a>
+    </div>
   </div>
   <div class="sl-flex print:hidden search-group">
     <Search />
@@ -44,6 +61,27 @@ import SocialIcons from './social-icons.astro';
     flex-shrink: 0;
     :global(.site-title) {
       font-size: min(var(--sl-text-h4), calc((100cqi - 5.75rem) / 8));
+    }
+  }
+
+  .title {
+    position: relative;
+  }
+
+  /* It hangs under the title without moving it. The padding makes it tall enough to tap (WCAG
+  2.5.8) */
+  .version {
+    position: absolute;
+    inset-block-start: calc(50% + 0.4rem);
+    inset-inline-end: 0;
+    padding-block: 0.3rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-xs);
+    line-height: 1.2;
+    text-decoration: none;
+    &:hover {
+      color: var(--sl-color-white);
+      text-decoration: underline;
     }
   }
 

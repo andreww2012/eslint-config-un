@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {REPOSITORY_URL} from './repository';
+import {REPOSITORY_URL, getReleaseUrl} from './repository';
 
 const git = (...arguments_: readonly string[]) => {
   try {
@@ -26,7 +26,7 @@ const describeCommit = (hash: string) => {
     shortHash: hash.slice(0, SHORT_HASH_LENGTH),
     url: `${REPOSITORY_URL}/commit/${hash}`,
     ...(tag && {
-      tag: {name: tag, url: `${REPOSITORY_URL}/releases/tag/${encodeURIComponent(tag)}`},
+      tag: {name: tag, url: getReleaseUrl(tag)},
     }),
   };
 };
