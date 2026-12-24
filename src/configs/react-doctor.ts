@@ -746,7 +746,7 @@ const SSR_FRAMEWORKS: ReadonlySet<ReactDoctorFramework> = new Set([
  * installed packages and files tell
  */
 const detectCapabilities = (
-  {packagesInfo}: Readonly<UnConfigContext>,
+  {packagesInfo, projectDirectory}: Readonly<UnConfigContext>,
   framework: ReactDoctorFramework,
   subConfigCapabilities: ReadonlySet<SubConfigCapability>,
 ) => {
@@ -758,7 +758,7 @@ const detectCapabilities = (
     SERVER_ACTIONS_FRAMEWORKS.has(framework) && 'server-actions',
     SSR_FRAMEWORKS.has(framework) && 'ssr',
     packagesInfo.preact && !packagesInfo.react && 'pure-preact',
-    findUp.file(SHADCN_CONFIG_FILE_NAME) && 'shadcn',
+    findUp.file(SHADCN_CONFIG_FILE_NAME, {cwd: projectDirectory}) && 'shadcn',
     ...objectEntriesUnsafe(CAPABILITIES_BY_PACKAGES).map(
       ([capability, packageNames]) =>
         packageNames.some((packageName) => packagesInfo[packageName]) && capability,

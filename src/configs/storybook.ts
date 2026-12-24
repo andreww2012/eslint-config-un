@@ -1,3 +1,4 @@
+import * as packageUtils from 'empathic/package';
 import {ERROR, GLOB_JS_TS_EXTENSION, GLOB_JS_TS_X_EXTENSION, OFF, WARNING} from '../constants';
 import {isVersionAtLeast} from '../utils';
 import {generateDefaultTestFiles} from './shared';
@@ -21,6 +22,9 @@ export default defineUnConfig<StorybookEslintConfigOptions>('storybook', {
   enabledBy: {package: 'storybook'},
 })((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
+
+  const {dirname} = context.rootOptions;
+  const packageJsonPath = dirname && packageUtils.up({cwd: dirname});
 
   const typescriptVersion = context.packagesInfo.typescript?.versions.majorAndMinor;
 
@@ -72,6 +76,10 @@ export default defineUnConfig<StorybookEslintConfigOptions>('storybook', {
     ?.addConfig(['storybook/main', {applyUserFilesAndIgnores: false}], {
       files: [`.storybook/main.${GLOB_JS_TS_EXTENSION}`],
     })
-    .addRule('no-uninstalled-addons', ERROR) // 🟢
+    .addRule(
+      'no-uninstalled-addons',
+      ERROR,
+      packageJsonPath ? [{packageJsonLocation: packageJsonPath}] : [],
+    ) // 🟢
     .addOverrides();
 });

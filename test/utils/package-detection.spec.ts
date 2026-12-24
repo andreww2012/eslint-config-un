@@ -452,6 +452,17 @@ describe('fetchProjectPackagesInfo', () => {
     });
   });
 
+  it('looks for the project from the given directory instead of the working one', async () => {
+    const projectDirectory = await stubProject({
+      'package.json': {dependencies: {vue: '^3.0.0'}},
+      ...stubInstalledPackage('node_modules/vue', {version: '3.0.0'}),
+    });
+
+    const packagesInfo = await fetchProjectPackagesInfo(['vue'], {projectDirectory});
+
+    expect(packagesInfo.vue?.versions.full).toBe('3.0.0');
+  });
+
   it('looks up the packages from its own location and the working directory outside of a project', async () => {
     const packageName = 'this-package-is-only-in-the-project';
     await stubProjectWithPackage(packageName, '1.2.3');

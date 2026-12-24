@@ -43,8 +43,8 @@ const ESLINT_FLAT_CONFIG_FILE_NAMES = [
  * Returns the hash of the contents the ESLint config file has at the moment of the call
  */
 // Reading the config file asynchronously could give contents that are newer than the options
-export const getEslintConfigFileHash = () => {
-  const eslintConfigPath = findUp.any([...ESLINT_FLAT_CONFIG_FILE_NAMES]);
+export const getEslintConfigFileHash = (projectDirectory: string) => {
+  const eslintConfigPath = findUp.any([...ESLINT_FLAT_CONFIG_FILE_NAMES], {cwd: projectDirectory});
   const [, contents] = attempt(() => (eslintConfigPath ? readFileSync(eslintConfigPath) : null));
   return contents ? sha256(contents) : null;
 };
@@ -52,7 +52,8 @@ export const getEslintConfigFileHash = () => {
 /**
  * Returns the cache directory of the project for this package, creating it if needed
  */
-export const getCacheDirectory = () => packageUtils.cache(ourPackageJson.name, {create: true});
+export const getCacheDirectory = (projectDirectory = process.cwd()) =>
+  packageUtils.cache(ourPackageJson.name, {create: true, cwd: projectDirectory});
 
 export interface CacheDataInFs<Serialized extends boolean = true> {
   configs: EslintFlatConfigEntry[];
@@ -83,7 +84,7 @@ export interface CacheDataInFs<Serialized extends boolean = true> {
 }
 
 const resolveCacheFilePath = (context: UnConfigContext): string | undefined => {
-  const cachePath = getCacheDirectory();
+  const cachePath = getCacheDirectory(context.projectDirectory);
   if (!cachePath) {
     context.logger.warn('Could not determine the cache path');
     return cachePath;
@@ -146,7 +147,7 @@ const computeCacheKey = async (context: UnConfigContext) => {
     String(context.rootOptions.offlineMode),
     context.meta.environment,
     // The cached config might have paths based on it
-    process.cwd(),
+    context.projectDirectory,
   ];
 
   const [serializationError, serializedOptions] = attempt(() =>
@@ -169,7 +170,7 @@ const computeCacheKey = async (context: UnConfigContext) => {
     serializationError == null ? sha256(serializedOptions || '') : randomUUID(),
   );
 
-  const packageJsonPath = packageUtils.up();
+  const packageJsonPath = packageUtils.up({cwd: context.projectDirectory});
 
   /* v8 ignore next Every known package manager has its lockfiles grouped */
   const lockfilePaths = (
@@ -178,7 +179,7 @@ const computeCacheKey = async (context: UnConfigContext) => {
           ([lockfileName]) => lockfileName,
         )
       : []
-  ).map((lockfileName) => findUp.file(lockfileName));
+  ).map((lockfileName) => findUp.file(lockfileName, {cwd: context.projectDirectory}));
 
   const {gitHeadHashResult, packageJsonContent, lockfileContent} = await allKeyed({
     gitHeadHashResult: exec('git', ['rev-parse', 'HEAD'], {throwOnNonZeroExitCode: false}).catch(

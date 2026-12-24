@@ -1,4 +1,5 @@
 import {createRequire} from 'node:module';
+import path from 'node:path';
 import type {TypeScriptResolverOptions} from 'eslint-import-resolver-typescript';
 import type {PluginSettings as ImportPluginSettingsWithPrefixes} from 'eslint-plugin-import-x';
 import {ERROR, GLOB_CONFIG_FILES, GLOB_JS_TS_X_EXTENSION, OFF, WARNING} from '../constants';
@@ -155,7 +156,10 @@ export interface ImportEslintConfigOptions<
   isTypescriptEnabled?: boolean;
 
   /**
-   * Will be merged with the default TypeScript resolver options, if it is enabled
+   * Will be merged with the default TypeScript resolver options, if it is enabled.
+   *
+   * If the `dirname` root option is set, `tsconfig.json` from that directory is used, unless you
+   * specify `project` or `tsconfig`
    */
   tsResolverOptions?: TypeScriptResolverOptions;
 
@@ -260,8 +264,17 @@ export default defineUnConfig<ImportEslintConfigOptions>(
     isTypescriptEnabled,
     noDuplicatesOptions,
     requireModuleExtensions,
-    tsResolverOptions,
   } = optionsResolved;
+
+  const {dirname} = context.rootOptions;
+  const tsResolverOptions: TypeScriptResolverOptions | undefined =
+    // `tsconfig` would win over `project`
+    dirname && optionsResolved.tsResolverOptions?.project == null
+      ? {
+          tsconfig: {configFile: path.join(dirname, 'tsconfig.json')},
+          ...optionsResolved.tsResolverOptions,
+        }
+      : optionsResolved.tsResolverOptions;
 
   const devDependenciesCheck = extraneousDependenciesCheckObject?.checkDevDependencies;
   const packageDirectories = arrayify(extraneousDependenciesCheckObject?.packageDir);

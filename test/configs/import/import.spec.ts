@@ -1,4 +1,5 @@
 import {createRequire} from 'node:module';
+import path from 'node:path';
 import {createTypeScriptImportResolver} from 'eslint-import-resolver-typescript';
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
 import {TESTS_CONFIG_DEFAULT_FILES} from '#src/configs/shared';
@@ -752,6 +753,32 @@ describe('options', () => {
         TS_RESOLVER_OPTIONS,
       );
     });
+
+    it('points the typescript resolver at `tsconfig.json` in `dirname` if it is set', async () => {
+      await computeEslintConfig(
+        {import: {tsResolverOptions: {alwaysTryTypes: false}}, ts: true},
+        {un: {dirname: '/project'}},
+      );
+
+      expect(vi.mocked(createTypeScriptImportResolver)).toHaveBeenLastCalledWith({
+        tsconfig: {configFile: path.resolve('/project/tsconfig.json')},
+        alwaysTryTypes: false,
+      });
+    });
+
+    it.each([{project: 'packages/*'}, {tsconfig: {configFile: 'tsconfig.app.json'}}] as const)(
+      'does not use `dirname` when option is `%j`',
+      async (tsResolverOptions) => {
+        await computeEslintConfig(
+          {import: {tsResolverOptions}, ts: true},
+          {un: {dirname: '/project'}},
+        );
+
+        expect(vi.mocked(createTypeScriptImportResolver)).toHaveBeenLastCalledWith(
+          tsResolverOptions,
+        );
+      },
+    );
 
     it('does not build the typescript resolver when the `ts` config is disabled', async () => {
       await computeEslintConfig({import: true, ts: false});

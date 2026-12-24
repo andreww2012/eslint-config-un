@@ -55,7 +55,7 @@ export const ROOT_OPTIONS_GROUPS: readonly RootOptionsGroup[] = [
   {
     title: 'Environment and performance',
     description: 'Where ESLint runs, and what is detected or cached.',
-    options: ['environment', 'offlineMode', 'cacheConfigs', 'packageAliases'],
+    options: ['dirname', 'environment', 'offlineMode', 'cacheConfigs', 'packageAliases'],
   },
 ];
 
@@ -100,6 +100,10 @@ export const ROOT_OPTION_GUIDES: Readonly<Record<string, {label: string; link: s
   linterOptionsReportUnusedInlineConfigs: {
     label: 'Linter options',
     link: '/guides/severity#linter-options',
+  },
+  dirname: {
+    label: 'A config file in every package',
+    link: '/guides/monorepos#a-config-file-in-every-package',
   },
   environment: {label: 'CI, editors and offline mode', link: '/guides/environments'},
   offlineMode: {label: 'Offline mode', link: '/guides/environments#offline-mode'},

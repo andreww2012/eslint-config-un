@@ -124,7 +124,7 @@ export default eslintConfig({
 
 By default, the files git ignores are added to the global ignores.
 
-The rules are read for [the current working directory](https://nodejs.org/api/process.html#processcwd) from every source git reads them from:
+The rules are read for the [`dirname`](/reference/root-options#dirname) directory, which is [the current working directory](https://nodejs.org/api/process.html#processcwd) by default, from every source git reads them from:
 
 - `.gitignore` files in it, in its subdirectories and in its parents up to the repository root;
 - `.git/info/exclude`;

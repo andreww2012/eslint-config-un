@@ -84,7 +84,10 @@ export default defineUnConfig<MarkdownLinksEslintConfigOptions>(
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'markdown-links');
 
+  const {dirname} = context.rootOptions;
+
   const deadUrls = optionsResolved.check?.deadUrls;
+  const missingLocalPath = optionsResolved.check?.missingLocalPath;
   const check: MarkdownLinksEslintConfigOptions['check'] & {} = {
     ...optionsResolved.check,
     deadUrls: deadUrls !== false && {
@@ -96,6 +99,16 @@ export default defineUnConfig<MarkdownLinksEslintConfigOptions>(
         ...(typeof deadUrls === 'object' && deadUrls.options),
       },
     },
+    ...(dirname &&
+      missingLocalPath !== false && {
+        missingLocalPath: {
+          ...(typeof missingLocalPath === 'object' && missingLocalPath),
+          options: {
+            basePath: dirname,
+            ...(typeof missingLocalPath === 'object' && missingLocalPath.options),
+          },
+        },
+      }),
   };
 
   const getCheckSeverity = <

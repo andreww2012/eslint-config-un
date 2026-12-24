@@ -238,7 +238,7 @@ export default defineUnConfig<NodeEslintConfigOptions>('node', {
   after: ['unicorn'],
 })(async (context, optionsRaw) => {
   const closestPackageJson = await interopDefault(import('empathic/package'))
-    .then((module) => module.up())
+    .then((module) => module.up({cwd: context.projectDirectory}))
     .then((packageJsonPath) => readAndParseJson<PackageJson>(packageJsonPath));
 
   const optionsResolved = assignDefaults(optionsRaw, {

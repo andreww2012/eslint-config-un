@@ -72,7 +72,7 @@ export default defineUnConfig<GithubActionsEslintConfigOptions>('githubActions',
   const usesStyle =
     usesStyleRaw === true
       ? {
-          ...(findUp.file('.github/workflows/actions.lock') == null
+          ...(findUp.file('.github/workflows/actions.lock', {cwd: context.projectDirectory}) == null
             ? {commit: true}
             : {release: true}),
           allowRepository: true,

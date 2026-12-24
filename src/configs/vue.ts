@@ -116,7 +116,7 @@ export interface VueI18nPluginSettings {
 
   /**
    * The directory the relative `localeDir` globs are resolved against
-   * @default // ESLint's working directory
+   * @default // the `dirname` root option
    */
   cwd?: string;
 }
@@ -176,9 +176,9 @@ interface NuxtSubConfigOptions<ExtraPlugins extends ExtraPluginsType> extends Un
 
   /**
    * A path to the [Nuxt build directory](https://nuxt.com/docs/4.x/api/nuxt-config#builddir),
-   * absolute or relative to the current working directory, holding the generated auto-imports.
+   * absolute or relative to the `dirname` root option, holding the generated auto-imports.
    * Only needed when they cannot be read on their own, i.e. when your Nuxt config cannot be
-   * loaded, or when it sits anywhere other than the directory ESLint runs in.
+   * loaded, or when it sits anywhere other than the `dirname` directory.
    * Note that the auto-imports are all this option recovers: with no Nuxt config to read the
    * directory layout from, `vueOrNuxtProjectDir` has to be set as well unless your app happens to
    * sit where it would by default
@@ -330,11 +330,11 @@ export interface VueEslintConfigOptions<
    *   A bare `nuxt build` may not be enough: unless your Nuxt config sets `buildDir`, Nuxt puts a
    *   production build under `node_modules` instead.
    *   Should your Nuxt config be unreadable, which is reported as a warning, or should it live
-   *   above the directory ESLint runs in, the `buildDir` option reads the auto-imports anyway;
+   *   above the `dirname` directory, the `buildDir` option reads the auto-imports anyway;
    * - All the directories above are taken from your Nuxt config (`srcDir`, `serverDir`, `dir` and
    *   `components` options), for the project itself and for every
    *   [layer](https://nuxt.com/docs/4.x/getting-started/layers) it extends, except the ones
-   *   installed as packages or living outside the directory ESLint runs in.
+   *   installed as packages or living outside the `dirname` directory.
    *   Should the config be unreadable, Nuxt's default directory structure is assumed.
    *
    * 📁 Default `files`: <code>**&#47;*.vue</code> inside the `vueOrNuxtProjectDir` directory and

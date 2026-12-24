@@ -31,7 +31,11 @@ export default defineUnConfig<TurboEslintConfigOptions>('turbo', {enabledBy: {pa
 ) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
 
-  const {undeclaredEnvVarsOptions} = optionsResolved;
+  const {dirname} = context.rootOptions;
+  const undeclaredEnvVarsOptions = {
+    ...(dirname && {cwd: dirname}),
+    ...optionsResolved.undeclaredEnvVarsOptions,
+  };
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'turbo');
 
@@ -43,7 +47,7 @@ export default defineUnConfig<TurboEslintConfigOptions>('turbo', {enabledBy: {pa
     .addRule(
       'no-undeclared-env-vars',
       ERROR,
-      undeclaredEnvVarsOptions ? [undeclaredEnvVarsOptions] : [],
+      Object.keys(undeclaredEnvVarsOptions).length > 0 ? [undeclaredEnvVarsOptions] : [],
     )
     .enableConfigTesterForPlugin('turbo')
     .addOverrides();

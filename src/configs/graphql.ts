@@ -132,8 +132,9 @@ export default defineUnConfig<GraphqlEslintConfigOptions>('graphql', {
 })(async (context, optionsRaw) => {
   const hasGraphqlConfig =
     (typeof optionsRaw === 'object' && optionsRaw.graphqlConfig != null) ||
-    findUp.any([...GRAPHQL_CONFIG_FILE_NAMES]) != null ||
-    (await readAndParseJson<{graphql?: unknown}>(packageUtils.up()))?.graphql != null;
+    findUp.any([...GRAPHQL_CONFIG_FILE_NAMES], {cwd: context.projectDirectory}) != null ||
+    (await readAndParseJson<{graphql?: unknown}>(packageUtils.up({cwd: context.projectDirectory})))
+      ?.graphql != null;
 
   const optionsResolved = assignDefaults(optionsRaw, {
     configJsProcessor: true,

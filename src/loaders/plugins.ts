@@ -1,5 +1,6 @@
 import {fixupPluginRules} from '@eslint/compat';
 import stylistic from '@stylistic/eslint-plugin';
+import {resolvePluginSettings} from '../config-un/plugin-settings';
 import type {EslintPlugin, PluginTypedByEslintCoreOrTsEslint} from '../eslint/eslint-types';
 import type {Prettify} from '../types';
 import {interopDefault, mapValues, objectKeysUnsafe} from '../utils';
@@ -395,7 +396,7 @@ export const pluginsLoaders = {
   pandacss: generateModuleLoader('pandacss', '@pandacss/eslint-plugin', async (context) => {
     const {createPandaPlugin, pluginMeta} = await import('@pandacss/eslint-plugin');
     // The rules only exist bound to a Panda config, which is loaded here
-    const {rules} = await createPandaPlugin(context.rootOptions.plugins?.pandacss?.settings);
+    const {rules} = await createPandaPlugin(resolvePluginSettings(context.rootOptions, 'pandacss'));
     return {meta: pluginMeta, rules};
   }),
   perfectionist: generateModuleLoader('perfectionist', 'eslint-plugin-perfectionist', () =>

@@ -374,12 +374,14 @@ export const fetchProjectPackagesInfo = async <PackageName extends string>(
   {
     aliases = {},
     installedThrough = {},
+    projectDirectory = process.cwd(),
   }: {
     aliases?: Partial<Record<PackageName, string>>;
     installedThrough?: Readonly<Record<string, readonly string[]>>;
+    projectDirectory?: string;
   } = {},
 ) => {
-  const projectManifestPath = findUp.any([...MANIFEST_FILE_NAMES], {cwd: process.cwd()});
+  const projectManifestPath = findUp.any([...MANIFEST_FILE_NAMES], {cwd: projectDirectory});
   const projectManifest =
     projectManifestPath && (await readManifest(path.dirname(projectManifestPath)));
   const findPackage = projectManifest

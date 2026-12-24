@@ -110,7 +110,7 @@ Either way, the cache is considered fresh for one hour, unless one of these chan
 - the contents of the ESLint config file;
 - the options passed to `eslintConfig()`, with functions compared by their code;
 - the Node.js version;
-- the current working directory;
+- the [`dirname`](/reference/root-options#dirname) directory, which is the current working directory by default;
 - the resolved environment or the offline mode;
 - the Nuxt auto-imports data, if your project has any.
 
@@ -122,6 +122,7 @@ The config is built every time ESLint starts, and some of the things it is built
 
 - **The environment**: you can switch rules on and off depending on it, and we use it for a few defaults of our own.
 - **Offline mode**: the rules that make network requests are turned off.
+- **The directory ESLint runs in**: plugins look for files and packages there, unless you set the [`dirname`](/reference/root-options#dirname) root option.
 - **The installed packages**: a Config needs its packages installed, and the detected framework version decides which of its rules are on.
   An install without dev dependencies changes the result, since a [declared](/concepts/package-detection) package that isn't installed doesn't count.
 - **Config caching**: an earlier config is reused for up to an hour, and not every input is part of the cache key.

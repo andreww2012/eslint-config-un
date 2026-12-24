@@ -17,6 +17,7 @@ export interface NextJsPluginSettings {
    * If you're using the plugin in a project where Next.js isn't installed in your root directory
    * (such as a monorepo), you can tell the plugin where to find your Next.js application.
    * Path can be relative or absolute, or a glob (i.e. packages/*\/)
+   * @default // the `dirname` root option
    */
   rootDir?: MaybeReadonlyArray<string>;
 }

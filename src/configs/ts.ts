@@ -732,7 +732,10 @@ export default defineUnConfig<
   /** Everything the parser itself needs, which the `parsing` entry owns */
   const buildParsingParserOptions = (): TsEslintParserOptions => {
     const merged = mergeParserOptions(
-      {sourceType: 'module'},
+      {
+        sourceType: 'module',
+        ...(context.rootOptions.dirname && {tsconfigRootDir: context.rootOptions.dirname}),
+      },
       omit(parserOptionsNONTypeAware, ['projectService']),
     );
 

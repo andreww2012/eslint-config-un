@@ -1,3 +1,4 @@
+import path from 'node:path';
 import {isMainThread} from 'node:worker_threads';
 import consola from 'consola';
 import * as packageUtils from 'empathic/package';
@@ -221,14 +222,21 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
       loadPluginsOnDemand: true,
       offlineMode: Boolean(process.env['ESLINT_CONFIG_UN_OFFLINE_MODE']),
     }),
+    // Some plugins only take absolute paths
+    ...(options.dirname && {dirname: path.resolve(options.dirname)}),
     configs: resolveConfigsOption(options.configs),
     cacheConfigs:
       options.cacheConfigs ??
       (environment === 'editor' || Boolean(process.env['ESLINT_CONFIG_UN_CACHE_CONFIGS'])),
   };
 
+  const {dirname} = optionsResolved;
+  const projectDirectory = dirname || process.cwd();
+
   // The file must be hashed before anything asynchronous, as it may change in the meantime
-  const eslintConfigFileHash = optionsResolved.cacheConfigs ? getEslintConfigFileHash() : null;
+  const eslintConfigFileHash = optionsResolved.cacheConfigs
+    ? getEslintConfigFileHash(projectDirectory)
+    : null;
 
   const {isNuxtConfigDisabled, nuxtBuildDirectoryOption} = (() => {
     const vueConfigOptions = optionsResolved.configs?.vue;
@@ -249,7 +257,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
     gitignore,
     closestPackageJson,
   } = await allKeyed({
-    usedPackageManager: detectPackageManager(),
+    usedPackageManager: detectPackageManager({cwd: projectDirectory}),
     // The file may be absent since it's generated, and its generator script
     // executes this code
     fixableRulesPerPlugin: import('../eslint-types-fixable-only.gen')
@@ -257,9 +265,9 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
       .catch(() => ({})),
     nuxtAutoImports: isNuxtConfigDisabled
       ? null
-      : resolveNuxtAutoImports({buildDir: nuxtBuildDirectoryOption}),
-    gitignore: resolveGitignore(optionsResolved.gitignore),
-    closestPackageJson: readAndParseJson(packageUtils.up()),
+      : resolveNuxtAutoImports({cwd: dirname, buildDir: nuxtBuildDirectoryOption}),
+    gitignore: resolveGitignore(optionsResolved.gitignore, dirname),
+    closestPackageJson: readAndParseJson(packageUtils.up({cwd: projectDirectory})),
   });
 
   debug(`Detected package manager: ${usedPackageManager?.name || '<not detected>'}`);
@@ -280,10 +288,14 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
     typeInfoRulesResolved.ignores = typeInfoRulesObject.ignores;
   }
 
-  if (typeInfoRulesObject?.parserOptions || typeInfoRulesObject?.allowDefaultProject?.length) {
+  if (
+    dirname ||
+    typeInfoRulesObject?.parserOptions ||
+    typeInfoRulesObject?.allowDefaultProject?.length
+  ) {
     typeInfoRulesResolved.parserOptions = withAllowDefaultProject(
-      typeInfoRulesObject.parserOptions || {},
-      typeInfoRulesObject.allowDefaultProject,
+      {...(dirname && {tsconfigRootDir: dirname}), ...typeInfoRulesObject?.parserOptions},
+      typeInfoRulesObject?.allowDefaultProject,
     );
   }
 
@@ -320,6 +332,7 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
       isCommonjsPackage:
         isPlainObject(closestPackageJson) && closestPackageJson['type'] !== 'module',
     },
+    projectDirectory,
     nuxtAutoImports,
     gitignore,
     eslintConfigFileHash,
@@ -389,6 +402,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
     packagesInfo: fetchProjectPackagesInfo(PACKAGES_TO_GET_INFO_FOR, {
       aliases: optionsResolved.packageAliases,
       installedThrough: PACKAGES_INSTALLED_THROUGH,
+      projectDirectory: context.projectDirectory,
     }),
     loadablePluginsRaw: Promise.all(
       requiredPluginPrefixes.map(async (pluginPrefix) => {
@@ -693,6 +707,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
         settings: {
           'import-integrity': withDefaultPackageRootDirectory(
             pluginsOptions['import-integrity']?.settings,
+            context.projectDirectory,
           ),
         },
       },

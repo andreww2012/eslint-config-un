@@ -11,12 +11,16 @@ export interface ResolvedGitignore {
 
 export const resolveGitignore = async (
   gitignoreOption: boolean | ReadGitignoreOptions | undefined,
+  dirname?: string,
 ): Promise<ResolvedGitignore | null> => {
   if (gitignoreOption === false) {
     return null;
   }
 
-  const options = typeof gitignoreOption === 'object' ? gitignoreOption : undefined;
+  const options = {
+    ...(dirname && {cwd: dirname}),
+    ...(typeof gitignoreOption === 'object' && gitignoreOption),
+  };
 
   try {
     const {readGitignore} = await import('gitignore-reader-x');

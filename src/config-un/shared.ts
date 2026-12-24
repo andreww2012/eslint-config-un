@@ -890,6 +890,39 @@ export interface EslintConfigUnOptions<
   // #region 🟠 OTHER OPTIONS
 
   /**
+   * The root directory of your project, usually the one your ESLint config file is in.
+   *
+   * Set it to `import.meta.dirname` if ESLint may run from a different directory, like a
+   * subdirectory or the root of a monorepo whose packages have config files of their own.
+   * Otherwise some rules report false errors there or stop working, because by default the plugins
+   * look for files and packages in the current working directory.
+   *
+   * We look for your `package.json`, the installed packages, the files ignored by git and the Nuxt
+   * config starting from this directory.
+   * It is also passed to the plugins and tools that need it, unless you set the respective option
+   * yourself:
+   * - [`typescript-eslint`](https://typescript-eslint.io/packages/parser#tsconfigrootdir) parser
+   *   option `tsconfigRootDir`;
+   * - `better-tailwindcss`, `pandacss` and `vue-i18n` plugin setting `cwd`;
+   * - `boundaries` plugin setting `rootPath`;
+   * - `import-integrity` plugin setting `packageRootDir`, unless `monorepoRootDir` is set;
+   * - `nextjs` plugin setting `rootDir`;
+   * - `tsResolverOptions` option of `import` config, to use `tsconfig.json` from this directory;
+   * - [`markdown-links/no-missing-path`](https://ota-meshi.github.io/eslint-plugin-markdown-links/rules/no-missing-path.html)
+   *   option `basePath`;
+   * - [`storybook/no-uninstalled-addons`](https://github.com/storybookjs/storybook/blob/HEAD/code/lib/eslint-plugin/docs/rules/no-uninstalled-addons.md)
+   *   option `packageJsonLocation`;
+   * - [`turbo/no-undeclared-env-vars`](https://github.com/vercel/turborepo/blob/HEAD/packages/eslint-plugin-turbo/docs/rules/no-undeclared-env-vars.md)
+   *   option `cwd`.
+   *
+   * Some plugins always use the current working directory, so this option doesn't affect them
+   * @default // the current working directory
+   * @example
+   * {dirname: import.meta.dirname}
+   */
+  dirname?: string;
+
+  /**
    * `eslint-config-un` checks the presence and versions of certain packages (like the `vue`,
    * `typescript` or `prettier` packages) to decide whether certain configs, sub-configs or rules should be
    * enabled by default.
@@ -910,10 +943,8 @@ export interface EslintConfigUnOptions<
   /**
    * Automatically add gitignore'd files to the global `ignores` array.
    *
-   * Every source git reads counts: `.gitignore` files in
-   * [the current working directory](https://nodejs.org/api/process.html#processcwd), its
-   * subdirectories and its parents up to the repository root, `.git/info/exclude`, submodules and
-   * nested repositories.
+   * Every source git reads counts: `.gitignore` files in {@link dirname}, its subdirectories and its
+   * parents up to the repository root, `.git/info/exclude`, submodules and nested repositories.
    * The only exception is the global ignore file (`core.excludesFile`), since it differs between
    * machines: set `sources.globalIgnoreFile` to `true` to read it.
    *
@@ -963,7 +994,7 @@ export interface EslintConfigUnOptions<
    * - Options passed to this function, with functions compared by their code
    * - Node.js version
    * - Resolved {@link environment}
-   * - Current working directory
+   * - {@link dirname}, or the current working directory if it is not set
    * @default true // if the resolved {@link environment} is `editor`
    */
   cacheConfigs?: boolean;
@@ -1174,17 +1205,22 @@ export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPl
 
     /**
      * Whether Node.js runs the `.js` files as CommonJS, judged by the `package.json` closest to the
-     * working directory
+     * project directory
      */
     isCommonjsPackage: boolean;
   };
+
+  /**
+   * The `dirname` option, or the working directory if it is not set
+   */
+  projectDirectory: string;
 
   nuxtAutoImports: NuxtAutoImportsResult | null;
 
   gitignore: ResolvedGitignore | null;
 
   /**
-   * The hash of the ESLint config file nearest to the working directory, only there if the file
+   * The hash of the ESLint config file nearest to the project directory, only there if the file
    * exists and `cacheConfigs` is on
    */
   eslintConfigFileHash: string | null;

@@ -65,7 +65,7 @@ Scope each entry by `files`, and list only the root and that package in `package
 ## The supported Node.js version
 
 Some rules depend on the Node.js versions your code supports.
-For the rules we turn on and off ourselves, we read the `engines.node` field of the `package.json` closest to the current working directory, not the one closest to each linted file.
+For the rules we turn on and off ourselves, we read the `engines.node` field of the `package.json` closest to the [`dirname`](/reference/root-options#dirname) directory (the current working directory by default), not the one closest to each linted file.
 See the [`node`](/configs/node) config page.
 
 ## Nested config files
@@ -75,6 +75,44 @@ A nested `eslint.config.*` file, like the one of an example project or a fixture
 
 Ignore such directories in your config, and lint them in a separate run with their own config file if needed.
 Or remove the nested config files.
+
+## A config file in every package
+
+If you use nested config files on purpose, set the [`dirname`](/reference/root-options#dirname) root option in each of them:
+
+```ts
+// packages/ui/eslint.config.ts
+import {eslintConfig} from 'eslint-config-un';
+
+export default eslintConfig({
+  dirname: import.meta.dirname,
+});
+```
+
+Many plugins look for files and packages in the directory ESLint runs in.
+When you lint `packages/ui` from the repository root, they look in the root and miss what only the package has.
+For example, [`better-tailwindcss`](/configs/better-tailwind) turns all its rules off if [`tailwindcss`](https://npmx.dev/tailwindcss) is only installed in `packages/ui`.
+The same option helps when you run ESLint from a subdirectory, where type-aware rules can't find your `tsconfig.json` otherwise.
+
+With a single config in the root, one directory can't fit every package.
+Set the plugin settings per package with [`extraConfigs`](/guides/custom-flat-configs) instead:
+
+```ts
+import path from 'node:path';
+import {eslintConfig} from 'eslint-config-un';
+
+export default eslintConfig({
+  extraConfigs: ['app', 'website'].map((name) => ({
+    files: [`packages/${name}/**`],
+    settings: {
+      'better-tailwindcss': {
+        cwd: path.join(import.meta.dirname, 'packages', name),
+        entryPoint: './src/app.css',
+      },
+    },
+  })),
+});
+```
 
 ## Workspace tools
 

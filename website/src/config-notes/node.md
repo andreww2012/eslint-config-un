@@ -47,7 +47,7 @@ The recommended way to specify it is the `engines.node` field of your `package.j
 Other rules read this field too, for example [`node-dependencies/compat-engines`](https://ota-meshi.github.io/eslint-plugin-node-dependencies/rules/compat-engines.html).
 
 It is also the *only* place we look at when deciding whether to turn off rules that need a certain Node.js version: [`unicorn/prefer-import-meta-properties`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-import-meta-properties.md) (`>=20.11`) and, if you turn it on, [`unicorn/prefer-dispose`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-dispose.md) (`>=24`).
-For those we read the `package.json` closest to [the current working directory](https://nodejs.org/api/process.html#processcwd), not the one closest to each linted file, as the plugin does.
+For those we read the `package.json` closest to the [`dirname`](/reference/root-options#dirname) directory, which is [the current working directory](https://nodejs.org/api/process.html#processcwd) by default, not the one closest to each linted file, as the plugin does.
 
 If adding that field is not an option, set the version through the plugin settings.
 The version-gated rules above do **not** read it:

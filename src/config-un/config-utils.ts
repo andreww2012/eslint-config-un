@@ -13,7 +13,7 @@ import {
   parsersLoaders,
   pluginsLoaders,
 } from '../loaders';
-import type {NonEmptyTuple, Prettify} from '../types';
+import type {NonEmptyTuple} from '../types';
 import {
   type MaybeReadonlyArray,
   arrayify,
@@ -25,7 +25,7 @@ import {
   traverseForEach,
 } from '../utils';
 import type {ConfigEnabledBy, ConfigManifest, PackageToCheck} from './define-config';
-import type {PluginSettingsMap} from './plugin-settings';
+import {type PluginSettingsMap, resolvePluginSettings} from './plugin-settings';
 import type {PackageRequester, UnConfigContext} from './shared';
 
 const parsePackageToCheck = (packageToCheck: PackageToCheck) => {
@@ -164,7 +164,7 @@ const resolveEnabledByCondition = (
   }
 
   if ('pathExists' in enabledBy) {
-    return findUp.dir(enabledBy.pathExists) != null;
+    return findUp.dir(enabledBy.pathExists, {cwd: context.projectDirectory}) != null;
   }
 
   if ('packageManager' in enabledBy) {
@@ -238,12 +238,7 @@ export function getPluginSettings<Plugin extends keyof PluginSettingsMap>(
   this: UnConfigContext,
   pluginPrefix: Plugin,
 ) {
-  const pluginOptions =
-    // eslint-disable-next-line un/no-type-assertion -- Picks out this plugin's settings, and `Prettify` gives the interfaces an index signature so that the type is assignable to `Record<string, unknown>`
-    this.rootOptions.plugins?.[pluginPrefix] as
-      | {settings?: Prettify<PluginSettingsMap[Plugin]>}
-      | undefined;
-  return pluginOptions?.settings;
+  return resolvePluginSettings(this.rootOptions, pluginPrefix);
 }
 
 export function registerUsedPlugin(

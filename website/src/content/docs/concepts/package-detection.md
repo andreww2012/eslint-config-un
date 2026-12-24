@@ -12,7 +12,7 @@ This page explains how that check works.
 A package counts as installed if both of these are true:
 
 1. It is **declared**, under any name, in one of these `package.json` (or `deno.json`) files:
-   - the one closest to [the current working directory](https://nodejs.org/api/process.html#processcwd);
+   - the one closest to the [`dirname`](/reference/root-options#dirname) directory, which is [the current working directory](https://nodejs.org/api/process.html#processcwd) by default;
    - the ones above it;
    - in a monorepo root, the ones of the workspace packages.
 2. It can be **resolved** from there.

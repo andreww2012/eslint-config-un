@@ -48,6 +48,9 @@ import type {VueI18nPluginSettings} from '../configs/vue';
 import type {WebComponentsPluginSettings} from '../configs/web-components';
 import type {YamlPluginSettings} from '../configs/yaml';
 import type {ZodPluginSettings} from '../configs/zod';
+import type {Prettify} from '../types';
+import {isGlobPattern} from '../utils';
+import type {UnConfigContext} from './shared';
 
 /**
  * The [shared settings](https://eslint.org/docs/latest/use/configure/configuration-files#configure-shared-settings)
@@ -108,3 +111,29 @@ export interface PluginSettingsMap {
   'zod-core': ZodPluginSettings;
   'zod-mini': ZodPluginSettings;
 }
+
+const SETTINGS_FROM_DIRNAME: Readonly<{
+  [Plugin in keyof PluginSettingsMap]?: (dirname: string) => Partial<PluginSettingsMap[Plugin]>;
+}> = {
+  'better-tailwindcss': (dirname) => ({cwd: dirname}),
+  boundaries: (dirname) => ({rootPath: dirname}),
+  // The plugin takes the path as a glob, and gives no way to escape it
+  nextjs: (dirname) => (isGlobPattern(dirname) ? {} : {rootDir: dirname}),
+  pandacss: (dirname) => ({cwd: dirname}),
+  'vue-i18n': (dirname) => ({cwd: dirname}),
+};
+
+/**
+ * Returns the settings of the plugin, with the ones that take a directory defaulted to the `dirname`
+ * root option
+ */
+export const resolvePluginSettings = <Plugin extends keyof PluginSettingsMap>(
+  {dirname, plugins}: Readonly<UnConfigContext['rootOptions']>,
+  pluginPrefix: Plugin,
+) => {
+  const {settings} =
+    // eslint-disable-next-line un/no-type-assertion -- Picks out this plugin's settings, and `Prettify` gives the interfaces an index signature so that the type is assignable to `Record<string, unknown>`
+    (plugins?.[pluginPrefix] || {}) as {settings?: Prettify<PluginSettingsMap[Plugin]>};
+  const settingsFromDirname = dirname && SETTINGS_FROM_DIRNAME[pluginPrefix]?.(dirname);
+  return settingsFromDirname ? {...settingsFromDirname, ...settings} : settings;
+};
