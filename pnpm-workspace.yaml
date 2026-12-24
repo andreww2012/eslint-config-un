@@ -13,68 +13,7 @@ lockfile:
 
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
-minimumReleaseAgeExclude: # []
-  - '@stylistic/eslint-plugin@6.1.1'
-  - eslint-plugin-jsdoc@65.9.3
-  - eslint-plugin-react-you-might-not-need-an-effect@1.4.1
-  - eslint-plugin-valibot@1.7.2
-  - '@tanstack/eslint-plugin-router@1.163.1'
-  - '@tanstack/eslint-plugin-start@0.1.1'
-  - '@unocss/config@66.15.0'
-  - '@unocss/core@66.15.0'
-  - '@unocss/eslint-plugin@66.15.0'
-  - eslint-plugin-ember@13.12.0
-  - '@eslint-react/ast@5.30.10'
-  - '@eslint-react/core@5.30.10'
-  - '@eslint-react/eslint-plugin@5.30.10'
-  - '@eslint-react/eslint@5.30.10'
-  - '@eslint-react/jsx@5.30.10'
-  - '@eslint-react/shared@5.30.10'
-  - '@eslint-react/var@5.30.10'
-  - eslint-plugin-react-debug@5.30.10
-  - eslint-plugin-react-dom@5.30.10
-  - eslint-plugin-react-jsx@5.30.10
-  - eslint-plugin-react-naming-convention@5.30.10
-  - eslint-plugin-react-rsc@5.30.10
-  - eslint-plugin-react-web-api@5.30.10
-  - eslint-plugin-react-x@5.30.10
-  - '@effect/platform-node-shared@4.2.2'
-  - '@effect/platform-node@4.2.2'
-  - effect@4.2.2
-  - knip@6.58.0
-  - '@rolldown/binding-android-arm-eabi@1.6.0'
-  - '@rolldown/binding-android-arm64@1.6.0'
-  - '@rolldown/binding-darwin-arm64@1.6.0'
-  - '@rolldown/binding-darwin-x64@1.6.0'
-  - '@rolldown/binding-freebsd-x64@1.6.0'
-  - '@rolldown/binding-linux-arm-gnueabihf@1.6.0'
-  - '@rolldown/binding-linux-arm64-gnu@1.6.0'
-  - '@rolldown/binding-linux-arm64-musl@1.6.0'
-  - '@rolldown/binding-linux-ppc64-gnu@1.6.0'
-  - '@rolldown/binding-linux-s390x-gnu@1.6.0'
-  - '@rolldown/binding-linux-x64-gnu@1.6.0'
-  - '@rolldown/binding-linux-x64-musl@1.6.0'
-  - '@rolldown/binding-openharmony-arm64@1.6.0'
-  - '@rolldown/binding-wasm32-wasi@1.6.0'
-  - '@rolldown/binding-win32-arm64-msvc@1.6.0'
-  - '@rolldown/binding-win32-x64-msvc@1.6.0'
-  - rolldown@1.6.0
-  - tsdown@0.23.12
-  - '@nx/devkit@24.2.0'
-  - '@nx/eslint-plugin@24.2.0'
-  - '@nx/js@24.2.0'
-  - '@nx/nx-darwin-arm64@24.2.0'
-  - '@nx/nx-darwin-x64@24.2.0'
-  - '@nx/nx-freebsd-x64@24.2.0'
-  - '@nx/nx-linux-arm-gnueabihf@24.2.0'
-  - '@nx/nx-linux-arm64-gnu@24.2.0'
-  - '@nx/nx-linux-arm64-musl@24.2.0'
-  - '@nx/nx-linux-x64-gnu@24.2.0'
-  - '@nx/nx-linux-x64-musl@24.2.0'
-  - '@nx/nx-win32-arm64-msvc@24.2.0'
-  - '@nx/nx-win32-x64-msvc@24.2.0'
-  - '@nx/workspace@24.2.0'
-  - nx@24.2.0
+minimumReleaseAgeExclude: []
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
