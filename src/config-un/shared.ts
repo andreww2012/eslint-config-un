@@ -963,6 +963,7 @@ export interface EslintConfigUnOptions<
    * - Options passed to this function, with functions compared by their code
    * - Node.js version
    * - Resolved {@link environment}
+   * - Current working directory
    * @default true // if the resolved {@link environment} is `editor`
    */
   cacheConfigs?: boolean;

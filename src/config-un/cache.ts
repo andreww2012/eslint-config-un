@@ -145,6 +145,8 @@ const computeCacheKey = async (context: UnConfigContext) => {
     process.version,
     String(context.rootOptions.offlineMode),
     context.meta.environment,
+    // The cached config might have paths based on it
+    process.cwd(),
   ];
 
   const [serializationError, serializedOptions] = attempt(() =>

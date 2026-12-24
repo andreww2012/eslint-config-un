@@ -404,6 +404,28 @@ describe('option: `cacheConfigs`', () => {
       expect(second.config).not.toBe(first.config);
     });
 
+    it('differs in another working directory of the same project', async () => {
+      const directories = ['a', 'b'].map((name) => path.join(PROJECT_DIRECTORY, name));
+      await Promise.all(directories.map((directory) => fs.mkdir(directory, {recursive: true})));
+      const cwd = vi.spyOn(process, 'cwd');
+      onTestFinished(() => cwd.mockRestore());
+
+      const packageRootDirectories: unknown[] = [];
+      for (const directory of directories) {
+        cwd.mockReturnValue(directory);
+        clearMemoryCache();
+        // eslint-disable-next-line no-await-in-loop -- The second config must find the cache of the first one
+        const configResult = await computeCachedConfig('importIntegrity');
+        packageRootDirectories.push(
+          configResult.getConfigByUnPostfix('import-integrity')?.settings?.['import-integrity'],
+        );
+      }
+
+      expect(packageRootDirectories).toStrictEqual(
+        directories.map((directory) => ({packageRootDir: directory})),
+      );
+    });
+
     it.each([
       {reason: 'the package manager cannot be detected', packageManager: null},
       {
