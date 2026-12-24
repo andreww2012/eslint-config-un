@@ -1,3 +1,9 @@
+## 1.0.1
+
+### Patch Changes
+
+- [`63188cb`](https://github.com/andreww2012/eslint-config-un/commit/63188cb18279bcc1be6288526b712a6fb93b702c) - jsdoc: updated [`eslint-plugin-jsdoc` from v65.9.3 to v65.10.0](https://github.com/gajus/eslint-plugin-jsdoc/compare/v65.9.3...v65.10.0)
+
 ## 1.0.0
 
 The first stable release.
