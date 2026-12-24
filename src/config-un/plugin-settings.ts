@@ -49,7 +49,7 @@ import type {WebComponentsPluginSettings} from '../configs/web-components';
 import type {YamlPluginSettings} from '../configs/yaml';
 import type {ZodPluginSettings} from '../configs/zod';
 import type {Prettify} from '../types';
-import {isGlobPattern} from '../utils';
+import {isGlobPattern, toForwardSlashes} from '../utils';
 import type {UnConfigContext} from './shared';
 
 /**
@@ -117,8 +117,9 @@ const SETTINGS_FROM_DIRNAME: Readonly<{
 }> = {
   'better-tailwindcss': (dirname) => ({cwd: dirname}),
   boundaries: (dirname) => ({rootPath: dirname}),
-  // The plugin takes the path as a glob, and gives no way to escape it
-  nextjs: (dirname) => (isGlobPattern(dirname) ? {} : {rootDir: dirname}),
+  // The plugin replaces all backslashes in the path with forward slashes and takes the result as a
+  // glob, so there is no way to escape it
+  nextjs: (dirname) => (isGlobPattern(toForwardSlashes(dirname)) ? {} : {rootDir: dirname}),
   pandacss: (dirname) => ({cwd: dirname}),
   'vue-i18n': (dirname) => ({cwd: dirname}),
 };

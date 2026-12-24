@@ -162,11 +162,14 @@ describe('option: `dirname`', () => {
       ).resolves.toStrictEqual({'import-integrity': {monorepoRootDir: '/monorepo'}});
     });
 
-    it('are not set for `nextjs` plugin when the path would be taken as a glob', async () => {
-      await expect(
-        getPluginSettings('nextjs', {nextJs: true}, {dirname: path.resolve('/[project]')}),
-      ).resolves.toBeUndefined();
-    });
+    it.each(['/[project]', String.raw`D:\[project]`])(
+      'are not set for `nextjs` plugin when the path would be taken as a glob: `%s`',
+      async (dirname) => {
+        await expect(
+          getPluginSettings('nextjs', {nextJs: true}, {dirname: path.resolve(dirname)}),
+        ).resolves.toBeUndefined();
+      },
+    );
   });
 
   describe('rule options', () => {
