@@ -15,6 +15,16 @@ minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeExclude: # []
   - diff@10.0.1
+  - '@intlify/core-base@11.6.0'
+  - '@intlify/devtools-types@11.6.0'
+  - '@intlify/message-compiler@11.6.0'
+  - '@intlify/shared@11.6.0'
+  - '@ungap/structured-clone@1.4.1' # cspell:disable-line
+  - basic-ftp@6.2.7
+  - node-releases@2.0.71
+  - seroval@1.9.6
+  - update-browserslist-db@1.4.1
+  - vite@8.4.6
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
@@ -74,6 +84,12 @@ overrides:
   # dependents use to pack and unpack archives. Nothing here runs that code, as
   # `eslint-plugin-lockfile` only fetches registry manifests and tarballs
   tar@<8.0.2: ^8.0.2
+  # The vulnerability is only fixed in v8, whose only breaking change is being an ES module. The
+  # plugins that depend on v7 load it with `require`, which supports ES modules since Node.js 22.12
+  parse5@7: ^8.1.1
+  # Vulnerabilities are only fixed in v4. Only `css-select` of `svgo` needs v3, and `svgo` replaces
+  # its functions with its own ones
+  domutils@<4.1.0: ^4.1.0 # cspell:disable-line
 
   '@angular-eslint/eslint-plugin-template@15>eslint:peer': '*'
   '@angular-eslint/eslint-plugin-template@17>eslint:peer': '*'
