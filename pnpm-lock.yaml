@@ -814,8 +814,8 @@ importers:
         specifier: 0.11.0
         version: 0.11.0(@eslint/markdown@9.1.0(supports-color@7.2.0))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-mobx:
-        specifier: 1.0.0
-        version: 1.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(mobx@7.1.8)
+        specifier: 1.0.1
+        version: 1.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(mobx@7.1.8)
       eslint-plugin-mocha:
         specifier: 12.0.2
         version: 12.0.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -9914,8 +9914,8 @@ packages:
     peerDependencies:
       eslint: '>=8.0.0'
 
-  eslint-plugin-mobx@1.0.0:
-    resolution: {integrity: sha512-QBLOUP1qpofayB7LotCO5HQonzks/DnPdSfCbkQ/W9TtdNMhF9NDuQcWhZ+AzTMuDVp2BizuZIB8mzxp3Q6aDw==}
+  eslint-plugin-mobx@1.0.1:
+    resolution: {integrity: sha512-kx4gfliTCTgz5/gfmyG4IDxsr74n6czUY8iTcLpVOPna8x63hgB8ncTJxPBdQE1eTVvkS4ce00EZ81Av53eXVw==}
     peerDependencies:
       eslint: ^9.10.0 || ^10.0.0
       mobx: ^7.0.0
@@ -24368,7 +24368,7 @@ snapshots:
       - '@types/estree'
       - supports-color
 
-  eslint-plugin-mobx@1.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(mobx@7.1.8):
+  eslint-plugin-mobx@1.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(mobx@7.1.8):
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       mobx: 7.1.8
