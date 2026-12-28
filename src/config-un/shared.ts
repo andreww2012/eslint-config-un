@@ -1214,6 +1214,12 @@ export interface UnConfigContext<ExtraPlugins extends ExtraPluginsType = ExtraPl
      * project directory
      */
     isCommonjsPackage: boolean;
+
+    /**
+     * Whether `engines.vscode` is set in the `package.json` closest to the project directory, as VS
+     * Code requires from its extensions
+     */
+    hasVscodeEngine: boolean;
   };
 
   /**

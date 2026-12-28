@@ -1,0 +1,8 @@
+{
+  "name": "extension",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "vscode": "^1.100.0"
+  }
+}

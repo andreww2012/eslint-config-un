@@ -378,6 +378,11 @@ describe('options', () => {
       ).toMatchInlineSnapshot('[2, {"devDependencies": true}]');
     });
 
+    const VSCODE_EXTENSION_DIRECTORY = path.join(
+      import.meta.dirname,
+      'fixtures',
+      'vscode-extension',
+    );
     const WHITELIST = ['my-bundled-lib', 'another-lib'] as const;
 
     it('never reports the whitelisted packages', async () => {
@@ -388,6 +393,25 @@ describe('options', () => {
       expect(
         configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
       ).toStrictEqual([{devDependencies: true, whitelist: WHITELIST}]);
+    });
+
+    it.each([
+      ['`@types/vscode` is installed', {'@types/vscode': '1.100.0'}, undefined],
+      ['`engines.vscode` is set in `package.json`', {}, VSCODE_EXTENSION_DIRECTORY],
+    ])('never reports `vscode` when %s', async (_, installedPackages, dirname) => {
+      addInstalledPackages(installedPackages);
+
+      const configResult = await computeEslintConfig(
+        {import: {extraneousDependenciesCheck: {whitelist: [...WHITELIST]}}},
+        {un: {...(dirname && {dirname})}},
+      );
+
+      expect(
+        configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
+      ).toStrictEqual([{devDependencies: true, whitelist: ['vscode', ...WHITELIST]}]);
+      expect(configResult.getRuleEntryOptions('import', 'import/no-unresolved')).toStrictEqual([
+        {ignore: ['^vscode$']},
+      ]);
     });
 
     const PACKAGE_DIRECTORIES = ['.', 'packages/my-package'] as const;

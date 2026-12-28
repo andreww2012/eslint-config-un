@@ -332,6 +332,10 @@ export const createConfigContext = async <const ExtraPlugins extends ExtraPlugin
       // one, which then decides for every package
       isCommonjsPackage:
         isPlainObject(closestPackageJson) && closestPackageJson['type'] !== 'module',
+      hasVscodeEngine:
+        isPlainObject(closestPackageJson) &&
+        isPlainObject(closestPackageJson['engines']) &&
+        closestPackageJson['engines']['vscode'] != null,
     },
     projectDirectory,
     nuxtAutoImports,

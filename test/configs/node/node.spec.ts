@@ -236,6 +236,18 @@ describe('options', () => {
         PLUGIN_SETTINGS,
       );
     });
+
+    it('allows the `vscode` module in addition to the ones set in plugin settings when `@types/vscode` is installed', async () => {
+      addInstalledPackages({'@types/vscode': '1.100.0'});
+
+      const configResult = await computeEslintConfig('node', {
+        un: {plugins: {node: {settings: {allowModules: ['electron']}}}},
+      });
+
+      expect(configResult.getConfigByUnPostfix('node')?.settings?.['node']).toStrictEqual({
+        allowModules: ['vscode', 'electron'],
+      });
+    });
   });
 
   describe('option: `noUnsupportedFeaturesIgnores`', async () => {

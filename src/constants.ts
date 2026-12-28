@@ -378,6 +378,7 @@ export const PACKAGES_TO_GET_INFO_FOR = [
   'vue-i18n',
   'zod-compiler',
   '@types/bun',
+  '@types/vscode',
   'bun-types',
 
   // Tell `eslint-plugin-react-doctor` what the project uses
