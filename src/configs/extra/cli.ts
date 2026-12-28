@@ -1,4 +1,5 @@
-import {ERROR, GLOB_JS_TS_EXTENSION} from '../../constants';
+import {intersectParentConfigFilesWithProvidedFiles} from '../../config-un/shared';
+import {ERROR, GLOB_JS_TS_EXTENSION, GLOB_PLAIN_JS} from '../../constants';
 import type {UnRulesConfig} from '../../eslint/eslint-types';
 import {prefixRuleName} from '../../eslint/eslint-utils';
 import type {CliAdjustedRules} from '../../plugins.gen';
@@ -8,6 +9,7 @@ import {
   assignDefaults,
   defineUnConfig,
 } from '../index';
+import {resolveFilesOption, resolveIgnoresOption} from '../shared';
 
 /**
  * A config specific to files meant to be executed.
@@ -43,23 +45,19 @@ export default defineUnConfig<CliEslintConfigOptions>('cli', {phase: 'extra'})((
       ),
   );
 
+  const filesDefault = [
+    ...DEFAULT_CLI_DIRECTORIES.map(
+      (directory) => `${onlyTopLevelDirs ? '' : '**/'}${directory}/**/*.${GLOB_JS_TS_EXTENSION}`,
+    ),
+    ...DEFAULT_CLI_FILES.map(
+      (file) => `${onlyTopLevelDirs ? '' : '**/'}${file}.${GLOB_JS_TS_EXTENSION}`,
+    ),
+  ];
+
   const configBuilder = context.createConfigBuilder(optionsResolved, null);
 
   configBuilder
-    ?.addConfig([
-      'cli',
-      {
-        filesDefault: [
-          ...DEFAULT_CLI_DIRECTORIES.map(
-            (directory) =>
-              `${onlyTopLevelDirs ? '' : '**/'}${directory}/**/*.${GLOB_JS_TS_EXTENSION}`,
-          ),
-          ...DEFAULT_CLI_FILES.map(
-            (file) => `${onlyTopLevelDirs ? '' : '**/'}${file}.${GLOB_JS_TS_EXTENSION}`,
-          ),
-        ],
-      },
-    ])
+    ?.addConfig(['cli', {filesDefault}])
     .addBulkRules(
       Object.fromEntries(
         cliRules.flatMap(([ruleName, severity]) =>
@@ -71,4 +69,23 @@ export default defineUnConfig<CliEslintConfigOptions>('cli', {phase: 'extra'})((
       cliRules.flatMap(([ruleName, severity]) => (severity === 'off' ? ruleName : [])),
     )
     .addOverrides();
+
+  const files = resolveFilesOption(optionsResolved.files, filesDefault);
+  if (context.meta.isCommonjsPackage && files.length > 0) {
+    configBuilder
+      ?.addConfig(
+        [
+          'cli/commonjs',
+          {
+            applyUserFilesAndIgnores: false,
+            ignoresDefault: resolveIgnoresOption(optionsResolved.ignores, []),
+          },
+        ],
+        // The rule skips `.cjs` and `.cts` files itself
+        {files: intersectParentConfigFilesWithProvidedFiles(files, [GLOB_PLAIN_JS, '**/*.ts'])},
+      )
+      // Only ES modules have top-level `await`
+      .disableAnyRule('unicorn', 'prefer-top-level-await')
+      .addOverrides();
+  }
 });

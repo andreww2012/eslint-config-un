@@ -340,7 +340,7 @@ export default defineUnConfig<JsEslintConfigOptions, readonly [], JsConfigResult
       ...CORE_RULES_REPLACED_BY_TS_EXTENSION_RULES,
     ]);
 
-  // Linted as modules, but run as scripts: dropping the directive turns sloppy mode on
+  // Run as scripts: dropping the directive would turn sloppy mode on
   configBuilder
     ?.addConfig(['js/commonjs', {applyUserFilesAndIgnores: false}], {
       files: [GLOB_CJS_CTS_X, ...(context.meta.isCommonjsPackage ? [GLOB_PLAIN_JS] : [])],

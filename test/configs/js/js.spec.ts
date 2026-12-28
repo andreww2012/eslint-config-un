@@ -73,8 +73,10 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  commonjsPackageExport: 'commonjs-package/export.js',
   commonjsPackageJson: 'commonjs-package/package.json',
   commonjsPackageUseStrictDirective: 'commonjs-package/use-strict-directive.js',
+  topLevelReturnCjs: 'top-level-return.cjs',
   typescriptSyntax: 'typescript-syntax.ts',
   usedConsoleLog: 'used-console-log.js',
   useStrictDirectiveCjs: 'use-strict-directive.cjs',
@@ -155,6 +157,25 @@ describe('rules', async () => {
       expect(
         findLintMessageFromLintResults(results, FIXTURES.useStrictDirectiveCjs, 'strict'),
       ).toBeUndefined();
+    });
+
+    it('allows a top-level `return` in `.cjs` files', async () => {
+      const results = await testEslintConfig('js', FIXTURES.topLevelReturnCjs, import.meta.dirname);
+
+      expect(results[0]?.messages).toStrictEqual([]);
+    });
+
+    // A compiler or a bundler may turn it into CommonJS
+    it('allows ES module syntax in `.js` files of CommonJS packages', async () => {
+      mockCommonjsPackage();
+
+      const results = await testEslintConfig(
+        'js',
+        FIXTURES.commonjsPackageExport,
+        import.meta.dirname,
+      );
+
+      expect(results[0]?.messages).toStrictEqual([]);
     });
 
     it('does not report the `use strict` directive and CommonJS globals in `.js` files of CommonJS packages', async () => {

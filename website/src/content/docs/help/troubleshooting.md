@@ -15,6 +15,27 @@ The [`ts`](/configs/ts) Config is not enabled, most likely because [`typescript`
 Nuxt and Astro starters, for example, don't declare it.
 Add [`typescript`](https://npmx.dev/typescript) to `devDependencies`.
 
+## `Parsing error: 'return' outside of function` in `.js` files
+
+`.js` files are parsed as ES modules, where a top-level `return` is not allowed, even in packages without `"type": "module"` in their `package.json`.
+A bundler or a compiler may turn such files into CommonJS, so it's impossible to tell which syntax they have.
+If all your `.js` files are CommonJS modules, say so in [`extraConfigs`](/guides/custom-flat-configs):
+
+```ts
+import {eslintConfig} from 'eslint-config-un';
+
+export default eslintConfig({
+  extraConfigs: [
+    {
+      files: ['**/*.js'],
+      languageOptions: {sourceType: 'commonjs'},
+    },
+  ],
+});
+```
+
+`.cjs` files are parsed as CommonJS modules by default.
+
 ## `Definition for rule '...' was not found`
 
 This error has two common causes:

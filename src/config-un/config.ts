@@ -14,6 +14,7 @@ import {
   DEFAULT_GLOBAL_IGNORES,
   DISABLE_AUTOFIX,
   ERROR,
+  GLOB_CJS,
   GLOB_CJS_CTS_X,
   GLOB_CONFIG_FILES,
   GLOB_PLAIN_JS,
@@ -699,6 +700,18 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
         languageOptions: {
           globals: {
             ...globals.commonjs,
+          },
+        },
+      },
+      {
+        // Not the other files above: a compiler or a bundler may turn their ES module syntax into
+        // CommonJS
+        name: generateFlatConfigEntryName('language-options/cjs', {isGlobalSetup: true}),
+        files: [GLOB_CJS],
+        languageOptions: {
+          sourceType: 'commonjs',
+          parserOptions: {
+            sourceType: 'commonjs',
           },
         },
       },

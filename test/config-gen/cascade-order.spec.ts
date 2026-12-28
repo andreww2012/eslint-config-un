@@ -21,6 +21,7 @@ describe('cascade order', () => {
       eslint-config-un/global-setup/ignores/gitignore
       eslint-config-un/global-setup/language-options
       eslint-config-un/global-setup/language-options/commonjs
+      eslint-config-un/global-setup/language-options/cjs
       eslint-config-un/antfu
       eslint-config-un/arrow-return-style
       eslint-config-un/ava
