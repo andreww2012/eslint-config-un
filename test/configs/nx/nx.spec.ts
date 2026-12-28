@@ -3,6 +3,13 @@ import pathe from 'pathe';
 import type {MockInstance} from 'vitest';
 import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
+// The plugin is a CommonJS module with a `default` export of its own, which Node.js, unlike Vitest,
+// leaves inside of the imported plugin
+vi.mock(import('@nx/eslint-plugin'), async (importOriginal) => {
+  const plugin = await importOriginal();
+  return {...plugin, default: {...plugin, default: plugin}};
+});
+
 /* eslint-disable vars-on-top -- Ambient globals are declarations rather than runtime variables */
 declare global {
   var projectGraph: Record<string, unknown> | undefined;

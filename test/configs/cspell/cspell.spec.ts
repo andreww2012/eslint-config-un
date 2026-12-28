@@ -1,5 +1,12 @@
 import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
+// The plugin is a CommonJS module with a `default` export of its own, which Node.js, unlike Vitest,
+// leaves inside of the imported plugin
+vi.mock(import('@cspell/eslint-plugin'), async (importOriginal) => {
+  const plugin = await importOriginal();
+  return {...plugin, default: {...plugin, default: plugin}};
+});
+
 describe('basic tests', () => {
   it('creates `cspell` eslint config and loads `cspell` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('cspell');
