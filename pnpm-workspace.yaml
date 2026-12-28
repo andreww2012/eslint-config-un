@@ -49,6 +49,9 @@ allowBuilds:
   # Like `esbuild`'s, only checks the platform binary package and links its executable in place of
   # the Node.js script
   workerd: false
+permissions:
+  unused: prune # Applies to `allowBuilds` too
+  rules: {}
 
 strictPeerDependencies: false
 
@@ -70,8 +73,6 @@ overrides:
   # no longer accepts as a peer
   # TODO remove once Starlight depends on `@astrojs/markdown-satteri` v0.5
   '@astrojs/starlight>@astrojs/mdx': 8.1.6
-  # TODO remove the workaround once https://github.com/pnpm/pnpm/issues/18971 is fixed
-  '@typescript-eslint/typescript-estree>@typescript/native': '-'
 
   # The vulnerability is only fixed in v8, whose breaking changes don't touch the plain `deepmerge`
   # function, the only one `eslint-plugin-functional` uses
@@ -113,12 +114,19 @@ overrides:
   expressive-code-twoslash@^0.6>typescript:peer: ^6
 
 patchedDependencies:
-  '@eslint/compat': patches/@eslint__compat.patch
-  eslint-plugin-file-progress@4.0.0: patches/eslint-plugin-file-progress@4.0.0.patch
-  eslint-typegen: patches/eslint-typegen.patch
-  import-meta-resolve: patches/import-meta-resolve.patch
-  npm-check-updates: patches/npm-check-updates.patch
-  stylelint-config-clean-order@10.0.0: patches/stylelint-config-clean-order@10.0.0.patch
+  # Patches of exact versions use `error` instead, as a reminder to redo them after an update
+  unused: prune
+  rules:
+    '@eslint/compat': patches/@eslint__compat.patch
+    eslint-plugin-file-progress@4.0.0:
+      path: patches/eslint-plugin-file-progress@4.0.0.patch
+      unused: error
+    eslint-typegen: patches/eslint-typegen.patch
+    import-meta-resolve: patches/import-meta-resolve.patch
+    npm-check-updates: patches/npm-check-updates.patch
+    stylelint-config-clean-order@10.0.0:
+      path: patches/stylelint-config-clean-order@10.0.0.patch
+      unused: error
 
 packageExtensions:
   # We only inline their property lists, and an installed `stylelint` would turn off our `css` config
