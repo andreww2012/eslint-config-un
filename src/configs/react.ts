@@ -949,7 +949,7 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     .addRule('prefer-exact-props', OFF) // propTypes only rule
     .addRule('prefer-read-only-props', OFF)
     .addRule('prefer-stateless-function', ERROR)
-    .addRule('prop-types', ERROR) // 🟢
+    .addRule('prop-types', isMinVersion19 ? OFF : ERROR) // 🟢
     .addRule('react-in-jsx-scope', newJsxTransform ? OFF : ERROR) // 🟢
     .addRule('require-default-props', OFF)
     .addRule('require-optimization', OFF)
