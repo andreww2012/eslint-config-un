@@ -361,7 +361,7 @@ describe('rules', () => {
     const {getRuleEntries} = await resolveOxlintConfig({configs: {react: true}});
 
     expect(getRuleEntries('react-js/jsx-props-no-multi-spaces')).toStrictEqual([]);
-    expect(getRuleEntries('react-js/jsx-key')).not.toStrictEqual([]);
+    expect(getRuleEntries('react-js/no-typos')).not.toStrictEqual([]);
   });
 
   it('keeps the rules requesting the parser services of `typescript-eslint` without type information', async () => {
