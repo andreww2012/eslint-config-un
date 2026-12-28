@@ -88,6 +88,7 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  publicFolderImport: 'public-folder-import.js',
   defaultExport: 'default-export.js',
   relativeImportWithExtension: 'relative-import-with-extension.js',
   tsImportValid: 'ts-import-valid.ts',
@@ -561,6 +562,31 @@ describe('options', () => {
         {ignore: ['virtual:*']},
       ]);
     });
+
+    it.each([false, true])(
+      '`import/no-absolute-path` and `import/no-unresolved` rules fire on paths starting with `/` only when `vite` is not installed (installed: %s)',
+      async (isViteInstalled) => {
+        if (isViteInstalled) {
+          addInstalledPackages({vite: '8.0.0'});
+        }
+
+        const results = await testEslintConfig(
+          'import',
+          FIXTURES.publicFolderImport,
+          import.meta.dirname,
+        );
+
+        expect(results[0]?.messages.map(({ruleId, fix}) => ({ruleId, fix}))).toStrictEqual(
+          isViteInstalled
+            ? []
+            : [
+                // The fix would make the path relative to the root of the file system
+                {ruleId: 'import/no-absolute-path', fix: undefined},
+                {ruleId: 'import/no-unresolved', fix: undefined},
+              ],
+        );
+      },
+    );
 
     describe('virtual modules', () => {
       it.each([
