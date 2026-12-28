@@ -1,5 +1,5 @@
 // cspell:ignore jsts
-import {definePluginMetadata} from './shared';
+import {REPORTS_MORE_WITHOUT_TYPE_INFO, definePluginMetadata} from './shared';
 
 const SILENT_WITHOUT_TYPE_INFO = [true, 'does nothing without it instead of throwing'] as const;
 
@@ -339,7 +339,10 @@ export default definePluginMetadata('sonar', {
     'aws-sagemaker-unencrypted-notebook': {disableInCodeBlocks: 'runtimeOnly'},
     'aws-sns-unencrypted-topics': {disableInCodeBlocks: 'runtimeOnly'},
     'aws-sqs-unencrypted-queue': {disableInCodeBlocks: 'runtimeOnly'},
-    'bitwise-operators': {requiresTypeInfo: 'optional'},
+    'bitwise-operators': {
+      requiresTypeInfo: 'optional',
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'call-argument-line': {stylistic: true},
     'class-name': {stylistic: true},
     'class-prototype': {requiresTypeInfo: 'optional'},

@@ -146,6 +146,8 @@ export interface Settings {
   label: string | null;
   kind: 'first' | 'second' | 'third' | 'fourth';
   total: bigint;
+  flags: number;
+  mask: number;
 }
 
 export interface Impostor {
@@ -160,6 +162,7 @@ export interface Impostor {
   replace: (pattern: string, replacement: string) => string;
   indexOf: (key: string) => number;
   find: (predicate: (entry: string) => boolean) => string;
+  push: (entry: string) => string;
   toFixed: () => string;
   parentElement: Impostor;
   size: number;
@@ -227,6 +230,8 @@ export const lastMatch = impostor.reverse().find((entry) => entry === input);
 export const grandparent = impostor.parentElement.parentElement;
 export const truncatedTotal = ~~settings.total;
 export const price = impostor.toFixed();
+export const pushed = impostor.push('first');
+export const access = settings.flags & settings.mask ? 'full' : 'partial';
 
 export const windowsPath = 'C:\\\\Users\\\\name';
 
