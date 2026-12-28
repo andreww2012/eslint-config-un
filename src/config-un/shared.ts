@@ -913,6 +913,7 @@ export interface EslintConfigUnOptions<
    * - `boundaries` plugin setting `rootPath`;
    * - `import-integrity` plugin setting `packageRootDir`, unless `monorepoRootDir` is set;
    * - `nextjs` plugin setting `rootDir`;
+   * - `react-doctor` plugin setting `rootDirectory`;
    * - `tsResolverOptions` option of `import` config, to use `tsconfig.json` from this directory;
    * - [`markdown-links/no-missing-path`](https://ota-meshi.github.io/eslint-plugin-markdown-links/rules/no-missing-path.html)
    *   option `basePath`;
