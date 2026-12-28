@@ -25,6 +25,7 @@ import {
 } from '../utils';
 import {
   type ValidAndInvalidHtmlTags,
+  getNoImplicitCoercionOptionsForTypescript,
   noRestrictedHtmlElementsDefault,
   resolveFilesOption,
   resolveIgnoresOption,
@@ -949,6 +950,17 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
 
   const allowedHtmlTags = Object.keys(disallowedHtmlTags).filter((tag) => !disallowedHtmlTags[tag]);
   const vanillaFinalFlatConfigRules = js?.finalFlatConfigRules || {};
+
+  const noImplicitCoercionBaseUnEntry = getRuleUnSeverityAndOptionsFromEntry(
+    vanillaFinalFlatConfigRules['no-implicit-coercion'] ?? ERROR,
+    inheritFromBase ? undefined : [ERROR],
+  );
+  if (configEnforceTypescriptInScriptSection) {
+    noImplicitCoercionBaseUnEntry[1][0] = getNoImplicitCoercionOptionsForTypescript(
+      noImplicitCoercionBaseUnEntry[1][0],
+    );
+  }
+
   const {preferUseTemplateRef} = optionsResolved;
 
   const propsDestructurePreference =
@@ -1184,13 +1196,7 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
       ),
     )
     .addRule('no-extra-parens', OFF)
-    .addRule(
-      'no-implicit-coercion',
-      ...getRuleUnSeverityAndOptionsFromEntry(
-        vanillaFinalFlatConfigRules['no-implicit-coercion'] ?? ERROR,
-        inheritFromBase ? undefined : [ERROR],
-      ),
-    )
+    .addRule('no-implicit-coercion', ...noImplicitCoercionBaseUnEntry)
     .addRule(
       'no-irregular-whitespace',
       ...getRuleUnSeverityAndOptionsFromEntry(
