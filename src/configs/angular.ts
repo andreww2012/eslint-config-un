@@ -553,6 +553,8 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
     .addRule(...getPluginRuleSeverity('use-injectable-provided-in', ERROR))
     .addRule(...getPluginRuleSeverity('use-lifecycle-interface', ERROR)) // 🟢(warns)
     .addRule(...getPluginRuleSeverity('use-pipe-transform-interface', ERROR)) // 🟢
+    // Templates can only call instance methods
+    .disableAnyRule('ts', 'class-methods-use-this')
     .enableConfigTesterForPlugin('angular', {includeDeprecated: true})
     .addOverrides();
 

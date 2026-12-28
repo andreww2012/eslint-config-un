@@ -20,6 +20,9 @@ export default defineUnConfig<NestJsEslintConfigOptions>(
   'nestJs',
   {
     enabledBy: {package: '@nestjs/core'},
+    // Turns a `ts` rule off
+    phase: 'late',
+    after: ['ts'],
   },
 )((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
@@ -66,6 +69,8 @@ export default defineUnConfig<NestJsEslintConfigOptions>(
     .markCategory('Code Consistency')
     .addRule('sort-module-metadata-arrays', OFF) // 🔴
     .addRule('use-correct-endpoint-naming-convention', OFF) // 🔴
+    // Nest calls the handlers on an instance, so they can't be made static
+    .disableAnyRule('ts', 'class-methods-use-this')
     .enableConfigTesterForPlugin('nestjs')
     .addOverrides();
 });

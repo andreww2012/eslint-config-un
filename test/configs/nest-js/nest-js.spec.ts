@@ -83,6 +83,7 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   duplicateDecorators: 'duplicate-decorators.ts',
+  handlerNotUsingThis: 'handler-not-using-this.ts',
 } as const;
 
 describe('rules', async () => {
@@ -112,6 +113,28 @@ describe('rules', async () => {
       '"You have listed the same decorator more than once. Was this intentional?"',
     );
   });
+
+  it.each([
+    {nestJs: false, message: "Expected 'this' to be used by class method 'check'."},
+    {nestJs: true, message: undefined},
+  ])(
+    '`ts/class-methods-use-this` rule and a request handler: `nestJs: $nestJs`',
+    async ({nestJs, message}) => {
+      const results = await testEslintConfig(
+        {nestJs, ts: {configTypeAware: false}},
+        FIXTURES.handlerNotUsingThis,
+        import.meta.dirname,
+      );
+
+      expect(
+        findLintMessageFromLintResults(
+          results,
+          FIXTURES.handlerNotUsingThis,
+          'ts/class-methods-use-this',
+        )?.message,
+      ).toBe(message);
+    },
+  );
 
   it('enables `nestjs/forward-ref-injection-should-use-wrapper-type` rule only in files with type information', async () => {
     const configResultWithTypeInfoSplit = await computeEslintConfig('nestJs', {

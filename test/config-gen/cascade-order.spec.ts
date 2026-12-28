@@ -122,8 +122,6 @@ describe('cascade order', () => {
       eslint-config-un/mocha
       eslint-config-un/mocha/no-only-tests
       eslint-config-un/module-interop
-      eslint-config-un/nest-js
-      eslint-config-un/nest-js/@type-information
       eslint-config-un/nextjs
       eslint-config-un/ngrx
       eslint-config-un/ngrx/@type-information
@@ -279,6 +277,8 @@ describe('cascade order', () => {
       eslint-config-un/jest/no-only-tests
       eslint-config-un/jest/ts
       eslint-config-un/jest/extended
+      eslint-config-un/nest-js
+      eslint-config-un/nest-js/@type-information
       eslint-config-un/svelte/system
       eslint-config-un/svelte
       eslint-config-un/svelte/@type-information
