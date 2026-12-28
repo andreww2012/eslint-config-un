@@ -85,6 +85,7 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   doubleNegation: 'double-negation.ts',
+  declaredClasses: 'declared-classes.d.ts',
   explicitAny: 'explicit-any.ts',
 } as const;
 
@@ -109,6 +110,25 @@ describe('rules', () => {
         'no-with': 0,
       },
     );
+  });
+
+  it('does not report the classes and references of a declaration file', async () => {
+    const results = await testEslintConfig(
+      {js: true, ts: true, unicorn: true},
+      FIXTURES.declaredClasses,
+      import.meta.dirname,
+    );
+
+    const ruleIds = results[0]?.messages.map(({ruleId}) => ruleId);
+
+    expect(ruleIds).not.toIncludeAnyMembers([
+      null,
+      'max-classes-per-file',
+      'ts/no-extraneous-class',
+      'ts/triple-slash-reference',
+      'unicorn/no-static-only-class',
+      'unicorn/prefer-private-class-fields',
+    ]);
   });
 
   it('`ts/no-explicit-any` rule fires on a file with `any`', async () => {

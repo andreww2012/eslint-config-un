@@ -1300,16 +1300,22 @@ export default defineUnConfig<
     .addRule('method-signature-style', OFF)
     .addRule('no-empty-object-type', OFF)
     .addRule('no-explicit-any', OFF)
+    .addRule('no-extraneous-class', OFF)
     .addRule('no-shadow', OFF)
     .addRule('no-unnecessary-type-parameters', OFF)
     .addRule('no-unused-vars', OFF)
     .addRule('no-use-before-define', OFF)
+    // An `import` would turn a file with global declarations into a module
+    .addRule('triple-slash-reference', OFF)
     .disableAnyRule('import', 'newline-after-import')
     .disableAnyRule('import', 'no-default-export')
+    .disableAnyRule('', 'max-classes-per-file')
     .disableAnyRule('', 'vars-on-top')
     .disableAnyRule('', 'no-var')
     .disableAnyRule('sonar', 'no-redundant-optional')
     .disableAnyRule('', 'no-duplicate-imports')
+    .disableAnyRule('unicorn', 'no-static-only-class')
+    .disableAnyRule('unicorn', 'prefer-private-class-fields')
     // Allow `export {}` to be present to ensure the file is a module
     .disableAnyRule('unicorn', 'require-module-specifiers');
 
