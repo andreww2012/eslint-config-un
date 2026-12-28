@@ -324,6 +324,7 @@ describe('cascade order', () => {
       eslint-config-un/parsing/jsonc/jsonc
       eslint-config-un/parsing/jsonc/json5
       eslint-config-un/parsing/json/json
+      eslint-config-un/parsing/json/with-comments
       eslint-config-un/parsing/json/jsonc
       eslint-config-un/parsing/json/json5
       eslint-config-un/parsing/yaml
