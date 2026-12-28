@@ -31,6 +31,10 @@ const DEFAULT_INTERNAL_OPTIONS: Readonly<OmitStrict<EslintConfigUnInternalOption
   skipTypeInfoSplit: true,
 };
 
+// Leaves the rules requiring type information on in the specs that don't treat TypeScript as
+// installed
+const DEFAULT_TYPE_INFO_RULES = 'asIs';
+
 type UnOption = AcceptReadonlyFilesAndIgnores<OmitStrict<EslintConfigUnOptions, 'configs'>>;
 
 type ConfigsOption = {
@@ -76,6 +80,7 @@ export const computeEslintConfig = async (
       // each other's configs. Specs can still opt in via `un.cacheConfigs`
       cacheConfigs: false,
       environment: 'default',
+      ...(!options?.internalOptions && {typeInfoRules: DEFAULT_TYPE_INFO_RULES}),
       ...unOptions,
       configs:
         typeof configsOrSingleConfigName === 'string'

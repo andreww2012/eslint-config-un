@@ -143,6 +143,7 @@ describe('rules', async () => {
 
   it('enables `jsdoc/no-unnecessary-type-assertion` rule only in files with type information', async () => {
     const configResultWithTypeInfoSplit = await computeEslintConfig('jsdoc', {
+      un: {typeInfoRules: 'splitOnly'},
       internalOptions: {},
     });
 

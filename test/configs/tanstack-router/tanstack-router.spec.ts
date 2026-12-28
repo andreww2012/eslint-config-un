@@ -121,6 +121,7 @@ describe('rules', async () => {
 
   it('enables `tanstack-router/prefer-structural-sharing` rule in the config for files with type information', async () => {
     const configResultWithTypeInfoSplit = await computeEslintConfig('tanstackRouter', {
+      un: {typeInfoRules: 'splitOnly'},
       internalOptions: {},
     });
 

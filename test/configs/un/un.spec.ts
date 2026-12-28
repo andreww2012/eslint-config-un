@@ -270,6 +270,7 @@ describe('rules', async () => {
 
   it('enables `un/prefer-logical-or` rule only in files with type information', async () => {
     const configResultWithTypeInfoSplit = await computeEslintConfig('un', {
+      un: {typeInfoRules: 'splitOnly'},
       internalOptions: {},
     });
 
