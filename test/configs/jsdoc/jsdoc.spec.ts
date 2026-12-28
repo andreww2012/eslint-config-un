@@ -71,6 +71,7 @@ const FIXTURES = {
   primitivesWithDocumentedProperties: 'primitives-with-documented-properties.js',
   wrongParamNames: 'wrong-param-names.js',
   wrongParamNamesInsideHtml: 'wrong-param-names-inside-html.html',
+  toolPragmas: 'tool-pragmas.js',
 } as const;
 
 describe('rules', async () => {
@@ -218,10 +219,12 @@ describe('options', () => {
   });
 
   describe('option: `customTags`', () => {
-    it('does not set `definedTags` in `jsdoc/check-tag-names` rule options by default', async () => {
+    it('only allows the tags of JSX compilers in `jsdoc/check-tag-names` rule by default', async () => {
       const configResult = await computeEslintConfig('jsdoc');
 
-      expect(configResult.getRuleEntryOptions('jsdoc', 'jsdoc/check-tag-names')).toStrictEqual([]);
+      expect(configResult.getRuleEntryOptions('jsdoc', 'jsdoc/check-tag-names')).toStrictEqual([
+        {jsxTags: true},
+      ]);
     });
 
     it('sets `definedTags` in `jsdoc/check-tag-names` rule options when `customTags` is provided', async () => {
@@ -232,8 +235,56 @@ describe('options', () => {
       });
 
       expect(configResult.getRuleEntryOptions('jsdoc', 'jsdoc/check-tag-names')).toStrictEqual([
-        {definedTags: CUSTOM_TAGS},
+        {jsxTags: true, definedTags: CUSTOM_TAGS},
       ]);
+    });
+
+    it('does not report the pragmas of JSX compilers and Vitest, which also reads the ones of Jest', async () => {
+      addInstalledPackages({vitest: '5.0.0'});
+
+      const results = await testEslintConfig('jsdoc', FIXTURES.toolPragmas, import.meta.dirname);
+
+      expect(
+        findLintMessageFromLintResults(results, FIXTURES.toolPragmas, 'jsdoc/check-tag-names'),
+      ).toBeUndefined();
+    });
+
+    it('only reports the pragma of Vitest when Jest is installed', async () => {
+      addInstalledPackages({jest: '30.0.0'});
+
+      const results = await testEslintConfig('jsdoc', FIXTURES.toolPragmas, import.meta.dirname);
+
+      expect(
+        findLintMessageFromLintResults(results, FIXTURES.toolPragmas, 'jsdoc/check-tag-names', {
+          all: true,
+        }).map(({message}) => message),
+      ).toMatchInlineSnapshot('["Invalid JSDoc tag name "vitest-environment"."]');
+    });
+
+    it('allows excluding the pragmas of the installed test runners when `customTags` is a record', async () => {
+      addInstalledPackages({vitest: '5.0.0'});
+
+      const configResult = await computeEslintConfig({
+        jsdoc: {customTags: {'module-tag': false, slot: true}},
+      });
+
+      expect(
+        configResult.getRuleEntryOptions('jsdoc', 'jsdoc/check-tag-names'),
+      ).toMatchInlineSnapshot(
+        '[{"definedTags": ["vitest-environment", "vitest-environment-options", "jest-environment", "jest-environment-options", "slot"], "jsxTags": true}]',
+      );
+    });
+
+    it('reports the pragmas of the test runners that are not installed', async () => {
+      const results = await testEslintConfig('jsdoc', FIXTURES.toolPragmas, import.meta.dirname);
+
+      expect(
+        findLintMessageFromLintResults(results, FIXTURES.toolPragmas, 'jsdoc/check-tag-names', {
+          all: true,
+        }).map(({message}) => message),
+      ).toMatchInlineSnapshot(
+        '["Invalid JSDoc tag name "vitest-environment".", "Invalid JSDoc tag name "jest-environment"."]',
+      );
     });
 
     it('sets `definedTags` from truthy keys when `customTags` is a record', async () => {
@@ -242,7 +293,7 @@ describe('options', () => {
       });
 
       expect(configResult.getRuleEntryOptions('jsdoc', 'jsdoc/check-tag-names')).toStrictEqual([
-        {definedTags: ['slot']},
+        {jsxTags: true, definedTags: ['slot']},
       ]);
     });
   });
