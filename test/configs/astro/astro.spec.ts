@@ -123,7 +123,7 @@ describe('rules', async () => {
 
   it('lints client-side scripts as browser code without type information when `ts` config is enabled', async () => {
     const results = await testEslintConfig(
-      {astro: true, ts: true, js: true, node: true, unicorn: true},
+      {astro: true, ts: true, js: true, node: true},
       FIXTURES.componentWithClientScript,
       import.meta.dirname,
     );
@@ -131,11 +131,15 @@ describe('rules', async () => {
     const ruleIds = results[0]?.messages.map(({ruleId}) => ruleId);
 
     expect(ruleIds).toContain('no-var');
-    expect(ruleIds).not.toIncludeAnyMembers([
-      null,
-      'node/no-unsupported-features/node-builtins',
-      'unicorn/no-optional-chaining-on-undeclared-variable',
-    ]);
+    expect(ruleIds).not.toIncludeAnyMembers([null, 'node/no-unsupported-features/node-builtins']);
+  });
+
+  it('defines the browser globals in client-side scripts when `ts` config is enabled', async () => {
+    const configResult = await computeEslintConfig({astro: true, ts: true});
+
+    expect(
+      configResult.getConfigByUnPostfix('astro/client-scripts')?.languageOptions?.['globals'],
+    ).toHaveProperty('window');
   });
 
   it('does not let the parser warn about the project service when `ts` config is enabled', async () => {

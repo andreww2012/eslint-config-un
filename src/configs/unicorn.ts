@@ -10,6 +10,7 @@ import {
   GLOB_MDX,
   GLOB_SOML,
   GLOB_TOML,
+  GLOB_TS_X,
   GLOB_YML_YAML,
   OFF,
   WARNING,
@@ -1460,6 +1461,16 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
       /* v8 ignore stop */
     })
     .addOverrides();
+
+  // If the `ts` config is enabled, it turns the rule off itself
+  if (!configsMeta.ts.enabled) {
+    configBuilder
+      ?.addConfig(['unicorn/disable-in-ts-files', {applyUserFilesAndIgnores: false}], {
+        files: [GLOB_TS_X],
+      })
+      // Only knows the globals from the ESLint config, while TypeScript knows all of them
+      .addRule('no-optional-chaining-on-undeclared-variable', OFF);
+  }
 
   // Each `<script>` tag is linted as a file of its own, so an empty one would be reported
   const configBuilderHtmlScripts = context.createConfigBuilder(
