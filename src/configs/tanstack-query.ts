@@ -33,6 +33,7 @@ export default defineUnConfig<TanstackQueryEslintConfigOptions>('tanstackQuery',
     .addRule('infinite-query-property-order', ERROR) // 🟢
     .addRule('mutation-property-order', ERROR) // 🟢
     .addRule('no-rest-destructuring', ERROR) // 🟡
+    .addRule('no-unfiltered-cache-subscribe', ERROR) // 🟡
     .addRule('no-unstable-deps', ERROR) // 🟢
     .addRule('no-void-query-fn', ERROR) // 🟢
     .addRule('prefer-query-options', OFF) // 🟢!
