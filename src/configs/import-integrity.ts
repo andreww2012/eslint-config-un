@@ -21,7 +21,7 @@ interface ImportIntegrityCommonPluginSettings {
   /**
    * Set to `auto` by default by the plugin.
    *
-   * Set by us to `editor` or `one-shot` if the resolved `environment` root option
+   * Set by us to `editor` or `fix` if the resolved `environment` root option
    * is `editor` or `ci` respectively
    * @see https://nebrius.github.io/import-integrity-lint/configuration/repo-level-options.html#mode
    */
@@ -194,7 +194,9 @@ const BUILTIN_MODULE_PROVIDERS = {
 const MODE_PER_ENVIRONMENT: Readonly<
   Record<Exclude<Environment, 'default'>, ImportIntegrityPluginSettings['mode']>
 > = {
-  ci: 'one-shot',
+  // In the `one-shot` mode, `--fix` breaks imports, because the plugin reads every file only once. With
+  // `auto`, the plugin doesn't notice `--fix` if ESLint lints in several threads
+  ci: 'fix',
   editor: 'editor',
 };
 
