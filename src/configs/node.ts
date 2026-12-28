@@ -1,6 +1,10 @@
 import type {ResolveOptions as EnhancedResolveResolveOptions} from 'enhanced-resolve';
 import globals from 'globals';
-import {isRangeSubset as isFirstSemverRangeIsSubsetOfSecond, parseRange} from 'verkit';
+import {
+  isRangeSubset as isFirstSemverRangeIsSubsetOfSecond,
+  parseRange,
+  tryParseRange,
+} from 'verkit';
 import {ERROR, GLOB_ASTRO_CLIENT_SCRIPTS, GLOB_HTML_SCRIPTS, OFF} from '../constants';
 import type {PackageJson, Prettify} from '../types';
 import {interopDefault, readAndParseJson} from '../utils';
@@ -250,7 +254,17 @@ export default defineUnConfig<NodeEslintConfigOptions>('node', {
 
   const pluginSettings = context.getPluginSettings('node');
 
-  const userNodeVersion = parseRange(closestPackageJson?.engines?.node || '');
+  const enginesNode: unknown = closestPackageJson?.engines?.node;
+  const enginesNodeRange =
+    // `eslint-plugin-n` also ignores the other types
+    typeof enginesNode === 'string' ? tryParseRange(enginesNode) : null;
+  if (enginesNode != null && !enginesNodeRange) {
+    context.logger.warn(
+      `\`engines.node\` in \`package.json\` is ignored, because ${JSON.stringify(enginesNode)} is not a valid version range`,
+    );
+  }
+
+  const userNodeVersion = enginesNodeRange || parseRange('');
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'node');
 
