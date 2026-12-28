@@ -137,6 +137,7 @@ describe('cascade order', () => {
       eslint-config-un/unicorn/soml
       eslint-config-un/unicorn/toml
       eslint-config-un/unicorn/yaml
+      eslint-config-un/unicorn/components
       eslint-config-un/unicorn/html-scripts
       eslint-config-un/node
       eslint-config-un/node-dependencies

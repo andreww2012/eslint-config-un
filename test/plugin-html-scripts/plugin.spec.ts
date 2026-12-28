@@ -1139,6 +1139,19 @@ describe('remapping', () => {
     );
   });
 
+  it('should drop messages with fixes or suggestions that would end the script early', async () => {
+    const messages = await executeText("<script>\n  foo('<\\/script>', '\\d');\n</script>\n", {
+      baseConfig: [
+        DEFAULT_HTML_CONFIG,
+        {...DEFAULT_JS_CONFIG, rules: {'no-useless-escape': 'error'}},
+      ],
+    });
+
+    expect(messages.map(({message}) => message)).toStrictEqual([
+      String.raw`Unnecessary escape character: \d.`,
+    ]);
+  });
+
   it('should remap fixes inserting text at the start of a script', async () => {
     const text = '<div>\n  <script>\n    foo()\n  </script>\n</div>\n';
     const [message] = await executeText(text, {

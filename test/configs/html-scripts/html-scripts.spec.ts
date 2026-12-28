@@ -1,4 +1,4 @@
-import type {Linter} from 'eslint';
+import {ESLint, type Linter} from 'eslint';
 import globals from 'globals';
 import {GLOB_HTM_HTML} from '#src/constants';
 
@@ -221,6 +221,31 @@ describe('rules', () => {
         ({ruleId}) => ruleId === 'no-undef' || ruleId === 'no-unused-vars',
       ),
     ).toStrictEqual([]);
+  });
+
+  it('does not change the code that avoids ending the script early, and accepts `<\\/script>`', async () => {
+    const {config} = await computeEslintConfig({htmlScripts: true, js: true, unicorn: true});
+
+    const [lintResult] = await new ESLint({
+      fix: true,
+      overrideConfigFile: true,
+      overrideConfig: config,
+    }).lintText(
+      `<script>
+  document.write('<script src="a.js"></scr' + 'ipt>');
+  document.write('<script src="b.js">\\x3C/script>');
+  document.write('<script src="c.js"><\\/script>');
+</script>
+`,
+      {filePath: 'index.html'},
+    );
+
+    expect(lintResult).not.toHaveProperty('output');
+    expect(
+      lintResult?.messages.map(({line, message}) => `${line}: ${message}`),
+    ).toMatchInlineSnapshot(
+      '["2: Unexpected string concatenation of literals.", "3: Extract `\\x3C` into a named constant."]',
+    );
   });
 
   it('lints module scripts as modules, which do not share their declarations', async () => {
