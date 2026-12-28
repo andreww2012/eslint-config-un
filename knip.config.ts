@@ -24,6 +24,8 @@ const config: KnipConfig = {
         'lychee-config-nick2bad4u',
         // The `format/dprint` rule loads it by name, which tests pass in its options
         '@dprint/markdown',
+        // Only exists when Yarn PnP runs the code
+        'pnpapi', // cspell:disable-line
       ],
       vitest: {
         config: ['vitest.config.ts', 'vitest.e2e.config.ts'],
