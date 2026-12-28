@@ -183,6 +183,10 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
           ],
         },
       },
+      packageJson: {
+        // `oxfmt` is installed, but doesn't sort `package.json` here
+        order: 'sort-package-json',
+      },
       perfectionist: {
         configSortInterfaces: {
           files: ['src/configs/index.ts'],
