@@ -2,6 +2,7 @@
 import path from 'node:path';
 import {RuleTester} from 'eslint';
 import * as parserPlain from 'eslint-parser-plain';
+import * as espree from 'espree';
 import {formatRules} from '#src/plugin-format';
 
 const FILE_NEXT_TO_PRETTIER_CONFIG = path.join(
@@ -61,6 +62,23 @@ ruleTester.run('prettier', formatRules.prettier, {
       code: 'const = 1;\n',
       filename: 'file.js',
       errors: [{message: 'Parsing error: Unexpected token', line: 1, column: 7}],
+    },
+    // The lines with the disabled reports are not fixed along with the other ones
+    {
+      code: "const a = 'a'\n// eslint-disable-next-line rule-to-test/prettier\nconst b = 'b'\nconst c = 'c'\n",
+      filename: 'file.js',
+      languageOptions: {parser: espree},
+      output:
+        'const a = "a";\n// eslint-disable-next-line rule-to-test/prettier\nconst b = \'b\'\nconst c = "c";\n',
+      errors: [{message: 'Replace `\'a\'` with `"a";`'}, {message: 'Replace `\'c\'` with `"c";`'}],
+    },
+    // The comment disables the reports after it, but not the ones before it on its line
+    {
+      code: 'const a = () => {\n\t/* eslint-disable rule-to-test/prettier */\n\treturn 1\n};\n',
+      filename: 'file.js',
+      languageOptions: {parser: espree},
+      output: 'const a = () => {\n  /* eslint-disable rule-to-test/prettier */\n\treturn 1\n};\n',
+      errors: [{message: 'Replace `↹` with `··`'}],
     },
     // The parser passed to the rule makes any file supported
     {

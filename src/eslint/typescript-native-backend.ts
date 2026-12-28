@@ -4,6 +4,7 @@ import type {
 } from '@typescript-eslint/parser';
 import type * as ts from 'typescript';
 import {mapValues, objectEntriesUnsafe, omit, styleRuleName} from '../utils';
+import {getLinesDisabledByComments} from './disable-comments';
 import type {EslintFlatConfigEntry} from './eslint-types';
 import {type EslintPluginRule, mapPluginRules} from './eslint-utils';
 
@@ -18,40 +19,6 @@ const getReportLine = ({sourceCode}: RuleContext, report: RuleReport) => {
   }
 
   return sourceCode.getLoc(report.node).start.line;
-};
-
-/**
- * Finds the lines where the reports of the rule are disabled by the comments
- */
-const getLinesDisabledByComments = ({id, sourceCode}: RuleContext) => {
-  const directives = (sourceCode.getDisableDirectives?.().directives || [])
-    .filter(
-      ({value}) =>
-        // Without a list of rules, a comment is about all of them
-        value.trim().length === 0 || value.split(',').some((ruleId) => ruleId.trim() === id),
-    )
-    .map(({type, node}) => ({type, ...sourceCode.getLoc(node)}));
-
-  const lineRanges = directives.flatMap(
-    ({type, start, end}, index): [firstLine: number, lastLine: number][] => {
-      if (type === 'enable') {
-        return [];
-      }
-
-      if (type === 'disable') {
-        const nextEnablingDirective = directives
-          .slice(index + 1)
-          .find((directive) => directive.type === 'enable');
-        return [[start.line, nextEnablingDirective?.start.line ?? Number.POSITIVE_INFINITY]];
-      }
-
-      const line = type === 'disable-line' ? start.line : end.line + 1;
-      return [[line, line]];
-    },
-  );
-
-  return (line: number) =>
-    lineRanges.some(([firstLine, lastLine]) => line >= firstLine && line <= lastLine);
 };
 
 const getProgram = (sourceCode: object) => {
