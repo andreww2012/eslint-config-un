@@ -10,6 +10,8 @@ import {
   GLOB_TOML,
   GLOB_YML_YAML,
   OFF,
+  REACT_ROUTER_PACKAGES,
+  REMIX_PACKAGES,
   WARNING,
 } from '../constants';
 import type {
@@ -59,6 +61,16 @@ export const resolveIgnoresOption = (
 ) =>
   // The implicitly ignored patterns are only known when the config is created
   maybeCall(ignores, {ignoresDefault, ignoresImplicit: []}) || ignoresDefault;
+
+/**
+ * Whether the project uses Remix or the framework mode of React Router
+ */
+export const isRemixOrReactRouterInstalled = ({
+  packagesInfo,
+}: Pick<UnConfigContext, 'packagesInfo'>) =>
+  [...REMIX_PACKAGES, ...REACT_ROUTER_PACKAGES].some(
+    (packageName) => packagesInfo[packageName] != null,
+  );
 
 /**
  * Tells which tools that provide virtual modules are used in the project

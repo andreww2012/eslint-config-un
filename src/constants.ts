@@ -379,6 +379,7 @@ export const PACKAGES_TO_GET_INFO_FOR = [
   'zod-compiler',
   '@types/bun',
   'bun-types',
+  'vitepress',
 
   // Tell `eslint-plugin-react-doctor` what the project uses
   '@astrojs/react',

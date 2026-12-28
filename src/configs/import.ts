@@ -19,6 +19,7 @@ import {
 import {
   TESTS_CONFIG_DEFAULT_FILES,
   detectVirtualModuleProviders,
+  isRemixOrReactRouterInstalled,
   resolveFilesOption,
 } from './shared';
 import {
@@ -83,7 +84,8 @@ export interface ImportEslintConfigOptions<
 > extends UnFlatConfigEntryBase<ExtraPlugins, 'import'> {
   /**
    * Allows default exports in the files that are commonly expected to have them: config files,
-   * dotfiles and Storybook stories.
+   * dotfiles, Storybook stories, the files of VitePress, and the routes config of React Router and
+   * Remix.
    *
    * 📁 Default `files`:
    * - <code>**&#47;*.config.?([cm])[jt]s?(x)</code>
@@ -91,6 +93,10 @@ export interface ImportEslintConfigOptions<
    * - <code>**&#47;.*.?([cm])[jt]s?(x)</code>
    * - <code>**&#47;*.stories.?([cm])[jt]s?(x)</code>
    * - <code>.storybook&#47;**&#47;*</code>
+   * - <code>**&#47;.vitepress/{config,config/index,theme/index}.?([cm])[jt]s?(x)</code>
+   * - <code>**&#47;*.{data,paths}.?(m)[jt]s</code>, if `vitepress` is installed
+   * - <code>**&#47;app/routes.?([cm])[jt]s?(x)</code>, if any package of Remix or of the framework
+   *   mode of React Router is installed, like `@react-router/dev`
    *
    * ⚠️ Will be merged with the user provided `files`.
    * Use the function form of `files` to replace them instead
@@ -460,6 +466,17 @@ export default defineUnConfig<ImportEslintConfigOptions>(
           // Storybook
           `**/*.stories.${GLOB_JS_TS_X_EXTENSION}`,
           '.storybook/**/*',
+
+          // VitePress
+          `**/.vitepress/{config,config/index,theme/index}.${GLOB_JS_TS_X_EXTENSION}`,
+          // https://vitepress.dev/guide/data-loading
+          // https://vitepress.dev/guide/routing#dynamic-routes
+          ...(context.packagesInfo.vitepress ? ['**/*.{data,paths}.?(m)[jt]s'] : []),
+
+          // https://reactrouter.com/start/framework/routing
+          ...(isRemixOrReactRouterInstalled(context)
+            ? [`**/app/routes.${GLOB_JS_TS_X_EXTENSION}`]
+            : []),
         ],
         filesDefaultMergedWithUserFiles: true,
       },

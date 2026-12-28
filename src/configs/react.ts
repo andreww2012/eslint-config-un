@@ -1,13 +1,4 @@
-import {
-  ERROR,
-  GLOB_JSX_TSX,
-  GLOB_JS_TS_X,
-  OFF,
-  REACT_ROUTER_PACKAGES,
-  REMIX_PACKAGES,
-  type RuleSeverity,
-  WARNING,
-} from '../constants';
+import {ERROR, GLOB_JSX_TSX, GLOB_JS_TS_X, OFF, type RuleSeverity, WARNING} from '../constants';
 import type {EslintFlatConfigEntry} from '../eslint/eslint-types';
 import type {OmitStrict, Prettify} from '../types';
 import {
@@ -21,6 +12,7 @@ import {
   NEXT_EXPORTS,
   REMIX_AND_REACT_ROUTER_EXPORTS,
   generateUseBaselineRuleOptions,
+  isRemixOrReactRouterInstalled,
   noRestrictedHtmlElementsDefault,
   resolveFilesOption,
   resolveIgnoresOption,
@@ -1346,9 +1338,6 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     .addAnyRule('react', 'no-is-mounted', ERROR) // 🟢
     .addOverrides();
 
-  const isRemixOrReactRouterInstalled = [...REMIX_PACKAGES, ...REACT_ROUTER_PACKAGES].some(
-    (packageName) => context.packagesInfo[packageName] != null,
-  );
   const isViteInstalled = context.packagesInfo.vite != null;
   const configBuilderRefresh = context.createConfigBuilder(configRefresh, 'react-refresh');
   const configReactRefreshOptions = typeof configRefresh === 'object' ? configRefresh : {};
@@ -1363,7 +1352,7 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     .addRule('only-export-components', ERROR, [
       {
         allowExportNames: mergeArrayOrBooleanRecords(
-          isRemixOrReactRouterInstalled && REMIX_AND_REACT_ROUTER_EXPORTS,
+          isRemixOrReactRouterInstalled(context) && REMIX_AND_REACT_ROUTER_EXPORTS,
           context.packagesInfo.next && NEXT_EXPORTS,
           configReactRefreshOptions.allowExportNames,
         ),
