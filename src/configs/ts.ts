@@ -893,17 +893,14 @@ export default defineUnConfig<
       : [];
   const typescriptVersion =
     optionsResolved.typescriptVersion ?? context.packagesInfo.typescript?.versions.majorAndMinor;
-  const noUnusedVarsOptions: GetRuleOptions<'ts', 'no-unused-vars', 'all'> =
-    noUnusedVarsBaseUnEntry[1][0] == null
-      ? []
-      : [
-          {
-            enableAutofixRemoval: {imports: true, ...extraVariableTypesToRemove},
-            ...(typeof noUnusedVarsBaseUnEntry[1][0] === 'string'
-              ? {vars: noUnusedVarsBaseUnEntry[1][0]}
-              : noUnusedVarsBaseUnEntry[1][0]),
-          },
-        ];
+  const noUnusedVarsOptions: GetRuleOptions<'ts', 'no-unused-vars', 'all'> = [
+    {
+      enableAutofixRemoval: {imports: true, ...extraVariableTypesToRemove},
+      ...(typeof noUnusedVarsBaseUnEntry[1][0] === 'string'
+        ? {vars: noUnusedVarsBaseUnEntry[1][0]}
+        : noUnusedVarsBaseUnEntry[1][0]),
+    },
+  ];
 
   // Legend:
   // 🟣 - in strict
@@ -1081,15 +1078,9 @@ export default defineUnConfig<
   );
   const filesTypeAware = [...userFilesTypeAware, ...extraFilesTypeAware];
   const ignoresTypeAware = [...userIgnoresTypeAware, ...extraIgnoresTypeAware];
-  const dotNotationOptions: GetRuleOptions<'ts', 'dot-notation', 'all'> =
-    dotNotationBaseUnEntry[1][0] == null
-      ? []
-      : [
-          {
-            ...dotNotationBaseUnEntry[1][0],
-            allowIndexSignaturePropertyAccess: true,
-          },
-        ];
+  const dotNotationOptions: GetRuleOptions<'ts', 'dot-notation', 'all'> = [
+    {...dotNotationBaseUnEntry[1][0], allowIndexSignaturePropertyAccess: true},
+  ];
 
   const configBuilderTypeAware = context.createConfigBuilder(
     // Unlike other Sub-configs, also disabled by the parent's empty `files`; its own are resolved

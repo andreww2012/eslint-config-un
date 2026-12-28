@@ -327,6 +327,14 @@ describe('options', () => {
       ).toMatchInlineSnapshot('[2, {"enableAutofixRemoval": {"imports": true}, "vars": "all"}]');
     });
 
+    it('allows index signature property access in `ts/dot-notation` rule when base `dot-notation` rule has no options', async () => {
+      const configResult = await computeEslintConfig({js: true, ts: true});
+
+      expect(
+        configResult.getRuleEntryOptions('ts/type-aware/rules', 'ts/dot-notation'),
+      ).toStrictEqual([{allowIndexSignaturePropertyAccess: true}]);
+    });
+
     it('inherits base `ts/dot-notation` options when base `dot-notation` rule has object options', async () => {
       const configResult = await computeEslintConfig({
         js: {overrides: {'dot-notation': [2, {allowKeywords: false}]}},
@@ -644,6 +652,17 @@ describe('options', () => {
       expect(
         configResult.getRuleEntryOptions('ts/non-type-aware/rules', 'ts/no-unused-vars'),
       ).toMatchObject([{enableAutofixRemoval: {imports: true}}]);
+    });
+
+    it('uses `extraVariableTypesToRemove` for `ts/no-unused-vars` when base `no-unused-vars` rule has no options', async () => {
+      const configResult = await computeEslintConfig({
+        js: false,
+        ts: {extraVariableTypesToRemove: {imports: false}},
+      });
+
+      expect(
+        configResult.getRuleEntryOptions('ts/non-type-aware/rules', 'ts/no-unused-vars'),
+      ).toStrictEqual([{enableAutofixRemoval: {imports: false}}]);
     });
 
     it('overrides default `enableAutofixRemoval` when `extraVariableTypesToRemove` is provided', async () => {
