@@ -29,6 +29,8 @@ export default defineUnConfig<ReactNativeEslintConfigOptions>('reactNative', {
     ?.addConfig(['react-native', {filesDefault: [GLOB_JS_TS_X]}])
     .addRule('no-deep-imports', ERROR)
     .addRule('platform-colors', OFF) // 🔴
+    // Only knows the properties of CSS
+    .disableAnyRule('css-in-js', 'no-unknown-property')
     .enableConfigTesterForPlugin('react-native')
     .addOverrides();
 });

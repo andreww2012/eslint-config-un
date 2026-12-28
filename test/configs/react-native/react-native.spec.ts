@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 beforeEach(() => {
   addInstalledPackages({'react-native': '0.89.0'});
 });
@@ -93,6 +95,9 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   deepImport: 'deep-import.js',
+  importOfPlatformSpecificFile: 'platform-specific-files/screen.jsx',
+  importOfPlatformSpecificFileByAlias: 'platform-specific-files/aliased-screen.tsx',
+  tsconfigWithAlias: 'platform-specific-files/tsconfig.json',
 } as const;
 
 describe('rules', () => {
@@ -118,6 +123,62 @@ describe('rules', () => {
       `"'react-native/Libraries/Alert/Alert' React Native deep imports are deprecated. Please use the top level import instead."`,
     );
     expect(error?.fix).toBeUndefined();
+  });
+});
+
+describe('rules of other plugins', () => {
+  it.each([{ts: false}, {ts: true}])(
+    'do not report React Native style properties and platform-specific files if `ts` config is set to `$ts`',
+    async ({ts}) => {
+      const [lintResult] = await testEslintConfig(
+        {cssInJs: true, import: true, reactNative: true, ts},
+        FIXTURES.importOfPlatformSpecificFile,
+        import.meta.dirname,
+      );
+
+      expect(lintResult?.messages.map(({ruleId}) => ruleId)).not.toIncludeAnyMembers([
+        // `null` is for parsing errors
+        null,
+        'css-in-js/no-unknown-property',
+        'import/no-unresolved',
+      ]);
+    },
+  );
+
+  it('`import/no-unresolved` rule does not report a platform-specific file imported by an alias', async () => {
+    const [lintResult] = await testEslintConfig(
+      {
+        import: {
+          tsResolverOptions: {
+            project: path.join(import.meta.dirname, 'fixtures', FIXTURES.tsconfigWithAlias),
+          },
+        },
+        reactNative: true,
+        ts: {configTypeAware: false},
+      },
+      FIXTURES.importOfPlatformSpecificFileByAlias,
+      import.meta.dirname,
+    );
+
+    expect(lintResult?.messages.map(({ruleId}) => ruleId)).not.toIncludeAnyMembers([
+      // `null` is for parsing errors
+      null,
+      'import/no-unresolved',
+    ]);
+  });
+
+  it('sets `import` config to ignore the entry file of `react-native`, which is written in Flow, in addition to the user-provided patterns', async () => {
+    const configResult = await computeEslintConfig(
+      {import: true, reactNative: true},
+      {un: {plugins: {import: {settings: {ignore: ['custom']}}}}},
+    );
+
+    const patterns = configResult.getConfigByUnPostfix('import')?.settings?.['import-x/ignore'];
+
+    expect(patterns).toStrictEqual([
+      String.raw`node_modules[\\/]react-native[\\/]index\.js$`,
+      'custom',
+    ]);
   });
 });
 
