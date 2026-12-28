@@ -73,6 +73,7 @@ const FIXTURES = {
   booleanRefAndBooleanVariable: 'boolean-ref-and-boolean-variable.ts',
   globalMutation: 'global-mutation.js',
   globalMutationInConfigFile: 'global-mutation.config.js',
+  explicitReturnUndefined: 'explicit-return-undefined.js',
 } as const;
 
 describe('rules', async () => {
@@ -102,6 +103,23 @@ describe('rules', async () => {
     expect(error?.message).toMatchInlineSnapshot(
       '"Unexpected `if` as the only statement in a `if` block without `else`."',
     );
+  });
+
+  it('allows an explicit `return undefined` in a function that also returns a value', async () => {
+    const results = await testEslintConfig(
+      {js: true, unicorn: true},
+      FIXTURES.explicitReturnUndefined,
+      import.meta.dirname,
+    );
+
+    const ruleIds = results[0]?.messages.map(({ruleId}) => ruleId);
+
+    expect(ruleIds).not.toIncludeAnyMembers([
+      null,
+      'array-callback-return',
+      'consistent-return',
+      'unicorn/no-useless-undefined',
+    ]);
   });
 
   it('triggers `unicorn/no-lonely-if` inside a `<script>` tag when `html-scripts` config is enabled', async () => {
