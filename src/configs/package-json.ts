@@ -118,7 +118,7 @@ export interface PackageJsonEslintConfigOptions<ExtraPlugins extends ExtraPlugin
    *
    * Affected rule:
    * - [`package-json/no-empty-fields`](https://github.com/michaelfaith/eslint-plugin-package-json/blob/HEAD/docs/rules/no-empty-fields.md)
-   * @default {browserslist: true}
+   * @default {browserslist: true, files: true}
    */
   propertiesAllowedToBeEmpty?: ArrayOrBooleanRecord;
 
@@ -228,7 +228,10 @@ const DEFAULT_COLLECTIONS_TO_SORT: Readonly<PackageJsonCollectionsToSort> = {
   'pnpm.peerDependencyRules.allowedVersions': true,
 };
 
-const DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY: readonly string[] = ['browserslist'];
+const DEFAULT_PROPERTIES_ALLOWED_TO_BE_EMPTY: readonly string[] = [
+  'browserslist',
+  'files', // Publishes only the files that are always included
+];
 
 const DEFAULT_UNNECESSARY_PROPERTIES_IN_PRIVATE_PACKAGES: readonly string[] = [
   'files',
