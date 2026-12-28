@@ -59,6 +59,7 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   imgWithoutAlt: 'img-without-alt.tsx',
+  labelWithForAttribute: 'label-with-for-attribute.jsx',
 } as const;
 
 describe('rules', async () => {
@@ -146,6 +147,67 @@ describe('options', () => {
 
       expect(config?.settings?.['jsx-a11y-x']).toStrictEqual(SETTINGS);
       expect(config?.settings?.['jsx-a11y']).toBeUndefined();
+    });
+
+    it.each([
+      {framework: 'React', configs: {react: true}, isReported: true},
+      {framework: 'Solid', configs: {solid: true}, isReported: false},
+      {framework: 'Qwik', configs: {qwik: true}, isReported: false},
+      {framework: 'Preact', configs: {}, packages: {preact: '10.0.0'}, isReported: false},
+    ])(
+      '`jsx-a11y/label-has-associated-control` rule and a label with the `for` attribute in $framework',
+      async ({configs, packages = {}, isReported}) => {
+        addInstalledPackages(packages);
+
+        const results = await testEslintConfig(
+          {jsxA11y: true, ...configs},
+          FIXTURES.labelWithForAttribute,
+          // Some rules for Qwik throw without type information
+          {searchFixturesRelativeToPath: import.meta.dirname, internalOptions: {}},
+        );
+
+        expect(
+          findLintMessageFromLintResults(
+            results,
+            FIXTURES.labelWithForAttribute,
+            'jsx-a11y/label-has-associated-control',
+          )?.message,
+        ).toBe(
+          isReported
+            ? 'A form label must either have a valid htmlFor attribute or a control as a descendant.'
+            : undefined,
+        );
+      },
+    );
+
+    it('replaces the default `attributes` setting with the provided one', async () => {
+      const ATTRIBUTES = {for: ['customFor']} as const;
+
+      const configResult = await computeEslintConfig(
+        {jsxA11y: true, solid: true},
+        {un: {plugins: {'jsx-a11y': {settings: {attributes: ATTRIBUTES}}}}},
+      );
+
+      expect(configResult.getConfigByUnPostfix('jsx-a11y')?.settings?.['jsx-a11y-x']).toStrictEqual(
+        {attributes: ATTRIBUTES},
+      );
+      expect(configResult.getConfigByUnPostfix('solid')?.settings?.['jsx-a11y-x']).toBeFalsy();
+    });
+
+    it('reports a label with the `for` attribute outside of the files of `solid` config', async () => {
+      const results = await testEslintConfig(
+        {jsxA11y: true, solid: {files: ['apps/solid/**']}},
+        FIXTURES.labelWithForAttribute,
+        import.meta.dirname,
+      );
+
+      expect(
+        findLintMessageFromLintResults(
+          results,
+          FIXTURES.labelWithForAttribute,
+          'jsx-a11y/label-has-associated-control',
+        ),
+      ).toBeDefined();
     });
   });
 

@@ -8,6 +8,7 @@ import {
   maybeCall,
   resolveArrayOrBooleanRecord,
 } from '../utils';
+import {getJsxA11ySettingsForNativeLabels} from './shared';
 import {
   type ArrayOrBooleanRecord,
   type ExtraPluginsType,
@@ -31,6 +32,8 @@ export interface JsxA11yPluginSettings {
   attributes?: {
     /**
      * Attribute names to treat as the `for` attribute of a `<label>`
+     * @default ['htmlFor']
+     * @default ['htmlFor', 'for'] // if `preact` package is installed, and in the files of `qwik` and `solid` configs
      */
     for?: readonly string[];
   };
@@ -415,7 +418,13 @@ export const buildJsxA11yConfigs = (
   const rn = <RuleName extends string>(ruleName: RuleName) =>
     `${isForAstro ? 'jsx-a11y/' : ''}${ruleName}` as const;
 
-  const pluginSettings = context.getPluginSettings(isForLit ? 'lit-a11y' : 'jsx-a11y');
+  const pluginSettings = isForLit
+    ? context.getPluginSettings('lit-a11y')
+    : {
+        ...context.getPluginSettings('jsx-a11y'),
+        // Solid and Qwik have their own configs, which set it for their files
+        ...(context.packagesInfo.preact && getJsxA11ySettingsForNativeLabels(context)),
+      };
 
   const configBuilder = context.createConfigBuilder(optionsResolved, prefixFinal);
 

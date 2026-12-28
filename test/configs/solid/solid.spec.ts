@@ -84,6 +84,7 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   jsxWithInnerHtmlProp: 'jsx-with-inner-html-prop.js',
+  styleWithKebabCaseProperty: 'style-with-kebab-case-property.js',
 } as const;
 
 const someSolid2OnlyRuleEntries = (severity: RuleSeverity = ERROR) => ({
@@ -218,6 +219,41 @@ describe('rules', async () => {
     expect(error?.message).toMatchInlineSnapshot(
       '"The innerHTML attribute is dangerous; passing unsanitized input can lead to security vulnerabilities."',
     );
+  });
+});
+
+describe('rules of other plugins', () => {
+  it.each([
+    {solid: false, message: "'background-color' is not in camelCase."},
+    {solid: true, message: undefined},
+  ])(
+    '`css-in-js/property-casing` rule and a `kebab-case` style property: `solid: $solid`',
+    async ({solid, message}) => {
+      const results = await testEslintConfig(
+        {cssInJs: true, solid},
+        FIXTURES.styleWithKebabCaseProperty,
+        import.meta.dirname,
+      );
+
+      expect(
+        findLintMessageFromLintResults(
+          results,
+          FIXTURES.styleWithKebabCaseProperty,
+          'css-in-js/property-casing',
+        )?.message,
+      ).toBe(message);
+    },
+  );
+
+  it('keeps `css-in-js/property-casing` rule on if `propertyCasing` is set', async () => {
+    const configResult = await computeEslintConfig({
+      cssInJs: {propertyCasing: 'kebab-case'},
+      solid: true,
+    });
+
+    const severities = await configResult.getRuleSeveritiesForFile('file.js');
+
+    expect(severities['css-in-js/property-casing']).toBe(2);
   });
 });
 

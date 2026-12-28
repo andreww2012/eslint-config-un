@@ -1,4 +1,5 @@
 import {ERROR, GLOB_JS_TS_X, OFF} from '../constants';
+import {getJsxA11ySettingsForNativeLabels} from './shared';
 import {
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
@@ -41,6 +42,9 @@ export default defineUnConfig<QwikEslintConfigOptions>('qwik', {
       'qwik',
       {
         filesDefault: [GLOB_JS_TS_X],
+        settings: {
+          'jsx-a11y-x': getJsxA11ySettingsForNativeLabels(context),
+        },
       },
     ])
     .addRule('jsx-a', ERROR) // 🟣

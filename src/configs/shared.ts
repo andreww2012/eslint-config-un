@@ -61,6 +61,16 @@ export const resolveIgnoresOption = (
   maybeCall(ignores, {ignoresDefault, ignoresImplicit: []}) || ignoresDefault;
 
 /**
+ * The settings of the `jsx-a11y` rules for the frameworks where labels have the `for` attribute, like
+ * in HTML. The `attributes` setting of the user wins
+ */
+export const getJsxA11ySettingsForNativeLabels = (context: UnConfigContext) =>
+  context.configsMeta.jsxA11y.enabled && !context.getPluginSettings('jsx-a11y')?.attributes
+    ? // `htmlFor` is also what the plugin for Astro renames `for` to
+      {attributes: {for: ['htmlFor', 'for']}}
+    : null;
+
+/**
  * Tells which tools that provide virtual modules are used in the project
  */
 export const detectVirtualModuleProviders = ({
