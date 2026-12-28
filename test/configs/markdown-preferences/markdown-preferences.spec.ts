@@ -88,6 +88,7 @@ describe('basic tests', () => {
 const FIXTURES = {
   headingWithNonSentenceCase: 'heading-non-sentence-case.md',
   nonCanonicalCodeBlockLanguage: 'non-canonical-code-block-language.md',
+  tsxCodeBlock: 'tsx-code-block.md',
   vitepressCustomContainerWithoutSpaceInHeader:
     'vitepress-custom-container-without-space-in-header.md',
 } as const;
@@ -118,6 +119,22 @@ describe('rules', async () => {
     expect(error?.message).toMatchInlineSnapshot(
       '"Use canonical language name "js" instead of "javascript"."',
     );
+  });
+
+  it('`markdown-preferences/canonical-code-block-language` rule does not report `tsx` code blocks', async () => {
+    const results = await testEslintConfig(
+      'markdownPreferences',
+      FIXTURES.tsxCodeBlock,
+      import.meta.dirname,
+    );
+
+    expect(
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.tsxCodeBlock,
+        'markdown-preferences/canonical-code-block-language',
+      ),
+    ).toBeUndefined();
   });
 });
 

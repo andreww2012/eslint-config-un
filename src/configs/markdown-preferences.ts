@@ -228,6 +228,32 @@ const DEFAULT_IGNORE_PATTERNS = [
   /* eslint-enable case-police/string-check -- Only the technical suffix patterns allow mixed capitalization */
 ] as const;
 
+// Copied from https://github.com/ota-meshi/eslint-plugin-markdown-preferences/blob/82e0c36a269a77719906b6a1cac454e9f4ec193d/src/rules/canonical-code-block-language.ts
+// without `tsx`: a code block is parsed according to its language, and `ts` doesn't allow JSX
+const CANONICAL_CODE_BLOCK_LANGUAGES: Readonly<Record<string, string>> = {
+  javascript: 'js',
+  jsx: 'js',
+  mjs: 'js',
+  cjs: 'js',
+  typescript: 'ts',
+  mts: 'ts',
+  cts: 'ts',
+  python: 'py',
+  bash: 'sh',
+  shell: 'sh',
+  zsh: 'sh',
+  yml: 'yaml',
+  markdown: 'md',
+  rust: 'rs',
+  golang: 'go',
+  // cspell:disable-next-line
+  cplusplus: 'cpp',
+  'c++': 'cpp',
+  postgresql: 'sql',
+  mysql: 'sql',
+  sqlite: 'sql',
+};
+
 // `true` or no value means the default value
 const resolveNestedOption = <Value>(value: boolean | Value | undefined, defaultValue: Value) =>
   value == null || value === true ? defaultValue : value;
@@ -318,7 +344,9 @@ export default defineUnConfig<
       },
     ])
     .markCategory('Preference')
-    .addRule('canonical-code-block-language', ERROR)
+    .addRule('canonical-code-block-language', ERROR, [
+      {languages: {...CANONICAL_CODE_BLOCK_LANGUAGES}},
+    ])
     .addRule('emoji-notation', OFF) // ⚠️
     .addRule('heading-casing', enforcedCasingForHeadings == null ? OFF : ERROR, [
       {
