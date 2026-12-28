@@ -3,6 +3,7 @@ import {
   type NoOnlyTestsSubConfigDisabledByDefault,
   generateConfigNoOnlyTests,
   generateDefaultTestFiles,
+  generateIgnoresOfOtherTestRunners,
 } from './shared';
 import {
   type ExtraPluginsType,
@@ -50,6 +51,16 @@ export interface PlaywrightPluginSettings {
  * 📁 Default `files`:
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *
+ * ❌ Default `ignores`: only if `files` are not set
+ * - If `ava`, `jest`, `mocha`, `qunit` or `vitest` config is enabled, the files below, except `*.cy.*`
+ *   files, files with `e2e` in the name, and directories with `cypress`, `e2e` or `playwright` in the
+ *   name:
+ *   - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *   - <code>**&#47;src&#47;**&#47;*[._-]{spec,test}.?([cm])[jt]s?(x)</code>
+ * - If `cypress` config is enabled:
+ *   - <code>**&#47;cypress&#47;**&#47;*.?([cm])[jt]s?(x)</code>
+ *   - <code>**&#47;*.cy.?([cm])[jt]s?(x)</code>
  */
 export interface PlaywrightEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
@@ -99,6 +110,8 @@ export default defineUnConfig<PlaywrightEslintConfigOptions>('playwright', {
       'playwright',
       {
         filesDefault: configFilesFallback,
+        ignoresDefault: generateIgnoresOfOtherTestRunners(context, 'playwright', optionsRaw),
+        ignoresDefaultMergedWithUserIgnores: true,
         settings: {
           playwright: pluginSettings,
         },
@@ -192,5 +205,11 @@ export default defineUnConfig<PlaywrightEslintConfigOptions>('playwright', {
 
   generateConfigNoOnlyTests(context, 'playwright', configNoOnlyTests, optionsResolved, {
     filesDefault: configFilesFallback,
+    ignoresDefault: generateIgnoresOfOtherTestRunners(
+      context,
+      'playwright',
+      optionsRaw,
+      configNoOnlyTests,
+    ),
   });
 });

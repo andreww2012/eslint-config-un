@@ -5,6 +5,7 @@ import {
   type NoOnlyTestsSubConfigEnabledByDefault,
   generateConfigNoOnlyTests,
   generateDefaultTestFiles,
+  generateIgnoresOfOtherTestRunners,
 } from './shared';
 import {
   type ExtraPluginsType,
@@ -60,6 +61,11 @@ export interface MochaPluginSettings {
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;test?(s)/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *
+ * ❌ Default `ignores`: only if `cypress` or `playwright` config is enabled and `files` are not set
+ * - <code>**&#47;{cypress,e2e,playwright}&#47;**&#47;*.?([cm])[jt]s?(x)</code>, except in the `src`
+ *   directories inside of `cypress` and `playwright`
+ * - <code>**&#47;*.cy.?([cm])[jt]s?(x)</code>
  */
 export interface MochaEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
@@ -114,6 +120,8 @@ export default defineUnConfig<MochaEslintConfigOptions, readonly ['js']>('mocha'
         'mocha',
         {
           filesDefault: configFilesFallback,
+          ignoresDefault: generateIgnoresOfOtherTestRunners(context, 'unit', optionsRaw),
+          ignoresDefaultMergedWithUserIgnores: true,
           settings: {
             '': mapKeys(pluginSettings || {}, (_, name) => `mocha/${name}`),
           },
@@ -174,5 +182,11 @@ export default defineUnConfig<MochaEslintConfigOptions, readonly ['js']>('mocha'
 
   generateConfigNoOnlyTests(context, 'mocha', configNoOnlyTests, optionsResolved, {
     filesDefault: configFilesFallback,
+    ignoresDefault: generateIgnoresOfOtherTestRunners(
+      context,
+      'unit',
+      optionsRaw,
+      configNoOnlyTests,
+    ),
   });
 });

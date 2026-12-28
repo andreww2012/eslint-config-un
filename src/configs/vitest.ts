@@ -17,6 +17,7 @@ import {
   generateConfigNoOnlyTests,
   generateConsistentTestItOptions,
   generateDefaultTestFiles,
+  generateIgnoresOfOtherTestRunners,
 } from './shared';
 import {
   type ArrayOrBooleanRecord,
@@ -68,6 +69,11 @@ type EachOrFor = 'each' | 'for';
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
  * - <code>**&#47;*.{bench,benchmark}.?([cm])[jt]s?(x)</code>
+ *
+ * ❌ Default `ignores`: only if `cypress` or `playwright` config is enabled and `files` are not set
+ * - <code>**&#47;{cypress,e2e,playwright}&#47;**&#47;*.?([cm])[jt]s?(x)</code>, except in the `src`
+ *   directories inside of `cypress` and `playwright`
+ * - <code>**&#47;*.cy.?([cm])[jt]s?(x)</code>
  */
 export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
@@ -128,7 +134,8 @@ export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * Will be used to enable TypeScript-specific rules like
    * [`vitest/unbound-method`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/unbound-method.md).
    *
-   * 📁 Default `files`: the parent config's default `files`, restricted to TypeScript extensions
+   * 📁 Default `files` and `ignores`: the default ones of the parent config, with `files` restricted to
+   * TypeScript extensions
    * @default true // if `ts` config is enabled
    */
   configTypescript?:
@@ -402,6 +409,8 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
         'vitest',
         {
           filesDefault: defaultVitestFiles,
+          ignoresDefault: generateIgnoresOfOtherTestRunners(context, 'unit', optionsRaw),
+          ignoresDefaultMergedWithUserIgnores: true,
           settings: {
             vitest: pluginSettings,
           },
@@ -566,6 +575,13 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
         'vitest/ts',
         {
           filesDefault: defaultVitestTypescriptFiles,
+          ignoresDefault: generateIgnoresOfOtherTestRunners(
+            context,
+            'unit',
+            optionsRaw,
+            configTypescript,
+          ),
+          ignoresDefaultMergedWithUserIgnores: true,
           settings: {
             vitest: pluginSettings,
           },
@@ -584,5 +600,11 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
 
   generateConfigNoOnlyTests(context, 'vitest', configNoOnlyTests, optionsResolved, {
     filesDefault: defaultVitestFiles,
+    ignoresDefault: generateIgnoresOfOtherTestRunners(
+      context,
+      'unit',
+      optionsRaw,
+      configNoOnlyTests,
+    ),
   });
 });

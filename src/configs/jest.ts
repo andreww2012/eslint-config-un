@@ -11,6 +11,7 @@ import {
   generateConfigNoOnlyTests,
   generateConsistentTestItOptions,
   generateDefaultTestFiles,
+  generateIgnoresOfOtherTestRunners,
 } from './shared';
 import {
   type ArrayOrBooleanRecord,
@@ -93,6 +94,11 @@ interface JestExtendedSubConfigOptions<
  * 📁 Default `files`:
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *
+ * ❌ Default `ignores`: only if `cypress` or `playwright` config is enabled and `files` are not set
+ * - <code>**&#47;{cypress,e2e,playwright}&#47;**&#47;*.?([cm])[jt]s?(x)</code>, except in the `src`
+ *   directories inside of `cypress` and `playwright`
+ * - <code>**&#47;*.cy.?([cm])[jt]s?(x)</code>
  */
 export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
@@ -101,7 +107,7 @@ export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
   /**
    * Suggests using the matchers of the `jest-extended` package instead of some assertion forms.
    *
-   * 📁 Default `files`: same as the parent config's default `files`
+   * 📁 Default `files` and `ignores`: same as the default ones of the parent config
    *
    * 🧩 Main plugin: [`eslint-plugin-jest-extended`](https://npmx.dev/eslint-plugin-jest-extended)
    * @default true // if `jest-extended` package is installed
@@ -115,7 +121,8 @@ export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType =
    * or
    * [`jest/unbound-method`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/unbound-method.md).
    *
-   * 📁 Default `files`: the parent config's default `files`, restricted to TypeScript extensions
+   * 📁 Default `files` and `ignores`: the default ones of the parent config, with `files` restricted to
+   * TypeScript extensions
    * @default true // if `ts` config is enabled
    */
   configTypescript?:
@@ -320,6 +327,8 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
         'jest',
         {
           filesDefault: defaultJestFiles,
+          ignoresDefault: generateIgnoresOfOtherTestRunners(context, 'unit', optionsRaw),
+          ignoresDefaultMergedWithUserIgnores: true,
           settings: {
             jest: pluginSettings,
           },
@@ -432,6 +441,12 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
 
   generateConfigNoOnlyTests(context, 'jest', configNoOnlyTests, optionsResolved, {
     filesDefault: defaultJestFiles,
+    ignoresDefault: generateIgnoresOfOtherTestRunners(
+      context,
+      'unit',
+      optionsRaw,
+      configNoOnlyTests,
+    ),
   });
 
   const defaultJestTypescriptFiles = generateDefaultTestFiles(GLOB_TS_X_EXTENSION);
@@ -442,6 +457,13 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
         'jest/ts',
         {
           filesDefault: defaultJestTypescriptFiles,
+          ignoresDefault: generateIgnoresOfOtherTestRunners(
+            context,
+            'unit',
+            optionsRaw,
+            configTypescript,
+          ),
+          ignoresDefaultMergedWithUserIgnores: true,
           settings: {
             jest: pluginSettings,
           },
@@ -479,6 +501,13 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
         'jest/extended',
         {
           filesDefault: defaultJestFiles,
+          ignoresDefault: generateIgnoresOfOtherTestRunners(
+            context,
+            'unit',
+            optionsRaw,
+            configJestExtended,
+          ),
+          ignoresDefaultMergedWithUserIgnores: true,
           settings: {
             jest: pluginSettings,
           },

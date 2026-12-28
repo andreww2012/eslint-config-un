@@ -3,6 +3,7 @@ import {
   type NoOnlyTestsSubConfigDisabledByDefault,
   generateConfigNoOnlyTests,
   generateDefaultTestFiles,
+  generateIgnoresOfOtherTestRunners,
 } from './shared';
 import {
   type ExtraPluginsType,
@@ -19,6 +20,11 @@ import {
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;test?(s)/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *
+ * ❌ Default `ignores`: only if `cypress` or `playwright` config is enabled and `files` are not set
+ * - <code>**&#47;{cypress,e2e,playwright}&#47;**&#47;*.?([cm])[jt]s?(x)</code>, except in the `src`
+ *   directories inside of `cypress` and `playwright`
+ * - <code>**&#47;*.cy.?([cm])[jt]s?(x)</code>
  */
 export interface AvaEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
@@ -87,6 +93,8 @@ export default defineUnConfig<AvaEslintConfigOptions>('ava', {enabledBy: {packag
       'ava',
       {
         filesDefault: configFilesFallback,
+        ignoresDefault: generateIgnoresOfOtherTestRunners(context, 'unit', optionsRaw),
+        ignoresDefaultMergedWithUserIgnores: true,
       },
     ])
     .addRule(
@@ -142,6 +150,12 @@ export default defineUnConfig<AvaEslintConfigOptions>('ava', {enabledBy: {packag
 
   generateConfigNoOnlyTests(context, 'ava', configNoOnlyTests, optionsResolved, {
     filesDefault: configFilesFallback,
+    ignoresDefault: generateIgnoresOfOtherTestRunners(
+      context,
+      'unit',
+      optionsRaw,
+      configNoOnlyTests,
+    ),
   });
 
   const configBuilderPackageJson = context.createConfigBuilder(configPackageJson, 'ava');
