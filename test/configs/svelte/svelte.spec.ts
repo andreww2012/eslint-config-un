@@ -87,6 +87,7 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  legacyComponentWithProps: 'legacy-component-with-props.svelte',
   browserGlobals: 'browser-globals.svelte',
   counterRunesModule: 'counter.svelte.js',
   scriptWithTopLevelAwait: 'published-package/script-with-top-level-await.svelte',
@@ -178,6 +179,26 @@ describe('rules', async () => {
     expect(
       configResultWithTypeInfoSplit.getRuleSeverities('svelte/@type-information'),
     ).toMatchObject({'svelte/no-unused-props': 2, 'svelte/require-event-prefix': 2});
+  });
+});
+
+describe('rules of other plugins', () => {
+  it('does not report the props, the assignments triggering an update and the module variables of a component', async () => {
+    const [lintResult] = await testEslintConfig(
+      {import: true, js: true, svelte: true, unicorn: true},
+      FIXTURES.legacyComponentWithProps,
+      import.meta.dirname,
+    );
+
+    expect(lintResult?.messages.map(({ruleId}) => ruleId)).not.toIncludeAnyMembers([
+      // `null` is for parsing errors
+      null,
+      'import/no-mutable-exports',
+      'no-self-assign',
+      'no-undef-init',
+      'no-useless-assignment',
+      'unicorn/no-useless-undefined',
+    ]);
   });
 });
 

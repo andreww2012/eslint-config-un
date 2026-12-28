@@ -325,6 +325,14 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     .disableAnyRule('sonar', 'no-unused-collection')
     // False positives in component scripts, which are compiled into a function
     .disableAnyRule('node', 'no-top-level-await')
+    // The next instance of the component uses the values assigned to the module variables
+    .disableAnyRule('', 'no-useless-assignment')
+    // Legacy components declare props with `export let`, which are required without a default
+    // value, and are updated by assignments like `items = items`
+    .disableAnyRule('import', 'no-mutable-exports')
+    .disableAnyRule('', 'no-self-assign')
+    .disableAnyRule('', 'no-undef-init')
+    .disableAnyRule('unicorn', 'no-useless-undefined')
     .enableConfigTesterForPlugin('svelte', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => !arrayIncludes(SVELTE_SYSTEM_RULES, ruleName),
