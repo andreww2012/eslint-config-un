@@ -136,7 +136,7 @@ describe('rules', async () => {
     const results = await testEslintConfig(
       {svelte: true, node: true},
       FIXTURES.scriptWithTopLevelAwait,
-      import.meta.dirname,
+      {searchFixturesRelativeToPath: import.meta.dirname, un: {mode: 'lib'}},
     );
 
     expect(

@@ -574,6 +574,7 @@ describe('client scripts of Astro files', () => {
 
   it('leaves out of the Astro files what an entry ignoring their client scripts turns on', async () => {
     const {config, getRuleEntries} = await resolveOxlintConfig({
+      mode: 'lib', // Turns `node/no-top-level-await` on
       configs: {node: true, astro: {configJsxA11y: false}},
     });
 

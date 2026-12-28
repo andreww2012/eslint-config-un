@@ -71,6 +71,10 @@ The plugin itself looks for the version in this order:
 5. `devEngines.runtime` (the entry with `name: "node"`)
 6. `>=16.0.0`
 
+### Libraries
+
+[`node/no-top-level-await`](https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/no-top-level-await.md) and [`node/no-unpublished-require`](https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/no-unpublished-require.md) only make sense for published packages, so they are only enabled in `lib` [mode](/reference/root-options#mode).
+
 ### Scripts inside HTML files and Astro components
 
 This Config does not lint the scripts inside HTML files and the client-side `<script>` blocks of Astro components, because they run in browsers.

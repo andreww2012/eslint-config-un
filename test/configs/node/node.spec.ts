@@ -175,6 +175,25 @@ describe('rules', () => {
       expect(configResult.getRuleEntrySeverity('node', 'unicorn/prefer-dispose')).toBe(0);
     });
   });
+
+  describe('rules about published modules', () => {
+    const RULES = ['node/no-top-level-await', 'node/no-unpublished-require'] as const;
+
+    it.each([
+      ['app', 'src/index.js', 0],
+      ['lib', 'src/index.js', 2],
+      ['lib', 'esbuild.config.mjs', 0],
+    ] as const)(
+      'in `%s` mode, sets their severity in `%s` to `%i`',
+      async (mode, filePath, severity) => {
+        const configResult = await computeEslintConfig('node', {un: {mode}});
+
+        const severities = await configResult.getRuleSeveritiesForFile(filePath);
+
+        expect(RULES.map((ruleName) => severities[ruleName])).toStrictEqual([severity, severity]);
+      },
+    );
+  });
 });
 
 describe('un options', () => {

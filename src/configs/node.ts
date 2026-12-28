@@ -252,6 +252,10 @@ export default defineUnConfig<NodeEslintConfigOptions>('node', {
 
   const userNodeVersion = parseRange(closestPackageJson?.engines?.node || '');
 
+  // Without `files` in `package.json`, the rules treat all files as published, and not all of them
+  // respect `private: true`
+  const publishedModulesSeverity = context.rootOptions.mode === 'lib' ? ERROR : OFF;
+
   const configBuilder = context.createConfigBuilder(optionsResolved, 'node');
 
   // Legend:
@@ -299,10 +303,10 @@ export default defineUnConfig<NodeEslintConfigOptions>('node', {
     .addRule('no-restricted-import', OFF)
     .addRule('no-restricted-require', OFF)
     .addRule('no-sync', OFF)
-    .addRule('no-top-level-await', ERROR, [{ignoreBin: true}]) // ✖️
+    .addRule('no-top-level-await', publishedModulesSeverity, [{ignoreBin: true}]) // ✖️
     .addRule('no-unpublished-bin', ERROR) // 🟢
     .addRule('no-unpublished-import', OFF) // TODO 🟢 only disable when import plugin is enabled?
-    .addRule('no-unpublished-require', ERROR) // TODO 🟢 handled by import plugin too?
+    .addRule('no-unpublished-require', publishedModulesSeverity) // TODO 🟢 handled by import plugin too?
     .addRule(
       'no-unsupported-features/es-builtins',
       ERROR,
