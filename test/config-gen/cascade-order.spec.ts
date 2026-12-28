@@ -42,6 +42,7 @@ describe('cascade order', () => {
       eslint-config-un/css/unicorn
       eslint-config-un/css-in-js
       eslint-config-un/cypress
+      eslint-config-un/cypress/globals
       eslint-config-un/cypress/no-only-tests
       eslint-config-un/de-morgan
       eslint-config-un/depend
@@ -276,6 +277,7 @@ describe('cascade order', () => {
       eslint-config-un/graphql/processor
       eslint-config-un/graphql
       eslint-config-un/jest
+      eslint-config-un/jest/globals
       eslint-config-un/jest/no-only-tests
       eslint-config-un/jest/ts
       eslint-config-un/jest/extended

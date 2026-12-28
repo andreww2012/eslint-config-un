@@ -3,7 +3,7 @@ beforeEach(() => {
 });
 
 describe('basic tests', () => {
-  it('creates `cypress` eslint config and loads `cypress` plugin if set to `true`', async () => {
+  it('creates `cypress` and `cypress/globals` eslint configs and loads `cypress` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('cypress');
 
     const config = configResult.getConfigByUnPostfix('cypress');
@@ -14,13 +14,18 @@ describe('basic tests', () => {
     );
     expect(config?.ignores?.length).toBeGreaterThan(0);
 
+    expect(configResult.getConfigByUnPostfix('cypress/globals')?.files).toMatchInlineSnapshot(
+      '["**/cypress/**/*.?([cm])[jt]s?(x)"]',
+    );
+
     expect(configResult.getLoadedPlugin('cypress')).toBeDefined();
   });
 
-  it('does not create `cypress` eslint config and does not load `cypress` plugin if set to `false`', async () => {
+  it('does not create `cypress` and `cypress/globals` eslint configs and does not load `cypress` plugin if set to `false`', async () => {
     const configResult = await computeEslintConfig({cypress: false});
 
     expect(configResult.getConfigByUnPostfix('cypress')).toBeUndefined();
+    expect(configResult.getConfigByUnPostfix('cypress/globals')).toBeUndefined();
     expect(configResult.getLoadedPlugin('cypress')).toBeUndefined();
   });
 
@@ -82,6 +87,7 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  supportFile: 'cypress/support/commands.js',
   cyWaitWithNumber: 'cy-wait-with-number/test.cy.js',
 } as const;
 
@@ -105,6 +111,18 @@ describe('rules', async () => {
 
     expect(
       findLintMessageFromLintResults(results, FIXTURES.cyWaitWithNumber, 'no-undef'),
+    ).toBeUndefined();
+  });
+
+  it('defines the globals of Cypress in its support files', async () => {
+    const results = await testEslintConfig(
+      {cypress: true, js: true},
+      FIXTURES.supportFile,
+      import.meta.dirname,
+    );
+
+    expect(
+      findLintMessageFromLintResults(results, FIXTURES.supportFile, 'no-undef'),
     ).toBeUndefined();
   });
 
