@@ -3,6 +3,9 @@ for rule types generation.
 The original package does not export `normalizeIdentifier` from its entry point, so its internal
 `toSafeString` is used instead
 
+Rules whose schema is an array accept no more options than it lists, but the types of tuples are open
+unless `additionalItems` is `false`
+
 diff --git a/dist/core.d.mts b/dist/core.d.mts
 index 909d28cd462acedbfc47b5e261ae8cc4fe553731..ceb1b6217bec1f7cb5b00b34a101c51519bcdc03 100644
 --- a/dist/core.d.mts
@@ -24,3 +27,11 @@ index ba36262285a9f95e0008533ad6090f6a57485d96..30d40b8fb4dabfbc54373ecb72b17f3a
  
  //#region src/core.ts
  async function flatConfigsToPlugins(configs, options = {}) {
+@@ -80,6 +81,7 @@ async function compileRule(ruleName, rule, compileOptions = {}) {
+ 	const schema = Array.isArray(meta.schema) ? {
+ 		type: "array",
+ 		items: meta.schema,
++		additionalItems: false,
+ 		definitions: meta.schema?.[0]?.definitions
+ 	} : meta.schema;
+ 	let overriddenRootSchemaId;
