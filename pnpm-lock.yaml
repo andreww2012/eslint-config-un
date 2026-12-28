@@ -574,8 +574,8 @@ importers:
         specifier: 30.5.2
         version: 30.5.2(supports-color@7.2.0)
       '@mmd-toolkit/eslint-plugin':
-        specifier: 0.5.1
-        version: 0.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+        specifier: 0.5.2
+        version: 0.5.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@next/eslint-plugin-next':
         specifier: 16.5.3
         version: 16.5.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -4255,8 +4255,8 @@ packages:
   '@microsoft/tsdoc@0.17.1':
     resolution: {integrity: sha512-VHyYyyoH63jFoO3shpw9Zfijk5v/9p/VrClW35z0/q6ooK7sSmxpzOkS4iZPxs3vO4XtBW4H38HRAKkAMIK7DA==}
 
-  '@mmd-toolkit/eslint-plugin@0.5.1':
-    resolution: {integrity: sha512-xuf+KESJ4RsOm45AJ3pb+SJVlTNvrxg/0Xo7B+i3P7hNL6X/P97AI0A2Y8wItd79n+WZewYnlYTFD7J/0RvMoA==}
+  '@mmd-toolkit/eslint-plugin@0.5.2':
+    resolution: {integrity: sha512-vIrHhxbiP4hnSXWKiM4U3d6yXj4d46Ygbx2qu2cQOIHTHInev/jEvnVbSEt6Bx0iqpXJKB/3jq0hX7r0/QwqFw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       '@mmd-toolkit/ast': '*'
@@ -4265,11 +4265,11 @@ packages:
       '@mmd-toolkit/ast':
         optional: true
 
-  '@mmd-toolkit/parser@0.4.1':
-    resolution: {integrity: sha512-TTek1uGsBUPnYDRasE6uFQpO6sWKVwjMFKT0K0qVN6b+3CES2ujko7ospZROTIT2sR2AmQHkEQEMYBOXCbILdg==}
+  '@mmd-toolkit/parser@0.4.2':
+    resolution: {integrity: sha512-3PD9IKluHxJzHnft2R+eyX7KtMFEJwaYKHRzW4ByoHV3GsCxB1Wq3SfMETRRrR5wRNEZVBoDNYPYiWaJkb+71A==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
-      '@mmd-toolkit/ast': ^0.4.1
+      '@mmd-toolkit/ast': ^0.4.2
     peerDependenciesMeta:
       '@mmd-toolkit/ast':
         optional: true
@@ -18718,15 +18718,15 @@ snapshots:
 
   '@microsoft/tsdoc@0.17.1': {}
 
-  '@mmd-toolkit/eslint-plugin@0.5.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))':
+  '@mmd-toolkit/eslint-plugin@0.5.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))':
     dependencies:
       '@eslint/core': 1.2.1
       '@eslint/plugin-kit': 0.7.3
-      '@mmd-toolkit/parser': 0.4.1
+      '@mmd-toolkit/parser': 0.4.2
       '@ota-meshi/ast-token-store': 0.3.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  '@mmd-toolkit/parser@0.4.1': {}
+  '@mmd-toolkit/parser@0.4.2': {}
 
   '@modelcontextprotocol/client@2.6.0':
     dependencies:
