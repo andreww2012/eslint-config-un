@@ -757,8 +757,8 @@ importers:
         specifier: 13.12.0
         version: 13.12.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-erasable-syntax-only:
-        specifier: 0.7.3
-        version: 0.7.3(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
+        specifier: 0.8.0
+        version: 0.8.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       eslint-plugin-es-x:
         specifier: 10.1.0
         version: 10.1.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -9706,9 +9706,9 @@ packages:
       '@typescript-eslint/parser':
         optional: true
 
-  eslint-plugin-erasable-syntax-only@0.7.3:
-    resolution: {integrity: sha512-OYVC+RhPAe3HqJufYvCSbZZErH+G14Bw4jkUykNpdP9xQx3u/+LeuCh1VziTX54WnffDQqoKsSktLiUsRsFv0Q==}
-    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
+  eslint-plugin-erasable-syntax-only@0.8.0:
+    resolution: {integrity: sha512-hpv5deUbUxnPpZpwwM/tGx8LVoqWxs6C6xOQOOpXfKeiTigzXUhgAq9ABip50Xpk2LJMwYvFelxDVf6vRKP0gA==}
+    engines: {node: ^22.22.2 || >=24}
     peerDependencies:
       '@typescript-eslint/parser': '>=8'
       eslint: '>=9'
@@ -24056,7 +24056,7 @@ snapshots:
       - '@babel/eslint-parser'
       - typescript
 
-  eslint-plugin-erasable-syntax-only@0.7.3(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0):
+  eslint-plugin-erasable-syntax-only@0.8.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0):
     dependencies:
       '@typescript-eslint/parser': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       '@typescript-eslint/utils': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
