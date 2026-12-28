@@ -124,6 +124,7 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   emptyLifecycleMethod: 'empty-lifecycle-method.ts',
+  serviceInConstructor: 'service-in-constructor.ts',
 } as const;
 
 describe('rules', async () => {
@@ -152,6 +153,33 @@ describe('rules', async () => {
 
     expect(error?.message).toMatchInlineSnapshot('"Lifecycle methods should not be empty"');
   });
+});
+
+describe('rules of other plugins', () => {
+  it.each([
+    {
+      angular: false,
+      message: 'All imports in the declaration are only used as types. Use `import type`.',
+    },
+    {angular: true, message: undefined},
+  ])(
+    '`ts/consistent-type-imports` rule and a service injected in a constructor: `angular: $angular`',
+    async ({angular, message}) => {
+      const results = await testEslintConfig(
+        {angular, ts: {configTypeAware: false}},
+        FIXTURES.serviceInConstructor,
+        import.meta.dirname,
+      );
+
+      expect(
+        findLintMessageFromLintResults(
+          results,
+          FIXTURES.serviceInConstructor,
+          'ts/consistent-type-imports',
+        )?.message,
+      ).toBe(message);
+    },
+  );
 });
 
 describe('un options', () => {

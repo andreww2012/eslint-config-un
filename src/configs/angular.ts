@@ -553,6 +553,9 @@ export default defineUnConfig<AngularEslintConfigOptions>('angular', {
     .addRule(...getPluginRuleSeverity('use-injectable-provided-in', ERROR))
     .addRule(...getPluginRuleSeverity('use-lifecycle-interface', ERROR)) // 🟢(warns)
     .addRule(...getPluginRuleSeverity('use-pipe-transform-interface', ERROR)) // 🟢
+    // Angular needs the injected classes at runtime, and the rule only knows it with
+    // `emitDecoratorMetadata`, which Angular doesn't use
+    .disableAnyRule('ts', 'consistent-type-imports')
     .enableConfigTesterForPlugin('angular', {includeDeprecated: true})
     .addOverrides();
 
