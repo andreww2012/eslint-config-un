@@ -1,5 +1,12 @@
 // cspell:ignore idential
-import {ERROR, GLOB_JS_TS_X_EXTENSION, GLOB_TS_X_EXTENSION, OFF, WARNING} from '../constants';
+import {
+  ERROR,
+  GLOB_JS_TS_X_EXTENSION,
+  GLOB_JS_X,
+  GLOB_TS_X_EXTENSION,
+  OFF,
+  WARNING,
+} from '../constants';
 import {RULE_CATEGORIES_PER_PLUGIN} from '../eslint-rule-categories.gen';
 import {pluginsLoaders} from '../loaders';
 import type {Prettify} from '../types';
@@ -555,6 +562,13 @@ export default defineUnConfig<VitestEslintConfigOptions>('vitest', {
       rulesToSkipInConfig: (ruleName) => VITEST_RULES_REQUIRING_TYPE_INFORMATION_SET.has(ruleName),
     })
     .addOverrides();
+
+  configBuilder
+    ?.addConfig(['vitest/js', {applyUserFilesAndIgnores: false}], {
+      files: [GLOB_JS_X],
+    })
+    // JavaScript has no type parameters
+    .disableAnyRule('vitest', 'require-mock-type-parameters');
 
   const defaultVitestTypescriptFiles = generateDefaultTestFiles(GLOB_TS_X_EXTENSION, {
     includeVitestBenchmarkFiles: true,
