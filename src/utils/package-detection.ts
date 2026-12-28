@@ -77,6 +77,10 @@ const resolveOwnPackageJsonUrl = (packageName: string) => {
 export const isOwnCopyImportable = (packageName: string) =>
   !isInstalledInSharedStore || resolveOwnPackageJsonUrl(packageName) != null;
 
+/** Whether the package is installed where our own code can import it */
+export const isOwnCopyInstalled = (packageName: string) =>
+  resolveOwnPackageJsonUrl(packageName) != null;
+
 /** Resolves the module the way the project itself would, which our own `import()` may not */
 export const resolveFromProject = (specifier: string, projectDirectory: string) =>
   attempt(() =>

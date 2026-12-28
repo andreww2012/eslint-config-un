@@ -75,6 +75,7 @@ export default eslintConfig({
   Then each element gets an entry of its own.
 - For a Config that requests a language but does not lint only its files, the language's own default files are used.
   For example, `parsing.tsrx` stays on `.tsrx` and `.ripple` files, even though the [`tsrx`](/configs/tsrx) Config also lints `.js` and `.ts` files.
+- The [`ember`](/configs/ember) Config also requests the `ts` language for `.js` files, because ESLint's own parser doesn't support decorators.
 - Your `dialect` and `languageOptions` win over the defaults of the language itself, such as the Tailwind CSS syntax used for `.css` files when [`tailwindcss`](https://npmx.dev/tailwindcss) is installed.
 
 ## Type information
