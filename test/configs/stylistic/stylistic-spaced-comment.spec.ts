@@ -1,8 +1,10 @@
+import {ESLint} from 'eslint';
 import {GLOB_HTM_HTML, GLOB_YML_YAML} from '#src/constants';
 
 const FIXTURES = {
   licenseAndBundlerAnnotationComments: 'license-and-bundler-annotation-comments.js',
   commentWithoutSpace: 'comment-without-space.js',
+  lineCommentsWithMarkers: 'line-comments-with-markers.js',
 } as const;
 
 describe('stylistic: sub config `spacedComment`', () => {
@@ -52,7 +54,7 @@ describe('stylistic: sub config `spacedComment`', () => {
       expect(
         configResult.getRuleEntry('stylistic/spaced-comment', 'stylistic/spaced-comment'),
       ).toMatchInlineSnapshot(
-        '[2, "always", {"block": {"balanced": true, "markers": ["!", "#__PURE__", "@__PURE__", "#__NO_SIDE_EFFECTS__", "@__NO_SIDE_EFFECTS__"]}}]',
+        '[2, "always", {"block": {"balanced": true, "markers": ["!", "#__PURE__", "@__PURE__", "#__NO_SIDE_EFFECTS__", "@__NO_SIDE_EFFECTS__"]}, "line": {"markers": ["!", "", "/", "#", "#region", "#endregion"]}}]',
       );
     });
 
@@ -104,6 +106,41 @@ describe('stylistic: sub config `spacedComment`', () => {
           'stylistic/spaced-comment',
         ),
       ).toBeUndefined();
+    });
+
+    it('`stylistic/spaced-comment` rule does not report line comments that need no space', async () => {
+      const results = await testEslintConfig(
+        'stylistic',
+        FIXTURES.lineCommentsWithMarkers,
+        import.meta.dirname,
+      );
+
+      expect(
+        findLintMessageFromLintResults(
+          results,
+          FIXTURES.lineCommentsWithMarkers,
+          'stylistic/spaced-comment',
+        ),
+      ).toBeUndefined();
+    });
+
+    it.each([
+      ['//text', '// text'],
+      ['//#__PURE__', '// #__PURE__'],
+      ['//#count = 0;', '// #count = 0;'],
+      ['//// text', '// // text'],
+      ['//!text', '//! text'],
+    ])('`stylistic/spaced-comment` rule fixes `%s` to `%s`', async (comment, fixedComment) => {
+      const {config} = await computeEslintConfig('stylistic');
+      const eslint = new ESLint({
+        overrideConfigFile: true,
+        overrideConfig: config,
+        fix: ({ruleId}) => ruleId === 'stylistic/spaced-comment',
+      });
+
+      const [result] = await eslint.lintText(`${comment}\n`, {filePath: 'file.js'});
+
+      expect(result?.output).toBe(`${fixedComment}\n`);
     });
   });
 

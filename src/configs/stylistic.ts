@@ -28,6 +28,8 @@ export interface StylisticEslintConfigOptions<
    * Enforces a space after the start of comments and before the end of block comments.
    * Block comments starting with `!` (license comments) and with bundler annotations, such as
    * `#__PURE__`, are allowed to have no space after the start.
+   * The same goes for line comments starting with `!`, `/` (like `/// keep-sorted`), `#` (like
+   * `//# sourceMappingURL=...`), `#region` and `#endregion`.
    *
    * 📁 Default `files` and `ignores`: inherited from the parent config
    *
@@ -283,6 +285,18 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
               '@__PURE__',
               '#__NO_SIDE_EFFECTS__',
               '@__NO_SIDE_EFFECTS__',
+            ],
+          },
+          line: {
+            markers: [
+              '!', // License comments, which bundlers keep
+              // The fix adds the space after the first marker that matches, so this one, which
+              // always does, turns `//#__PURE__` into `// #__PURE__` and not into `//# __PURE__`
+              '',
+              '/', // Commands of `eslint-plugin-command`
+              '#', // Source maps: `//# sourceMappingURL=`
+              '#region',
+              '#endregion',
             ],
           },
         },
