@@ -38,7 +38,11 @@ describe('testing-library: sub config `angular`', () => {
       });
     });
 
-    it('enables `testing-library/no-dom-import` rule with `angular` module option', () => {
+    it('enables `testing-library/no-dom-import` rule with `angular` module option if `@testing-library/angular` is installed', async () => {
+      addInstalledPackages({'@testing-library/angular': '19.0.0'});
+
+      const configResult = await computeEslintConfig({testingLibrary: {configAngular: true}});
+
       expect(
         configResult.getRuleEntry('testing-library/angular', 'testing-library/no-dom-import'),
       ).toMatchInlineSnapshot('[2, "angular"]');
@@ -253,7 +257,9 @@ describe('testing-library: sub config `angular`', () => {
     });
 
     describe('option: `preferUserEventOverFireEvent`', () => {
-      it('enables `testing-library/prefer-user-event` rule by default', async () => {
+      it('enables `testing-library/prefer-user-event` rule by default if `@testing-library/user-event` is installed', async () => {
+        addInstalledPackages({'@testing-library/user-event': '14.0.0'});
+
         const configResult = await computeEslintConfig({testingLibrary: {configAngular: true}});
 
         expect(

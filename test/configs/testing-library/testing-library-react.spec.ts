@@ -38,6 +38,61 @@ describe('testing-library: sub config `react`', () => {
       });
     });
 
+    it('disables `testing-library/no-dom-import` rule if `@testing-library/react` is not installed', () => {
+      expect(
+        configResult.getRuleEntrySeverity('testing-library/react', 'testing-library/no-dom-import'),
+      ).toBe(0);
+    });
+
+    it.each([
+      {vitest: false, severity: 2},
+      // Vitest has no global `afterEach` by default, so nothing is cleaned up automatically
+      {vitest: true, severity: 0},
+      {vitest: {useGlobalApis: 'optional'}, severity: 0},
+      {vitest: {useGlobalApis: 'always'}, severity: 2},
+    ] as const)(
+      'sets severity of `testing-library/no-manual-cleanup` rule to $severity if `vitest` config is set to `$vitest`',
+      async ({vitest, severity}) => {
+        const configResult = await computeEslintConfig({
+          testingLibrary: {configReact: true},
+          vitest,
+        });
+
+        expect(
+          configResult.getRuleEntrySeverity(
+            'testing-library/react',
+            'testing-library/no-manual-cleanup',
+          ),
+        ).toBe(severity);
+      },
+    );
+
+    it('disables `testing-library/no-manual-cleanup` rule if `vitest` is installed and its config is disabled', async () => {
+      addInstalledPackages({vitest: '5.0.0'});
+
+      const configResult = await computeEslintConfig({
+        testingLibrary: {configReact: true},
+        vitest: false,
+      });
+
+      expect(
+        configResult.getRuleEntrySeverity(
+          'testing-library/react',
+          'testing-library/no-manual-cleanup',
+        ),
+      ).toBe(0);
+    });
+
+    it('enables `testing-library/no-dom-import` rule if `@testing-library/react` is installed', async () => {
+      addInstalledPackages({'@testing-library/react': '1.0.0'});
+
+      const configResult = await computeEslintConfig({testingLibrary: {configReact: true}});
+
+      expect(
+        configResult.getRuleEntry('testing-library/react', 'testing-library/no-dom-import'),
+      ).toStrictEqual([2, 'react']);
+    });
+
     it('includes `fireEvent` in `testing-library/await-async-events` event module list (async for react)', () => {
       expect(
         configResult.getRuleEntry('testing-library/react', 'testing-library/await-async-events'),
@@ -226,7 +281,9 @@ describe('testing-library: sub config `react`', () => {
     });
 
     describe('option: `preferUserEventOverFireEvent`', () => {
-      it('enables `testing-library/prefer-user-event` rule by default', async () => {
+      it('enables `testing-library/prefer-user-event` rule by default if `@testing-library/user-event` is installed', async () => {
+        addInstalledPackages({'@testing-library/user-event': '14.0.0'});
+
         const configResult = await computeEslintConfig({testingLibrary: {configReact: true}});
 
         expect(

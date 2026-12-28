@@ -286,6 +286,8 @@ export interface VitestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
    * Affected rules:
    * - [`vitest/no-importing-vitest-globals`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/no-importing-vitest-globals.md)
    * - [`vitest/prefer-importing-vitest-globals`](https://github.com/vitest-dev/eslint-plugin-vitest/blob/HEAD/docs/rules/prefer-importing-vitest-globals.md)
+   * - [`testing-library/no-manual-cleanup`](https://github.com/testing-library/eslint-plugin-testing-library/blob/HEAD/docs/rules/no-manual-cleanup.md)
+   *   (only enabled for React and Vue if set to `always`)
    * @default 'never'
    */
   useGlobalApis?: 'always' | 'never' | 'optional';
