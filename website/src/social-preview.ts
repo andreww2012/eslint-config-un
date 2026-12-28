@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
-import regularFont from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff?inline';
-import boldFont from '@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff?inline';
-import codeFont from '@fontsource/google-sans-code/files/google-sans-code-latin-400-normal.woff?inline';
-import titleFont from '@fontsource/momo-trust-display/files/momo-trust-display-latin-400-normal.woff?inline';
+import regularFont from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?inline';
+import boldFont from '@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2?inline';
+import codeFont from '@fontsource/google-sans-code/files/google-sans-code-latin-400-normal.woff2?inline';
+import titleFont from '@fontsource/momo-trust-display/files/momo-trust-display-latin-400-normal.woff2?inline';
 import {publicDir, srcDir} from 'astro:config/server';
 import type {CollectionEntry} from 'astro:content';
 import satori from 'satori';
