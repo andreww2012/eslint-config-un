@@ -29,6 +29,7 @@ const FIXTURES = {
   clientScripts: 'client-scripts.astro',
   commonjsStyle: 'commonjs-style.js',
   component: 'component.vue',
+  decoratedClass: 'decorated-class.ts',
   disableEverything: 'disable-everything.js',
   disableNextLineWithoutRules: 'disable-next-line-without-rules.js',
   errorHandling: 'error-handling.js',
@@ -400,6 +401,14 @@ describe('oxlint and ESLint report the same', () => {
     expect(eslintReports).toIncludeAllMembers(oxlintReports);
     expect(eslintReports).toContainEqual(expect.stringContaining('ts/no-unused-vars'));
   });
+});
+
+it('oxlint does not turn the imports that decorator metadata may need at runtime into type imports', async () => {
+  const project = await createProject({configs: {ts: true}}, [FIXTURES.decoratedClass]);
+
+  await expect(project.lintWithOxlint()).resolves.toMatchInlineSnapshot(
+    '["decorated-class.ts:7:10 ts/no-explicit-any Unexpected any. Specify a different type."]',
+  );
 });
 
 it('oxlint keeps the autofixes disabled, like ESLint', async () => {

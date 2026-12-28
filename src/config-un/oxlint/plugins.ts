@@ -307,8 +307,10 @@ const TYPESCRIPT_ESLINT_PARSER_SERVICES = Object.freeze({
   program: null,
   esTreeNodeToTSNodeMap: new WeakMap(),
   tsNodeToESTreeNodeMap: new WeakMap(),
-  emitDecoratorMetadata: false,
-  experimentalDecorators: false,
+  // oxlint doesn't tell the compiler options. These are on, as otherwise the fixes of
+  // `ts/consistent-type-imports` would break the imports that decorator metadata needs at runtime
+  emitDecoratorMetadata: true,
+  experimentalDecorators: true,
   isolatedDeclarations: false,
 });
 
