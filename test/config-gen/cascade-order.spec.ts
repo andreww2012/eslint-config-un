@@ -53,11 +53,6 @@ describe('cascade order', () => {
       eslint-config-un/e18e/performance-improvements/@type-information
       eslint-config-un/effector
       eslint-config-un/effector/@type-information
-      eslint-config-un/ember/glimmer-templates
-      eslint-config-un/ember
-      eslint-config-un/ember/@type-information
-      eslint-config-un/ember/tests
-      eslint-config-un/ember/no-only-tests
       eslint-config-un/erasable-syntax-only
       eslint-config-un/eslint-comments
       eslint-config-un/eslint-plugin
@@ -271,6 +266,14 @@ describe('cascade order', () => {
       eslint-config-un/astro
       eslint-config-un/astro/client-scripts
       eslint-config-un/jsx-a11y/astro
+      eslint-config-un/ember/glimmer-templates
+      eslint-config-un/ember
+      eslint-config-un/ember/@type-information
+      eslint-config-un/ember/gts
+      eslint-config-un/ember/allow-default-export
+      eslint-config-un/ember/router
+      eslint-config-un/ember/tests
+      eslint-config-un/ember/no-only-tests
       eslint-config-un/es
       eslint-config-un/github-actions
       eslint-config-un/graphql/processor

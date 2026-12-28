@@ -1,11 +1,16 @@
+import globals from 'globals';
+import {intersectParentConfigFilesWithProvidedFiles} from '../config-un/shared';
 import {ERROR, GLOB_JS_TS, GLOB_JS_TS_EXTENSION, OFF, WARNING} from '../constants';
 import {RULE_CATEGORIES_PER_PLUGIN} from '../eslint-rule-categories.gen';
 import type {Prettify} from '../types';
 import {arrayIncludes} from '../utils';
 import {
+  CORE_RULES_HANDLED_BY_TS_COMPILER,
   type NoOnlyTestsSubConfigEnabledByDefault,
   generateConfigNoOnlyTests,
   generateDefaultTestFiles,
+  resolveFilesOption,
+  resolveIgnoresOption,
 } from './shared';
 import {
   type ExtraPluginsType,
@@ -38,6 +43,12 @@ export interface EmberPluginSettings {
  * 📁 Default `files`:
  * - <code>**&#47;*.?([cm])[jt]s</code>
  * - <code>**&#47;*.{gjs,gts}</code>
+ *
+ * Default exports
+ * ([`import/no-default-export`](https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/no-default-export.md)
+ * rule) are allowed in the `app` and `addon` directories, in the directories for classes like
+ * `components` and `services` inside of `src` and `tests`, and in `*.{gjs,gts}` files, as Ember finds
+ * the classes and components by them.
  */
 export interface EmberEslintConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
@@ -80,10 +91,41 @@ export interface EmberEslintConfigOptions<
 
 const GLIMMER_TEMPLATES_FILES = ['**/*.{gjs,gts}'] as const;
 
+// The resolver of Ember finds the classes in these directories by their default exports
+const RESOLVED_DIRECTORIES = [
+  'adapters',
+  'components',
+  'controllers',
+  'helpers',
+  'initializers',
+  'instance-initializers',
+  'models',
+  'modifiers',
+  'routes',
+  'serializers',
+  'services',
+  'transforms',
+] as const;
+
+const FILES_WITH_DEFAULT_EXPORT = [
+  ...GLIMMER_TEMPLATES_FILES,
+  `**/{app,addon}/**/*.${GLOB_JS_TS_EXTENSION}`,
+  // Addons in the v2 format, and classes only used in tests
+  `**/{src,tests}/{${RESOLVED_DIRECTORIES.join(',')}}/**/*.${GLOB_JS_TS_EXTENSION}`,
+] as const;
+
+// Apps with the strict resolver may define the router together with the app, or in tests
+const FILES_WITH_ROUTER = [
+  `**/{app,router,test-helper}.${GLOB_JS_TS_EXTENSION}`,
+  '**/{app,router}.{gjs,gts}',
+] as const;
+
 const EMBER_TESTING_RELATED_RULES = RULE_CATEGORIES_PER_PLUGIN.ember.testing;
 
 export default defineUnConfig<EmberEslintConfigOptions>('ember', {
   enabledBy: {package: 'ember-source'},
+  // Turns off rules of other configs
+  phase: 'late',
 })((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {
     configTestFiles: true,
@@ -92,14 +134,17 @@ export default defineUnConfig<EmberEslintConfigOptions>('ember', {
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'ember');
 
-  configBuilder?.addConfig([
-    'ember/glimmer-templates',
-    {
-      applyUserFilesAndIgnores: false,
-      filesDefault: [...GLIMMER_TEMPLATES_FILES],
-      parseWith: 'ember',
-    },
-  ]);
+  configBuilder?.addConfig(
+    [
+      'ember/glimmer-templates',
+      {
+        applyUserFilesAndIgnores: false,
+        filesDefault: [...GLIMMER_TEMPLATES_FILES],
+        parseWith: 'ember',
+      },
+    ],
+    {languageOptions: {globals: globals.browser}},
+  );
 
   const pluginSettings = context.getPluginSettings('ember');
   const {configTestFiles, enforceGettersInComputedProperties, enforceGlimmerComponents} =
@@ -416,6 +461,33 @@ export default defineUnConfig<EmberEslintConfigOptions>('ember', {
     .addOverrides();
 
   const configBuilderTests = context.createConfigBuilder(configTestFiles, 'ember');
+
+  configBuilder
+    ?.addConfig(['ember/gts', {applyUserFilesAndIgnores: false}], {files: ['**/*.gts']})
+    .disableBulkRules(CORE_RULES_HANDLED_BY_TS_COMPILER);
+
+  const userFiles = resolveFilesOption(optionsResolved.files, []);
+  const entryOptions = {
+    applyUserFilesAndIgnores: false,
+    ignoresDefault: resolveIgnoresOption(optionsResolved.ignores, []),
+  } as const;
+  const limitToUserFiles = (files: readonly string[]) =>
+    userFiles.length > 0
+      ? intersectParentConfigFilesWithProvidedFiles(userFiles, [...files])
+      : [...files];
+
+  configBuilder
+    ?.addConfig(['ember/allow-default-export', entryOptions], {
+      files: limitToUserFiles(FILES_WITH_DEFAULT_EXPORT),
+    })
+    .disableAnyRule('import', 'no-default-export')
+    .addOverrides({onlyAny: true});
+
+  configBuilder
+    ?.addConfig(['ember/router', entryOptions], {files: limitToUserFiles(FILES_WITH_ROUTER)})
+    // Takes `Router.map(function () {...})` for the method of arrays
+    .disableAnyRule('', 'array-callback-return')
+    .addOverrides({onlyAny: true});
 
   const configTestsFilesFallback = generateDefaultTestFiles(GLOB_JS_TS_EXTENSION);
 
