@@ -1,3 +1,4 @@
+// cspell:ignore licend licstart
 import {ERROR, GLOB_TS_X, OFF, WARNING} from '../constants';
 import {getKeysOfTruthyValues, isArray, objectFromKeys} from '../utils';
 import {
@@ -288,7 +289,7 @@ export interface JsdocEslintConfigOptions<
    *
    * Affected rule:
    * - [`jsdoc/no-bad-blocks`](https://github.com/gajus/eslint-plugin-jsdoc/blob/HEAD/docs/rules/no-bad-blocks.md)
-   * @default {'ts-check': true, 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true, '__PURE__': true, '__NO_SIDE_EFFECTS__': true, 'vite-ignore': true, 'once': true, 'refresh': true}
+   * @default {'ts-check': true, 'ts-expect-error': true, 'ts-ignore': true, 'ts-nocheck': true, 'license': true, 'copyright': true, 'preserve': true, 'license-end': true, 'licstart': true, 'licend': true, 'source': true, '__PURE__': true, '__NO_SIDE_EFFECTS__': true, 'vite-ignore': true, 'once': true, 'refresh': true}
    */
   extraMultilineCommentsStartingWithToIgnore?: ArrayOrBooleanRecord;
 
@@ -336,6 +337,14 @@ export const DEFAULT_MULTILINE_COMMENTS_STARTING_WITH_TO_IGNORE: Readonly<
   'ts-expect-error': true,
   'ts-ignore': true,
   'ts-nocheck': true,
+  // License comments, including the ones of LibreJS
+  license: true,
+  copyright: true,
+  preserve: true,
+  'license-end': true,
+  licstart: true,
+  licend: true,
+  source: true,
   // https://github.com/javascript-compiler-hints/compiler-notations-spec
   __PURE__: true,
   __NO_SIDE_EFFECTS__: true,
@@ -421,13 +430,8 @@ export default defineUnConfig<JsdocEslintConfigOptions>(
     .addRule('match-description', OFF) // 1️⃣
     .addRule('match-name', OFF)
     .addRule('multiline-blocks', ERROR) // 🟢4️⃣
-    .addRule(
-      'no-bad-blocks',
-      ERROR,
-      multilineCommentsStartingWithToIgnore.length > 0
-        ? [{ignore: multilineCommentsStartingWithToIgnore}]
-        : [],
-    ) // 2️⃣
+    // Passed even if empty, because otherwise the rule uses its own default list
+    .addRule('no-bad-blocks', ERROR, [{ignore: multilineCommentsStartingWithToIgnore}]) // 2️⃣
     .addRule('no-blank-block-descriptions', ERROR) // 1️⃣
     .addRule('no-blank-blocks', ERROR) // 1️⃣
     .addRule('no-defaults', ERROR) // TODO why is this recommended? 🟢2️⃣
