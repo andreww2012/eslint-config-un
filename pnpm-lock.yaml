@@ -766,8 +766,8 @@ importers:
         specifier: 7.6.2
         version: 7.6.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-expect-type:
-        specifier: 0.7.3
-        version: 0.7.3(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
+        specifier: 0.8.0
+        version: 0.8.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       eslint-plugin-expo:
         specifier: 1.2.1
         version: 1.2.1(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
@@ -9732,9 +9732,9 @@ packages:
     peerDependencies:
       eslint: '>=9.0.0'
 
-  eslint-plugin-expect-type@0.7.3:
-    resolution: {integrity: sha512-nCl46pCocHn/ox7YQSU83aSFUJiE1yi3X2mVvSJh9JSplxcQ4FG26/JYkt0RCXEFkQZJOTR4Q4GWWW3le+Bo7A==}
-    engines: {node: ^20.19.0 || >=22.12.0}
+  eslint-plugin-expect-type@0.8.0:
+    resolution: {integrity: sha512-8PAWNJk+VjXbFXUJwkuZPkaQLspMuQaSCmnlVE1jyUALco89KNcl5ixmrFKxac1pS9X1I4GjTP/vCkZkxwZDOA==}
+    engines: {node: '>=22.22.2'}
     peerDependencies:
       '@typescript-eslint/parser': '>=6'
       eslint: '>=7'
@@ -24087,7 +24087,7 @@ snapshots:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       estraverse: 5.3.0
 
-  eslint-plugin-expect-type@0.7.3(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0):
+  eslint-plugin-expect-type@0.8.0(@typescript-eslint/parser@8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0):
     dependencies:
       '@typescript-eslint/parser': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
       '@typescript-eslint/utils': 8.77.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)
