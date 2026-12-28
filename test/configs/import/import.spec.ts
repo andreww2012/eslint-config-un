@@ -567,7 +567,11 @@ describe('options', () => {
         ['astro', ['^astro:']],
         ['@types/bun', ['^bun(:|$)']],
         ['bun-types', ['^bun(:|$)']],
+        ['@docusaurus/core', ['^@(docusaurus|generated|site|theme|theme-init|theme-original)/']],
         ['@sveltejs/kit', [String.raw`^\$(app|env)/`, String.raw`^\$service-worker$`]],
+        ['unocss', [String.raw`^(virtual:)?uno(:.+)?\.css(\?.*)?$`]],
+        ['vite', ['^virtual:']],
+        ['vitepress', ['^virtual:']],
       ] as const)(
         'adds the virtual modules to `ignore` of `import/no-unresolved` rule when `%s` is installed',
         async (packageName, patterns) => {
@@ -615,7 +619,7 @@ describe('options', () => {
         ]);
       });
 
-      it('`import/no-unresolved` rule fires on the virtual modules of Astro, Bun and SvelteKit when none of them is detected', async () => {
+      it('`import/no-unresolved` rule fires on the virtual modules of Astro, Bun, Docusaurus, SvelteKit, UnoCSS and Vite plugins when none of them is detected', async () => {
         const results = await testEslintConfig(
           'import',
           FIXTURES.virtualModuleImports,
@@ -629,11 +633,18 @@ describe('options', () => {
             'import/no-unresolved',
             {all: true},
           ),
-        ).toHaveLength(3);
+        ).toHaveLength(7);
       });
 
-      it('`import/no-unresolved` rule does not fire on the virtual modules of Astro, Bun and SvelteKit when they are detected', async () => {
-        addInstalledPackages({'@sveltejs/kit': '2.27.0', '@types/bun': '1.2.0', astro: '5.0.0'});
+      it('`import/no-unresolved` rule does not fire on the virtual modules of Astro, Bun, Docusaurus, SvelteKit, UnoCSS and Vite plugins when they are detected', async () => {
+        addInstalledPackages({
+          '@docusaurus/core': '3.0.0',
+          '@sveltejs/kit': '2.27.0',
+          '@types/bun': '1.2.0',
+          astro: '5.0.0',
+          unocss: '66.0.0',
+          vite: '8.0.0',
+        });
 
         const results = await testEslintConfig(
           'import',

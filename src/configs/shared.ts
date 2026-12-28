@@ -61,6 +61,14 @@ export const resolveIgnoresOption = (
   maybeCall(ignores, {ignoresDefault, ignoresImplicit: []}) || ignoresDefault;
 
 /**
+ * Tells whether the project uses Vite, either directly or through a tool built on it
+ */
+const isViteUsed = ({packagesInfo}: Pick<UnConfigContext, 'packagesInfo'>) =>
+  [packagesInfo.vite, packagesInfo['@slidev/cli'], packagesInfo.nuxt, packagesInfo.vitepress].some(
+    (packageInfo) => packageInfo != null,
+  );
+
+/**
  * Tells which tools that provide virtual modules are used in the project
  */
 export const detectVirtualModuleProviders = ({
@@ -72,7 +80,10 @@ export const detectVirtualModuleProviders = ({
     meta.usedPackageManager?.name === 'bun' ||
     packagesInfo['@types/bun'] != null ||
     packagesInfo['bun-types'] != null,
+  docusaurus: packagesInfo['@docusaurus/core'] != null,
   svelteKit: packagesInfo['@sveltejs/kit'] != null,
+  unocss: packagesInfo.unocss != null,
+  vite: isViteUsed({packagesInfo}),
 });
 
 export const generateDefaultTestFiles = (
