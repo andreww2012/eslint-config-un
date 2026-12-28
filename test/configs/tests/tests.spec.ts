@@ -59,6 +59,8 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  chaiAssertionJs: 'chai-assertion.spec.js',
+  chaiAssertionTs: 'chai-assertion.spec.ts',
   emptyFunctionInTestFile: 'empty-function.spec.js',
   emptyFunction: 'empty-function.js',
 } as const;
@@ -150,6 +152,43 @@ describe('rules', async () => {
       ),
     ).toBeDefined();
   });
+});
+
+const lintChaiAssertion = (fixture: string) =>
+  testEslintConfig(
+    {js: true, tests: true, ts: {configTypeAware: false}},
+    fixture,
+    import.meta.dirname,
+  );
+
+describe('`no-unused-expressions` rules', () => {
+  const RULES = [
+    [FIXTURES.chaiAssertionJs, 'no-unused-expressions'],
+    [FIXTURES.chaiAssertionTs, 'ts/no-unused-expressions'],
+  ] as const;
+
+  it.each(RULES)('report a Chai assertion by default: `%s`', async (fixture, rule) => {
+    const results = await lintChaiAssertion(fixture);
+
+    expect(findLintMessageFromLintResults(results, fixture, rule)?.message).toBe(
+      'Expected an assignment or function call and instead saw an expression.',
+    );
+  });
+
+  it.each(
+    ['chai', 'cypress'].flatMap((packageName) =>
+      RULES.map(([fixture, rule]) => ({fixture, packageName, rule})),
+    ),
+  )(
+    'do not report a Chai assertion if `$packageName` is installed: `$fixture`',
+    async ({fixture, packageName, rule}) => {
+      addInstalledPackages({[packageName]: '6.0.0'});
+
+      const results = await lintChaiAssertion(fixture);
+
+      expect(findLintMessageFromLintResults(results, fixture, rule)).toBeUndefined();
+    },
+  );
 });
 
 describe('un options', () => {
