@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import path from 'node:path';
 import type {TypeScriptResolverOptions} from 'eslint-import-resolver-typescript';
@@ -157,9 +158,11 @@ export interface ImportEslintConfigOptions<
 
   /**
    * Will be merged with the default TypeScript resolver options, if it is enabled.
+   * In JavaScript projects, the resolver is used too if there is a `jsconfig.json` or if you specify
+   * `project` or `tsconfig`, but only for the imports that can't be resolved without it.
    *
-   * If the `dirname` root option is set, `tsconfig.json` from that directory is used, unless you
-   * specify `project` or `tsconfig`
+   * If the `dirname` root option is set, `tsconfig.json` or, if there is none, `jsconfig.json` from
+   * that directory is used, unless you specify `project` or `tsconfig`
    */
   tsResolverOptions?: TypeScriptResolverOptions;
 
@@ -264,17 +267,34 @@ export default defineUnConfig<ImportEslintConfigOptions>(
     isTypescriptEnabled,
     noDuplicatesOptions,
     requireModuleExtensions,
+    tsResolverOptions: tsResolverOptionsFromUser,
   } = optionsResolved;
+
+  // The resolver looks for the same files in the same order, but only in the working directory
+  const [tsconfigPath, jsconfigPath] = (['tsconfig.json', 'jsconfig.json'] as const).map(
+    (fileName) => {
+      const filePath = path.join(context.projectDirectory, fileName);
+      return fs.existsSync(filePath) ? filePath : undefined;
+    },
+  );
+
+  const isTsResolverUsedAsFallback =
+    !isTypescriptEnabled &&
+    (jsconfigPath != null ||
+      tsResolverOptionsFromUser?.project != null ||
+      tsResolverOptionsFromUser?.tsconfig != null);
 
   const {dirname} = context.rootOptions;
   const tsResolverOptions: TypeScriptResolverOptions | undefined =
     // `tsconfig` would win over `project`
-    dirname && optionsResolved.tsResolverOptions?.project == null
+    dirname && tsResolverOptionsFromUser?.project == null
       ? {
-          tsconfig: {configFile: path.join(dirname, 'tsconfig.json')},
-          ...optionsResolved.tsResolverOptions,
+          tsconfig: {
+            configFile: tsconfigPath || jsconfigPath || path.join(dirname, 'tsconfig.json'),
+          },
+          ...tsResolverOptionsFromUser,
         }
-      : optionsResolved.tsResolverOptions;
+      : tsResolverOptionsFromUser;
 
   const devDependenciesCheck = extraneousDependenciesCheckObject?.checkDevDependencies;
   const packageDirectories = arrayify(extraneousDependenciesCheckObject?.packageDir);
@@ -302,11 +322,19 @@ export default defineUnConfig<ImportEslintConfigOptions>(
                 valueTransformFn: {
                   fn(
                     this: {
+                      isTsResolverUsedAsFallback: typeof isTsResolverUsedAsFallback;
                       isTypescriptEnabled: typeof isTypescriptEnabled;
                       tsResolverOptions: typeof tsResolverOptions;
                     },
                     {importResolverTypescript, eslintPluginImportX},
                   ) {
+                    const tsResolverFallback =
+                      this.isTsResolverUsedAsFallback &&
+                      importResolverTypescript.createTypeScriptImportResolver({
+                        alwaysTryTypes: false,
+                        ...this.tsResolverOptions,
+                      });
+
                     return [
                       // With the TS resolver after the node one, `import/no-deprecated` breaks
                       // TODO should report?
@@ -315,9 +343,23 @@ export default defineUnConfig<ImportEslintConfigOptions>(
                           this.tsResolverOptions,
                         ),
                       eslintPluginImportX.createNodeResolver(),
+                      // Goes last, because it prefers type declarations, which can't be parsed
+                      // without TypeScript
+                      tsResolverFallback && {
+                        ...tsResolverFallback,
+                        resolve: (source: string, file: string) => {
+                          try {
+                            return tsResolverFallback.resolve(source, file);
+                          } catch {
+                            // It throws if `extends` of `jsconfig.json` points to a missing file,
+                            // like a generated one
+                            return {found: false};
+                          }
+                        },
+                      },
                     ].filter((value) => typeof value === 'object');
                   },
-                  scope: {isTypescriptEnabled, tsResolverOptions},
+                  scope: {isTsResolverUsedAsFallback, isTypescriptEnabled, tsResolverOptions},
                 },
               },
             ),
