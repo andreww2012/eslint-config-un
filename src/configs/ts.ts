@@ -1228,7 +1228,23 @@ export default defineUnConfig<
         vanillaFinalFlatConfigRules['no-throw-literal'] ?? ERROR,
         inheritFromBase ? undefined : [ERROR],
       )[0],
-      [{allowRethrowing: true}], // the base rule has no options
+      // The base rule has no options
+      [
+        {
+          allowRethrowing: true,
+          // The results of `redirect()` and `notFound()`, which are meant to be thrown.
+          // `isRedirect()` narrows to `AnyRedirect`
+          ...(context.configsMeta.tanstackRouter.enabled && {
+            allow: [
+              {
+                from: 'package',
+                name: ['AnyRedirect', 'NotFoundError', 'Redirect'],
+                package: '@tanstack/router-core',
+              },
+            ],
+          }),
+        },
+      ],
     ) // 🟣
     .disableAnyRule('', 'no-throw-literal') // Note: has different name
     .addRule(
