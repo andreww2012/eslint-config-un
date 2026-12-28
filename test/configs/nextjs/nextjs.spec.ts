@@ -1,5 +1,6 @@
 /* eslint-disable case-police/string-check -- Preserve the public option name throughout these tests */
 import pathe from 'pathe';
+import {allKeyed} from '#src/utils';
 
 describe('basic tests', () => {
   it('creates `nextjs` eslint config and loads `nextjs` plugin if set to `true`', async () => {
@@ -120,6 +121,75 @@ describe('rules', async () => {
     expect(error?.message).toMatchInlineSnapshot(
       '"Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element"',
     );
+  });
+
+  describe('default exports', async () => {
+    const configResultWithImport = await computeEslintConfig({import: true, nextJs: true});
+
+    it.each([
+      'app/layout.js',
+      'src/app/blog/[slug]/page.ts',
+      'app/robots.ts',
+      'app/blog/opengraph-image2.tsx',
+      'apps/web/app/global-error.jsx',
+      'pages/api/hello.js',
+      'src/pages/_app.ts',
+    ])('disables `import/no-default-export` rule in `%s`', async (filePath) => {
+      const severities = await configResultWithImport.getRuleSeveritiesForFile(filePath);
+
+      expect(severities['import/no-default-export']).toBe(0);
+    });
+
+    it.each(['app/api/route.ts', 'app/button.js', 'src/utils/page.ts'])(
+      'keeps `import/no-default-export` rule enabled in `%s`',
+      async (filePath) => {
+        const severities = await configResultWithImport.getRuleSeveritiesForFile(filePath);
+
+        expect(severities['import/no-default-export']).toBe(2);
+      },
+    );
+
+    it.each([
+      ['files', {files: ['apps/web/**']}],
+      ['files', {files: () => ['apps/web/**']}],
+      ['ignores', {ignores: ['packages/**']}],
+    ])(
+      'only disables `import/no-default-export` rule in the files selected by `%s`',
+      async (_, nextJs) => {
+        const configResult = await computeEslintConfig({import: true, js: true, nextJs});
+
+        const {severities, severitiesOutside} = await allKeyed({
+          severities: configResult.getRuleSeveritiesForFile('apps/web/pages/index.js'),
+          severitiesOutside: configResult.getRuleSeveritiesForFile('packages/other/pages/index.js'),
+        });
+
+        expect(severities['import/no-default-export']).toBe(0);
+        expect(severitiesOutside['import/no-default-export']).toBe(2);
+      },
+    );
+
+    it('keeps `import/no-default-export` rule enabled if `files` is a function returning an empty array', async () => {
+      const configResult = await computeEslintConfig({
+        import: true,
+        js: true,
+        nextJs: {files: () => []},
+      });
+
+      const severities = await configResult.getRuleSeveritiesForFile('pages/index.js');
+
+      expect(severities['import/no-default-export']).toBe(2);
+    });
+
+    it('respects `overridesAny` for `import/no-default-export` rule', async () => {
+      const configResult = await computeEslintConfig({
+        import: true,
+        nextJs: {overridesAny: {'import/no-default-export': 1}},
+      });
+
+      const severities = await configResult.getRuleSeveritiesForFile('pages/index.js');
+
+      expect(severities['import/no-default-export']).toBe(1);
+    });
   });
 });
 

@@ -125,6 +125,7 @@ describe('cascade order', () => {
       eslint-config-un/nest-js
       eslint-config-un/nest-js/@type-information
       eslint-config-un/nextjs
+      eslint-config-un/nextjs/allow-default-export
       eslint-config-un/ngrx
       eslint-config-un/ngrx/@type-information
       eslint-config-un/unicorn
