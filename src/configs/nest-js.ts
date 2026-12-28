@@ -9,6 +9,9 @@ import {
 /**
  * [NestJS](https://nestjs.com) specific rules.
  *
+ * The rules about [Swagger](https://docs.nestjs.com/openapi/introduction) decorators are only
+ * enabled if `@nestjs/swagger` package is installed.
+ *
  * 📁 Default `files`: <code>**&#47;*.?([cm])ts</code>
  */
 export interface NestJsEslintConfigOptions<
@@ -26,6 +29,8 @@ export default defineUnConfig<NestJsEslintConfigOptions>(
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'nestjs');
 
+  const swaggerRulesSeverity = context.packagesInfo['@nestjs/swagger'] == null ? OFF : ERROR;
+
   // Legend:
   // 🔴 - NOT in recommended
 
@@ -42,15 +47,15 @@ export default defineUnConfig<NestJsEslintConfigOptions>(
     .addRule('use-dependency-injection', OFF) // 🔴
     .addRule('use-injectable-provided-token', ERROR)
     .markCategory('Nest Swagger')
-    .addRule('api-enum-property-best-practices', ERROR)
-    .addRule('api-method-should-specify-api-operation', ERROR)
-    .addRule('api-method-should-specify-api-response', ERROR)
-    .addRule('api-operation-summary-description-capitalized', ERROR)
-    .addRule('api-property-matches-property-optionality', ERROR)
-    .addRule('api-property-returning-array-should-set-array', ERROR)
-    .addRule('api-property-should-have-api-extra-models', ERROR)
-    .addRule('controllers-should-supply-api-tags', ERROR)
-    .addRule('swagger-file-upload-should-be-documented', ERROR)
+    .addRule('api-enum-property-best-practices', swaggerRulesSeverity)
+    .addRule('api-method-should-specify-api-operation', swaggerRulesSeverity)
+    .addRule('api-method-should-specify-api-response', swaggerRulesSeverity)
+    .addRule('api-operation-summary-description-capitalized', swaggerRulesSeverity)
+    .addRule('api-property-matches-property-optionality', swaggerRulesSeverity)
+    .addRule('api-property-returning-array-should-set-array', swaggerRulesSeverity)
+    .addRule('api-property-should-have-api-extra-models', swaggerRulesSeverity)
+    .addRule('controllers-should-supply-api-tags', swaggerRulesSeverity)
+    .addRule('swagger-file-upload-should-be-documented', swaggerRulesSeverity)
     .markCategory('Preventing bugs')
     .addRule('all-properties-are-whitelisted', ERROR)
     .addRule('all-properties-have-explicit-defined', ERROR)

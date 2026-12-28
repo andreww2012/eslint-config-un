@@ -362,6 +362,7 @@ export const PACKAGES_TO_GET_INFO_FOR = [
   '@angular-eslint/template-parser',
   'effector-react',
   '@effector/next',
+  '@nestjs/swagger',
   'helmet',
   'jest-extended',
   'marko',
