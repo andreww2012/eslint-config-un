@@ -229,7 +229,8 @@ export interface NodeEslintConfigOptions<
   };
 }
 
-const IMPORT_META_PROPERTIES_AVAILABLE_SINCE = '>=20.11';
+// Added in v20.11, but `node/no-unsupported-features/node-builtins` reports them until stable
+const IMPORT_META_PROPERTIES_STABLE_SINCE = '^22.16 || >=24';
 const EXPLICIT_RESOURCE_MANAGEMENT_AVAILABLE_SINCE = '>=24';
 
 export default defineUnConfig<NodeEslintConfigOptions>('node', {
@@ -360,7 +361,7 @@ export default defineUnConfig<NodeEslintConfigOptions>('node', {
     .addAnyRule(
       'unicorn',
       'prefer-import-meta-properties',
-      isFirstSemverRangeIsSubsetOfSecond(userNodeVersion, IMPORT_META_PROPERTIES_AVAILABLE_SINCE)
+      isFirstSemverRangeIsSubsetOfSecond(userNodeVersion, IMPORT_META_PROPERTIES_STABLE_SINCE)
         ? null
         : OFF,
     )
