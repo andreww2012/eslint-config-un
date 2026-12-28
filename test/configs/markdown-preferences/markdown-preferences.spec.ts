@@ -87,6 +87,7 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  codeBlockAfterPrettierIgnore: 'code-block-after-prettier-ignore.md',
   headingWithNonSentenceCase: 'heading-non-sentence-case.md',
   nonCanonicalCodeBlockLanguage: 'non-canonical-code-block-language.md',
   vitepressCustomContainerWithoutSpaceInHeader:
@@ -119,6 +120,46 @@ describe('rules', async () => {
     expect(error?.message).toMatchInlineSnapshot(
       '"Use canonical language name "js" instead of "javascript"."',
     );
+  });
+
+  it.each(['prettier', 'oxfmt'])(
+    '`markdown-preferences/padding-line-between-blocks` rule does not require a blank line after `<!-- prettier-ignore -->` when `%s` is installed',
+    async (packageName) => {
+      addInstalledPackages({[packageName]: '1.0.0'});
+
+      const results = await testEslintConfig(
+        'markdownPreferences',
+        FIXTURES.codeBlockAfterPrettierIgnore,
+        import.meta.dirname,
+      );
+
+      expect(
+        findLintMessageFromLintResults(
+          results,
+          FIXTURES.codeBlockAfterPrettierIgnore,
+          'markdown-preferences/padding-line-between-blocks',
+          {all: true},
+        ).map(({line, message}) => ({line, message})),
+      ).toMatchInlineSnapshot(
+        '[{"line": 7, "message": "Expected a blank line between code and paragraph."}]',
+      );
+    },
+  );
+
+  it('`markdown-preferences/padding-line-between-blocks` rule requires a blank line after HTML when neither `prettier` nor `oxfmt` is installed', async () => {
+    const results = await testEslintConfig(
+      'markdownPreferences',
+      FIXTURES.codeBlockAfterPrettierIgnore,
+      import.meta.dirname,
+    );
+
+    expect(
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.codeBlockAfterPrettierIgnore,
+        'markdown-preferences/padding-line-between-blocks',
+      )?.message,
+    ).toMatchInlineSnapshot('"Expected a blank line between html and code."');
   });
 });
 

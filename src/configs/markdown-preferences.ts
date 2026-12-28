@@ -228,6 +228,16 @@ const DEFAULT_IGNORE_PATTERNS = [
   /* eslint-enable case-police/string-check -- Only the technical suffix patterns allow mixed capitalization */
 ] as const;
 
+// Copied from https://github.com/ota-meshi/eslint-plugin-markdown-preferences/blob/7c1f2ce06caae5f215d3132a9f477d4b6d6870a2/src/rules/padding-line-between-blocks.ts
+const DEFAULT_PADDING_LINES_BETWEEN_BLOCKS: Readonly<
+  GetRuleOptions<'markdown-preferences', 'padding-line-between-blocks', 'all'>
+> = [
+  {prev: '*', next: '*', blankLine: 'always'},
+  {prev: 'link-definition', next: 'link-definition', blankLine: 'never'},
+  {prev: 'footnote-definition', next: 'footnote-definition', blankLine: 'never'},
+  {prev: 'paragraph', next: {type: 'list', in: 'list'}, blankLine: 'never'},
+];
+
 // `true` or no value means the default value
 const resolveNestedOption = <Value>(value: boolean | Value | undefined, defaultValue: Value) =>
   value == null || value === true ? defaultValue : value;
@@ -411,7 +421,17 @@ export default defineUnConfig<
     ]) // 💅
     .addRule('no-trailing-spaces', ERROR) // 💅
     .addRule('padded-custom-containers', ERROR) // 💅⚠️
-    .addRule('padding-line-between-blocks', ERROR) // 💅⚠️
+    .addRule(
+      'padding-line-between-blocks',
+      ERROR,
+      context.packagesInfo.prettier || context.packagesInfo.oxfmt
+        ? [
+            ...DEFAULT_PADDING_LINES_BETWEEN_BLOCKS,
+            // The formatters keep no blank line after `<!-- prettier-ignore -->`
+            {prev: 'html', next: '*', blankLine: 'any'},
+          ]
+        : [],
+    ) // 💅⚠️
     .addRule('table-pipe-spacing', ERROR) // 💅
     .markCategory('Decorative')
     .addRule('atx-heading-closing-sequence', ERROR) // 💅
