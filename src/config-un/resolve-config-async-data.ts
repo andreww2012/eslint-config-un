@@ -225,6 +225,7 @@ const INSTALLATION_COMMAND_PARTS_BY_PACKAGE_MANAGER: Readonly<
   nub: {},
   pnpm: {},
   upm: {subcommand: 'add', dev: '--dev', exact: '--exact'},
+  vlt: {},
   yarn: {subcommand: 'add', dev: '--dev', exact: '--exact'},
 };
 

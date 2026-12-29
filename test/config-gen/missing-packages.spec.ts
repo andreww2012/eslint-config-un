@@ -156,6 +156,11 @@ describe('a plugin listed in optional peer dependencies is not installed', () =>
       command: `upm add --dev ${DE_MORGAN_PACKAGE}`,
       exactCommand: `upm add --dev --exact ${DE_MORGAN_PACKAGE}`,
     },
+    {
+      packageManager: {name: 'vlt', agent: 'vlt'},
+      command: `vlt i --save-dev ${DE_MORGAN_PACKAGE}`,
+      exactCommand: `vlt i --save-dev --save-exact ${DE_MORGAN_PACKAGE}`,
+    },
   ] as const)(
     'suggests installation commands supported by $packageManager.name',
     async ({packageManager, command, exactCommand}) => {
