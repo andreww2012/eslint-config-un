@@ -223,13 +223,11 @@ const lintFixtureInTerminal = async (noVarSeverity: 0 | 1 | 2) => {
     },
   );
 
-  return (
-    stderr
-      .replaceAll(path.sep, '/')
-      // Control pictures keep snapshots free of control characters and trailing spaces
-      .replaceAll(ESCAPE_CHARACTER, '␛')
-      .replaceAll('\n', '↵')
-  );
+  return stderr
+    .replaceAll(path.sep, '/')
+    // Control pictures keep snapshots free of control characters and trailing spaces
+    .replaceAll(ESCAPE_CHARACTER, '␛')
+    .replaceAll('\n', '↵');
 };
 
 describe('terminal output', () => {

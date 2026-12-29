@@ -421,19 +421,17 @@ async function generatePluginRuleTypes(
       compileOptions: COMPILE_OPTIONS,
     },
   );
-  return (
-    code
-      .replaceAll(
-        new RegExp(
-          String.raw`'${pluginName ? `${regexEscape(pluginName, {onlySyntaxCharacters: true})}/` : ''}([^']*)'\?:`,
-          'g',
-        ),
-        "'$1':",
-      )
-      // When a config's emitted `.d.ts` references a per-rule option type by name,
-      // `rolldown-plugin-dts` needs a matching export, or it warns with `IMPORT_IS_UNDEFINED`
-      .replaceAll(TYPE_ALIAS_DECLARATION_REGEX, 'export type ')
-  );
+  return code
+    .replaceAll(
+      new RegExp(
+        String.raw`'${pluginName ? `${regexEscape(pluginName, {onlySyntaxCharacters: true})}/` : ''}([^']*)'\?:`,
+        'g',
+      ),
+      "'$1':",
+    )
+    // When a config's emitted `.d.ts` references a per-rule option type by name,
+    // `rolldown-plugin-dts` needs a matching export, or it warns with `IMPORT_IS_UNDEFINED`
+    .replaceAll(TYPE_ALIAS_DECLARATION_REGEX, 'export type ');
 }
 
 function resolveInOutDirectory(...paths: readonly string[]) {

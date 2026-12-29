@@ -200,16 +200,20 @@ export interface UnFlatConfigEntryBase<
  * A convenient alias of `ConfigObject` from `@eslint/core`
  */
 export type EslintFlatConfigEntry<Rules extends UnRulesConfigRelaxed = UnRulesConfigRelaxed> =
-  EslintConfigObject<// @ts-expect-error A few plugins augment `RulesConfig` with rule option types they generate
-  // themselves, using `json-schema-to-typescript-lite` where we use `json-schema-to-typescript`
-  // (the former is an old-ish fork of the latter; the latter is now better in terms of correctness)
-  // The two compilers disagree often enough (most visibly on whether an index signature also
-  // admits `undefined`) that such types no longer structurally match ours
-  Rules>;
+  EslintConfigObject<
+    // @ts-expect-error A few plugins augment `RulesConfig` with rule option types they generate
+    // themselves, using `json-schema-to-typescript-lite` where we use `json-schema-to-typescript`
+    // (the former is an old-ish fork of the latter; the latter is now better in terms of correctness)
+    // The two compilers disagree often enough (most visibly on whether an index signature also
+    // admits `undefined`) that such types no longer structurally match ours
+    Rules
+  >;
 
 export type EslintRuleEntry<Options extends readonly unknown[] = readonly unknown[]> =
-  Eslint.Linter.RuleEntry<// @ts-expect-error "The type 'readonly unknown[]' is 'readonly' and cannot be assigned to the mutable type 'any[]'" - this is fine, options are not mutated by ESLint
-  Options>;
+  Eslint.Linter.RuleEntry<
+    // @ts-expect-error "The type 'readonly unknown[]' is 'readonly' and cannot be assigned to the mutable type 'any[]'" - this is fine, options are not mutated by ESLint
+    Options
+  >;
 
 export type EslintRuleMetaWithLanguages = Prettify<
   NonNullable<NonNullable<EslintPlugin['rules']>[string]['meta']> & {languages?: readonly string[]}
