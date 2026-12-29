@@ -104,7 +104,7 @@ const analyze = Effect.gen(function* () {
       }
 
       const downloadsPerDayAverage = mean(Object.values(info.stats || {})) || 0;
-      const lastUpdated = new Date(info.metadata.time[info.metadata.version || ''] || '');
+      const lastUpdated = new Date(info.metadata.time[info.metadata.version] || '');
 
       const monthsSinceLastUpdated = differenceInMonths(new Date(), lastUpdated);
 

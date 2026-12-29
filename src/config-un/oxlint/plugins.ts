@@ -347,10 +347,7 @@ interface FileParsers {
 // A copy of the own properties, so that spreading it gives what spreading the original does. A new
 // one for each file, as the rules may cache what they compute by the source code object
 const getSourceCodeOfFile = cachePerFile(
-  (
-    sourceCode: Eslint.SourceCode,
-    {isParsedByTypescriptEslint, isParsedByComponentParser}: FileParsers,
-  ) => {
+  (sourceCode, {isParsedByTypescriptEslint, isParsedByComponentParser}: FileParsers) => {
     const parserServices: unknown = isParsedByTypescriptEslint
       ? TYPESCRIPT_ESLINT_PARSER_SERVICES
       : sourceCode.parserServices;

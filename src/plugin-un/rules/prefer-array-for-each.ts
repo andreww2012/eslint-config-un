@@ -204,7 +204,9 @@ const getTypeArrayState = (type: ts.Type, checker: ts.TypeChecker): ArrayState =
   ].includes(constraint.flags) || constraint.isTypeParameter()
     ? 'unknown'
     : // Also covers tuples and the subtypes of arrays, like `RegExpMatchArray`
-      checker.isArrayLikeType(constraint)
+      checker.isArrayLikeType(
+          constraint, // eslint-disable-line ts/no-unsafe-never -- The `isTypeParameter` type guard wrongly narrows it to `never`
+        )
       ? 'array'
       : 'nonArray';
 };

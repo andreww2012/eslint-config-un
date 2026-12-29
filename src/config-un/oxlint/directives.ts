@@ -46,7 +46,7 @@ const commentParser = new ConfigCommentParser();
 /**
  * Reads the `eslint-disable*` and `eslint-enable` comments naming rules, keyed by the rule names
  */
-const readDirectives = cachePerFile((sourceCode: Eslint.SourceCode) => {
+const readDirectives = cachePerFile((sourceCode) => {
   const directives = new Map<string, RuleDirectives>();
   const getRuleDirectives = (ruleName: string) =>
     mapGetOrInsertComputed(directives, ruleName, (): RuleDirectives => ({

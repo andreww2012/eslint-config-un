@@ -977,6 +977,7 @@ export default defineUnConfig<
     .addRule('no-useless-empty-export', ERROR)
     .addRule('parameter-properties', OFF)
     .addRule('prefer-enum-initializers', OFF)
+    .addRule('require-types-exports', OFF) // Experimental
     .markCategory('Extension rules')
     .addRule('class-methods-use-this', ...classMethodUseThisUnEntry)
     .addRule(
@@ -1141,6 +1142,7 @@ export default defineUnConfig<
       },
     ]) // 🟣
     .addRule('no-unnecessary-template-expression', ERROR) /** @aka no-useless-template-literals */ // 🟣
+    .addRule('no-unnecessary-type-annotations', ERROR) // 🟣
     .addRule('no-unnecessary-type-arguments', ERROR) // 🟣
     .addRule('no-unnecessary-type-assertion', ERROR) // 🟣
     .addRule('no-unnecessary-type-conversion', ERROR)
@@ -1152,6 +1154,7 @@ export default defineUnConfig<
     .addRule('no-unsafe-enum-assignment', ERROR) // 🟣
     .addRule('no-unsafe-enum-comparison', WARNING) // 🟣
     .addRule('no-unsafe-member-access', WARNING) // 🟣
+    .addRule('no-unsafe-never', ERROR) // 🟣
     .addRule('no-unsafe-operand', WARNING)
     .addRule('no-unsafe-return', WARNING) // 🟣
     .addRule('no-unsafe-type-assertion', OFF)
@@ -1160,6 +1163,7 @@ export default defineUnConfig<
     .addRule('no-useless-default-assignment', ERROR) // 🟣
     .addRule('prefer-reduce-type-parameter', ERROR) // 🟣
     .addRule('prefer-return-this-type', ERROR) // 🟣
+    .addRule('restrict-comparison-operands', ERROR) // 🟣
     .addRule('restrict-plus-operands', ERROR) // 🟣
     .addRule('restrict-template-expressions', ERROR, [{allowAny: false, allowRegExp: false}]) // 🟣
     .addRule('unbound-method', ERROR) // 🟣
@@ -1182,7 +1186,9 @@ export default defineUnConfig<
       {selector: 'typeLike', format: ['PascalCase']},
       {selector: 'typeParameter', format: ['PascalCase'], leadingUnderscore: 'allow'},
     ])
+    .addRule('no-misleading-return-type', ERROR)
     .addRule('no-unnecessary-qualifier', OFF)
+    .addRule('prefer-at', OFF) // Covered by `unicorn/prefer-at`
     .addRule('prefer-readonly', ERROR)
     .addRule('prefer-readonly-parameter-types', OFF)
     .addRule('promise-function-async', OFF)

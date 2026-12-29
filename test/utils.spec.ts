@@ -111,15 +111,12 @@ describe('isNonEmptyArray', () => {
     expect(isNonEmptyArray([])).toBe(false);
   });
 
-  it('returns `false` for `undefined`', () => {
-    const value: readonly string[] | undefined = undefined;
-
-    expect(isNonEmptyArray(value)).toBe(false);
-  });
-
-  it('returns `false` for `null`', () => {
-    expect(isNonEmptyArray(null)).toBe(false);
-  });
+  it.each<readonly string[] | null | undefined>([undefined, null])(
+    'returns `false` for `%s`',
+    (value) => {
+      expect(isNonEmptyArray(value)).toBe(false);
+    },
+  );
 });
 
 describe('pluralize', () => {

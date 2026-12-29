@@ -107,7 +107,12 @@ const rule: Eslint.Rule.RuleModule = {
           type.isTypeParameter()
           ? falsyValues
           : falsyTypes
-              .filter((falsyType) => checker.isTypeAssignableTo(falsyType.type, type))
+              .filter((falsyType) =>
+                checker.isTypeAssignableTo(
+                  falsyType.type,
+                  type, // eslint-disable-line ts/no-unsafe-never -- The `isTypeParameter` type guard wrongly narrows it to `never`
+                ),
+              )
               .map(({value}) => value)
       );
     };

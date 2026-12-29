@@ -75,7 +75,8 @@ const typedRule: Rule.RuleModule = {
 
 const ruleUsingUnsupportedApi: Rule.RuleModule = {
   create: (context) => {
-    getTypeInformation(context.sourceCode)?.checker.getNumberLiteralType(0);
+    const checker = getTypeInformation(context.sourceCode)?.checker;
+    checker?.getAugmentedPropertiesOfType(checker.getStringType());
     return {
       Identifier: (node) => {
         context.report({node, message: 'never reported'});
@@ -140,7 +141,6 @@ const messages = [
     interface Dictionary { [key: string]: string }
     function getDictionary(): Dictionary { return {}; }`,
     {
-      declaredIndexInfos: createMemberRule('declaredIndexInfos', 'dictionary', getType),
       modifiersType: createMemberRule('modifiersType', 'mapped', getType),
       minArgumentCount: createMemberRule(
         'minArgumentCount',
@@ -148,20 +148,11 @@ const messages = [
         (node, checker) => getType(node, checker).getCallSignatures()[0],
       ),
       flowNode: createMemberRule('flowNode', 'identifier', (node) => node),
-      impliedNodeFormat: createMemberRule('impliedNodeFormat', 'identifier', (node) =>
-        node.getSourceFile(),
-      ),
       modifiersTypeOfInterface: createMemberRule(
         'modifiersType',
         'dictionary',
         getType,
         'modifiersType of an interface',
-      ),
-      declaredIndexInfosOfMappedType: createMemberRule(
-        'declaredIndexInfos',
-        'mapped',
-        getType,
-        'declaredIndexInfos of a mapped type',
       ),
       flowNodeOfCall: createMemberRule('flowNode', 'call', (node) => node, 'flowNode of a call'),
     },

@@ -1,4 +1,3 @@
-import {createRequire} from 'node:module';
 import type {
   ParserOptions as TsEslintParserOptions,
   parseForESLint,
@@ -9,36 +8,6 @@ import type {EslintFlatConfigEntry} from './eslint-types';
 import {type EslintPluginRule, mapPluginRules} from './eslint-utils';
 
 export type TypescriptNativeBackendName = 'tsgo' | 'tsrs';
-
-const SCOPE_MANAGER_LIBS_MODULE_REGEX =
-  /[/\\]@typescript-eslint[/\\]scope-manager[/\\]dist[/\\]lib[/\\]index\.js$/;
-
-const require = createRequire(import.meta.url);
-const YEARLY_LIB_PREFIX_REGEX = /^es\d{4}/;
-
-/**
- * Makes the scope analysis accept a library it doesn't know, if the library only differs from
- * a known one by its yearly prefix, like `es2026.array` and `esnext.array`
- */
-const aliasUnknownLib = (libName: string) => {
-  // TODO remove once https://github.com/typescript-eslint/typescript-eslint/issues/13360 is fixed
-  const knownLibName = libName.replace(YEARLY_LIB_PREFIX_REGEX, 'esnext');
-  // The map of known libraries is not exported, and the scope analysis may be installed more
-  // than once
-  Object.entries(require.cache).forEach(([modulePath, module]) => {
-    const moduleExports: unknown = module?.exports;
-    const libs =
-      SCOPE_MANAGER_LIBS_MODULE_REGEX.test(modulePath) &&
-      typeof moduleExports === 'object' &&
-      moduleExports &&
-      'lib' in moduleExports &&
-      moduleExports.lib;
-    const knownLib: unknown = libs instanceof Map ? libs.get(knownLibName) : null;
-    if (knownLib && libs instanceof Map) {
-      libs.set(libName, knownLib);
-    }
-  });
-};
 
 type RuleContext = Parameters<EslintPluginRule['create']>[0];
 type RuleReport = Parameters<RuleContext['report']>[0];
@@ -187,7 +156,6 @@ const watchMissingMembers = <Sample extends object>(
 // Copied to not load the compiler just for them
 /* oxlint-disable typescript/no-unsafe-enum-assignment -- Nothing is assigned to an enum, the values are only checked */
 const IDENTIFIER_SYNTAX_KIND = 80 satisfies ts.SyntaxKind.Identifier;
-const CLASS_OR_INTERFACE_OBJECT_FLAGS = 3 satisfies ts.ObjectFlags.ClassOrInterface;
 const MAPPED_OBJECT_FLAG = 32 satisfies ts.ObjectFlags.Mapped;
 /* oxlint-enable typescript/no-unsafe-enum-assignment */
 
@@ -198,8 +166,6 @@ const watchProgram = (
 ) => {
   const typeChecker = program.getTypeChecker();
   const sourceFile = program.getSourceFile(filePath);
-
-  watchMissingMembers('SourceFile', sourceFile, {impliedNodeFormat: () => true}, backend);
 
   watchMissingMembers<{kind: number}>(
     'Node',
@@ -212,11 +178,7 @@ const watchProgram = (
   watchMissingMembers<ts.Type & {objectFlags?: number}>(
     'Type',
     typeChecker.getAnyType(),
-    {
-      declaredIndexInfos: ({objectFlags = 0}) =>
-        (objectFlags & CLASS_OR_INTERFACE_OBJECT_FLAGS) !== 0,
-      modifiersType: ({objectFlags = 0}) => (objectFlags & MAPPED_OBJECT_FLAG) !== 0,
-    },
+    {modifiersType: ({objectFlags = 0}) => (objectFlags & MAPPED_OBJECT_FLAG) !== 0},
     backend,
   );
 
@@ -238,7 +200,6 @@ const watchProgram = (
 // Programs may be shared between configs, so they are tracked in one place
 const nativePrograms = new WeakSet<object>();
 
-const INVALID_LIB_ERROR_REGEX = /^Invalid value for lib provided: (.+)$/;
 // The last one is about the two backends requested in the same process
 const BACKEND_UNAVAILABLE_ERROR_REGEX =
   /^(?:The experimental \w+ backend (?:could not be loaded|requires|can't run)|Failed to start the \w+ project service)/;
@@ -273,7 +234,6 @@ export const createTypescriptNativeBackend = ({
   debug: (message: string) => void;
   logger: {warn: (message: string) => void};
 }) => {
-  const aliasedLibNames = new Set<string>();
   let isBackendAvailable = true;
   let hasWarnedAboutFallback = false;
 
@@ -327,13 +287,6 @@ export const createTypescriptNativeBackend = ({
         // Syntax errors are the same with any backend
         if (!(error instanceof Error) || error.name === 'TSError') {
           throw error;
-        }
-
-        const unknownLibName = INVALID_LIB_ERROR_REGEX.exec(error.message)?.[1];
-        if (unknownLibName && !aliasedLibNames.has(unknownLibName)) {
-          aliasedLibNames.add(unknownLibName);
-          aliasUnknownLib(unknownLibName);
-          return parseNatively(code, parserOptions, nativeOptions);
         }
 
         const isUnavailable = BACKEND_UNAVAILABLE_ERROR_REGEX.test(error.message);

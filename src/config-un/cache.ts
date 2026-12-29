@@ -264,7 +264,7 @@ export const saveCacheToFs = async (
   }
 
   const unserializablePaths: (readonly [path: readonly PropertyKey[], value: unknown])[] = [];
-  traverseForEach(dataToStore.configs, ({path: valuePath}, value: unknown) => {
+  traverseForEach(dataToStore.configs, ({path: valuePath}, value) => {
     const isUnserializable =
       typeof value === 'function' || (isObject(value) && !isPlainObject(value));
     if (isUnserializable) {

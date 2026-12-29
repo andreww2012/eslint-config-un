@@ -231,8 +231,9 @@ const withChangedTraitTable = <
     changes.map(({pluginPrefix, ruleName, traits}) => ({
       pluginPrefix,
       ruleName,
-      // Lets the type checker see that the value is not nullable
-      value: traits[trait] || undefined,
+      value:
+        // eslint-disable-next-line ts/no-unnecessary-condition -- Lets the type checker see that the value is not nullable
+        traits[trait] || undefined,
     })),
   );
   return tables;

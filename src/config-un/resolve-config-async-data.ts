@@ -106,7 +106,7 @@ export const resolveAutofixDisabledGlobally = (
         ...getRuleNameAndPluginPrefixByFullName(context, ruleName),
         isAutofixDisabled,
       })),
-      (item) => item.pluginPrefixCanonical || '',
+      (item) => item.pluginPrefixCanonical,
     ),
     (rules = []): Partial<Record<string, boolean>> =>
       Object.fromEntries(

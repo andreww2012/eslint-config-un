@@ -304,7 +304,7 @@ const run = async ({
     pluginLoadingErrors.length > 0;
 
   const latestVersion = npmPackageInfo['dist-tags'].latest;
-  const issuesContents: string = hasIssues
+  const issuesContents = hasIssues
     ? [
         ...(versionsIgnoredByRange.length > 0
           ? [

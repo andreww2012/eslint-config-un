@@ -79,6 +79,12 @@ export default definePluginMetadata('ts', {
     'no-shadow': {disableInCodeBlocks: 'tooStrict'},
     'no-unnecessary-boolean-literal-compare': {stylistic: true},
     'no-unnecessary-template-expression': {stylistic: true},
+    'no-unnecessary-type-annotations': {
+      stylistic: [
+        false,
+        'removing an annotation it reports can still break type checking, for example when two files infer their types from each other',
+      ],
+    },
     'no-unnecessary-type-arguments': {
       stylistic: true,
       autofixDisabled: [
@@ -123,6 +129,7 @@ export default definePluginMetadata('ts', {
     'prefer-readonly': {stylistic: true},
     'prefer-regexp-exec': {stylistic: true},
     'prefer-string-starts-ends-with': {stylistic: true},
+    'require-types-exports': {disableInCodeBlocks: 'typeStrictness'},
     'return-await': {stylistic: true},
     'triple-slash-reference': {stylistic: true},
     typedef: {disableInCodeBlocks: 'typeStrictness'},

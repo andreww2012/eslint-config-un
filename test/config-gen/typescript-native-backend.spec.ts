@@ -1,6 +1,5 @@
 import path from 'node:path';
 import type {ParserOptions} from '@typescript-eslint/parser';
-import {Linter} from 'eslint';
 import {exec} from 'tinyexec';
 import {parser as typescriptParser} from 'typescript-eslint';
 import type {EslintPlugin} from '#src/eslint/eslint-types';
@@ -561,28 +560,6 @@ describe('`typeInfoRules.experimental`', () => {
     });
   });
 
-  it('makes the scope analysis accept a library named after a newer TypeScript version', () => {
-    const UNKNOWN_LIB = 'es2099.array';
-    const lintWithUnknownLib = () =>
-      new Linter().verify('', {
-        languageOptions: {parser: typescriptParser, parserOptions: {lib: [UNKNOWN_LIB]}},
-      });
-
-    expect(lintWithUnknownLib()).toMatchObject([
-      {fatal: true, message: `Parsing error: Invalid value for lib provided: ${UNKNOWN_LIB}`},
-    ]);
-
-    const {wrapParser} = createBackend('tsgo');
-    const errors = [new Error(`Invalid value for lib provided: ${UNKNOWN_LIB}`)];
-    const {parser, calls, nativeProgram} = createParser(() => errors.pop());
-
-    expect(wrapParser(parser).parseForESLint('', TYPE_AWARE_OPTIONS).services.program).toBe(
-      nativeProgram,
-    );
-    expect(calls).toHaveLength(2);
-    expect(lintWithUnknownLib()).toBeEmpty();
-  });
-
   it.each(BACKENDS)(
     'gives type information from the real `%s` backend to the rules',
     async (backend) => {
@@ -604,14 +581,13 @@ describe('`typeInfoRules.experimental`', () => {
         'number[]',
         // Classic TypeScript has no value there either
         'modifiersType of an interface',
-        'declaredIndexInfos of a mapped type',
         'flowNode of a call',
       ]);
       // Only the backends lack these APIs
       expect(warnings).toStrictEqual([
         expect.stringMatching(
           new RegExp(
-            `plugin/unsupported.+TypeChecker#getNumberLiteralType is not available on the ${backend} API`,
+            `plugin/unsupported.+TypeChecker#getAugmentedPropertiesOfType is not available on the ${backend} API`,
           ),
         ),
         expect.stringMatching(
@@ -619,18 +595,13 @@ describe('`typeInfoRules.experimental`', () => {
             `plugin/guessing.+TypeChecker#getPromisedTypeOfPromise is not available on the ${backend} API`,
           ),
         ),
-        ...[
-          'Type#declaredIndexInfos',
-          'Type#modifiersType',
-          'Signature#minArgumentCount',
-          'Node#flowNode',
-          'SourceFile#impliedNodeFormat',
-        ].map((member): unknown =>
-          expect.stringMatching(
-            new RegExp(
-              `plugin/${member.split('#', 2)[1]}.+${member} is not available on the ${backend} API`,
+        ...['Type#modifiersType', 'Signature#minArgumentCount', 'Node#flowNode'].map(
+          (member): unknown =>
+            expect.stringMatching(
+              new RegExp(
+                `plugin/${member.split('#', 2)[1]}.+${member} is not available on the ${backend} API`,
+              ),
             ),
-          ),
         ),
       ]);
     },

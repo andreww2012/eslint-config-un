@@ -194,11 +194,8 @@ export const sha256 = (input: string | Buffer) => {
   return hashInstance.digest('hex');
 };
 
-export const joinPaths = (
-  // TODO should report?
-  // eslint-disable-next-line ts/no-redundant-type-constituents -- False positive
-  ...paths: readonly (string | Falsy)[]
-) => path.posix.join(...arrayWithoutFalsy(paths));
+export const joinPaths = (...paths: readonly (string | Falsy)[]) =>
+  path.posix.join(...arrayWithoutFalsy(paths));
 
 /**
  * Whether the version is at least the minimum one
