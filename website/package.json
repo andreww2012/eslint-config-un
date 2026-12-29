@@ -21,7 +21,7 @@
     "@fontsource/dm-sans": "6.0.1",
     "@fontsource/google-sans-code": "6.0.1",
     "@fontsource/momo-trust-display": "6.0.1",
-    "astro": "7.5.3",
+    "astro": "7.5.4",
     "cross-env": "10.1.0",
     "expressive-code-twoslash": "0.6.2",
     "github-slugger": "2.0.0",
