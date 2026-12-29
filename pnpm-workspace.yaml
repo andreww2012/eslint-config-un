@@ -35,6 +35,7 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-zod-core@2.3.4
   - eslint-plugin-zod-mini@2.5.4
   - eslint-plugin-zod@5.6.4
+  - '@vitest/eslint-plugin@1.6.30'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
