@@ -20,6 +20,7 @@ minimumReleaseAgeExclude: # []
   - '@effect/platform-node-shared@4.2.3'
   - '@effect/platform-node@4.2.3'
   - effect@4.2.3
+  - svelte@5.63.1
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
