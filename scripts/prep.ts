@@ -38,7 +38,7 @@ import {addMissingRuleOptionsSchemas} from './src/set-missing-rule-options-schem
 const __dirname = import.meta.dirname;
 
 // The functions below are called before they are declared, so the constants they use go first
-const COMPILE_OPTIONS: Readonly<Partial<CompileOptions>> = {bannerComment: '', format: false};
+const COMPILE_OPTIONS: Readonly<Partial<CompileOptions>> = {bannerComment: ''};
 
 const TYPE_ALIAS_DECLARATION_REGEX = /^type /gm;
 const LINTER_RULE_ENTRY_REGEX = /: Linter.RuleEntry<([^>]*)>/g;

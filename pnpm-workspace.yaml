@@ -16,6 +16,7 @@ minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list 
 minimumReleaseAgeExclude: # []
   - '@tsrx/eslint-parser@0.7.34'
   - '@tsrx/eslint-plugin@0.7.34'
+  - json-schema-to-typescript@18.2.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
