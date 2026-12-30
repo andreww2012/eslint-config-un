@@ -23,6 +23,8 @@ minimumReleaseAgeExclude: # []
   - svelte@5.63.1
   - '@astrojs/runtime@0.1.7'
   - astro@7.5.5
+  - '@ts-safeql/eslint-plugin@6.2.1'
+  - '@ts-safeql/plugin-utils@6.2.1'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade

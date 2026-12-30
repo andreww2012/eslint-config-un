@@ -615,8 +615,8 @@ importers:
         specifier: 0.1.1
         version: 0.1.1(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)
       '@ts-safeql/eslint-plugin':
-        specifier: 6.2.0
-        version: 6.2.0(@typescript-eslint/utils@8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)
+        specifier: 6.2.1
+        version: 6.2.1(@typescript-eslint/utils@8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)
       '@tsrx/eslint-parser':
         specifier: 0.7.34
         version: 0.7.34(@typescript-eslint/types@8.79.0)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -1455,9 +1455,6 @@ packages:
   '@astrojs/prism@4.1.2':
     resolution: {integrity: sha512-jMrUEpFDarDO1KWPvVc9eSa8DSfwBlwEOHwX+8zvZQpiqXRGDxFnOXHsYqV6DP7w+0qIgTr98gS1GdQlm8ypWg==}
     engines: {node: '>=22.23.4'}
-
-  '@astrojs/runtime@0.1.6':
-    resolution: {integrity: sha512-2dSMqpnu3/M7bNoPtl+JsZFmPduGdjD15FGOJ7q3P/biFbTWQdhyri1UjZtsyYr/uICptB4Cwzgrwbgd6SRkDg==}
 
   '@astrojs/runtime@0.1.7':
     resolution: {integrity: sha512-soDcf4W4YUNhbH1v5KnDvIacVBVWOI1hfnsKxUhdVlD6Nq+JepvVJg4AYp4Yfj9Re49UtWQcIl3lTEPzWfJa2Q==}
@@ -6804,15 +6801,15 @@ packages:
   '@thepassle/axobject-query@4.0.0':
     resolution: {integrity: sha512-/LHo+2jOdxs2WtbGocr3/lDSzsnjgCV6DSoBf4Y1Q0D24Hu67NPWuneoJimfHu5auqqSWi1fAvtln2013VxVqg==}
 
-  '@ts-safeql/eslint-plugin@6.2.0':
-    resolution: {integrity: sha512-I6HMaOaKXzuCmas8Hyrvm7N/AZozyCGuav7xOEOlfcrr4mYYAjTsWWLkRIdIr6q4g7pluA7SH+TePA6N+vjWRA==}
+  '@ts-safeql/eslint-plugin@6.2.1':
+    resolution: {integrity: sha512-IVcCapw/J7U2FX6JD9PBkglEPeX3U7qD3l6NDWzg71IlKm4cnIsmdgBo189Q57DGQrbrg4e5GXLmxRBq/PSbgQ==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@typescript-eslint/utils': '>=8.0.0'
       eslint: ^9.0.0 || ^10.0.0
 
-  '@ts-safeql/plugin-utils@6.2.0':
-    resolution: {integrity: sha512-8TZ7fKmIi93e2FERRH61ZAuHybX3zyrKIoUph/1osePJu4R+VHjTYTHAdwSGeHUyqM/lNYTrl7DDlSU2Ia2mvw==}
+  '@ts-safeql/plugin-utils@6.2.1':
+    resolution: {integrity: sha512-dEvHLNAHCYkNZwGauo5/ZaqiO9N7q9mXDiOGP+LiP0XkrIacj01yr6VPm03CCy0KeGvEbaOYwC36fnmAtx+mag==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@typescript-eslint/utils': ^8.0.0
@@ -15572,11 +15569,6 @@ snapshots:
     dependencies:
       prismjs: 1.30.0
 
-  '@astrojs/runtime@0.1.6':
-    dependencies:
-      '@oslojs/encoding': 1.1.0
-      clsx: 2.1.1
-
   '@astrojs/runtime@0.1.7':
     dependencies:
       '@oslojs/encoding': 1.1.0
@@ -15631,7 +15623,7 @@ snapshots:
     dependencies:
       '@astrojs/compiler-rs': 0.6.0(@typescript-eslint/types@8.79.0)
       '@astrojs/internal-helpers': 0.14.1
-      '@astrojs/runtime': 0.1.6
+      '@astrojs/runtime': 0.1.7
       common-ancestor-path: 2.0.0
       devalue: 6.0.4
       magic-string: 1.5.3
@@ -20837,9 +20829,9 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  '@ts-safeql/eslint-plugin@6.2.0(@typescript-eslint/utils@8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)':
+  '@ts-safeql/eslint-plugin@6.2.1(@typescript-eslint/utils@8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2))(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)':
     dependencies:
-      '@ts-safeql/plugin-utils': 6.2.0(@typescript-eslint/utils@8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)
+      '@ts-safeql/plugin-utils': 6.2.1(@typescript-eslint/utils@8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)
       '@typescript-eslint/utils': 8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       postgres: 3.4.12
@@ -20851,7 +20843,7 @@ snapshots:
       - tsrs
       - typescript
 
-  '@ts-safeql/plugin-utils@6.2.0(@typescript-eslint/utils@8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)':
+  '@ts-safeql/plugin-utils@6.2.1(@typescript-eslint/utils@8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2))(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)':
     dependencies:
       '@typescript-eslint/typescript-estree': 8.79.0(@typescript/typescript6@6.0.2)(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)
       postgres: 3.4.12
