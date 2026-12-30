@@ -135,9 +135,12 @@ export default defineUnConfig<ValibotEslintConfigOptions>('valibot', {
     .addRule('no-conflicting-pipe-actions', ERROR) // 🟢
     .addRule('no-discarded-safe-parse', ERROR)
     .addRule('no-duplicate-pipe-actions', ERROR) // 🟡
+    .addRule('no-duplicate-schema-options', ERROR)
+    .addRule('no-empty-custom-schema', ERROR)
     .addRule('no-empty-pipe', ERROR) // 🟢
     .addRule('no-empty-union', ERROR) // 🟢
     .addRule('no-instanceof-builtins', ERROR) // 🟢
+    .addRule('no-invalid-variant-option', ERROR)
     .addRule('no-length-check-before-trim', ERROR) // 🟢
     .addRule(
       'no-loose-object',
@@ -145,12 +148,14 @@ export default defineUnConfig<ValibotEslintConfigOptions>('valibot', {
       allowedObjectSchemaTypes ? [{allow: allowedObjectSchemaTypes}] : [],
     ) // 🔵
     .addRule('no-object-reshape-after-pipe', ERROR)
+    .addRule('no-raw-check-without-add-issue', ERROR)
     .addRule('no-recreated-schemas', ERROR) // 🔵
     .addRule('no-redundant-schema-wrappers', ERROR) // 🟢
     .addRule('no-redundant-transformation', ERROR) // 🟢
     .addRule('no-schema-as-type', ERROR) // 🔵
     .addRule('no-shared-mutable-default', ERROR)
     .addRule('no-single-member-union', ERROR) // 🟢
+    .addRule('no-stateful-regex', ERROR)
     .addRule('no-throw-in-check', ERROR) // 🟢
     .addRule('no-transform-in-record-key', ERROR) // 🟢
     .addRule('no-truthy-string-coercion', ERROR)
@@ -158,10 +163,12 @@ export default defineUnConfig<ValibotEslintConfigOptions>('valibot', {
       'no-unawaited-parse-async', // cspell:disable-line
       ERROR,
     ) // 🟢
+    .addRule('no-uncalled-valibot-api', ERROR)
     .addRule('no-unchecked-safe-parse', ERROR) // 🟢
     // A throw at module scope is usually intended, like when validating environment variables
     .addRule('no-unguarded-parse', ERROR, [{allowAtModuleScope: true}]) // 🟢
     .addRule('no-unknown-schema', OFF) // 🔵
+    .addRule('no-unreachable-union-member', ERROR)
     .addRule('prefer-exact-pipe-constraint', ERROR)
     .addRule('prefer-flatten-pipe', ERROR) // 🟡
     .addRule('prefer-nullable-over-union-null', ERROR) // 🟡
@@ -171,6 +178,7 @@ export default defineUnConfig<ValibotEslintConfigOptions>('valibot', {
       'prefer-picklist', // cspell:disable-line
       ERROR,
     ) // 🎨
+    .addRule('prefer-strict-tuple-over-array-length', ERROR)
     .addRule('prefer-variant', ERROR) // 🎨
     .addRule('require-issue-messages', OFF) // 🔵
     .enableConfigTesterForPlugin('valibot')

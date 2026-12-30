@@ -31,6 +31,12 @@ export default definePluginMetadata('valibot', {
     'prefer-nullish': {stylistic: true},
     'prefer-optional-over-union-undefined': {stylistic: true},
     'prefer-picklist': {stylistic: true},
+    'prefer-strict-tuple-over-array-length': {
+      stylistic: [
+        false,
+        'a strict tuple reports different validation issues than an array with a length',
+      ],
+    },
     'require-issue-messages': {disableInCodeBlocks: 'runtimeOnly'},
   },
 });
