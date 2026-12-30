@@ -13,41 +13,7 @@ lockfile:
 
 minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
-minimumReleaseAgeExclude: # []
-  - '@stylistic/eslint-plugin@6.1.2'
-  - '@typescript-eslint/eslint-plugin@8.79.0'
-  - '@typescript-eslint/parser@8.79.0'
-  - '@typescript-eslint/project-service@8.79.0'
-  - '@typescript-eslint/scope-manager@8.79.0'
-  - '@typescript-eslint/tsconfig-utils@8.79.0'
-  - '@typescript-eslint/type-utils@8.79.0'
-  - '@typescript-eslint/types@8.79.0'
-  - '@typescript-eslint/typescript-estree@8.79.0'
-  - '@typescript-eslint/utils@8.79.0'
-  - '@typescript-eslint/visitor-keys@8.79.0'
-  - typescript-eslint@8.79.0
-  - is-in-editor@0.5.0
-  - package-manager-detector@1.11.0
-  - eslint-plugin-jest@29.18.15
-  - eslint-plugin-jest-dom@5.12.7
-  - eslint-plugin-turbo@2.11.18
-  - '@eslint-zod/utils@9.0.4'
-  - eslint-plugin-zod-core@2.3.4
-  - eslint-plugin-zod-mini@2.5.4
-  - eslint-plugin-zod@5.6.4
-  - '@vitest/eslint-plugin@1.6.30'
-  - '@shikijs/core@4.8.3'
-  - '@shikijs/engine-javascript@4.8.3'
-  - '@shikijs/engine-oniguruma@4.8.3'
-  - '@shikijs/langs@4.8.3'
-  - '@shikijs/primitive@4.8.3'
-  - '@shikijs/themes@4.8.3'
-  - '@shikijs/types@4.8.3'
-  - shiki@4.8.3
-  - '@astrojs/runtime@0.1.6'
-  - '@astrojs/vite-plugin-astro@0.1.9'
-  - astro@7.5.4
-  - satori@0.67.2
+minimumReleaseAgeExclude: []
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
