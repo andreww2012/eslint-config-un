@@ -194,8 +194,11 @@ export const sha256 = (input: string | Buffer) => {
   return hashInstance.digest('hex');
 };
 
-export const joinPaths = (...paths: readonly (string | Falsy)[]) =>
-  path.posix.join(...arrayWithoutFalsy(paths));
+export const joinPaths = (
+  // TODO remove once `oxlint` ports https://github.com/typescript-eslint/typescript-eslint/pull/13351
+  // oxlint-disable-next-line typescript/no-redundant-type-constituents -- False positive: `string` only covers one member of `Falsy`
+  ...paths: readonly (string | Falsy)[]
+) => path.posix.join(...arrayWithoutFalsy(paths));
 
 /**
  * Whether the version is at least the minimum one
