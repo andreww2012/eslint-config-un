@@ -531,8 +531,8 @@ importers:
         specifier: 0.87.5
         version: 0.87.5
       '@effect/platform-node':
-        specifier: 4.2.2
-        version: 4.2.2(effect@4.2.2)(redis@6.4.0(@opentelemetry/api@1.9.1))
+        specifier: 4.2.3
+        version: 4.2.3(effect@4.2.3)(redis@6.4.0(@opentelemetry/api@1.9.1))
       '@eslint-community/eslint-plugin-eslint-comments':
         specifier: 4.8.1
         version: 4.8.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -687,8 +687,8 @@ importers:
         specifier: 10.0.1
         version: 10.0.1
       effect:
-        specifier: 4.2.2
-        version: 4.2.2
+        specifier: 4.2.3
+        version: 4.2.3
       ember-eslint-parser:
         specifier: 0.16.1
         version: 0.16.1(@typescript-eslint/parser@8.79.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2))(@typescript/typescript6@6.0.2)
@@ -2919,17 +2919,17 @@ packages:
     resolution: {integrity: sha512-np/zJgk71/PyHxtoqyUKLYcpQhoRBI+L6+1Z0ILk35JSQ/lvXzwlwOwddYZLDkeC4bdF2ukKekqKlla/F88R5w==}
     hasBin: true
 
-  '@effect/platform-node-shared@4.2.2':
-    resolution: {integrity: sha512-Q61yhwkWlxfDVQnkl32talb9ZXkeE+Y9TL3l/3iOrpeaSyAz+s2m3HBKlcj9dREdtcaXc4C2IXmWpWkXw3HC5A==}
+  '@effect/platform-node-shared@4.2.3':
+    resolution: {integrity: sha512-fjg+9pUEB6X5c7LkWFNfah+g538nZa7t5dYcVCI4e/DGUn+MhARSEjx49lTtRDKzYn1RtvPZg0PG0vHxF86c+g==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.2.2
+      effect: ^4.2.3
 
-  '@effect/platform-node@4.2.2':
-    resolution: {integrity: sha512-oZq3tVjlIdZrpBq7ZJs1t/HJwCXRqEWb9p3RI1rfNMiWCmiaohq2hSmXmTo3YxmvfFPfBWteCaJccdRuFJ86mQ==}
+  '@effect/platform-node@4.2.3':
+    resolution: {integrity: sha512-mxcz+0JjZeK0NMuyRHO8LYeqAhq+F9OnoBxEWgNaDNIYPa3SxJPGFXIZXR9vQBtoVRkQj39zse/S89hPXxFafg==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.2.2
+      effect: ^4.2.3
       redis: '>=5.1.0 <7.0.0'
 
   '@ember-data/rfc395-data@0.0.4':
@@ -9161,8 +9161,8 @@ packages:
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
-  effect@4.2.2:
-    resolution: {integrity: sha512-iYBilUlMJY+NaRfUTB9XmljxG4Dm/q7NDTo6CP5qocYvB91+3XzcFtJnVxKHqU09HZ509TxPtQegXad6Uqnrpg==}
+  effect@4.2.3:
+    resolution: {integrity: sha512-2PnV/2Esh4NoB315HaDO9XCQDoSOkIXjfcUXbdLfM+or8GG0qfKZD34Kk15t10nbotUvYfj1dbz2RgvWFs/XiA==}
 
   ejs@5.0.1:
     resolution: {integrity: sha512-COqBPFMxuPTPspXl2DkVYaDS3HtrD1GpzOGkNTJ1IYkifq/r9h8SVEFrjA3D9/VJGOEoMQcrlhpntcSUrM8k6A==}
@@ -17299,19 +17299,19 @@ snapshots:
 
   '@effect/language-service@0.87.5': {}
 
-  '@effect/platform-node-shared@4.2.2(effect@4.2.2)':
+  '@effect/platform-node-shared@4.2.3(effect@4.2.3)':
     dependencies:
       '@types/ws': 8.18.2
-      effect: 4.2.2
+      effect: 4.2.3
       ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.2.2(effect@4.2.2)(redis@6.4.0(@opentelemetry/api@1.9.1))':
+  '@effect/platform-node@4.2.3(effect@4.2.3)(redis@6.4.0(@opentelemetry/api@1.9.1))':
     dependencies:
-      '@effect/platform-node-shared': 4.2.2(effect@4.2.2)
-      effect: 4.2.2
+      '@effect/platform-node-shared': 4.2.3(effect@4.2.3)
+      effect: 4.2.3
       redis: 6.4.0(@opentelemetry/api@1.9.1)
       undici: 8.14.1
     transitivePeerDependencies:
@@ -23406,7 +23406,7 @@ snapshots:
 
   ee-first@1.1.1: {}
 
-  effect@4.2.2: {}
+  effect@4.2.3: {}
 
   ejs@5.0.1: {}
 

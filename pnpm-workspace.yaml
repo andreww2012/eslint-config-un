@@ -17,6 +17,9 @@ minimumReleaseAgeExclude: # []
   - '@tsrx/eslint-parser@0.7.34'
   - '@tsrx/eslint-plugin@0.7.34'
   - json-schema-to-typescript@18.2.0
+  - '@effect/platform-node-shared@4.2.3'
+  - '@effect/platform-node@4.2.3'
+  - effect@4.2.3
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
