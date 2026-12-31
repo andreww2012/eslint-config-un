@@ -323,8 +323,8 @@ importers:
         specifier: 0.2.3
         version: 0.2.3(@eslint/json@2.1.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(jsonc-eslint-parser@3.3.2)
       eslint-mdx:
-        specifier: 3.10.2
-        version: 3.10.2(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+        specifier: 3.10.3
+        version: 3.10.3(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint-merge-processors:
         specifier: 2.0.0
         version: 2.0.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -362,8 +362,8 @@ importers:
         specifier: 0.13.1
         version: 0.13.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-mdx:
-        specifier: 3.10.2
-        version: 3.10.2(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+        specifier: 3.10.3
+        version: 3.10.3(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint-plugin-module-interop:
         specifier: 0.4.0
         version: 0.4.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -9478,8 +9478,8 @@ packages:
       '@eslint/json':
         optional: true
 
-  eslint-mdx@3.10.2:
-    resolution: {integrity: sha512-gTxwjHyPh0DNbumvqnKrXZe/i1ZhE7MifhCTYwfp152VKhNsKHFsOdV8Or7lp+Av3e5IVgqxptPYryrVcWlyjg==}
+  eslint-mdx@3.10.3:
+    resolution: {integrity: sha512-vKNrW3y4M//+wRiI+DlL3GpkknlDRhPNS8nK6Gi2PAPV5LX977G4EuU2yU/A8FjHO4gYh6hhCjRunGAyrOZozw==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@types/estree': ^1.0.10
@@ -9890,8 +9890,8 @@ packages:
     peerDependencies:
       eslint: '>=8.57.0'
 
-  eslint-plugin-mdx@3.10.2:
-    resolution: {integrity: sha512-zhsbgE1EBKOve/a6mKi5XjPEM+gqND80NES2BOB9BHNtkqraDojJWfC8fXt4vplNEYxB/k05wGieXvGWPWNOzA==}
+  eslint-plugin-mdx@3.10.3:
+    resolution: {integrity: sha512-EDDAv6gCD0cZ1w5d3HV2evNVZf5CSsu2bDKz6IAk3S0jmnFLdt7ZY2wnIwDCJFWbif/VbqhuAEn2M75ZwnihUg==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       eslint: '>=8.0.0'
@@ -23768,7 +23768,7 @@ snapshots:
     optionalDependencies:
       '@eslint/json': 2.1.2
 
-  eslint-mdx@3.10.2(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0):
+  eslint-mdx@3.10.3(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       acorn: 8.19.2
       acorn-jsx: 5.3.2(acorn@8.19.2)
@@ -24340,11 +24340,11 @@ snapshots:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-type-tracer: 0.4.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
 
-  eslint-plugin-mdx@3.10.2(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0):
+  eslint-plugin-mdx@3.10.3(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
       collapse-white-space: 2.1.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
-      eslint-mdx: 3.10.2(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+      eslint-mdx: 3.10.3(@types/estree@1.0.11)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       mdast-util-mdx: 3.0.0(supports-color@7.2.0)
       micromark-util-normalize-identifier: 2.0.1
       prettier-linter-helpers: 1.0.1

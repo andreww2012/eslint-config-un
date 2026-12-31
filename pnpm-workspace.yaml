@@ -14,18 +14,7 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeStrict: false
-minimumReleaseAgeExclude: # []
-  - '@tsrx/eslint-parser@0.7.34'
-  - '@tsrx/eslint-plugin@0.7.34'
-  - json-schema-to-typescript@18.2.0
-  - '@effect/platform-node-shared@4.2.3'
-  - '@effect/platform-node@4.2.3'
-  - effect@4.2.3
-  - svelte@5.63.1
-  - '@astrojs/runtime@0.1.7'
-  - astro@7.5.5
-  - '@ts-safeql/eslint-plugin@6.2.1'
-  - '@ts-safeql/plugin-utils@6.2.1'
+minimumReleaseAgeExclude: []
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
