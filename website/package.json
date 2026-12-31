@@ -29,7 +29,7 @@
     "satori": "0.67.2",
     "satteri": "0.12.0",
     "sharp": "0.35.6",
-    "starlight-links-validator": "0.27.2",
+    "starlight-links-validator": "0.28.1",
     "starlight-sidebar-topics": "0.9.0",
     "tsx": "4.23.18",
     "typescript": "npm:@typescript/typescript6@6.0.2",

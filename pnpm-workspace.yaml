@@ -29,6 +29,7 @@ minimumReleaseAgeExclude: # []
   - '@tsrs/win32-arm64@7.1.1'
   - '@tsrs/win32-x64@7.1.1'
   - tsrs@7.1.1
+  - starlight-links-validator@0.28.1
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
