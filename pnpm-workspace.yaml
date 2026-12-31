@@ -15,9 +15,8 @@ minimumReleaseAge: 960 # 16 hours in minutes
 # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude: # []
-  - '@ts-safeql/eslint-plugin@6.2.3'
-  - '@ts-safeql/plugin-utils@6.2.3'
   - eslint-plugin-perfectionist@5.15.0
+  - eslint-plugin-jsdoc@65.12.1
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
