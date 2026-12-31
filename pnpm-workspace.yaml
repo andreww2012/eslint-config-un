@@ -17,6 +17,7 @@ minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude: # []
   - eslint-plugin-perfectionist@5.15.0
   - eslint-plugin-jsdoc@65.12.1
+  - eslint-plugin-postgresql@0.32.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
