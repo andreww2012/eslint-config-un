@@ -17,6 +17,7 @@ minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude: # []
   - '@ts-safeql/eslint-plugin@6.2.3'
   - '@ts-safeql/plugin-utils@6.2.3'
+  - eslint-plugin-perfectionist@5.15.0
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
