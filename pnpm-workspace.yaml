@@ -20,6 +20,15 @@ minimumReleaseAgeExclude: # []
   - eslint-plugin-postgresql@0.32.0
   - eslint-plugin-turbo@2.11.19
   - eslint-plugin-svelte@3.25.0
+  - '@tsrs/darwin-arm64@7.1.1'
+  - '@tsrs/darwin-x64@7.1.1'
+  - '@tsrs/linux-arm64-gnu@7.1.1'
+  - '@tsrs/linux-arm64-musl@7.1.1'
+  - '@tsrs/linux-x64-gnu@7.1.1'
+  - '@tsrs/linux-x64-musl@7.1.1'
+  - '@tsrs/win32-arm64@7.1.1'
+  - '@tsrs/win32-x64@7.1.1'
+  - tsrs@7.1.1
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade

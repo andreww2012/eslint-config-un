@@ -392,7 +392,7 @@
     "tailwind-csstree": "0.4.4",
     "tinyexec": "1.6.0",
     "tsdown": "0.23.13",
-    "tsrs": "7.1.0",
+    "tsrs": "7.1.1",
     "tsx": "4.23.18",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "unstorage": "2.0.0-beta.0",
