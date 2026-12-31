@@ -156,8 +156,8 @@ const isDefinedAsGetter = (descriptor: PropertyDescriptor) => 'get' in descripto
 
 /**
  * Copies the rules, replacing the given ones with what `mapRule` returns for them.
- * Rules defined as getters, like the ones of `typescript-eslint`, are mapped on first access to keep
- * them lazily loaded
+ * Rules defined as getters, like the ones of `typescript-eslint`, are mapped on first access to
+ * keep them lazily loaded
  */
 export const mapPluginRules = (
   rules: EslintPluginRules,

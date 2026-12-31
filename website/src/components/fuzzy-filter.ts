@@ -40,7 +40,8 @@ const countTypos = (term: string, swappedTerms: readonly string[], words: readon
       );
 
 /**
- * For example, `tmp` is an abbreviation of `template`. The first letter must start a word
+ * For example, `tmp` is an abbreviation of `template`.
+ * The first letter must start a word
  */
 const isAbbreviationOf = (term: string, name: string) =>
   name.split(WORD_SEPARATOR_REGEX).some((_, index, words) => {

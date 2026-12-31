@@ -62,8 +62,9 @@ const OWN_PUBLISHED_PATH_REGEX = /^dist\/(.+)\.mjs$/;
 
 /**
  * Finds the first path that does not exist among the ones of a rule of a plugin built into this
- * package. Our own package may not be built yet, so the source of the published file is checked
+ * package
  */
+// Our own package may not be built yet, so the source of the published file is checked
 const findMissingOwnPath = (sourcePath: string, publishedPath: string, ruleName: string) =>
   [
     {path: sourcePath, checkedPath: sourcePath},

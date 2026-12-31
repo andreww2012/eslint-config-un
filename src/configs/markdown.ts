@@ -62,7 +62,8 @@ export interface MarkdownEslintConfigOptions<
    * In these Markdown files,
    * [`linterOptions.reportUnusedDisableDirectives`](https://eslint.org/docs/latest/use/configure/configuration-files#configuration-objects:~:text=reportUnusedDisableDirectives)
    * is set to `off`, so unused `eslint-disable` directives are only reported in their code blocks.
-   * To report them in the Markdown text too, set it back for these files in an `extraConfigs` entry.
+   * To report them in the Markdown text too, set it back for these files in an `extraConfigs`
+   * entry.
    *
    * 📁 Default `files`: <code>**&#47;*.md</code>
    * @default true

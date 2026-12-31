@@ -13,7 +13,8 @@
 <script src="./snowfall.ts"></script>
 
 <style>
-  /* It is as wide as the page and starts right under the header, but fades out before the hero ends */
+  /* It is as wide as the page and starts right under the header, but fades out before the hero
+  ends */
   .snowfall {
     position: absolute;
     transition: opacity 1.5s;
@@ -50,7 +51,8 @@
     inset-inline-end: -0.5rem;
     width: 2rem;
     height: 2rem;
-    /* As faint as it can be while still having the contrast of 3:1 that controls need (WCAG 1.4.11) */
+    /* As faint as it can be while still having the contrast of 3:1 that controls need (WCAG
+    1.4.11) */
     color: color-mix(in srgb, var(--sl-color-gray-4), var(--sl-color-gray-3) 30%);
     &[hidden] {
       display: none;

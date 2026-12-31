@@ -44,12 +44,13 @@ const KNOWN_NPM_PACKAGES_REQUIRING_OVERRIDE: readonly (
   ['@graphql-eslint/parser@>=0.0.1 <0.0.2-0', '0.1.0'],
   '@local/eff', // Not found, dependency of `@eslint-react/eslint-plugin@3.0.0-next.74`
 ];
-// Makes pnpm leave the dependency out: https://pnpm.io/settings#overrides
+// Makes pnpm leave the dependency out: https://pnpm.io/settings/dependency-resolution#overrides
 const DEFAULT_NPM_PACKAGE_OVERRIDE = '-';
 
 /**
  * What to install instead of the dependencies that can't be installed, by the name with an optional
- * range. The ones given without a replacement are left out
+ * range.
+ * The ones given without a replacement are left out
  */
 export const createDependencyOverrides = (
   extraOverrides: readonly (readonly [dependency: string, replacement?: string])[] = [],
@@ -64,8 +65,8 @@ export const createDependencyOverrides = (
     ]),
   ]);
 
-// Installing thousands of packages may fail because of the network, or on file systems shared with a
-// virtual machine
+// Installing thousands of packages may fail because of the network, or on file systems shared with
+// a virtual machine
 const INSTALLATION_ATTEMPTS = 3;
 
 const PNPM_INSTALL_NOISE_LINE_REGEX = /^(?:Progress: |\s+WARN\s+)/;
@@ -147,10 +148,11 @@ const findMissingDependency = (installationOutput: string) => {
 };
 
 /**
- * Installs the dependencies of a project, leaving out the ones that npm doesn't have anymore:
- * a single one would otherwise fail the installation of all the versions of the plugin.
+ * Installs the dependencies of a project, leaving out the ones that npm doesn't have anymore.
  * Returns the error, if any
  */
+// A single missing dependency would otherwise fail the installation of all the versions of the
+// plugin
 const installDependencies = async (
   projectDirectory: string,
   packageName: string,
@@ -175,7 +177,9 @@ const installDependencies = async (
       'i',
       '--shamefully-hoist',
       'true',
-      '--config.confirmModulesPurge=false', // In case modules directory format changes, do not require interactive confirmation as it is unavailable
+      // In case modules directory format changes, do not require interactive confirmation as it is
+      // unavailable
+      '--config.confirmModulesPurge=false',
     ],
     {nodeOptions: {cwd: projectDirectory}},
   );

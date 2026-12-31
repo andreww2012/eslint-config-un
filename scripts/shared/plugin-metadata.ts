@@ -18,8 +18,8 @@ export interface DiscoveredPlugin {
 }
 
 /**
- * The older releases of the plugins that the lists of their rules take the removed rules from, by the
- * names they are installed under
+ * The older releases of the plugins that the lists of their rules take the removed rules from, by
+ * the names they are installed under
  */
 export const OLDER_PLUGIN_PACKAGES: Readonly<Partial<Record<PluginPrefix, string>>> = {
   angular: 'angular-eslint-plugin18',

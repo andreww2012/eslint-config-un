@@ -55,10 +55,10 @@ export const onRequest = defineRouteMiddleware(async (context, next) => {
   // The sidebar of the current topic is only known once the other middleware has run
   await next();
 
-  // The essential Configs are listed twice in the sidebar of the Configs topic: under Essentials and
-  // under their topic category. Starlight marks only the first link to the current page, and takes
-  // its place for the previous and next links. Both links are marked instead, and the previous and
-  // next links follow the topic categories. The page footer adds the ones of Essentials
+  // The essential Configs are listed twice in the sidebar of the Configs topic: under Essentials
+  // and under their topic category. Starlight marks only the first link to the current page, and
+  // takes its place for the previous and next links. Both links are marked instead, and the
+  // previous and next links follow the topic categories. The page footer adds the ones of Essentials
   const isConfigsTopic = starlightSidebarTopics.topics.some(
     ({isCurrent, link}) => isCurrent && link === CONFIGS_TOPIC_LINK,
   );

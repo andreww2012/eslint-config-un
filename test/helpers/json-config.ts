@@ -1,8 +1,8 @@
 import type {EslintConfigUnOptions} from '#src/config-un/shared';
 
 /**
- * Checks that the rule reports the JSON file parsed by the `jsonc` Config, and that the reports stay
- * the same if the `json` Config, which parses JSON files differently, is enabled too
+ * Checks that the rule reports the JSON file parsed by the `jsonc` Config, and that the reports
+ * stay the same if the `json` Config, which parses JSON files differently, is enabled too
  */
 export const expectSameReportsWithJsonConfig = async (
   configName: keyof (EslintConfigUnOptions['configs'] & {}),

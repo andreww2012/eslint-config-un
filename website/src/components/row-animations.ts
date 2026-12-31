@@ -10,9 +10,7 @@ interface RowsUpdate {
   sortedRows?: readonly HTMLTableRowElement[];
 }
 
-/**
- * Only the rows on the screen are animated, since there may be hundreds of them
- */
+// Only the rows on the screen are animated, since there may be hundreds of them
 export const createRowsUpdater = (
   table: HTMLTableElement,
   rows: readonly HTMLTableRowElement[],

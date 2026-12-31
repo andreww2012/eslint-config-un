@@ -19,7 +19,7 @@ if (backend !== 'tsgo' && backend !== 'tsrs') {
   throw new Error(`Unknown backend: ${backend}`);
 }
 
-/** Reads a member of an object of the compiler and reports, like a rule that relies on the member */
+/** Reads a member of a compiler object and reports, like a rule that relies on the member */
 const createMemberRule = (
   member: string,
   valueName: string,

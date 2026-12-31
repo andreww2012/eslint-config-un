@@ -250,29 +250,30 @@ export interface TypeInfoRequirement {
 export interface RuleLocations {
   /**
    * The URL of the docs page of the rule.
-   * Left out if the rule is only described in the docs of the plugin, and `null` if the plugin gives
-   * its rules a one-line description at most
+   * Left out if the rule is only described in the docs of the plugin, and `null` if the plugin
+   * gives its rules a one-line description at most
    */
   docs?: string | null;
 
   /**
-   * The URL of the file with the source code of the rule in the repository of the plugin. Several rules
-   * may be in one file.
-   * An object for a plugin built into this package, with the path of the file from the root of our own
-   * repository.
+   * The URL of the file with the source code of the rule in the repository of the plugin.
+   * Several rules may be in one file.
+   * An object for a plugin built into this package, with the path of the file from the root of our
+   * own repository.
    * `null` if the name of the rule doesn't tell where its file is
    */
   source: string | {isOwn: true; path: string} | null;
 
   /**
-   * The file with the code of the rule in the published package, as a path from its root. Several rules
-   * may be in one file.
+   * The file with the code of the rule in the published package, as a path from its root.
+   * Several rules may be in one file.
    * `*` stands for a hash in the name of a file, which is different in every release
    */
   published: string;
 
   /**
-   * The package `published` is about, when the package of the plugin takes the rule from another one
+   * The package `published` is about, when the package of the plugin takes the rule from another
+   * one
    */
   publishedPackage?: string;
 }
@@ -286,7 +287,8 @@ interface RuleLocationsContext {
   ref: string;
 
   /**
-   * The entry of the rule in `ruleDocsRefs`, `undefined` for a rule documented on the default branch
+   * The entry of the rule in `ruleDocsRefs`, `undefined` for a rule documented on the default
+   * branch
    */
   docsRef: string | undefined;
 }

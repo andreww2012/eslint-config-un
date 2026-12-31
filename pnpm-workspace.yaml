@@ -12,7 +12,8 @@ lockfile:
   includeResolutionSettings: true
 
 minimumReleaseAge: 960 # 16 hours in minutes
-minimumReleaseAgeStrict: false # Auto-adds too-new versions to the exclude list instead of prompting or failing
+# Auto-adds too-new versions to the exclude list instead of prompting or failing
+minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude: # []
   - '@tsrx/eslint-parser@0.7.34'
   - '@tsrx/eslint-plugin@0.7.34'
@@ -36,14 +37,14 @@ audit:
   ignorePrune: true
 
 allowBuilds:
-  # Replaces the shipped `esbuild` binary (which is a Node.js script) with a hard link to the native
-  # executable - not strictly needed even if we actually used `esbuild` from cli
-  esbuild@0.28.2: true
   # Critical: sets up git hooks
   lefthook@2.3.3: true
 
   # Script body is guarded by `process.env.npm_config_build_from_source === 'true'`
   '@parcel/watcher': false
+  # Only replaces the shipped binary, which is a Node.js script, with a hard link to the native
+  # executable, and works without that too
+  esbuild: false
   # Dev only script to enforce a package manager
   multiline-ts: false
   # Not relevant for us - present transitively via `@nx/eslint-plugin`
@@ -133,7 +134,8 @@ patchedDependencies:
       unused: error
 
 packageExtensions:
-  # We only inline their property lists, and an installed `stylelint` would turn off our `css` config
+  # We only inline their property lists, and an installed `stylelint` would turn off our `css`
+  # config
   stylelint-config-clean-order:
     peerDependenciesMeta:
       stylelint: {optional: true}

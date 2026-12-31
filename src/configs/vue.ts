@@ -1488,8 +1488,8 @@ export default defineUnConfig<VueEslintConfigOptions, readonly ['js'], VueConfig
     .addRule('heading-has-content', ERROR) // 🟢
     .addRule('iframe-has-title', ERROR) // 🟢
     .addRule('interactive-supports-focus', ERROR) // 🟢
-    // A label pointing to its control with `for` doesn't need to wrap it too, while a label that only
-    // wraps its control isn't supported by all assistive technologies:
+    // A label pointing to its control with `for` doesn't need to wrap it too, while a label that
+    // only wraps its control isn't supported by all assistive technologies:
     // https://a11ysupport.io/tech/html/label_element
     .addRule('label-has-for', ERROR, [{required: 'id'}]) // 🟢
     .addRule('media-has-caption', ERROR) // 🟢

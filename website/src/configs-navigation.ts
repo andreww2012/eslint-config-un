@@ -17,9 +17,9 @@ const getNeighbors = (links: readonly SidebarLink[], index: number) => ({
 
 /**
  * Where the current page is in the lists of the sidebar of the Configs topic: in the topic
- * categories, read one after another, and in Essentials for an essential Config. The essential
- * Configs are listed in both, so each list gives them a link to the current page, and previous
- * and next links of their own
+ * categories, read one after another, and in Essentials for an essential Config.
+ * The essential Configs are listed in both, so each list gives them a link to the current page, and
+ * previous and next links of their own
  */
 export const getConfigsLists = (sidebar: readonly SidebarEntry[]) => {
   const currentHref = flattenLinks(sidebar).find(({isCurrent}) => isCurrent)?.href;

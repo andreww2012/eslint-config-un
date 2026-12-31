@@ -92,9 +92,7 @@ export const setUpFilterBar = ({container, filter, input, scrollToResults}: Filt
     bar.removeAttribute(PINNED_ATTRIBUTE);
   };
 
-  /**
-   * While something in the bar has the focus, it must not end with the container
-   */
+  // While something in the bar has the focus, it must not end with the container
   const pin = () => {
     if (!isShown || !bar.contains(document.activeElement) || bar.hasAttribute(PINNED_ATTRIBUTE)) {
       return;

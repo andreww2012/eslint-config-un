@@ -274,9 +274,9 @@ const findFirstVersions = async (
 };
 
 /**
- * The same for a plugin built into this package. Every version since `1.0.0-rc.0` has a file with
- * the plugin
+ * Reads our own versions until they stop having the rules of a plugin built into this package
  */
+// Every version since `1.0.0-rc.0` has a file with the plugin
 const findOwnFirstVersions = async (prefix: string, wantedRules: readonly string[]) => {
   const packageInfo = await fetchNpmPackageInfo(ourPackageJson.name);
   if ('error' in packageInfo) {

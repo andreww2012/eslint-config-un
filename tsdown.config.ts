@@ -7,10 +7,16 @@ export const ALWAYS_BUNDLED_DEPENDENCIES: readonly string[] = [
   'remeda', // Inlined to avoid always considered installed
   '@eslint/compat', // Patched
   'eslint-plugin-file-progress', // Patched
-  'eslint-plugin-arrow-return-style-x', // Its `@typescript-eslint/utils` dependency is overridden to work with ESLint 10 by the one we declare, so it's not loaded twice with typescript-eslint's
-  '@eslint-community/eslint-plugin-eslint-comments', // Inlined code gets a `require` with `cache`, which Yarn PnP doesn't provide: https://github.com/eslint-community/eslint-plugin-eslint-comments/issues/322
-  'stylelint-config-clean-order', // Patched; only its property list is used, while the package requires `stylelint` as a peer
-  'stylelint-config-recess-order', // Only its property list is used, while the package requires `stylelint` as a peer
+  // Its `@typescript-eslint/utils` dependency is overridden to work with ESLint 10 by the one we
+  // declare, so it's not loaded twice with typescript-eslint's
+  'eslint-plugin-arrow-return-style-x',
+  // Inlined code gets a `require` with `cache`, which Yarn PnP doesn't provide:
+  // https://github.com/eslint-community/eslint-plugin-eslint-comments/issues/322
+  '@eslint-community/eslint-plugin-eslint-comments',
+  // Patched; only its property list is used, while the package requires `stylelint` as a peer
+  'stylelint-config-clean-order',
+  // Only its property list is used, while the package requires `stylelint` as a peer
+  'stylelint-config-recess-order',
   'utilery', // Its entrypoints load every utility, while we only use a few
 ];
 

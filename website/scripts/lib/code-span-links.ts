@@ -65,8 +65,8 @@ const RULE_WORD_REGEX = /^\s+rules?\b/i;
 const SINGLE_WORD_RULE_NAME_REGEX = /^[a-z]+$/;
 
 /**
- * The link to the docs of the rule a code span names. A single-word name of an ESLint rule only
- * counts when the word "rule" follows it
+ * The link to the docs of the rule a code span names.
+ * A single-word name of an ESLint rule only counts when the word "rule" follows it
  */
 const getRuleLink = (
   {builtInRuleNames, ruleDocsUrls}: LinkTargets,
@@ -110,7 +110,8 @@ const CONFIG_WORD_REGEX = new RegExp(String.raw`^${LIST_REST}\s+configs?\b`, 'i'
 
 /**
  * The link to the page of the Config a code span names, when the word "Config" follows it or the
- * list it is in. A Config doesn't link to its own page
+ * list it is in.
+ * A Config doesn't link to its own page
  */
 const getConfigLink = (
   configKeys: ReadonlySet<string>,
@@ -128,8 +129,9 @@ const PACKAGE_WORDS_REGEX = new RegExp(
 );
 
 /**
- * The link to the npm package a code span names. An ambiguous name only counts when the word
- * "package" or "installed" follows it or the list it is in
+ * The link to the npm package a code span names.
+ * An ambiguous name only counts when the word "package" or "installed" follows it or the list it is
+ * in
  */
 const getPackageLink = (
   {packageNames, ambiguousNames}: LinkTargets,

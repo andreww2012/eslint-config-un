@@ -16,7 +16,8 @@ export const RULE_CATEGORIZATIONS: Readonly<Record<string, PluginRuleCategorizat
   e18e: e18eRuleCategorization,
   ember: createDocsCategoryCategorization('testing', 'Testing', {
     rulesToExclude: [
-      'no-test-support-import', // Bans importing test support code *from production code*, so it must not be limited to tests
+      // Bans importing test support code *from production code*, so it must not be limited to tests
+      'no-test-support-import',
     ],
   }),
   'eslint-plugin': [

@@ -30,7 +30,7 @@ type ConfigOptions<
 /**
  * Generates an [ESLint](https://eslint.org) config applying the rules of the enabled Configs.
  *
- * You may export the returned value straight from the eslint config file.
+ * You may export the returned value straight from the eslint config file
  */
 export const eslintConfig = <
   const ExtraPlugins extends ExtraPluginsType = never,
@@ -49,7 +49,7 @@ export const eslintConfig = <
  * Generates an [oxlint](https://oxc.rs/docs/guide/usage/linter) config applying the same rules as
  * `eslintConfig` with the same options, to the files oxlint lints.
  *
- * You may export the returned value straight from the oxlint config file.
+ * You may export the returned value straight from the oxlint config file
  */
 export const oxlintConfig = async <
   const ExtraPlugins extends ExtraPluginsType = never,

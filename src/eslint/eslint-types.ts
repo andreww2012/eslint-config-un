@@ -203,7 +203,8 @@ export type EslintFlatConfigEntry<Rules extends UnRulesConfigRelaxed = UnRulesCo
   EslintConfigObject<
     // @ts-expect-error A few plugins augment `RulesConfig` with rule option types they generate
     // themselves, using `json-schema-to-typescript-lite` where we use `json-schema-to-typescript`
-    // (the former is an old-ish fork of the latter; the latter is now better in terms of correctness)
+    // (the former is an old-ish fork of the latter; the latter is now better in terms of
+    // correctness)
     // The two compilers disagree often enough (most visibly on whether an index signature also
     // admits `undefined`) that such types no longer structurally match ours
     Rules

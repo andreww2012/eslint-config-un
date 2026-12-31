@@ -76,9 +76,7 @@ const IDENTIFIER_REGEX = /^[$a-z_][\w$]*$/i;
 const listFormat = new Intl.ListFormat('en-GB');
 const dateFormat = new Intl.DateTimeFormat('en-GB', {dateStyle: 'medium', timeZone: 'UTC'});
 
-/**
- * ESLint's own rules serve no Config of their own in the metadata
- */
+// ESLint's own rules serve no Config of their own in the metadata
 const getConfigKeys = ({prefix, metadata}: DiscoveredPlugin): readonly string[] =>
   prefix === '' ? ['js'] : metadata.configs || [];
 
@@ -91,10 +89,8 @@ const getMainConfigKey = (plugin: DiscoveredPlugin) => {
   return configKey;
 };
 
-/**
- * A plugin of a Config of several plugins, like `nuxt`, may have the icon of the Sub-config of the
- * same name
- */
+// A plugin of a Config of several plugins, like `nuxt`, may have the icon of the Sub-config of the
+// same name
 const getIconKey = (plugin: DiscoveredPlugin) => {
   const configKey = getMainConfigKey(plugin);
   const subConfigPath = `${configKey}/${plugin.prefix}`;
@@ -142,14 +138,10 @@ const getSimilarPlugins = (plugin: DiscoveredPlugin): readonly DiscoveredPlugin[
 
 const TRIMMED_LIST_LENGTH = 3;
 
-/**
- * A button that shows a single item would take as much space as the item
- */
+// A button that shows a single item would take as much space as the item
 const MIN_TRIMMED_ITEMS = 2;
 
-/**
- * It is HTML, since a Markdown list can't have hidden items
- */
+// It is HTML, since a Markdown list can't have hidden items
 const renderSimilarPlugins = (plugins: readonly DiscoveredPlugin[]) => {
   const trimmedCount = plugins.length - TRIMMED_LIST_LENGTH;
   const isTrimmed = trimmedCount >= MIN_TRIMMED_ITEMS;
@@ -271,9 +263,7 @@ const PREFIXES_BY_PLUGIN_NAME: ReadonlyMap<string, string> = new Map(
 
 type RuleToUseInstead = NonNullable<RuleDeprecation['replacedBy']>[number];
 
-/**
- * The plugin may use the prefix it suggests, give the name of its package apart, or do neither
- */
+// The plugin may use the prefix it suggests, give the name of its package apart, or do neither
 const resolveUpstreamRuleName = (
   {ruleName, pluginName = ''}: RuleToUseInstead,
   deprecatedRule: {prefix: string; fullRuleName: string},
@@ -508,10 +498,8 @@ const renderMarkFilters = (
     .filter(Boolean)
     .join('');
 
-/**
- * The input is the same as in the filter of the catalogs, which is a component and so can't be used
- * in Markdown
- */
+// The input is the same as in the filter of the catalogs, which is a component and so can't be used
+// in Markdown
 const renderRulesFilter = ({
   marks,
   hasDeprecatedRules,

@@ -6,7 +6,8 @@ const input = document.querySelector('input#catalog-filter-input');
 
 const catalogItems = [...document.querySelectorAll('li[data-catalog-item]')];
 
-// The essential Configs have a second item under Essentials, so the items are counted by their names
+// The essential Configs have a second item under Essentials, so the items are counted by their
+// names
 const total = new Set(catalogItems.map((item) => item.dataset.catalogItem)).size;
 
 const sections = [...document.querySelectorAll('section[data-catalog-section]')];

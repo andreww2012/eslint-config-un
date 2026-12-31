@@ -14,9 +14,7 @@ export interface Fact {
   value: string;
 }
 
-/**
- * The blank lines around a value make it Markdown instead of raw HTML
- */
+// The blank lines around a value make it Markdown instead of raw HTML
 export const renderFacts = (facts: readonly Fact[], subject: string) =>
   [
     // A visually hidden caption would break the widths of the columns

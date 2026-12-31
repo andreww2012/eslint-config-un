@@ -72,7 +72,8 @@ const rootOptions = optionsReader.readInterfaceMembers(
 );
 
 /**
- * The hand-written notes of the Configs, by Config key. A note file is named after the page slug
+ * The hand-written notes of the Configs, by Config key.
+ * A note file is named after the page slug
  */
 const readNotes = async (knownKeys: readonly string[]) => {
   const keysBySlug = new Map(knownKeys.map((key) => [configKeyToSlug(key), key]));

@@ -2,30 +2,26 @@
 
 import {computePosition, flip, offset, shift, size} from '@floating-ui/dom';
 
-/**
- * In milliseconds. A pointer moving across the triggers doesn't make the popups flash
- */
-const SHOW_DELAY = 300;
+// A pointer moving across the triggers doesn't make the popups flash
+const SHOW_DELAY_MS = 300;
+
+// Gives the pointer the time to cross the gap between a trigger and its popup
+const HIDE_DELAY_MS = 150;
 
 /**
- * In milliseconds. Gives the pointer the time to cross the gap between a trigger and its popup
+ * The gap between a trigger and its popup, and between a popup and the edges of the screen
  */
-const HIDE_DELAY = 150;
-
-/**
- * The gap between a trigger and its popup, and between a popup and the edges of the screen, in pixels
- */
-const GAP = 8;
+const GAP_PX = 8;
 
 let hideOpenPopup: (() => void) | undefined;
 
 export const placePopup = async (trigger: HTMLElement, popup: HTMLElement) => {
   const padding = {
     // The bars fixed to the top of the page cover what is under them
-    top: Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || GAP,
-    right: GAP,
-    bottom: GAP,
-    left: GAP,
+    top: Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || GAP_PX,
+    right: GAP_PX,
+    bottom: GAP_PX,
+    left: GAP_PX,
   };
 
   // The popup is measured without the limits of the last time it was shown
@@ -34,7 +30,7 @@ export const placePopup = async (trigger: HTMLElement, popup: HTMLElement) => {
   const {x, y, placement} = await computePosition(trigger, popup, {
     placement: 'bottom-start',
     middleware: [
-      offset(GAP),
+      offset(GAP_PX),
       // Only above or below the trigger, so a popup with no room beside it moves sideways
       flip({padding, crossAxis: false}),
       shift({padding}),
@@ -91,22 +87,22 @@ export const setUpHoverPopup = ({
     trigger.setAttribute('aria-describedby', popup.id);
   };
 
-  const schedule = (action: () => void, delay: number) => {
+  const schedule = (action: () => void, delayMs: number) => {
     clearTimeout(timer);
-    timer = setTimeout(action, delay);
+    timer = setTimeout(action, delayMs);
   };
 
   trigger.addEventListener('mouseenter', () => {
-    schedule(show, SHOW_DELAY);
+    schedule(show, SHOW_DELAY_MS);
   });
   trigger.addEventListener('mouseleave', () => {
-    schedule(hide, HIDE_DELAY);
+    schedule(hide, HIDE_DELAY_MS);
   });
   popup.addEventListener('mouseenter', () => {
     clearTimeout(timer);
   });
   popup.addEventListener('mouseleave', () => {
-    schedule(hide, HIDE_DELAY);
+    schedule(hide, HIDE_DELAY_MS);
   });
   trigger.addEventListener('focus', show);
   trigger.addEventListener('blur', ({relatedTarget}) => {

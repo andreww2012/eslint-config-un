@@ -38,7 +38,8 @@ const OWN_PLUGIN_NAMES = allUnionMembers<OxlintOwnPluginName, {readonly: true}>(
 /**
  * The other names oxlint knows its own plugins by
  */
-// Nothing oxlint exports lists them: these are the names `LintPlugins::try_from` accepts in its source
+// Nothing oxlint exports lists them: these are the names `LintPlugins::try_from` accepts in its
+// source
 const OWN_PLUGIN_NAME_ALIASES: readonly string[] = [
   '@typescript-eslint',
   'deepscan',

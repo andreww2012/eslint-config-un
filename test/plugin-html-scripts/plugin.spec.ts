@@ -205,7 +205,8 @@ describe('processor indent option', () => {
       ],
     });
 
-    expect(messages).toHaveLength(9); // Only the first script is correctly indented (aligned on the first column)
+    // Only the first script is correctly indented (aligned on the first column)
+    expect(messages).toHaveLength(9);
     expect(messages[0]?.message).toMatch(/Expected indentation of 0 .* but found 2\./);
     expect(messages[0]?.line).toBe(16);
     expect(messages[1]?.message).toMatch(/Expected indentation of 2 .* but found 4\./);
@@ -244,7 +245,8 @@ describe('processor indent option', () => {
       ],
     });
 
-    expect(messages).toHaveLength(7); // The first script is incorrect since the second line gets dedented
+    // The first script is incorrect since the second line gets dedented
+    expect(messages).toHaveLength(7);
     expect(messages[0]?.message).toMatch(/Expected indentation of 2 .* but found 0\./);
     expect(messages[0]?.line).toBe(11); // The second script is correct
     expect(messages[1]?.message).toMatch(/Expected indentation of 0 .* but found 6\./);

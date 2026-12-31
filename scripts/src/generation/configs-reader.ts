@@ -41,7 +41,7 @@ export const CASCADE_LAYOUT = allUnionMembers<
 ]);
 
 export const CONFIG_PHASES: readonly string[] = CASCADE_LAYOUT.filter(
-  (entry): entry is ConfigPhase | 'default' => !isCascadeAnchor(entry),
+  (entry) => !isCascadeAnchor(entry),
 );
 
 export interface DiscoveredConfig {

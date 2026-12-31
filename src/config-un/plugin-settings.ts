@@ -125,8 +125,8 @@ const SETTINGS_FROM_DIRNAME: Readonly<{
 };
 
 /**
- * Returns the settings of the plugin, with the ones that take a directory defaulted to the `dirname`
- * root option
+ * Returns the settings of the plugin, with the ones that take a directory defaulted to the
+ * `dirname` root option
  */
 export const resolvePluginSettings = <Plugin extends keyof PluginSettingsMap>(
   {dirname, plugins}: Readonly<UnConfigContext['rootOptions']>,

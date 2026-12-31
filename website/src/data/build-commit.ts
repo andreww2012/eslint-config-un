@@ -37,6 +37,6 @@ const hash = process.env.WEBSITE_COMMIT_HASH || git('rev-parse', 'HEAD');
 
 /**
  * The commit the site is built from, with the newest of its tags.
- * `undefined` if the commit is not known.
+ * `undefined` if the commit is not known
  */
 export const buildCommit = COMMIT_HASH_REGEX.test(hash) ? describeCommit(hash) : undefined;

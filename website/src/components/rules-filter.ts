@@ -28,10 +28,8 @@ const getSearchText = (row: HTMLTableRowElement) =>
     .join(' ')
     .toLowerCase();
 
-/**
- * A mark has a column of its own, and the label of the deprecated rules and the icons are in the first
- * one
- */
+// A mark has a column of its own, and the label of the deprecated rules and the icons are in the
+// first one
 const hasMark = (row: HTMLTableRowElement, {column, feature}: DOMStringMap) => {
   if (column) {
     return row.cells[Number(column)].childElementCount > 0;

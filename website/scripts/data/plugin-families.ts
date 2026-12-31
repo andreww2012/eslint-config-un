@@ -7,8 +7,9 @@ interface PluginFamily {
 }
 
 /**
- * The plugins of the same Config are always similar, so they don't need a family
+ * The groups of similar plugins
  */
+// The plugins of the same Config are always similar, so they don't need a family
 export const PLUGIN_FAMILIES: readonly PluginFamily[] = [
   // Frameworks
   {configs: ['angular', 'ngrx', 'rxAngular']},

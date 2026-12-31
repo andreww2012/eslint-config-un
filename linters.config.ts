@@ -128,7 +128,8 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
           ignores: ['website/package.json'],
         },
         overrides: {
-          // TODO fetch full registry metadata of every locked package, which exhausts the heap in CI
+          // TODO fetch full registry metadata of every locked package, which exhausts the heap in
+          // CI
           'lockfile/binary-conflicts': 0,
           'lockfile/shrinkwrap': 0,
         },
@@ -154,7 +155,8 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
         ],
         casingEnforcementIgnorePatterns: [
           '/changes/i', // Added by changeset CLI to CHANGELOG.md
-          "/^(?:Configs?|Config's|Sub-configs?)$/", // Capitalized on purpose when they mean our own terms
+          // Capitalized on purpose when they mean our own terms
+          "/^(?:Configs?|Config's|Sub-configs?)$/",
         ],
       },
       noUnsanitized: false, // Only useful for frontend code
@@ -284,8 +286,8 @@ export const defineLintersConfig = (defineConfig: typeof eslintConfig | typeof o
                 'oxfmt',
                 // Inlined plugins format with the user's Prettier, which can be any 3.x version
                 'prettier',
-                // Must stay a peer: under Yarn PnP, `typescript-eslint` can only get the `typescript`
-                // it requires through us, and it checks the version itself
+                // Must stay a peer: under Yarn PnP, `typescript-eslint` can only get the
+                // `typescript` it requires through us, and it checks the version itself
                 'typescript',
               ],
             },

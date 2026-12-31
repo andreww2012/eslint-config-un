@@ -1,6 +1,6 @@
 # Guidelines
 
-Source: <https://github.com/andreww2012/ai-guidelines/blob/@andreww2012/ai-guidelines@0.3.1/.agents/guidelines.md>
+Source: <https://github.com/andreww2012/ai-guidelines/blob/@andreww2012/ai-guidelines@0.4.0/.agents/guidelines.md>
 
 These are generic guidelines that might be copied or linked from a different repository.
 If anything stated here conflicts with the current project's rules or the prompt, those win.
@@ -9,6 +9,9 @@ Headings only group rules and don't limit where they apply, unless the text says
 For example, "Communication and writing" rules apply to your output, docs and code alike.
 
 ## Meta
+
+**CRITICAL:** Follow these guidelines and other `AGENTS.md`-like instructions until the very end of the session.
+If their text is no longer in your context (for example, after session compaction), read them again.
 
 Don't report how extensively you've verified/tested your work - if you feel the need to say it, say it *very* briefly.
 
@@ -53,7 +56,8 @@ In Russian, prefer `ё` over `е`.
 In comments and docs, strictly avoid naming symbols (variables), commands, files, etc. unless the reader needs the name.
 If the entity is renamed, the reference becomes stale.
 
-Code, comments, docs and other work artifacts must make sense without the session context: don't write anything that can't be understood without it, like `// as requested`, `// now uses X instead of Y` or mentions of earlier attempts.
+Code, comments, docs, commit messages and any other work artifacts must make sense without the session context.
+Don't write comments like `// as requested` or `// now uses X instead of Y`, and don't mention earlier attempts or anything the reader can't identify.
 
 Wrap all technical names, code snippets and the like in backticks.
 
@@ -93,13 +97,6 @@ For example, a utility that does the same as `typeof x === 'number'` is not wort
   The full word must mean the same thing: for example, `arguments` can't be a variable name in strict mode code, but `parameters` is not a valid substitute for `args`, because it means something else.
   Add, say, a trailing underscore (`arguments_`) instead.
 - Never omit curly braces around blocks (like `if`, `else`, etc.).
-- Let the type system infer types whenever possible: prefer implicit/inferred return types.
-  Especially avoid having both an explicit return type and an unsafe cast of the return value in the same function.
-
-  But:
-  - An explicit return type is fine when it saves casting other returned values.
-  - A type annotation is fine when it gives useful IDE autocomplete.
-    The most common case: a variable that is later assigned to a property with a complex type (like an object) should get a type annotation, even though the assignment is type-checked without it.
 - Don't `export` symbols that are neither used in other files nor part of the public API.
   In other words, never add an `export` that changes nothing.
 - When you import a module dynamically, take the exports you need from it right there, and don't return or pass on the whole module, unless there is no other way.
@@ -151,14 +148,23 @@ For example, a utility that does the same as `typeof x === 'number'` is not wort
 
 ### TypeScript
 
+- Let the type system infer types whenever possible: prefer implicit/inferred return types.
+  Especially avoid having both an explicit return type and an unsafe cast of the return value in the same function.
+
+  But:
+  - An explicit return type is fine when it saves casting other returned values.
+  - A type annotation is fine when it gives useful IDE autocomplete.
+    The most common case: a variable that is later assigned to a property with a complex type (like an object) should get a type annotation, even though the assignment is type-checked without it.
 - Do your best to avoid `any` and type casting (`as ...`) in favor of `unknown` or other clever workarounds.
   Safe type casting exceptions: `as unknown`, `as const`, `satisfies T as T`.
 - Prefer `Record<string, unknown>` over the `object` type as the former is usually simpler to reason about.
 - Don't use `satisfies T` if the regular type annotation (`: T`) would work the same.
 - Use `as const` sparingly, only when really necessary.
 - Use descriptive names for type parameters: `Value`, `Key`, `Item`, `Element`, `Length`, etc. - NOT `T`, `U`, `V`, `K` and the like.
-- Beware that a type guard (`value is T`) also narrows the `false` branch.
+- Don't write a type predicate (`value is T`) if TypeScript infers the same one.
+- Beware that a type predicate also narrows the `false` branch.
   If a value that already has the type `T` fails the check, it becomes `never` there - this is likely not intended.
+- TypeScript checkers don't report type errors in files with a `@ts-nocheck` comment, so check such files in other ways.
 
 ### Style
 
@@ -203,7 +209,7 @@ For containers with dynamic text, use `overflow-wrap: anywhere` unless you genui
 
 Keep Tailwind classes in markup, not in script strings: tools usually can't lint, sort or check them there.
 
-#### Vue
+### Vue
 
 - Move static variables into a separate non-setup `<script>` block in Vue SFCs for performance (if there are only type declarations to move, this won't change anything).
 - Do use inline composables: <https://alexop.dev/posts/inline-vue-composables-refactoring>
@@ -214,7 +220,7 @@ Keep Tailwind classes in markup, not in script strings: tools usually can't lint
 - Don't end an element's text with whitespace, including a line break before the closing tag: Vue keeps it as a space, which some browsers show when the text is selected.
   The same goes for whitespace before an element that may not render or be visible (`v-if`, `v-show`, etc.): move the space inside it, like `{{ label }}<span v-if="..."> (optional)</span>`.
   If the element has nothing but text, also start the text right after the opening tag.
-- In runtime props declarations (not type-based), always set `required: true|false` explicitly.
+- In runtime props declarations (not type-based), always set `required: true|false` explicitly, and give every non-required prop a `default`.
 - Don't put HTML comments at the root of `<template>`: Vue keeps them only in dev mode, where they make the component a fragment.
 
 ## Workflow
@@ -222,6 +228,9 @@ Keep Tailwind classes in markup, not in script strings: tools usually can't lint
 ### General
 
 Before implementing anything, check the repo's `.{agents,claude}` directories for relevant instructions/skills.
+
+Don't assume your commands run in `bash`.
+For example, on macOS the default shell is `zsh`, and its scripting rules are somewhat different.
 
 If someone points out a mistake you made, *proactively* check your changes and the related code for similar or related mistakes.
 
@@ -232,12 +241,6 @@ Some package managers, for example pnpm, allow free text before the diff in a pa
 This is a good place for these comments.
 
 If you find likely bugs in dependencies, mention them at the end of your work.
-If the user asks you to draft an issue, draft it in the same session (NEVER send it to the Internet):
-
-- in raw Markdown, with the issue title and body in separate code blocks (one block per field if the issue template has several fields);
-- with *minimal* text and a *minimal* reproduction;
-- with the "Writing on the hosting platform" rules applied;
-- with a direct link where the issue can be reported, shown as a plain URL, before the issue text.
 
 Before running any non-trivial command, check the machine's free resources, primarily RAM and CPU.
 Based on that, decide how to run such commands: in parallel, one by one, etc.
@@ -277,12 +280,14 @@ The main rule: use a more casual, less formal writing style.
 
 - Before you write, read the project's contribution rules (`CONTRIBUTING.md`, README, issue templates, AI policy, etc.).
 - If the project does not accept AI-generated contributions, warn the user about it and refuse to publish the content.
-- If the project has its own rules for marking AI content, follow them.
-  Otherwise, start the content with this preamble:
+- If the project says how to mark AI content, do it that way.
+  Otherwise, always start the content with this preamble, even if the project allows unmarked AI-generated content:
   ```md
-  > [!NOTE]
-  > This <issue|discussion|comment|...> was written by AI (<model name>, <harness>), <any additional relevant info>.
+  🤖 *This <issue|discussion|comment|...> was written by AI (<model name>, <harness>) on behalf of <@username or profile link>*, <any additional relevant info>
+
+  ---
   ```
+  Leave out the "on behalf of" part if you don't know on whose behalf you're writing, and the additional info if there is none.
 
 #### Audience
 
@@ -296,6 +301,15 @@ Find out:
 Use the contribution rules, issue templates, recent issues, and maintainer replies as sources.
 If you cannot find this information, assume maintainers are busy people who do not trust AI content: be short and specific, and include only facts you verified.
 
+#### Issue drafts
+
+If the user asks you to draft an issue, draft it in the same session (NEVER send it to the Internet):
+
+- in raw Markdown, with the issue title and body in separate code blocks (one block per field if the issue template has several fields);
+- with *minimal* text and a *minimal* reproduction;
+- with the "Writing on the hosting platform" rules applied;
+- with a direct link where the issue can be reported, shown as a plain URL, before the issue text.
+
 #### Other
 
 If you have to describe the environment (issue templates often require it), leave out sensitive details like the OS name/version, unless they actually matter.
@@ -305,9 +319,17 @@ If the analysis is needed, put it in a separate section, and hide a long one in 
 
 If your text has package manager commands, prefer `pnpm`.
 
-### Updating dependencies
+### Dependencies
+
+If the project's package manager lets you choose which dependencies may run build scripts (for example, with `allowBuilds` in pnpm):
+
+- only allow them for packages that strictly need them, and only for specific versions, as few as possible (usually one or a few);
+- add a comment with the reason for every package you allow or deny.
+
+#### Updating dependencies
 
 If you're asked to update dependencies, update them one by one, but group closely related ones (like `vitest` and `@vitest/*`).
+If a minimum release age is enforced, you may make exceptions for specific versions, but first check them closely for signs of a supply chain attack, like new build scripts or obfuscated code.
 With each update, remove dependency rules that the new version no longer needs, like minimum release age exceptions, overrides, patches, etc.
 If there are several updates, you may commit each one, *but only them* - this is a deliberate exception to the rule against committing without being asked.
 
@@ -325,8 +347,6 @@ The commonly used tools are as follows (may and will vary depending on the proje
 Some tools may only run in CI (for example, the `lychee` link checker), so check its config too.
 Run them locally anyway, unless it's impossible (not installed, wrong platform) or takes too much time, memory or CPU.
 If you skip a tool, say so.
-
-Note: TypeScript checkers don't report type errors in files with a `@ts-nocheck` comment, so check such files in other ways.
 
 Don't treat a linter rule as a source of truth: quite often it is wrong (rules have false positives or may be misconfigured).
 So before fixing a linter report, always weigh all options INCLUDING disabling the rule for this line (or, much more rarely, for the entire file): that may be more correct than changing the code.

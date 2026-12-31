@@ -1,14 +1,14 @@
 import {placePopup, setUpHoverPopup} from './hover-popup';
 
 /**
- * How far from the start of its word the arrow of a popup points, in pixels
+ * How far from the start of its word the arrow of a popup points
  */
-const ARROW_OFFSET = 3;
+const ARROW_OFFSET_PX = 3;
 
 /**
- * The room the arrow needs at the end of a popup, in pixels
+ * The room the arrow needs at the end of a popup
  */
-const ARROW_END_MARGIN = 16;
+const ARROW_END_MARGIN_PX = 16;
 
 const ARROW_POSITION_PROPERTY = '--type-popup-arrow-x';
 
@@ -25,10 +25,10 @@ const setUpPopup = (word: HTMLElement, index: number) => {
     popup.dataset.placement = await placePopup(word, popup);
 
     const arrowPosition =
-      word.getBoundingClientRect().left - popup.getBoundingClientRect().left + ARROW_OFFSET;
+      word.getBoundingClientRect().left - popup.getBoundingClientRect().left + ARROW_OFFSET_PX;
     popup.style.setProperty(
       ARROW_POSITION_PROPERTY,
-      `${Math.max(ARROW_OFFSET, Math.min(arrowPosition, popup.offsetWidth - ARROW_END_MARGIN))}px`,
+      `${Math.max(ARROW_OFFSET_PX, Math.min(arrowPosition, popup.offsetWidth - ARROW_END_MARGIN_PX))}px`,
     );
   };
 

@@ -16,8 +16,8 @@ export interface FirstVersion {
 
 export interface FirstVersions {
   /**
-   * The first version of any kind, only set for a rule that a prerelease had before the first stable
-   * version, or that no stable version has yet
+   * The first version of any kind, only set for a rule that a prerelease had before the first
+   * stable version, or that no stable version has yet
    */
   first?: FirstVersion;
 

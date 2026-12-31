@@ -94,9 +94,9 @@ const watchParserServices = <ParserServices extends object>(parserServices: Pars
   });
 
 /**
- * Notices the rule that uses a part of the type checker missing from the backend. The rule
- * itself may catch the error and go on without the type information
+ * Notices the rule that uses a part of the type checker missing from the backend
  */
+// The rule itself may catch the error and go on without the type information
 const watchTypeChecker = <TypeChecker extends object>(
   typeChecker: TypeChecker,
   backend: TypescriptNativeBackendName,
@@ -124,9 +124,9 @@ const watchTypeChecker = <TypeChecker extends object>(
   });
 
 /**
- * Notices the rule that reads a member missing from the objects of the backend. Such a member is
- * just `undefined`, so the rule may go on without it
+ * Notices the rule that reads a member missing from the objects of the backend
  */
+// Such a member is just `undefined`, so the rule may go on without it
 const watchMissingMembers = <Sample extends object>(
   kind: string,
   // All the objects of the same kind have the same prototype

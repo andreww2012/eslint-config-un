@@ -72,8 +72,8 @@ export const pluginsTwoslash = (): ExpressiveCodePlugin[] => {
         cwd: ROOT_DIRECTORY,
         twoslashOptions: {
           vfsRoot: SAMPLES_DIRECTORY,
-          // Otherwise guessed as the `lib` directory of the `typescript` package, which TypeScript 6
-          // only wraps
+          // Otherwise guessed as the `lib` directory of the `typescript` package, which
+          // TypeScript 6 only wraps
           tsLibDirectory: path.dirname(ts.getDefaultLibFilePath({})),
           cache: program.environments,
           compilerOptions: {

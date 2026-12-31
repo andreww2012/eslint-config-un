@@ -307,9 +307,7 @@ export const renderPlugin = ({packageName, prefix, docs, status}: PluginInfo) =>
     renderPluginStatusBadge(status),
   ].join('');
 
-/**
- * Without ESLint, whose package is much more than its rules
- */
+// Without ESLint, whose package is much more than its rules
 const PREFIXES_BY_PACKAGE: ReadonlyMap<string, string> = new Map(
   DISCOVERED_PLUGINS.flatMap(({prefix}) => {
     const packageName = getPluginPackage(prefix)?.packageName;
@@ -320,8 +318,10 @@ const PREFIXES_BY_PACKAGE: ReadonlyMap<string, string> = new Map(
 const NPMX_LINK_TARGET_REGEX = /\]\(https:\/\/npmx\.dev\/([^\s)]+)\)/g;
 
 /**
- * The JSDoc keeps the original links, which also have to work in editors
+ * Replaces the links to the npm packages of the plugins with the links to their pages, except on
+ * the page of the plugin itself
  */
+// The JSDoc keeps the original links, which also have to work in editors
 export const linkPluginPages = (markdown: string, pagePrefix?: string) =>
   markdown.replaceAll(NPMX_LINK_TARGET_REGEX, (link, packageName: string) => {
     const prefix = PREFIXES_BY_PACKAGE.get(packageName);

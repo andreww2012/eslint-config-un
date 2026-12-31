@@ -431,8 +431,8 @@ export interface UnicornEslintConfigOptions<
       };
 
   /**
-   * Enforces named character references like `&copy;` over numeric ones like `&#169;`, in JavaScript
-   * and in the Sub-configs of all the other languages the rule supports.
+   * Enforces named character references like `&copy;` over numeric ones like `&#169;`, in
+   * JavaScript and in the Sub-configs of all the other languages the rule supports.
    *
    * Possible options:
    * - `true`: use the default options;
@@ -1147,7 +1147,8 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('prefer-temporal', OFF) // 🔴
     .addRule('prefer-temporal-conversion', ERROR)
     .addRule('prefer-ternary', ERROR, [
-      'only-single-line', // A multi-line ternary replacing an early return guard reads worse than the guard
+      // A multi-line ternary replacing an early return guard reads worse than the guard
+      'only-single-line',
     ])
     .addRule('prefer-then-catch', ERROR) // 🟣
     .addRule('prefer-toggle-attribute', OFF)

@@ -362,8 +362,8 @@ export interface EslintConfigUnOptions<
    * cannot vary per file.
    * Both Configs have a `reportUnusedDisableDirectives` option of their own to override it.
    *
-   * The `markdown/codeBlocks` Sub-config sets it to `off` for the Markdown files whose code blocks it
-   * lints, regardless of this option, so in these files it only applies to the code blocks
+   * The `markdown/codeBlocks` Sub-config sets it to `off` for the Markdown files whose code blocks
+   * it lints, regardless of this option, so in these files it only applies to the code blocks
    * @default 'warn'
    * @default 'error' // if `noWarnings` is `true`
    */
@@ -501,8 +501,8 @@ export interface EslintConfigUnOptions<
          *   A function declaring a parameter gets the plugin's own rule, for example to wrap it.
          * - The object form adds `traits` and `dropOptionsSetByConfigs` to any of the above.
          *
-         * The types of the rule options in `overrides`, `overridesAny` and `extraConfigs` follow the
-         * replacement.
+         * The types of the rule options in `overrides`, `overridesAny` and `extraConfigs` follow
+         * the replacement.
          * If the object contains a function whose parameter would be untyped, build it with
          * `defineRuleReplacements` first.
          *
@@ -553,8 +553,8 @@ export interface EslintConfigUnOptions<
   /**
    * Defines for which rules and/or plugins autofix will be disabled globally.
    *
-   * The rules keep their names, except for ESLint's own ones: ESLint doesn't allow replacing them, so
-   * they become `disable-autofix/<rule name>`, like `disable-autofix/prefer-const`.
+   * The rules keep their names, except for ESLint's own ones: ESLint doesn't allow replacing them,
+   * so they become `disable-autofix/<rule name>`, like `disable-autofix/prefer-const`.
    *
    * If you set `plugins.<pluginName>: false` (default), all the fixable plugin's rules will remain
    * autofixable, except for the ones set to `true` in `rules`.
@@ -804,7 +804,8 @@ export interface EslintConfigUnOptions<
            * Gets type information from a native implementation of the TypeScript compiler, through
            * one of the `typescript-eslint`'s [experimental backends](https://typescript-eslint.io/packages/parser#experimental-native-backends):
            * - `tsgo`: the compiler of TypeScript 7, written in Go.
-           *   It needs `typescript`>=7.1 installed under the `@typescript/native` name, like `"@typescript/native": "npm:typescript@7.1.2"`;
+           *   It needs `typescript`>=7.1 installed under the `@typescript/native` name, like
+           *   `"@typescript/native": "npm:typescript@7.1.2"`;
            * - `tsrs`: [a port](https://github.com/oxc-project/tsrs) of that compiler to Rust.
            *
            * How much faster linting gets, if at all, depends on the project and on how many files
@@ -929,8 +930,8 @@ export interface EslintConfigUnOptions<
 
   /**
    * `eslint-config-un` checks the presence and versions of certain packages (like the `vue`,
-   * `typescript` or `prettier` packages) to decide whether certain configs, sub-configs or rules should be
-   * enabled by default.
+   * `typescript` or `prettier` packages) to decide whether certain configs, sub-configs or rules
+   * should be enabled by default.
    *
    * A package declared under a different name, for example with an
    * [npm alias](https://docs.npmjs.com/cli/v11/using-npm/package-spec#aliases) like
@@ -948,8 +949,8 @@ export interface EslintConfigUnOptions<
   /**
    * Automatically add gitignore'd files to the global `ignores` array.
    *
-   * Every source git reads counts: `.gitignore` files in {@link dirname}, its subdirectories and its
-   * parents up to the repository root, `.git/info/exclude`, submodules and nested repositories.
+   * Every source git reads counts: `.gitignore` files in {@link dirname}, its subdirectories and
+   * its parents up to the repository root, `.git/info/exclude`, submodules and nested repositories.
    * The only exception is the global ignore file (`core.excludesFile`), since it differs between
    * machines: set `sources.globalIgnoreFile` to `true` to read it.
    *

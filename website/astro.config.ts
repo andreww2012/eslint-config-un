@@ -170,8 +170,9 @@ const configSourcesWatcher: AstroIntegration = {
 
 export default defineConfig({
   site: rootPackageJson.homepage,
-  // The first two variables are the ones Starlight reads its fonts from. The files hold the Latin characters
-  // only, and the ones of the text font also adapt the shapes and the spacing to the font size
+  // The first two variables are the ones Starlight reads its fonts from. The files hold the Latin
+  // characters only, and the ones of the text font also adapt the shapes and the spacing to the
+  // font size
   fonts: [
     {
       provider: fontProviders.local(),

@@ -24,7 +24,8 @@ const getEnabledState = (key: string) => {
 
 /**
  * The link of a Config: its name, followed by its key and preceded by the marker of its enabled
- * state. An essential Config listed under its topic category ends with a star, and the links under
+ * state.
+ * An essential Config listed under its topic category ends with a star, and the links under
  * Essentials are marked so that the styles can put the star next to that heading
  */
 const renderConfigItem = (key: string, categoryId: string) => {
@@ -51,8 +52,9 @@ const renderConfigItem = (key: string, categoryId: string) => {
 const renderCount = (count: number) => ({text: `(${count})`, class: 'heading-count'});
 
 /**
- * The items of the Configs topic of the sidebar. The essential Configs are listed twice: under
- * Essentials, and with a star under their topic category
+ * The items of the Configs topic of the sidebar.
+ * The essential Configs are listed twice: under Essentials, and with a star under their topic
+ * category
  */
 export const CONFIGS_SIDEBAR_ITEMS = [
   {
