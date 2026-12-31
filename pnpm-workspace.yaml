@@ -14,7 +14,9 @@ lockfile:
 minimumReleaseAge: 960 # 16 hours in minutes
 # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeStrict: false
-minimumReleaseAgeExclude: []
+minimumReleaseAgeExclude: # []
+  - '@ts-safeql/eslint-plugin@6.2.3'
+  - '@ts-safeql/plugin-utils@6.2.3'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade

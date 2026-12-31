@@ -7,7 +7,7 @@ export default definePluginMetadata('safeql', {
     docsUrl: 'https://safeql.dev',
     rules: (ruleName, {repoUrl, ref}) => ({
       source: `${repoUrl}/blob/${ref}/packages/eslint-plugin/src/rules/${ruleName}.rule.ts`,
-      published: 'dist/shared/eslint-plugin.*.mjs',
+      published: 'dist/shared/rules.mjs',
     }),
   },
   gitTag: (version) => `@ts-safeql/eslint-plugin@${version}`,
