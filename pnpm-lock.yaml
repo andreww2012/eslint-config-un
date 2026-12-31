@@ -954,8 +954,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0
       json-schema-to-typescript:
-        specifier: 18.2.0
-        version: 18.2.0
+        specifier: 18.3.0
+        version: 18.3.0
       json-stringify-pretty-compact:
         specifier: 4.0.0
         version: 4.0.0
@@ -11629,8 +11629,8 @@ packages:
   json-schema-to-typescript-lite@15.0.0:
     resolution: {integrity: sha512-5mMORSQm9oTLyjM4mWnyNBi2T042Fhg1/0gCIB6X8U/LVpM2A+Nmj2yEyArqVouDmFThDxpEXcnTgSrjkGJRFA==}
 
-  json-schema-to-typescript@18.2.0:
-    resolution: {integrity: sha512-yV8jBJ4t078xI+l6IJ7f4xK/0Up9n/gyW1U5ZujfCUvHB5SjJLnPsh9I9/XgRymwnhw+CwXEy+IjeqR7WRWJYA==}
+  json-schema-to-typescript@18.3.0:
+    resolution: {integrity: sha512-5w1yTAW5ewz/246mxjNFZZ6Y+xxvI3eT4pGH5uEjTZ8xeGZMGZqcD2I7TN4yNEnR+0j8aN9ZhkhcfjYFkAkjOw==}
     engines: {node: '>=22.19.0'}
     hasBin: true
 
@@ -26435,7 +26435,7 @@ snapshots:
       '@apidevtools/json-schema-ref-parser': 14.2.1(@types/json-schema@7.0.15)
       '@types/json-schema': 7.0.15
 
-  json-schema-to-typescript@18.2.0:
+  json-schema-to-typescript@18.3.0:
     dependencies:
       '@types/json-schema': 7.0.15
       js-yaml: 5.6.1
