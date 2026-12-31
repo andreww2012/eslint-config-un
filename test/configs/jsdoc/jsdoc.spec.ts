@@ -68,6 +68,7 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  primitivesWithDocumentedProperties: 'primitives-with-documented-properties.js',
   wrongParamNames: 'wrong-param-names.js',
   wrongParamNamesInsideHtml: 'wrong-param-names-inside-html.html',
 } as const;
@@ -112,6 +113,31 @@ describe('rules', async () => {
 
     expect(error?.message).toMatchInlineSnapshot(
       '"Expected @param names to be "a, b". Got "wrongName, anotherWrong"."',
+    );
+  });
+
+  it('`jsdoc/check-param-names` and `jsdoc/check-property-names` rules fire on primitives with documented properties', async () => {
+    const results = await testEslintConfig(
+      'jsdoc',
+      FIXTURES.primitivesWithDocumentedProperties,
+      import.meta.dirname,
+    );
+
+    const [paramError, propertyError] = (
+      ['jsdoc/check-param-names', 'jsdoc/check-property-names'] as const
+    ).map((ruleName) =>
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.primitivesWithDocumentedProperties,
+        ruleName,
+      ),
+    );
+
+    expect(paramError?.message).toMatchInlineSnapshot(
+      '"@param "user" with documented properties must not have type "string"."',
+    );
+    expect(propertyError?.message).toMatchInlineSnapshot(
+      '"@property "owner" with documented properties must not have type "string"."',
     );
   });
 

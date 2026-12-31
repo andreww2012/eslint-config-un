@@ -345,6 +345,9 @@ export const DEFAULT_MULTILINE_COMMENTS_STARTING_WITH_TO_IGNORE: Readonly<
   refresh: true,
 };
 
+// Same as in the presets of the plugin
+const DISALLOWED_ROOT_TYPES = ['string', 'boolean', 'number', 'void', 'undefined', 'null'] as const;
+
 export default defineUnConfig<JsdocEslintConfigOptions>(
   'jsdoc',
   true,
@@ -397,8 +400,8 @@ export default defineUnConfig<JsdocEslintConfigOptions>(
     .addRule('check-alignment', ERROR) // 🟢4️⃣
     .addRule('check-indentation', ERROR, [{allowIndentedSections: true}])
     .addRule('check-line-alignment', ERROR) // 4️⃣
-    .addRule('check-param-names', ERROR) // 🟢2️⃣
-    .addRule('check-property-names', ERROR) // 🟢2️⃣
+    .addRule('check-param-names', ERROR, [{disallowedRootTypes: [...DISALLOWED_ROOT_TYPES]}]) // 🟢2️⃣
+    .addRule('check-property-names', ERROR, [{disallowedRootTypes: [...DISALLOWED_ROOT_TYPES]}]) // 🟢2️⃣
     .addRule('check-syntax', ERROR) // 2️⃣
     .addRule(
       'check-tag-names',
