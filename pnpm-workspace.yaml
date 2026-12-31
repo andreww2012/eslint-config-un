@@ -96,6 +96,9 @@ overrides:
   # Vulnerabilities are only fixed in v4. Only `css-select` of `svgo` needs v3, and `svgo` replaces
   # its functions with its own ones
   domutils@<4.1.0: ^4.1.0 # cspell:disable-line
+  # `wrangler` still brings in an older version, without the fixes
+  # TODO remove once it brings in v8.23.4 or newer
+  ws@>=8.0.0 <8.23.4: ^8.23.4
 
   '@angular-eslint/eslint-plugin-template@15>eslint:peer': '*'
   '@angular-eslint/eslint-plugin-template@17>eslint:peer': '*'
