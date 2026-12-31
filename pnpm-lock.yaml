@@ -559,7 +559,7 @@ importers:
         version: 0.70.0(@angular-eslint/template-parser@22.9.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@html-eslint/eslint-plugin-svelte':
         specifier: 0.70.0
-        version: 0.70.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte-eslint-parser@1.13.0(svelte@5.63.1(@typescript-eslint/types@8.79.0)))
+        version: 0.70.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte-eslint-parser@1.13.0(svelte@5.64.0(@typescript-eslint/types@8.79.0)))
       '@humanwhocodes/scsstree':
         specifier: 0.1.1
         version: 0.1.1(@eslint/css-tree@4.1.5)(@eslint/css@2.0.1)
@@ -880,7 +880,7 @@ importers:
         version: 11.1.2(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.0)(typescript@7.1.2)
       eslint-plugin-svelte:
         specifier: 3.25.0
-        version: 3.25.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.63.1(@typescript-eslint/types@8.79.0))
+        version: 3.25.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0))
       eslint-plugin-tailwindcss:
         specifier: 4.4.0
         version: 4.4.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tailwindcss@4.3.5)(tsrs@7.1.0)(typescript@7.1.2)
@@ -979,7 +979,7 @@ importers:
         version: 4.7.1(@babel/plugin-proposal-decorators@7.29.17(@babel/core@7.29.21(supports-color@7.2.0))(supports-color@7.2.0))(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.21(supports-color@7.2.0)))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.21(supports-color@7.2.0)))(@oxc-project/types@0.163.0)(@parcel/watcher@2.6.0)(@types/node@22.20.8)(@typescript/typescript6@6.0.2)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(giget@3.3.2)(lightningcss@1.33.0)(mlly@1.8.2)(optionator@0.9.4)(oxc-parser@0.162.0)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))(rolldown@1.6.0)(rollup-plugin-visualizer@7.3.0(rolldown@1.6.0)(rollup@4.71.1))(rollup@4.71.1)(srvx@1.0.8)(supports-color@7.2.0)(terser@5.51.4)(tsx@4.23.18)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.18)(yaml@2.9.1))(yaml@2.9.1)
       oxfmt:
         specifier: 0.85.0
-        version: 0.85.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.79.0))(svelte@5.63.1(@typescript-eslint/types@8.79.0))
+        version: 0.85.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.79.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0))
       oxlint:
         specifier: 1.100.0
         version: 1.100.0(oxlint-tsgolint@7.1.2000)
@@ -1020,11 +1020,11 @@ importers:
         specifier: 7.10.2
         version: 7.10.2
       svelte:
-        specifier: 5.63.1
-        version: 5.63.1(@typescript-eslint/types@8.79.0)
+        specifier: 5.64.0
+        version: 5.64.0(@typescript-eslint/types@8.79.0)
       svelte-eslint-parser:
         specifier: 1.13.0
-        version: 1.13.0(svelte@5.63.1(@typescript-eslint/types@8.79.0))
+        version: 1.13.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))
       tailwind-csstree:
         specifier: 0.4.4
         version: 0.4.4(@eslint/css@2.0.1)
@@ -14012,8 +14012,8 @@ packages:
       svelte:
         optional: true
 
-  svelte@5.63.1:
-    resolution: {integrity: sha512-ys/bO8a/+ce7ajuKtTl+4b/mvfEHv5I6y73wbEIrGIp4G4fTARYLW9J3Yh4tfGT4m0GnWAvQ4lc1TJA39dBPUQ==}
+  svelte@5.64.0:
+    resolution: {integrity: sha512-NBYzKfTyB0hUqW0JF5Ql5pLq/gJ4B8srUea1/rKucon2j9zqBiZ0777uJ+3OHoUgTYmbcjo80vzcrt3TMi0x5g==}
     engines: {node: '>=18'}
 
   svg-tags@1.0.0:
@@ -18061,11 +18061,11 @@ snapshots:
       '@html-eslint/core': 0.70.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  '@html-eslint/eslint-plugin-svelte@0.70.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte-eslint-parser@1.13.0(svelte@5.63.1(@typescript-eslint/types@8.79.0)))':
+  '@html-eslint/eslint-plugin-svelte@0.70.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte-eslint-parser@1.13.0(svelte@5.64.0(@typescript-eslint/types@8.79.0)))':
     dependencies:
       '@html-eslint/core': 0.70.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
-      svelte-eslint-parser: 1.13.0(svelte@5.63.1(@typescript-eslint/types@8.79.0))
+      svelte-eslint-parser: 1.13.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))
 
   '@html-eslint/eslint-plugin@0.70.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))':
     dependencies:
@@ -24780,7 +24780,7 @@ snapshots:
       - tsrs
       - typescript
 
-  eslint-plugin-svelte@3.25.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.63.1(@typescript-eslint/types@8.79.0)):
+  eslint-plugin-svelte@3.25.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0)):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -24792,9 +24792,9 @@ snapshots:
       postcss-load-config: 3.1.4(postcss@8.5.35)
       postcss-safe-parser: 7.1.0(postcss@8.5.35)
       semver: 7.8.6
-      svelte-eslint-parser: 1.13.0(svelte@5.63.1(@typescript-eslint/types@8.79.0))
+      svelte-eslint-parser: 1.13.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))
     optionalDependencies:
-      svelte: 5.63.1(@typescript-eslint/types@8.79.0)
+      svelte: 5.64.0(@typescript-eslint/types@8.79.0)
     transitivePeerDependencies:
       - ts-node
 
@@ -28320,7 +28320,7 @@ snapshots:
       oxc-parser: 0.162.0
       rolldown: 1.6.0
 
-  oxfmt@0.85.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.79.0))(svelte@5.63.1(@typescript-eslint/types@8.79.0)):
+  oxfmt@0.85.0(@astrojs/compiler-rs@0.6.0(@typescript-eslint/types@8.79.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0)):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -28344,7 +28344,7 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.85.0
       '@oxfmt/binding-win32-ia32-msvc': 0.85.0
       '@oxfmt/binding-win32-x64-msvc': 0.85.0
-      svelte: 5.63.1(@typescript-eslint/types@8.79.0)
+      svelte: 5.64.0(@typescript-eslint/types@8.79.0)
 
   oxlint-plugin-react-doctor@0.9.23:
     dependencies:
@@ -29856,7 +29856,7 @@ snapshots:
 
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  svelte-eslint-parser@1.13.0(svelte@5.63.1(@typescript-eslint/types@8.79.0)):
+  svelte-eslint-parser@1.13.0(svelte@5.64.0(@typescript-eslint/types@8.79.0)):
     dependencies:
       eslint-scope: 8.4.0
       eslint-visitor-keys: 4.2.1
@@ -29866,9 +29866,9 @@ snapshots:
       postcss-selector-parser: 7.2.1
       semver: 7.8.6
     optionalDependencies:
-      svelte: 5.63.1(@typescript-eslint/types@8.79.0)
+      svelte: 5.64.0(@typescript-eslint/types@8.79.0)
 
-  svelte@5.63.1(@typescript-eslint/types@8.79.0):
+  svelte@5.64.0(@typescript-eslint/types@8.79.0):
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
