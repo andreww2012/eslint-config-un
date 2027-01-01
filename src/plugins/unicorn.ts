@@ -229,7 +229,10 @@ export default definePluginMetadata('unicorn', {
     'no-optional-chaining-on-undeclared-variable': {disableInCodeBlocks: 'runtimeOnly'},
     'no-process-exit': {disableInCodeBlocks: 'runtimeOnly', cliFiles: 'off'},
     'no-redundant-comparison': {stylistic: true},
-    'no-return-array-push': {requiresTypeInfo: ['optional', 'indirect']},
+    'no-return-array-push': {
+      requiresTypeInfo: ['optional', 'indirect'],
+      disableInOxlint: REPORTS_MORE_WITHOUT_TYPE_INFO,
+    },
     'no-selector-as-dom-name': {
       stylistic: [false, 'the fix changes which class is set or which element is found'],
     },

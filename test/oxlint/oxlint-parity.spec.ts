@@ -39,8 +39,10 @@ const FIXTURES = {
   options: 'options/main.js',
   ruleTurnedOffByComment: 'rule-turned-off-by-comment.js',
   optionsPlugin: 'options-plugin.mjs',
+  tokenState: 'token-state.ts',
   typedComponent: 'typed-component.vue',
   typedModule: 'typed-module.ts',
+  typedOperands: 'typed-operands.ts',
   typedRules: 'typed-rules.ts',
   typedefFirst: 'typedef-first.js',
   typedefSecond: 'typedef-second.js',
@@ -271,6 +273,18 @@ describe('oxlint and ESLint report the same', () => {
     expect(oxlintReports).toIncludeSameMembers(
       eslintReports.map((report) => reportsOfNativeRules[report] || report),
     );
+  });
+
+  it('without what the types rule out, which only ESLint knows', async () => {
+    const project = await createProject(
+      {configs: {ts: true, unicorn: true, sonar: true}, typeInfoRules: 'splitOnly'},
+      [FIXTURES.tokenState, FIXTURES.typedOperands],
+    );
+
+    const {eslintReports, oxlintReports} = await project.lintWithBoth();
+
+    expect(eslintReports).toStrictEqual([]);
+    expect(oxlintReports).toStrictEqual([]);
   });
 
   it('on the files without `import` or `export`, which oxlint parses as scripts', async () => {
