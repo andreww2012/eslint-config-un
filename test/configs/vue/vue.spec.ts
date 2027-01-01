@@ -5,6 +5,7 @@ const FIXTURES = {
   allTagsDisallowedByDefault: 'all-tags-disallowed-by-default.vue',
   componentsAndSvgElementsNamedLikeDeprecatedTags:
     'components-and-svg-elements-named-like-deprecated-tags.vue',
+  doubleNegationInTemplate: 'double-negation-in-template.vue',
   paragraphEndingWithWhitespace: 'paragraph-ending-with-whitespace.vue',
   scriptSetupWithTopLevelAwait: 'published-package/script-setup-with-top-level-await.vue',
   stringLiteralInTemplateMustache: 'string-literal-in-template-mustache.vue',
@@ -167,6 +168,45 @@ describe('rules', () => {
 
     expect(error?.message).toMatchInlineSnapshot(
       '"Unexpected mustache interpolation with a string literal value."',
+    );
+  });
+
+  it('`vue/no-implicit-coercion` rule allows `!!` and the template literal shorthand in components with TypeScript', async () => {
+    const results = await testEslintConfig(
+      {js: true, ts: true, vue: true},
+      FIXTURES.doubleNegationInTemplate,
+      import.meta.dirname,
+    );
+
+    expect(results[0]?.fatalErrorCount).toBe(0);
+    expect(
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.doubleNegationInTemplate,
+        'vue/no-implicit-coercion',
+      ),
+    ).toBeUndefined();
+  });
+
+  it('`vue/no-implicit-coercion` rule reports `!!` when TypeScript is not enforced', async () => {
+    const results = await testEslintConfig(
+      {
+        js: true,
+        ts: true,
+        vue: {configEnforceTypescriptInScriptSection: false},
+      },
+      FIXTURES.doubleNegationInTemplate,
+      import.meta.dirname,
+    );
+
+    expect(
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.doubleNegationInTemplate,
+        'vue/no-implicit-coercion',
+      )?.message,
+    ).toMatchInlineSnapshot(
+      '"Unexpected implicit coercion encountered. Use `Boolean(text)` instead."',
     );
   });
 

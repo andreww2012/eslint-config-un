@@ -21,6 +21,7 @@ import {eslintToUnRuleSeverity} from '../eslint/eslint-utils';
 import {
   type ArrayOrBooleanRecord,
   allUnionMembers,
+  arrayUnion,
   arrayUnique,
   arrayify,
   isArray,
@@ -59,6 +60,20 @@ export const resolveIgnoresOption = (
 ) =>
   // The implicitly ignored patterns are only known when the config is created
   maybeCall(ignores, {ignoresDefault, ignoresImplicit: []}) || ignoresDefault;
+
+/**
+ * Changes the options of `no-implicit-coercion` so that its fixes don't break types in TypeScript
+ */
+export const getNoImplicitCoercionOptionsForTypescript = (
+  options: GetRuleOptions<'', 'no-implicit-coercion'> | undefined,
+): GetRuleOptions<'', 'no-implicit-coercion'> => ({
+  ...options,
+  // Might be useful for transforming values to strings: `const test = `${someCondition ? 1 : 0}``
+  // This rule would suggest replacing template literal with `String` here, which breaks types
+  disallowTemplateShorthand: false,
+  // Unlike `!!value`, `Boolean(value)` doesn't narrow the type of the value
+  allow: arrayUnion(options?.allow || [], ['!!']),
+});
 
 /**
  * Tells which tools that provide virtual modules are used in the project

@@ -28,6 +28,7 @@ import {
 import {
   CORE_RULES_HANDLED_BY_TS_COMPILER,
   CORE_RULES_REPLACED_BY_TS_EXTENSION_RULES,
+  getNoImplicitCoercionOptionsForTypescript,
   resolveFilesOption,
   resolveIgnoresOption,
   withAllowDefaultProject,
@@ -846,12 +847,9 @@ export default defineUnConfig<
   const noImplicitCoercionBaseUnEntry = getRuleUnSeverityAndOptionsFromEntry(
     vanillaFinalFlatConfigRules['no-implicit-coercion'] ?? ERROR,
   );
-  noImplicitCoercionBaseUnEntry[1][0] = {
-    ...noImplicitCoercionBaseUnEntry[1][0],
-    // Might be useful for transforming values to strings: `const test = `${someCondition ? 1 : 0}``
-    // This rule would suggest replacing template literal with `String` here, which breaks types
-    disallowTemplateShorthand: false,
-  };
+  noImplicitCoercionBaseUnEntry[1][0] = getNoImplicitCoercionOptionsForTypescript(
+    noImplicitCoercionBaseUnEntry[1][0],
+  );
 
   const maxParamsOptions: GetRuleOptions<'ts', 'max-params', 'all'> =
     maxParamsBaseUnEntry[1][0] == null

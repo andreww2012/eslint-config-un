@@ -86,6 +86,7 @@ describe('basic tests', () => {
 const FIXTURES = {
   doubleNegation: 'double-negation.ts',
   explicitAny: 'explicit-any.ts',
+  implicitNumberCoercion: 'implicit-number-coercion.ts',
 } as const;
 
 describe('rules', () => {
@@ -123,18 +124,41 @@ describe('rules', () => {
     expect(error?.message).toMatchInlineSnapshot('"Unexpected any. Specify a different type."');
   });
 
-  it('`no-implicit-coercion` rule fires on a file with `!!`', async () => {
-    const results = await testEslintConfig('ts', FIXTURES.doubleNegation, import.meta.dirname);
+  it('`no-implicit-coercion` rule fires on a file with `+value`', async () => {
+    const results = await testEslintConfig(
+      'ts',
+      FIXTURES.implicitNumberCoercion,
+      import.meta.dirname,
+    );
 
     const error = findLintMessageFromLintResults(
       results,
-      FIXTURES.doubleNegation,
+      FIXTURES.implicitNumberCoercion,
       'no-implicit-coercion',
     );
 
     expect(error?.message).toMatchInlineSnapshot(
-      '"Unexpected implicit coercion encountered. Use `Boolean(value)` instead."',
+      '"Unexpected implicit coercion encountered. Use `Number(value)` instead."',
     );
+  });
+
+  it('allows `!!` in `no-implicit-coercion` rule', async () => {
+    const results = await testEslintConfig('ts', FIXTURES.doubleNegation, import.meta.dirname);
+
+    expect(
+      findLintMessageFromLintResults(results, FIXTURES.doubleNegation, 'no-implicit-coercion'),
+    ).toBeUndefined();
+  });
+
+  it('keeps the operators allowed by the user in `no-implicit-coercion` rule', async () => {
+    const configResult = await computeEslintConfig({
+      js: {overrides: {'no-implicit-coercion': [2, {allow: ['+']}]}},
+      ts: true,
+    });
+
+    expect(
+      configResult.getRuleEntryOptions('ts/non-type-aware/rules', 'no-implicit-coercion'),
+    ).toStrictEqual([{allow: ['+', '!!'], disallowTemplateShorthand: false}]);
   });
 
   it('allows the template literal shorthand in `no-implicit-coercion` rule', async () => {
@@ -221,12 +245,16 @@ describe('un options', () => {
   it('lets `overridesAny` turn off `no-implicit-coercion` rule, which `ts/non-type-aware/rules` eslint config sets up for TypeScript', async () => {
     const results = await testEslintConfig(
       {ts: {overridesAny: {'no-implicit-coercion': 0}}},
-      FIXTURES.doubleNegation,
+      FIXTURES.implicitNumberCoercion,
       import.meta.dirname,
     );
 
     expect(
-      findLintMessageFromLintResults(results, FIXTURES.doubleNegation, 'no-implicit-coercion'),
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.implicitNumberCoercion,
+        'no-implicit-coercion',
+      ),
     ).toBeUndefined();
   });
 });
