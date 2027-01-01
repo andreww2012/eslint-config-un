@@ -16,15 +16,15 @@ minimumReleaseAge: 960 # 16 hours in minutes
 minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude: # []
   - eslint-plugin-svelte@3.26.0
-  - '@tsrs/darwin-arm64@7.1.1'
-  - '@tsrs/darwin-x64@7.1.1'
-  - '@tsrs/linux-arm64-gnu@7.1.1'
-  - '@tsrs/linux-arm64-musl@7.1.1'
-  - '@tsrs/linux-x64-gnu@7.1.1'
-  - '@tsrs/linux-x64-musl@7.1.1'
-  - '@tsrs/win32-arm64@7.1.1'
-  - '@tsrs/win32-x64@7.1.1'
-  - tsrs@7.1.1
+  - '@tsrs/darwin-arm64@7.1.2'
+  - '@tsrs/darwin-x64@7.1.2'
+  - '@tsrs/linux-arm64-gnu@7.1.2'
+  - '@tsrs/linux-arm64-musl@7.1.2'
+  - '@tsrs/linux-x64-gnu@7.1.2'
+  - '@tsrs/linux-x64-musl@7.1.2'
+  - '@tsrs/win32-arm64@7.1.2'
+  - '@tsrs/win32-x64@7.1.2'
+  - tsrs@7.1.2
   - '@angular-eslint/bundled-angular-compiler@22.9.1'
   - '@angular-eslint/eslint-plugin-template@22.9.1'
   - '@angular-eslint/eslint-plugin@22.9.1'
