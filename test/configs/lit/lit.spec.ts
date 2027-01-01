@@ -1,4 +1,5 @@
 import type {LitPluginSettings} from '#src/configs/lit';
+import {allKeyed} from '#src/utils';
 
 beforeEach(() => {
   addInstalledPackages({lit: '3.0.0'});
@@ -108,6 +109,7 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  eventHandlerAsArrowFunction: 'event-handler-as-arrow-function.ts',
   htmlAttributeWithQuotedTemplateExpression: 'html-attribute-with-quoted-template-expression.ts',
 } as const;
 
@@ -142,6 +144,35 @@ describe('rules', async () => {
       // eslint-disable-next-line no-template-curly-in-string, un/no-multiple-consecutive-spaces -- Snapshot
       '"Expressions must not be quoted inside templates  (e.g. `foo="${bar}"`)"',
     );
+  });
+});
+
+describe('rules contradicting `ts/unbound-method`', () => {
+  it('keeps `lit/no-template-arrow` rule on in the files without type information', async () => {
+    const configResult = await computeEslintConfig({lit: true, ts: true});
+
+    const {severitiesInTs, severitiesInJs} = await allKeyed({
+      severitiesInTs: configResult.getRuleSeveritiesForFile('file.ts'),
+      severitiesInJs: configResult.getRuleSeveritiesForFile('file.js'),
+    });
+
+    expect(severitiesInTs['lit/no-template-arrow']).toBe(0);
+    expect(severitiesInJs['lit/no-template-arrow']).toBe(2);
+  });
+
+  it('allows passing an event handler as an arrow function if `ts` config is enabled', async () => {
+    const [lintResult] = await testEslintConfig(
+      {lit: true, ts: true},
+      FIXTURES.eventHandlerAsArrowFunction,
+      import.meta.dirname,
+    );
+
+    expect(lintResult?.messages.map(({ruleId}) => ruleId)).not.toIncludeAnyMembers([
+      // `null` is for parsing errors
+      null,
+      'lit/no-template-arrow',
+      'ts/unbound-method',
+    ]);
   });
 });
 

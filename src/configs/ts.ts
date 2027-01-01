@@ -1167,6 +1167,8 @@ export default defineUnConfig<
     .addRule('restrict-plus-operands', ERROR) // 🟣
     .addRule('restrict-template-expressions', ERROR, [{allowAny: false, allowRegExp: false}]) // 🟣
     .addRule('unbound-method', ERROR) // 🟣
+    // Wants the methods to be passed directly, which the rule above reports
+    .disableAnyRule('lit', 'no-template-arrow')
     .addRule('use-unknown-in-catch-callback-variable', ERROR) // 🟣
     .markCategory('Stylistic')
     .addRule('non-nullable-type-assertion-style', ERROR) // 💅
