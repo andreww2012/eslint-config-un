@@ -124,6 +124,7 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   emptyLifecycleMethod: 'empty-lifecycle-method.ts',
+  templateMethodNotUsingThis: 'template-method-not-using-this.ts',
 } as const;
 
 describe('rules', async () => {
@@ -136,6 +137,28 @@ describe('rules', async () => {
       'angular/sort-ngmodule-metadata-arrays': 0,
     });
   });
+
+  it.each([
+    {angular: false, message: "Expected 'this' to be used by class method 'double'."},
+    {angular: true, message: undefined},
+  ])(
+    '`ts/class-methods-use-this` rule and a method used in a template: `angular: $angular`',
+    async ({angular, message}) => {
+      const results = await testEslintConfig(
+        {angular, ts: {configTypeAware: false}},
+        FIXTURES.templateMethodNotUsingThis,
+        import.meta.dirname,
+      );
+
+      expect(
+        findLintMessageFromLintResults(
+          results,
+          FIXTURES.templateMethodNotUsingThis,
+          'ts/class-methods-use-this',
+        )?.message,
+      ).toBe(message);
+    },
+  );
 
   it('`angular/no-empty-lifecycle-method` rule fires on empty lifecycle method', async () => {
     const results = await testEslintConfig(
