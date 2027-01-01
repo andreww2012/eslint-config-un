@@ -305,6 +305,7 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     optionsResolved.svelteVersion ??
     context.packagesInfo.svelte?.versions.majorAndMinor ??
     LATEST_SVELTE_MAJOR_VERSION;
+  const areClassDirectivesDeprecated = isVersionAtLeast(svelteVersion, '5.62');
 
   const configBuilder = context.createConfigBuilder(
     {...optionsResolved, files: svelteRulesFiles},
@@ -352,13 +353,20 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     .addRule('no-add-event-listener', ERROR)
     .addRule('no-at-const-tags', ERROR)
     .addRule('no-at-debug-tags', ERROR) // 🟢
+    .addRule('no-class-directive', areClassDirectivesDeprecated ? ERROR : OFF)
+    .addRule('no-event-directive', ERROR)
     .addRule('no-ignored-unsubscribe', ERROR)
     .addRule('no-immutable-reactive-statements', ERROR) // 🟢
     .addRule('no-inline-styles', OFF)
     .addRule('no-inspect', ERROR) // 🟢
+    .addRule('no-legacy-component-creation', ERROR)
+    .addRule('no-legacy-slots', ERROR)
     .addRule('no-reactive-functions', ERROR) // 🟢
     .addRule('no-reactive-literals', ERROR) // 🟢
+    .addRule('no-script-context-module', ERROR)
+    .addRule('no-svelte-component', ERROR)
     .addRule('no-svelte-internal', ERROR) // 🟢
+    .addRule('no-svelte-self', ERROR)
     .addRule('no-unnecessary-state-wrap', ERROR) // 🟢
     .addRule('no-unused-class-name', OFF)
     .addRule('no-unused-props', ERROR) // 🟢
@@ -367,6 +375,7 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     .addRule('no-useless-mustaches', ERROR, [
       {ignoreIncludesComment: true, ignoreStringEscape: true},
     ]) // 🟢
+    .addRule('prefer-attachments', ERROR)
     // "This rule reports the same as the base ESLint `prefer-const` rule, except that ignores
     // Svelte reactive values such as `$derived` and `$props` as default. If this rule is active,
     // make sure to disable the base `prefer-const` rule, as it will conflict with this rule."
@@ -415,7 +424,8 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     )
     .addRule('no-spaces-around-equal-signs-in-attribute', ERROR) // 💅
     .addRule('prefer-attribute-interpolation', ERROR) // 💅
-    .addRule('prefer-class-directive', ERROR)
+    // The opposite of `no-class-directive`
+    .addRule('prefer-class-directive', areClassDirectivesDeprecated ? OFF : ERROR)
     // "Style directive were added in Svelte v3.46"
     .addRule('prefer-style-directive', isVersionAtLeast(svelteVersion, '3.46') ? WARNING : OFF)
     .addRule('require-event-prefix', isVersionAtLeast(svelteVersion, '5') ? ERROR : OFF) // 💅

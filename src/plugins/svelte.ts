@@ -46,10 +46,20 @@ export default definePluginMetadata('svelte', {
     'no-at-const-tags': {disableInCodeBlocks: 'runtimeOnly'},
     'no-at-debug-tags': {disableInCodeBlocks: 'runtimeOnly'},
     'no-at-html-tags': {disableInCodeBlocks: 'runtimeOnly'},
+    'no-class-directive': {
+      stylistic: [
+        false,
+        'an object in the `class` attribute may not remove a class set elsewhere, unlike the directive',
+      ],
+      disableInCodeBlocks: 'runtimeOnly',
+    },
+    'no-event-directive': {disableInCodeBlocks: 'runtimeOnly'},
     'no-extra-reactive-curlies': {stylistic: true},
     'no-goto-without-base': {disableInCodeBlocks: 'runtimeOnly'},
     'no-inline-styles': {disableInCodeBlocks: 'tooStrict'},
     'no-inspect': {disableInCodeBlocks: 'runtimeOnly'},
+    'no-legacy-component-creation': {disableInCodeBlocks: 'runtimeOnly'},
+    'no-legacy-slots': {disableInCodeBlocks: 'runtimeOnly'},
     'no-navigation-without-base': {disableInCodeBlocks: 'runtimeOnly'},
     'no-navigation-without-resolve': {
       requiresTypeInfo: 'optional',
@@ -61,6 +71,7 @@ export default definePluginMetadata('svelte', {
         'our config uses it to flag obsolete elements like `<marquee>` and `<center>`',
       ],
     },
+    'no-script-context-module': {stylistic: true, disableInCodeBlocks: 'runtimeOnly'},
     'no-spaces-around-equal-signs-in-attribute': {stylistic: true, prettierIncompatible: true},
     'no-store-async': {
       requiresTypeInfo: [
@@ -68,6 +79,14 @@ export default definePluginMetadata('svelte', {
         'reaches the type-aware module only through the plain ESM reference tracker',
       ],
     },
+    'no-svelte-component': {
+      stylistic: [
+        false,
+        'outside runes mode, a component tag does not render again when the component changes',
+      ],
+      disableInCodeBlocks: 'runtimeOnly',
+    },
+    'no-svelte-self': {stylistic: true, disableInCodeBlocks: 'runtimeOnly'},
     'no-target-blank': {disableInCodeBlocks: 'runtimeOnly'},
     'no-top-level-browser-globals': {
       disableInCodeBlocks: 'runtimeOnly',
@@ -82,6 +101,7 @@ export default definePluginMetadata('svelte', {
       requiresTypeInfo: [true, 'does nothing without it instead of throwing'],
     },
     'no-unused-svelte-ignore': {disableInCodeBlocks: 'runtimeOnly'},
+    'prefer-attachments': {disableInCodeBlocks: 'runtimeOnly'},
     'prefer-attribute-interpolation': {stylistic: true},
     'prefer-class-directive': {stylistic: true},
     'prefer-const': {

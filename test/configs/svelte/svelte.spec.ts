@@ -270,6 +270,35 @@ describe('options', () => {
       expect(configResult.getRuleEntrySeverity('svelte', 'svelte/prefer-style-directive')).toBe(0);
     });
 
+    it('enables `svelte/no-class-directive` rule instead of `svelte/prefer-class-directive` by default when installed `svelte` version is >=5.62', async () => {
+      setInstalledPackages({svelte: '5.62.0'});
+
+      const configResult = await computeEslintConfig('svelte');
+
+      expect(configResult.getRuleSeverities('svelte')).toMatchObject({
+        'svelte/no-class-directive': 2,
+        'svelte/prefer-class-directive': 0,
+      });
+    });
+
+    it('enables `svelte/prefer-class-directive` rule instead of `svelte/no-class-directive` by default when installed `svelte` version is <5.62', async () => {
+      const configResult = await computeEslintConfig('svelte');
+
+      expect(configResult.getRuleSeverities('svelte')).toMatchObject({
+        'svelte/no-class-directive': 0,
+        'svelte/prefer-class-directive': 2,
+      });
+    });
+
+    it('enables `svelte/no-class-directive` rule instead of `svelte/prefer-class-directive` when set to >=5.62', async () => {
+      const configResult = await computeEslintConfig({svelte: {svelteVersion: '5.62'}});
+
+      expect(configResult.getRuleSeverities('svelte')).toMatchObject({
+        'svelte/no-class-directive': 2,
+        'svelte/prefer-class-directive': 0,
+      });
+    });
+
     it('enables `svelte/require-event-prefix` rule by default when installed `svelte` version is >= 5', async () => {
       const configResult = await computeEslintConfig('svelte');
 

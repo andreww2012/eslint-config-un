@@ -15,7 +15,7 @@ minimumReleaseAge: 960 # 16 hours in minutes
 # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude: # []
-  - eslint-plugin-svelte@3.25.0
+  - eslint-plugin-svelte@3.26.0
   - '@tsrs/darwin-arm64@7.1.1'
   - '@tsrs/darwin-x64@7.1.1'
   - '@tsrs/linux-arm64-gnu@7.1.1'

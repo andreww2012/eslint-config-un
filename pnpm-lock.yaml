@@ -880,8 +880,8 @@ importers:
         specifier: 11.1.2
         version: 11.1.2(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tsrs@7.1.1)(typescript@7.1.2)
       eslint-plugin-svelte:
-        specifier: 3.25.0
-        version: 3.25.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0))
+        specifier: 3.26.0
+        version: 3.26.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0))
       eslint-plugin-tailwindcss:
         specifier: 4.4.0
         version: 4.4.0(@typescript/typescript6@6.0.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tailwindcss@4.3.5)(tsrs@7.1.1)(typescript@7.1.2)
@@ -10170,8 +10170,8 @@ packages:
     peerDependencies:
       eslint: '>=8'
 
-  eslint-plugin-svelte@3.25.0:
-    resolution: {integrity: sha512-SEhyy93EdghZz+Xdx1q5W8l2aa7W/ibPw3vYK/BO2yxQTrPg+f/U0hA2u1EFEZBexl76IuXrq0HNRmTjANCx+g==}
+  eslint-plugin-svelte@3.26.0:
+    resolution: {integrity: sha512-6qftJH6E776MA80Dqkbxcbg1nE8mn/YqIzEJhM+204NxgQe3sVKSwghCUczLcDM8BMBlX0XNnq6tNFLd5KX8mA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.1 || ^9.0.0 || ^10.0.0
@@ -24774,7 +24774,7 @@ snapshots:
       - tsrs
       - typescript
 
-  eslint-plugin-svelte@3.25.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0)):
+  eslint-plugin-svelte@3.26.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(svelte@5.64.0(@typescript-eslint/types@8.79.0)):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       '@jridgewell/sourcemap-codec': 1.6.0
