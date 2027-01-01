@@ -616,15 +616,8 @@ export const pluginsLoaders = {
   'unused-imports': generateModuleLoader('unused-imports', 'eslint-plugin-unused-imports', () =>
     interopDefault(import('eslint-plugin-unused-imports')),
   ),
-  valibot: generateModuleLoader(
-    'valibot',
-    'eslint-plugin-valibot',
-    () =>
-      // @ts-expect-error Types mismatch
-      interopDefault(
-        import('eslint-plugin-valibot'),
-        // @ts-expect-error Types mismatch
-      ) satisfies Promise<EslintPlugin> as Promise<EslintPlugin>,
+  valibot: generateModuleLoader('valibot', 'eslint-plugin-valibot', () =>
+    interopDefault(import('eslint-plugin-valibot')),
   ),
   'vanilla-extract': generateModuleLoader(
     'vanilla-extract',

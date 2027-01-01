@@ -6369,6 +6369,7 @@
       "no-length-check-before-trim": {"stable": {"version": "1.4.0", "date": "2026-10-08"}},
       "no-loose-object": {"stable": {"version": "0.1.0", "date": "2026-05-23"}},
       "no-object-reshape-after-pipe": {"stable": {"version": "1.6.0", "date": "2026-11-18"}},
+      "no-piped-entries-spread": {"stable": {"version": "1.9.0", "date": "2026-12-31"}},
       "no-raw-check-without-add-issue": {"stable": {"version": "1.8.0", "date": "2026-12-29"}},
       "no-recreated-schemas": {"stable": {"version": "0.1.0", "date": "2026-05-23"}},
       "no-redundant-schema-wrappers": {"stable": {"version": "0.1.0", "date": "2026-05-23"}},

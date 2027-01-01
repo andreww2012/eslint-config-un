@@ -148,6 +148,7 @@ export default defineUnConfig<ValibotEslintConfigOptions>('valibot', {
       allowedObjectSchemaTypes ? [{allow: allowedObjectSchemaTypes}] : [],
     ) // 🔵
     .addRule('no-object-reshape-after-pipe', ERROR)
+    .addRule('no-piped-entries-spread', ERROR)
     .addRule('no-raw-check-without-add-issue', ERROR)
     .addRule('no-recreated-schemas', ERROR) // 🔵
     .addRule('no-redundant-schema-wrappers', ERROR) // 🟢
