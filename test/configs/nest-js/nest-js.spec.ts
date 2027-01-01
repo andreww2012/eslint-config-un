@@ -82,8 +82,25 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  controllerWithoutSwaggerDecorators: 'controller-without-swagger-decorators.ts',
   duplicateDecorators: 'duplicate-decorators.ts',
 } as const;
+
+const SWAGGER_RULES_REPORTED_IN_CONTROLLER = [
+  'nestjs/api-method-should-specify-api-operation',
+  'nestjs/api-method-should-specify-api-response',
+  'nestjs/controllers-should-supply-api-tags',
+] as const;
+
+const getRulesReportedInController = async () => {
+  const [lintResult] = await testEslintConfig(
+    {nestJs: true, ts: {configTypeAware: false}},
+    FIXTURES.controllerWithoutSwaggerDecorators,
+    import.meta.dirname,
+  );
+
+  return lintResult?.messages.map(({ruleId}) => ruleId);
+};
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('nestJs');
@@ -111,6 +128,22 @@ describe('rules', async () => {
     expect(error?.message).toMatchInlineSnapshot(
       '"You have listed the same decorator more than once. Was this intentional?"',
     );
+  });
+
+  it('does not report missing Swagger decorators if `@nestjs/swagger` is not installed', async () => {
+    await expect(getRulesReportedInController()).resolves.not.toIncludeAnyMembers([
+      // `null` is for parsing errors
+      null,
+      ...SWAGGER_RULES_REPORTED_IN_CONTROLLER,
+    ]);
+  });
+
+  it('reports missing Swagger decorators if `@nestjs/swagger` is installed', async () => {
+    addInstalledPackages({'@nestjs/swagger': '11.0.0'});
+
+    await expect(getRulesReportedInController()).resolves.toIncludeAllMembers([
+      ...SWAGGER_RULES_REPORTED_IN_CONTROLLER,
+    ]);
   });
 
   it('enables `nestjs/forward-ref-injection-should-use-wrapper-type` rule only in files with type information', async () => {
