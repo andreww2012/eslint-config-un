@@ -105,6 +105,8 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   functionDeclarationEventHandler: 'function-declaration-event-handler.jsx',
+  listWithKeysAfterSpread: 'list-with-keys-after-spread.jsx',
+  listWithoutKeys: 'list-without-keys.jsx',
   multipleComponents: 'multiple-components.jsx',
 } as const;
 
@@ -280,6 +282,32 @@ describe('options', () => {
         ),
       ).toBe(0);
     });
+
+    it.each([
+      {pluginX: 'prefer', isRuleX: true},
+      {pluginX: 'only', isRuleX: true},
+      {pluginX: 'avoid', isRuleX: false},
+      {pluginX: 'never', isRuleX: false},
+    ] as const)(
+      'reports a problem with keys once when set to `$pluginX`',
+      async ({pluginX, isRuleX}) => {
+        const lintResults = await testEslintConfig(
+          {react: {pluginX}},
+          [FIXTURES.listWithoutKeys, FIXTURES.listWithKeysAfterSpread],
+          import.meta.dirname,
+        );
+
+        expect(
+          lintResults.map(([result]) =>
+            result?.messages.map(({ruleId}) => ruleId).filter((ruleId) => ruleId?.includes('key')),
+          ),
+        ).toStrictEqual(
+          isRuleX
+            ? [['eslint-react/no-missing-key'], ['eslint-react/jsx-no-key-after-spread']]
+            : [['react/jsx-key'], ['react/jsx-key']],
+        );
+      },
+    );
   });
 
   describe('option: `reactVersion`', () => {

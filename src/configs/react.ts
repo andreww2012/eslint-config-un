@@ -490,7 +490,7 @@ export interface ReactEslintConfigOptions<
    * | [`eslint-react/jsx-no-children-prop`](https://eslint-react.xyz/docs/rules/jsx-no-children-prop) | [`react/no-children-prop`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-children-prop.md) |
    * | [`eslint-react/jsx-no-comment-textnodes`](https://eslint-react.xyz/docs/rules/jsx-no-comment-textnodes) | [`react/jsx-no-comment-textnodes`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-no-comment-textnodes.md) |
    * | [`eslint-react/no-direct-mutation-state`](https://eslint-react.xyz/docs/rules/no-direct-mutation-state) | [`react/no-direct-mutation-state`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-direct-mutation-state.md) |
-   * | [`eslint-react/no-duplicate-key`](https://eslint-react.xyz/docs/rules/no-duplicate-key), [`eslint-react/no-missing-key`](https://eslint-react.xyz/docs/rules/no-missing-key) | [`react/jsx-key`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-key.md) |
+   * | [`eslint-react/jsx-no-key-after-spread`](https://eslint-react.xyz/docs/rules/jsx-no-key-after-spread), [`eslint-react/no-duplicate-key`](https://eslint-react.xyz/docs/rules/no-duplicate-key), [`eslint-react/no-missing-key`](https://eslint-react.xyz/docs/rules/no-missing-key) | [`react/jsx-key`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-key.md) |
    * | [`eslint-react/no-leaked-conditional-rendering`](https://eslint-react.xyz/docs/rules/no-leaked-conditional-rendering) | [`react/jsx-no-leaked-render`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/jsx-no-leaked-render.md) |
    * | [`eslint-react/no-missing-component-display-name`](https://eslint-react.xyz/docs/rules/no-missing-component-display-name), [`eslint-react/no-missing-context-display-name`](https://eslint-react.xyz/docs/rules/no-missing-context-display-name) | [`react/display-name`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/display-name.md) |
    * | [`eslint-react/no-nested-component-definitions`](https://eslint-react.xyz/docs/rules/no-nested-component-definitions) | [`react/no-unstable-nested-components`](https://github.com/jsx-eslint/eslint-plugin-react/blob/HEAD/docs/rules/no-unstable-nested-components.md) |
@@ -839,7 +839,7 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
     .addRule('jsx-handler-names', OFF)
     .addRule('jsx-indent', OFF)
     .addRule('jsx-indent-props', OFF)
-    .addRule('jsx-key', getDoubleRuleSeverity(NO_DUPLICATE_OR_MISSING_KEY_SEVERITY, true), [
+    .addRule('jsx-key', getDoubleRuleSeverity(NO_DUPLICATE_OR_MISSING_KEY_SEVERITY, false), [
       {
         checkFragmentShorthand: true,
         checkKeyMustBeforeSpread: true,
@@ -1088,7 +1088,10 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
       'jsx-no-comment-textnodes',
       getDoubleRuleSeverity(NO_COMMENT_TEXTNODES_SEVERITY, true),
     ) /** @aka no-comment-textnodes */ // 🟡 🔄️`jsx-no-comment-textnodes`
-    .addRule('jsx-no-key-after-spread', ERROR) // 🟡
+    .addRule(
+      'jsx-no-key-after-spread',
+      getDoubleRuleSeverity(NO_DUPLICATE_OR_MISSING_KEY_SEVERITY, true),
+    ) // 🟡 🔄️`jsx-key` (`checkKeyMustBeforeSpread` option)
     .addRule('jsx-no-leaked-dollar', ERROR)
     .addRule('jsx-no-leaked-semicolon', ERROR) // 🟡
     .addRule('jsx-no-useless-fragment', getDoubleRuleSeverity(NO_USELESS_FRAGMENT_SEVERITY, true)) // 🔄️`jsx-no-useless-fragment`
