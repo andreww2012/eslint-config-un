@@ -170,7 +170,11 @@ export interface ImportEslintConfigOptions<
    * - Astro (`astro` is installed): `^astro:`
    * - Bun (`bun` is the package manager, or `@types/bun` or `bun-types` is installed):
    *   `^bun(:|$)`
+   * - Docusaurus (`@docusaurus/core` is installed):
+   *   `^@(docusaurus|generated|site|theme|theme-init|theme-original)/`
    * - SvelteKit (`@sveltejs/kit` is installed): `^\$(app|env)/`, `^\$service-worker$`
+   * - UnoCSS (`unocss` is installed): `^(virtual:)?uno(:.+)?\.css(\?.*)?$`
+   * - Vite plugins (`vite`, `@slidev/cli`, `nuxt` or `vitepress` is installed): `^virtual:`
    *
    * Using the object notation, you can exclude any of these patterns by setting it to `false`,
    * spelling the pattern exactly as above.
@@ -209,7 +213,13 @@ const TS_FILE_EXTENSIONS = ['.ts', '.cts', '.mts', '.tsx', '.ctsx', '.mtsx'] as 
 const VIRTUAL_MODULE_PATTERNS = {
   astro: ['^astro:'],
   bun: ['^bun(:|$)'],
+  // https://docusaurus.io/docs/advanced/client#theme-aliases
+  docusaurus: ['^@(docusaurus|generated|site|theme|theme-init|theme-original)/'],
   svelteKit: [String.raw`^\$(app|env)/`, String.raw`^\$service-worker$`],
+  // https://unocss.dev/integrations/vite
+  unocss: [String.raw`^(virtual:)?uno(:.+)?\.css(\?.*)?$`],
+  // https://vite.dev/guide/api-plugin.html#importing-a-virtual-file
+  vite: ['^virtual:'],
 } as const satisfies Record<keyof ReturnType<typeof detectVirtualModuleProviders>, string[]>;
 
 export default defineUnConfig<ImportEslintConfigOptions>(

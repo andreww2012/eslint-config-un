@@ -165,6 +165,8 @@ export interface ImportIntegrityEslintConfigOptions<
    * - Astro (`astro` is installed): `astro`
    * - Bun (`bun` is the package manager, or `@types/bun` or `bun-types` is installed): `bun`
    * - SvelteKit (`@sveltejs/kit` is installed): `sveltekit`
+   * - UnoCSS (`unocss` is installed): `uno`
+   * - Vite plugins (`vite`, `@slidev/cli`, `nuxt` or `vitepress` is installed): `virtual`
    *
    * Using the object notation, you can disallow a detected provider by setting it to `false`.
    *
@@ -188,8 +190,15 @@ export interface ImportIntegrityEslintConfigOptions<
 const BUILTIN_MODULE_PROVIDERS = {
   astro: 'astro',
   bun: 'bun',
+  // Its modules look like scoped packages, so the rule doesn't treat them as built-in
+  docusaurus: undefined,
   svelteKit: 'sveltekit',
-} as const satisfies Record<keyof ReturnType<typeof detectVirtualModuleProviders>, string>;
+  unocss: 'uno',
+  vite: 'virtual',
+} as const satisfies Record<
+  keyof ReturnType<typeof detectVirtualModuleProviders>,
+  string | undefined
+>;
 
 const MODE_PER_ENVIRONMENT: Readonly<
   Record<Exclude<Environment, 'default'>, ImportIntegrityPluginSettings['mode']>

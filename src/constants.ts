@@ -377,8 +377,10 @@ export const PACKAGES_TO_GET_INFO_FOR = [
   'vite',
   'vue-i18n',
   'zod-compiler',
+  '@slidev/cli',
   '@types/bun',
   'bun-types',
+  'vitepress',
 
   // Tell `eslint-plugin-react-doctor` what the project uses
   '@astrojs/react',

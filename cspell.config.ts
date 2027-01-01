@@ -19,6 +19,7 @@ export default cspellConfig({
       'sonarjs',
       'klona',
       'nuxt',
+      'slidev',
       'vuejs',
       'unplugin',
       'jsdocs',

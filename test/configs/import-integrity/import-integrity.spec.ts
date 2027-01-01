@@ -256,6 +256,9 @@ describe('options', () => {
       ['@types/bun', 'bun'],
       ['bun-types', 'bun'],
       ['@sveltejs/kit', 'sveltekit'],
+      ['unocss', 'uno'],
+      ['vite', 'virtual'],
+      ['vitepress', 'virtual'],
     ] as const)(
       'allows the modules of the detected tool in `import-integrity/no-builtin-modules` rule when `%s` is installed',
       async (packageName, provider) => {
