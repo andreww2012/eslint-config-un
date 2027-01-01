@@ -8,6 +8,11 @@ import type {FormatConfig as OxfmtOptions} from 'oxfmt';
 import type {Options as PrettierOptions} from 'prettier';
 import {type Difference, generateDifferences, showInvisibles} from 'prettier-linter-helpers';
 import {type Syncify, createSyncFn} from 'synckit';
+import {
+  type DisableDirective,
+  getLinesDisabledByComments,
+  getLinesDisabledByDirectives,
+} from '../eslint/disable-comments';
 import type {EslintPlugin} from '../eslint/eslint-types';
 import type {DprintOptions, FormatInWorker, FormatRequest} from './worker';
 
@@ -22,23 +27,78 @@ const getFormatInWorker = () => {
   return formatInWorker;
 };
 
+const HTML_DIRECTIVE_COMMENTS_REGEX =
+  /<!--\s*eslint-(?<type>disable(?:-next)?-line|disable|enable)(?<value>\s[\s\S]*?)?-->/g;
+const DIRECTIVE_DESCRIPTION_REGEX = /\s-{2,}\s[\s\S]*$/;
+
+/**
+ * Finds the lines where the reports of the rule are disabled by HTML comments.
+ * In Vue and Svelte files, the processors of their plugins handle these comments after the rules have
+ * run
+ */
+const getLinesDisabledByHtmlComments = ({id, sourceCode}: Eslint.Rule.RuleContext) =>
+  getLinesDisabledByDirectives(
+    id,
+    Array.from(
+      sourceCode.text.matchAll(HTML_DIRECTIVE_COMMENTS_REGEX),
+      ({0: comment, index, groups}) => ({
+        // eslint-disable-next-line un/no-type-assertion -- The regex only matches these types
+        type: groups?.['type'] as DisableDirective['type'],
+        value: (groups?.['value'] || '').replace(DIRECTIVE_DESCRIPTION_REGEX, ''),
+        firstLine: sourceCode.getLocFromIndex(index).line,
+        lastLine: sourceCode.getLocFromIndex(index + comment.length).line,
+      }),
+    ),
+  );
+
 const reportDifferences = (
   context: Eslint.Rule.RuleContext,
   code: string,
   formattedCode: string,
 ) => {
-  generateDifferences(code, formattedCode).forEach((difference) => {
+  const isLineDisabledByComments = getLinesDisabledByComments(context);
+  const isLineDisabledByHtmlComments = getLinesDisabledByHtmlComments(context);
+
+  const differences = generateDifferences(code, formattedCode).map((difference) => {
     const textToDelete = 'deleteText' in difference ? difference.deleteText : '';
-    const textToInsert = 'insertText' in difference ? difference.insertText : '';
     const range: [number, number] = [difference.offset, difference.offset + textToDelete.length];
+    const loc = {
+      start: context.sourceCode.getLocFromIndex(range[0]),
+      end: context.sourceCode.getLocFromIndex(range[1]),
+    };
+    return {
+      operation: difference.operation,
+      range,
+      loc,
+      textToDelete,
+      textToInsert: 'insertText' in difference ? difference.insertText : '',
+      isDisabled:
+        isLineDisabledByComments(loc.start.line) || isLineDisabledByHtmlComments(loc.start.line),
+    };
+  });
+  const enabledDifferences = differences.filter(({isDisabled}) => !isDisabled);
+
+  differences.forEach((difference) => {
+    const {operation, loc, textToDelete, textToInsert, isDisabled} = difference;
+
+    // Some differences only make sense together, like a brace moved to another line, while ESLint
+    // skips each fix that overlaps with a fix of another rule. So one fix covers all of them. Only
+    // the first problem has it, because its text may be as long as the file
+    const differencesToFix = isDisabled
+      ? // ESLint drops the problem along with the fix, unless the comment turns out to have no effect
+        [difference]
+      : difference === enabledDifferences[0]
+        ? enabledDifferences
+        : [];
+
     context.report({
-      messageId: difference.operation,
+      messageId: operation,
       data: {deleteText: showInvisibles(textToDelete), insertText: showInvisibles(textToInsert)},
-      loc: {
-        start: context.sourceCode.getLocFromIndex(range[0]),
-        end: context.sourceCode.getLocFromIndex(range[1]),
-      },
-      fix: (fixer) => fixer.replaceTextRange(range, textToInsert),
+      loc,
+      fix: (fixer) =>
+        differencesToFix.map((differenceToFix) =>
+          fixer.replaceTextRange(differenceToFix.range, differenceToFix.textToInsert),
+        ),
     });
   });
 };

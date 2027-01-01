@@ -1,6 +1,7 @@
 import type {MarkdownLanguageOptions} from '@eslint/markdown';
 import type {BundledLanguage as ShikiLanguageCodesList} from 'shiki';
 import {ERROR, GLOB_JS_TS_X_EXTENSION, GLOB_MARKDOWN, OFF} from '../constants';
+import {keepEmptyLinesInCodeBlockFixes} from '../eslint/code-blocks-processor';
 import type {UnFilesAndIgnoresPatterns} from '../eslint/eslint-types';
 import {generatePackageToLoadProperty} from '../loaders';
 import type {Prettify} from '../types';
@@ -378,7 +379,7 @@ export default defineUnConfig<MarkdownEslintConfigOptions>('markdown', {phase: '
               eslintMergeProcessors: {mergeProcessors, processorPassThrough},
             }) => {
               const processorAllowingLintingBothMarkdownAndCodeBlocks = mergeProcessors([
-                eslintPluginMarkdown.processors.markdown,
+                keepEmptyLinesInCodeBlockFixes(eslintPluginMarkdown.processors.markdown),
                 processorPassThrough,
               ]);
               return processorAllowingLintingBothMarkdownAndCodeBlocks;

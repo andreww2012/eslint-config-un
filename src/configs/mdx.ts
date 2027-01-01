@@ -1,4 +1,5 @@
 import {GLOB_JS_TS_X_EXTENSION, GLOB_MDX, OFF, WARNING} from '../constants';
+import {keepEmptyLinesInCodeBlockFixes} from '../eslint/code-blocks-processor';
 import {generatePackageToLoadProperty} from '../loaders';
 import {mapKeys, toKebabCase} from '../utils';
 import type {MarkdownEslintConfigOptions} from './markdown';
@@ -178,7 +179,10 @@ export default defineUnConfig<MdxEslintConfigOptions>('mdx', {phase: 'last'})((
     {
       ...generatePackageToLoadProperty('processor', 'eslintPluginMdx', {
         valueTransformFn: {
-          fn: ({eslintPluginMdx}) => eslintPluginMdx.createRemarkProcessor({lintCodeBlocks: true}),
+          fn: ({eslintPluginMdx}) =>
+            keepEmptyLinesInCodeBlockFixes(
+              eslintPluginMdx.createRemarkProcessor({lintCodeBlocks: true}),
+            ),
         },
       }),
     },

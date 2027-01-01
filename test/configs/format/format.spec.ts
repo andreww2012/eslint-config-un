@@ -1,3 +1,5 @@
+import {ESLint} from 'eslint';
+
 beforeEach(() => {
   addInstalledPackages({prettier: '3.9.9'});
 });
@@ -142,6 +144,131 @@ describe('rules', () => {
       `["8: Replace \`"hello"\` with \`'hello'\`"]`,
     );
   });
+
+  it('`format/prettier` rule does not break the code if its fix overlaps with a fix of another rule', async () => {
+    const {config} = await computeEslintConfig({
+      format: true,
+      unicorn: {overridesAny: {'unicorn/consistent-boolean-name': 2}},
+    });
+
+    const [lintResult] = await new ESLint({
+      fix: true,
+      overrideConfigFile: true,
+      overrideConfig: config,
+    }).lintText(
+      `export const getTheme = (a, b) => {
+  const dark = a === 1;
+  let theme = null;
+  if (a) { theme = dark; }
+  else if (b) { theme = 2; }
+  return theme;
+};
+`,
+      {filePath: 'file.js'},
+    );
+
+    expect(lintResult?.output).toMatchInlineSnapshot(`
+      "export const getTheme = (a, b) => {
+        const isDark = a === 1;
+        let theme = null;
+        if (a) {
+          theme = isDark;
+        } else if (b) {
+          theme = 2;
+        }
+        return theme;
+      };
+      "
+    `);
+  });
+
+  it.each([
+    [
+      'only keeps the line disabled by an HTML comment when it is the first one to format',
+      '<p>{{ value }}</p>',
+    ],
+    [
+      'keeps the line disabled by an HTML comment when another one is formatted before it',
+      '<p>{{ value+0 }}</p>',
+    ],
+  ])('`format/prettier` rule %s', async (_, firstLine) => {
+    addInstalledPackages({vue: '3.5.0'});
+
+    const {config} = await computeEslintConfig({format: true, vue: true});
+
+    const [lintResult] = await new ESLint({
+      fix: ({ruleId}) => ruleId === 'format/prettier',
+      overrideConfigFile: true,
+      overrideConfig: config,
+    }).lintText(
+      `<template>
+  ${firstLine}
+  <!-- eslint-disable-next-line format/prettier -->
+  <p>{{ value+1 }}</p>
+  <p>{{ value+2 }}</p>
+</template>
+`,
+      {filePath: 'component.vue'},
+    );
+
+    expect(lintResult?.output).toBe(`<template>
+  ${firstLine.replace('+', ' + ')}
+  <!-- eslint-disable-next-line format/prettier -->
+  <p>{{ value+1 }}</p>
+  <p>{{ value + 2 }}</p>
+</template>
+`);
+  });
+
+  it.each([
+    ['markdown', 'file.md'],
+    ['mdx', 'file.mdx'],
+  ])(
+    '`format/prettier` rule does not add trailing whitespace to the empty lines of code blocks when `%s` config is enabled',
+    async (configName, filePath) => {
+      const {config} = await computeEslintConfig({
+        format: {files: [], configFencedCodeBlocks: true},
+        [configName]: {configCodeBlocks: true},
+      });
+
+      const [lintResult] = await new ESLint({
+        fix: ({ruleId}) => ruleId === 'format/prettier',
+        overrideConfigFile: true,
+        overrideConfig: config,
+      }).lintText(
+        `- List
+
+  \`\`\`js
+  const a = 'a'
+
+  const b = 'b'
+  \`\`\`
+
+> \`\`\`js
+> const a = 'a'
+>
+> const b = 'b'
+> \`\`\`
+`,
+        {filePath},
+      );
+
+      expect(lintResult?.output).toBe(`- List
+
+  \`\`\`js
+  const a = "a";
+
+  const b = "b";
+  \`\`\`
+
+> \`\`\`js
+> const a = "a";
+>
+> const b = "b";
+> \`\`\`
+`);
+    },
+  );
 
   it('`format/prettier` rule reads the Prettier config applying to the file', async () => {
     const results = await testEslintConfig(
