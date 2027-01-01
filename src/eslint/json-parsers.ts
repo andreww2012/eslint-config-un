@@ -20,6 +20,9 @@ import type {EslintPluginRule} from './eslint-utils';
  */
 export const addEslintJsonSupport = <Plugin extends EslintPlugin>(plugin: Plugin) => ({
   ...plugin,
+  // CommonJS plugins may also export themselves as `default`, and the module loader would take that
+  // export, which has the original rules, instead of this plugin
+  default: undefined,
   rules: mapValues(
     /* v8 ignore next Every plugin passed here has rules */ plugin.rules || {},
     (rule) => toCompatRule(rule),
