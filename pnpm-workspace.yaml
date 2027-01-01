@@ -30,6 +30,8 @@ minimumReleaseAgeExclude: # []
   - '@angular-eslint/eslint-plugin@22.9.1'
   - '@angular-eslint/template-parser@22.9.1'
   - '@angular-eslint/utils@22.9.1'
+  - '@astrojs/runtime@0.1.9'
+  - astro@7.5.8
   - eslint-plugin-jest-dom@5.12.8
   - eslint-plugin-jest@29.19.0
   - json-schema-to-typescript@18.5.0
