@@ -86,6 +86,7 @@ describe('basic tests', () => {
 const FIXTURES = {
   doubleNegation: 'double-negation.ts',
   explicitAny: 'explicit-any.ts',
+  voidThisParameter: 'void-this-parameter.ts',
 } as const;
 
 describe('rules', () => {
@@ -109,6 +110,18 @@ describe('rules', () => {
         'no-with': 0,
       },
     );
+  });
+
+  it('does not report `this: void` parameters with `ts/no-invalid-void-type` rule', async () => {
+    const results = await testEslintConfig('ts', FIXTURES.voidThisParameter, import.meta.dirname);
+
+    expect(
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.voidThisParameter,
+        'ts/no-invalid-void-type',
+      ),
+    ).toBeUndefined();
   });
 
   it('`ts/no-explicit-any` rule fires on a file with `any`', async () => {

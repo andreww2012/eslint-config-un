@@ -928,7 +928,11 @@ export default defineUnConfig<
         allowWithDecorator: true, // Primarily for Angular
       },
     ]) // 🟣
-    .addRule('no-invalid-void-type', ERROR) // 🟣
+    .addRule('no-invalid-void-type', ERROR, [
+      {
+        allowAsThisParameter: true, // `ts/unbound-method` suggests it
+      },
+    ]) // 🟣
     .addRule('no-misused-new', ERROR) // 🟣
     .addRule('no-namespace', ERROR) // 🟣
     .addRule('no-non-null-asserted-nullish-coalescing', ERROR) // 🟣
