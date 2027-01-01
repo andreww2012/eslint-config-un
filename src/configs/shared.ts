@@ -75,6 +75,15 @@ export const detectVirtualModuleProviders = ({
   svelteKit: packagesInfo['@sveltejs/kit'] != null,
 });
 
+/**
+ * The names of the modules the environment of the project provides, so they can't be installed
+ */
+export const getModulesProvidedByEnvironment = ({
+  meta,
+  packagesInfo,
+}: Pick<UnConfigContext, 'meta' | 'packagesInfo'>) =>
+  meta.hasVscodeEngine || packagesInfo['@types/vscode'] ? ['vscode'] : [];
+
 export const generateDefaultTestFiles = (
   extensions: string,
   {

@@ -4,6 +4,7 @@ import {isRangeSubset as isFirstSemverRangeIsSubsetOfSecond, parseRange} from 'v
 import {ERROR, GLOB_ASTRO_CLIENT_SCRIPTS, GLOB_HTML_SCRIPTS, OFF} from '../constants';
 import type {PackageJson, Prettify} from '../types';
 import {interopDefault, readAndParseJson} from '../utils';
+import {getModulesProvidedByEnvironment} from './shared';
 import {
   type ExtraPluginsType,
   type GetRuleOptions,
@@ -14,6 +15,9 @@ import {
 
 export interface NodePluginSettings {
   /**
+   * `vscode` is also allowed in VS Code extensions (if `@types/vscode` is installed or
+   * `engines.vscode` is set in `package.json`), as the editor provides it.
+   *
    * Affected rules:
    * - [`node/no-extraneous-import`](https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/no-extraneous-import.md)
    * - [`node/no-extraneous-require`](https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/no-extraneous-require.md)
@@ -249,6 +253,7 @@ export default defineUnConfig<NodeEslintConfigOptions>('node', {
   const {preferGlobal, noUnsupportedFeaturesIgnores} = optionsResolved;
 
   const pluginSettings = context.getPluginSettings('node');
+  const modulesProvidedByEnvironment = getModulesProvidedByEnvironment(context);
 
   const userNodeVersion = parseRange(closestPackageJson?.engines?.node || '');
 
@@ -267,7 +272,16 @@ export default defineUnConfig<NodeEslintConfigOptions>('node', {
           ignoresDefault: [GLOB_HTML_SCRIPTS, GLOB_ASTRO_CLIENT_SCRIPTS],
           ignoresDefaultMergedWithUserIgnores: true,
           settings: {
-            node: pluginSettings,
+            node:
+              modulesProvidedByEnvironment.length > 0
+                ? {
+                    ...pluginSettings,
+                    allowModules: [
+                      ...modulesProvidedByEnvironment,
+                      ...(pluginSettings?.allowModules || []),
+                    ],
+                  }
+                : pluginSettings,
           },
         },
       ],

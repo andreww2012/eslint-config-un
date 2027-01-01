@@ -19,6 +19,7 @@ import {
 import {
   TESTS_CONFIG_DEFAULT_FILES,
   detectVirtualModuleProviders,
+  getModulesProvidedByEnvironment,
   resolveFilesOption,
 } from './shared';
 import {
@@ -67,7 +68,9 @@ interface ExtraneousDependenciesCheckOptions {
   packageDir?: MaybeReadonlyArray<string>;
 
   /**
-   * Package names that are never reported.
+   * Package names that are never reported, in addition to `vscode` in VS Code extensions (if
+   * `@types/vscode` is installed or `engines.vscode` is set in `package.json`), as the editor
+   * provides it.
    * Use case: you're linting a library code and some packages are bundled
    */
   whitelist?: readonly string[];
@@ -171,6 +174,8 @@ export interface ImportEslintConfigOptions<
    * - Bun (`bun` is the package manager, or `@types/bun` or `bun-types` is installed):
    *   `^bun(:|$)`
    * - SvelteKit (`@sveltejs/kit` is installed): `^\$(app|env)/`, `^\$service-worker$`
+   * - VS Code (`@types/vscode` is installed or `engines.vscode` is set in `package.json`):
+   *   `^vscode$`
    *
    * Using the object notation, you can exclude any of these patterns by setting it to `false`,
    * spelling the pattern exactly as above.
@@ -252,7 +257,9 @@ export default defineUnConfig<ImportEslintConfigOptions>(
 
   const pluginSettings = context.getPluginSettings('import');
 
+  const modulesProvidedByEnvironment = getModulesProvidedByEnvironment(context);
   const noUnresolvedIgnores = mergeArrayOrBooleanRecords<string>(
+    modulesProvidedByEnvironment.map((name) => `^${name}$`),
     ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).map(
       ([provider, isUsed]) => isUsed && VIRTUAL_MODULE_PATTERNS[provider],
     ),
@@ -278,6 +285,10 @@ export default defineUnConfig<ImportEslintConfigOptions>(
 
   const devDependenciesCheck = extraneousDependenciesCheckObject?.checkDevDependencies;
   const packageDirectories = arrayify(extraneousDependenciesCheckObject?.packageDir);
+  const extraneousDependenciesWhitelist = [
+    ...modulesProvidedByEnvironment,
+    ...(extraneousDependenciesCheckObject?.whitelist || []),
+  ];
 
   const configBuilder = context.createConfigBuilder(optionsResolved, 'import');
 
@@ -398,8 +409,8 @@ export default defineUnConfig<ImportEslintConfigOptions>(
                     )
                   : !devDependenciesCheck,
               ...(isNonEmptyArray(packageDirectories) && {packageDir: packageDirectories}),
-              ...(isNonEmptyArray(extraneousDependenciesCheckObject?.whitelist) && {
-                whitelist: extraneousDependenciesCheckObject.whitelist,
+              ...(isNonEmptyArray(extraneousDependenciesWhitelist) && {
+                whitelist: extraneousDependenciesWhitelist,
               }),
             },
           ],
