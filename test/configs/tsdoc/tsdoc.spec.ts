@@ -58,6 +58,7 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  documentedFunctions: 'documented-functions.ts',
   unknownJsdocTag: 'unknown-jsdoc-tag.ts',
 } as const;
 
@@ -82,6 +83,44 @@ describe('rules', () => {
     expect(error?.message).toMatchInlineSnapshot(
       '"tsdoc-undefined-tag: The TSDoc tag "@badTag" is not defined in this configuration"',
     );
+  });
+
+  it('does not report valid TSDoc tags with `jsdoc` rules', async () => {
+    const results = await testEslintConfig(
+      {jsdoc: true, ts: true, tsdoc: true},
+      FIXTURES.documentedFunctions,
+      import.meta.dirname,
+    );
+
+    const ruleIds = results[0]?.messages.map(({ruleId}) => ruleId);
+
+    expect(results[0]?.fatalErrorCount).toBe(0);
+    expect(ruleIds?.filter((ruleId) => /^(?:jsdoc|tsdoc)\//.test(ruleId || ''))).toStrictEqual([]);
+  });
+
+  it('does not require types in tags in JavaScript files with `jsdoc` rules', async () => {
+    const configResult = await computeEslintConfig({
+      jsdoc: true,
+      tsdoc: {files: ['**/*.js']},
+    });
+
+    await expect(configResult.getRuleSeveritiesForFile('file.js')).resolves.toMatchObject({
+      'jsdoc/require-param-type': 0,
+      'jsdoc/require-property-type': 0,
+      'jsdoc/require-returns-type': 0,
+    });
+  });
+
+  it('keeps the user-provided tag names of the `jsdoc` plugin', async () => {
+    const configResult = await computeEslintConfig('tsdoc', {
+      un: {
+        plugins: {jsdoc: {settings: {tagNamePreference: {returns: 'return', template: 'tparam'}}}},
+      },
+    });
+
+    expect(configResult.getConfigByUnPostfix('tsdoc')?.settings?.['jsdoc']).toStrictEqual({
+      tagNamePreference: {returns: 'return', template: 'tparam', virtual: 'virtual'},
+    });
   });
 });
 

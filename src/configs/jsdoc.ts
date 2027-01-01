@@ -370,6 +370,9 @@ export default defineUnConfig<JsdocEslintConfigOptions>(
 
   const customTagsList = getKeysOfTruthyValues(customTags);
 
+  // `@param options.name` is not valid in TSDoc
+  const destructuredParamsOptions = context.configsMeta.tsdoc.enabled && {checkDestructured: false};
+
   const multilineCommentsStartingWithToIgnore = getKeysOfTruthyValues({
     ...DEFAULT_MULTILINE_COMMENTS_STARTING_WITH_TO_IGNORE,
     ...(isArray(extraMultilineCommentsStartingWithToIgnore)
@@ -400,7 +403,9 @@ export default defineUnConfig<JsdocEslintConfigOptions>(
     .addRule('check-alignment', ERROR) // 🟢4️⃣
     .addRule('check-indentation', ERROR, [{allowIndentedSections: true}])
     .addRule('check-line-alignment', ERROR) // 4️⃣
-    .addRule('check-param-names', ERROR, [{disallowedRootTypes: [...DISALLOWED_ROOT_TYPES]}]) // 🟢2️⃣
+    .addRule('check-param-names', ERROR, [
+      {...destructuredParamsOptions, disallowedRootTypes: [...DISALLOWED_ROOT_TYPES]},
+    ]) // 🟢2️⃣
     .addRule('check-property-names', ERROR, [{disallowedRootTypes: [...DISALLOWED_ROOT_TYPES]}]) // 🟢2️⃣
     .addRule('check-syntax', ERROR) // 2️⃣
     .addRule(
@@ -454,7 +459,9 @@ export default defineUnConfig<JsdocEslintConfigOptions>(
     .addRule('require-jsdoc', OFF) // 🟢3️⃣
     .addRule('require-next-description', OFF)
     .addRule('require-next-type', WARNING) // 🟢3️⃣
-    .addRule('require-param', ERROR, [{ignoreWhenAllParamsMissing: true}]) // 🟢3️⃣
+    .addRule('require-param', ERROR, [
+      {...destructuredParamsOptions, ignoreWhenAllParamsMissing: true},
+    ]) // 🟢3️⃣
     .addRule('require-param-description', WARNING) // 🟢3️⃣ (error by default)
     .addRule('require-param-name', ERROR) // 🟢3️⃣
     .addRule('require-param-type', ERROR) // 🟢
