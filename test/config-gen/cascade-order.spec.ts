@@ -94,6 +94,7 @@ describe('cascade order', () => {
       eslint-config-un/jsdoc
       eslint-config-un/jsdoc/@type-information
       eslint-config-un/jsdoc/ts
+      eslint-config-un/jsdoc/ts/frameworks
       eslint-config-un/json/json
       eslint-config-un/json/jsonc
       eslint-config-un/json/json5

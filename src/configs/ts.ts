@@ -542,6 +542,15 @@ export interface TsConfigResult {
   ignoresTypeAware: readonly string[];
 
   /**
+   * Astro, Svelte and Vue files whose scripts are TypeScript, even if the rules of this config
+   * don't run there
+   */
+  frameworkFiles: {
+    files: readonly string[];
+    ignores: readonly string[];
+  };
+
+  /**
    * Where the project service is set up, which can be wider than where the type-aware rules run
    */
   typeAwareParsing: {
@@ -648,6 +657,8 @@ export default defineUnConfig<
 
   const vueResolvedOptions = vue?.optionsResolved || null;
   const vueTsConfig = vueResolvedOptions?.configEnforceTypescriptInScriptSection;
+  const frameworkFiles: string[] = [];
+  const frameworkIgnores: string[] = [];
   const extraFilesNONTypeAware: string[] = [];
   const extraFilesTypeAware: string[] = [];
   const extraIgnoresNONTypeAware: string[] = [];
@@ -680,7 +691,6 @@ export default defineUnConfig<
     if (
       typeof frameworkConfig !== 'object' ||
       !frameworkConfig ||
-      additionalCondition === false ||
       context.rootOptions.parsing?.[language] === false
     ) {
       return;
@@ -688,6 +698,13 @@ export default defineUnConfig<
 
     const extraTsFiles = resolveFilesOption(frameworkConfig.files, filesDefault);
     const extraTsIgnores = resolveIgnoresOption(frameworkConfig.ignores, []);
+
+    frameworkFiles.push(...extraTsFiles);
+    frameworkIgnores.push(...extraTsIgnores);
+
+    if (additionalCondition === false) {
+      return;
+    }
 
     extraFilesNONTypeAware.push(...extraTsFiles);
     if (!doNotTreatFilesAsTypeAware) {
@@ -1386,6 +1403,7 @@ export default defineUnConfig<
   return {
     filesTypeAware,
     ignoresTypeAware,
+    frameworkFiles: {files: frameworkFiles, ignores: frameworkIgnores},
     typeAwareParsing,
   };
 });

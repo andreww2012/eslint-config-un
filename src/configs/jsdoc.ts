@@ -1,5 +1,8 @@
+import {intersectParentConfigFilesWithProvidedFiles} from '../config-un/shared';
 import {ERROR, GLOB_TS_X, OFF, WARNING} from '../constants';
+import type {EslintFlatConfigEntry} from '../eslint/eslint-types';
 import {getKeysOfTruthyValues, isArray, objectFromKeys} from '../utils';
+import {resolveFilesOption, resolveIgnoresOption} from './shared';
 import {
   type ArrayOrBooleanRecord,
   type ExtraPluginsType,
@@ -267,7 +270,9 @@ export interface JsdocEslintConfigOptions<
    * Will create a separate ESLint config which by default will use `settings` from the root `jsdoc`
    * config, if specified.
    *
-   * 📁 Default `files`: <code>**&#47;*.?([cm])ts?(x)</code>
+   * 📁 Default `files`: <code>**&#47;*.?([cm])ts?(x)</code> and the Astro, Svelte and Vue files
+   * whose scripts are treated as TypeScript by the `ts` config, limited by `files` and `ignores` of
+   * the parent config
    * @default true // if `ts` config is enabled
    */
   configTypescript?: boolean | UnFlatConfigEntryBase<ExtraPlugins, 'jsdoc'>;
@@ -348,10 +353,10 @@ export const DEFAULT_MULTILINE_COMMENTS_STARTING_WITH_TO_IGNORE: Readonly<
 // Same as in the presets of the plugin
 const DISALLOWED_ROOT_TYPES = ['string', 'boolean', 'number', 'void', 'undefined', 'null'] as const;
 
-export default defineUnConfig<JsdocEslintConfigOptions>(
-  'jsdoc',
-  true,
-)((context, optionsRaw) => {
+export default defineUnConfig<JsdocEslintConfigOptions, readonly ['ts']>('jsdoc', {
+  enabledBy: true,
+  needs: ['ts'],
+})((context, optionsRaw, {ts: tsConfigResult}) => {
   const optionsResolved = assignDefaults(optionsRaw, {
     configTypescript: context.configsMeta.ts.enabled,
     formatTypeValues: true,
@@ -495,25 +500,52 @@ export default defineUnConfig<JsdocEslintConfigOptions>(
     .addOverrides();
 
   const configBuilderTypescript = context.createConfigBuilder(configTypescript, 'jsdoc');
-  configBuilderTypescript
-    ?.addConfig([
-      'jsdoc/ts',
-      {
-        filesDefault: [GLOB_TS_X],
-        parseWith: 'ts',
-        settings: {
-          jsdoc: pluginSettings,
-        },
-      },
-    ])
-    .addRule('no-types', ERROR) // 🔵
-    .addRule('no-undefined-types', OFF) // 🔵(off)
-    .addRule('require-param-type', OFF) // 🔵(off)
-    .addRule('require-property-type', OFF) // 🔵(off)
-    .addRule('require-returns-type', OFF) // 🔵(off)
-    .enableConfigTesterForPlugin('jsdoc', {
-      /* v8 ignore next Only called in the test mode */
-      rulesToSkipInConfig: () => true,
-    })
-    .addOverrides();
+  const addTypescriptConfig = (
+    name: string,
+    entryOptions: {
+      filesDefault: readonly string[];
+      ignoresDefault?: readonly string[];
+      ignoresDefaultMergedWithUserIgnores?: boolean;
+      parseWith?: 'ts';
+    },
+    config?: Pick<EslintFlatConfigEntry, 'files'>,
+  ) =>
+    configBuilderTypescript
+      ?.addConfig([name, {...entryOptions, settings: {jsdoc: pluginSettings}}], config)
+      .addRule('no-types', ERROR) // 🔵
+      .addRule('no-undefined-types', OFF) // 🔵(off)
+      .addRule('require-param-type', OFF) // 🔵(off)
+      .addRule('require-property-type', OFF) // 🔵(off)
+      .addRule('require-returns-type', OFF) // 🔵(off)
+      .enableConfigTesterForPlugin('jsdoc', {
+        /* v8 ignore next Only called in the test mode */
+        rulesToSkipInConfig: () => true,
+      })
+      .addOverrides();
+
+  addTypescriptConfig('jsdoc/ts', {filesDefault: [GLOB_TS_X], parseWith: 'ts'});
+
+  const userFilesTypescript =
+    typeof configTypescript === 'object' ? configTypescript.files : undefined;
+  const {files: frameworkFilesDefault = [], ignores: frameworkIgnores = []} =
+    tsConfigResult?.frameworkFiles || {};
+  if (isArray(userFilesTypescript) || frameworkFilesDefault.length === 0) {
+    return;
+  }
+
+  const parentFiles = resolveFilesOption(optionsResolved.files, []);
+  const frameworkFiles = resolveFilesOption(userFilesTypescript, frameworkFilesDefault);
+
+  // Separate, because these files have their own parsers
+  addTypescriptConfig(
+    'jsdoc/ts/frameworks',
+    {
+      filesDefault: frameworkFilesDefault,
+      ignoresDefault: [...frameworkIgnores, ...resolveIgnoresOption(optionsResolved.ignores, [])],
+      ignoresDefaultMergedWithUserIgnores: true,
+    },
+    parentFiles.length > 0 && frameworkFiles.length > 0
+      ? {files: intersectParentConfigFilesWithProvidedFiles(parentFiles, frameworkFiles)}
+      : undefined,
+  );
 });
