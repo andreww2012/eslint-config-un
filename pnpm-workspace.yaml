@@ -15,10 +15,7 @@ minimumReleaseAge: 960 # 16 hours in minutes
 # Auto-adds too-new versions to the exclude list instead of prompting or failing
 minimumReleaseAgeStrict: false
 minimumReleaseAgeExclude: # []
-  - eslint-plugin-perfectionist@5.15.0
-  - eslint-plugin-jsdoc@65.12.1
   - eslint-plugin-postgresql@0.32.0
-  - eslint-plugin-turbo@2.11.19
   - eslint-plugin-svelte@3.25.0
   - '@tsrs/darwin-arm64@7.1.1'
   - '@tsrs/darwin-x64@7.1.1'
@@ -29,7 +26,6 @@ minimumReleaseAgeExclude: # []
   - '@tsrs/win32-arm64@7.1.1'
   - '@tsrs/win32-x64@7.1.1'
   - tsrs@7.1.1
-  - starlight-links-validator@0.28.1
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
