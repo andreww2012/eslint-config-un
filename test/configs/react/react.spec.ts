@@ -104,6 +104,7 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  componentWithDestructuredProp: 'component-with-destructured-prop.jsx',
   functionDeclarationEventHandler: 'function-declaration-event-handler.jsx',
   multipleComponents: 'multiple-components.jsx',
 } as const;
@@ -329,6 +330,33 @@ describe('options', () => {
           'react/forbid-foreign-prop-types',
         ),
       ).toBe(2);
+    });
+
+    it('`react/prop-types` only reports missing props validation in React 18 and older, because React 19 ignores `propTypes`', async () => {
+      const [lintResultReact18 = [], lintResultReact19 = []] = await Promise.all(
+        [18, 19].map((reactVersion) =>
+          testEslintConfig(
+            {react: {reactVersion}},
+            FIXTURES.componentWithDestructuredProp,
+            import.meta.dirname,
+          ),
+        ),
+      );
+
+      expect(
+        findLintMessageFromLintResults(
+          lintResultReact18,
+          FIXTURES.componentWithDestructuredProp,
+          'react/prop-types',
+        )?.message,
+      ).toMatchInlineSnapshot(`"'title' is missing in props validation"`);
+      expect(
+        findLintMessageFromLintResults(
+          lintResultReact19,
+          FIXTURES.componentWithDestructuredProp,
+          'react/prop-types',
+        ),
+      ).toBeUndefined();
     });
   });
 
