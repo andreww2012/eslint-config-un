@@ -1,3 +1,5 @@
+import {allKeyed} from '#src/utils';
+
 const MAIN_TS_ESLINT_CONFIGS = ['ts/non-type-aware/rules', 'ts/type-aware/rules'] as const;
 
 beforeEach(() => {
@@ -86,6 +88,7 @@ describe('basic tests', () => {
 const FIXTURES = {
   doubleNegation: 'double-negation.ts',
   explicitAny: 'explicit-any.ts',
+  optionalCallOnWindow: 'optional-call-on-window.ts',
 } as const;
 
 describe('rules', () => {
@@ -109,6 +112,34 @@ describe('rules', () => {
         'no-with': 0,
       },
     );
+  });
+
+  it('does not report global variables with `unicorn/no-optional-chaining-on-undeclared-variable` rule', async () => {
+    const results = await testEslintConfig(
+      {ts: true, unicorn: true},
+      FIXTURES.optionalCallOnWindow,
+      import.meta.dirname,
+    );
+
+    expect(
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.optionalCallOnWindow,
+        'unicorn/no-optional-chaining-on-undeclared-variable',
+      ),
+    ).toBeUndefined();
+  });
+
+  it('keeps `unicorn/no-optional-chaining-on-undeclared-variable` rule off in TypeScript files when the config is disabled', async () => {
+    const configResult = await computeEslintConfig({ts: false, unicorn: true});
+
+    const {severitiesInTs, severitiesInJs} = await allKeyed({
+      severitiesInTs: configResult.getRuleSeveritiesForFile('file.ts'),
+      severitiesInJs: configResult.getRuleSeveritiesForFile('file.js'),
+    });
+
+    expect(severitiesInTs['unicorn/no-optional-chaining-on-undeclared-variable']).toBe(0);
+    expect(severitiesInJs['unicorn/no-optional-chaining-on-undeclared-variable']).toBe(2);
   });
 
   it('`ts/no-explicit-any` rule fires on a file with `any`', async () => {

@@ -1272,7 +1272,9 @@ export default defineUnConfig<
     ?.addConfig(['ts/disable-handled-by-ts-compiler-rules', {applyUserFilesAndIgnores: false}], {
       files: allTypescriptFiles,
     })
-    .disableBulkRules(CORE_RULES_HANDLED_BY_TS_COMPILER);
+    .disableBulkRules(CORE_RULES_HANDLED_BY_TS_COMPILER)
+    // Like `no-undef`, only knows the globals from the ESLint config
+    .disableAnyRule('unicorn', 'no-optional-chaining-on-undeclared-variable');
 
   const configBuilderDisableNoUnsafe = context.createConfigBuilder(configDisableNoUnsafe, 'ts');
   configBuilderDisableNoUnsafe
