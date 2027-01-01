@@ -143,7 +143,36 @@ export interface SvelteEslintConfigOptions<ExtraPlugins extends ExtraPluginsType
   /**
    * `svelte` package version, possibly including a minor version.
    * Pass a string like `'5.10'` for a minor version that a number can't express.
-   * Normally should not be set manually as it will be detected automatically
+   * Normally should not be set manually as it will be detected automatically.
+   *
+   * The rules that don't make sense for this version are turned off.
+   *
+   * Affected rules, grouped by the versions they are enabled for:
+   * - Svelte 3.46+:
+   *   - [`svelte/prefer-style-directive`](https://sveltejs.github.io/eslint-plugin-svelte/rules/prefer-style-directive)
+   * - Svelte 5+:
+   *   - [`svelte/no-add-event-listener`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-add-event-listener)
+   *   - [`svelte/no-event-directive`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-event-directive)
+   *   - [`svelte/no-inspect`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-inspect)
+   *   - [`svelte/no-legacy-component-creation`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-legacy-component-creation)
+   *   - [`svelte/no-legacy-slots`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-legacy-slots)
+   *   - [`svelte/no-script-context-module`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-script-context-module)
+   *   - [`svelte/no-svelte-component`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-svelte-component)
+   *   - [`svelte/no-svelte-self`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-svelte-self)
+   *   - [`svelte/no-unnecessary-state-wrap`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-unnecessary-state-wrap)
+   *   - [`svelte/no-unused-props`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-unused-props)
+   *   - [`svelte/no-useless-children-snippet`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-useless-children-snippet)
+   *   - [`svelte/prefer-derived-over-derived-by`](https://sveltejs.github.io/eslint-plugin-svelte/rules/prefer-derived-over-derived-by)
+   *   - [`svelte/prefer-svelte-reactivity`](https://sveltejs.github.io/eslint-plugin-svelte/rules/prefer-svelte-reactivity)
+   *   - [`svelte/prefer-writable-derived`](https://sveltejs.github.io/eslint-plugin-svelte/rules/prefer-writable-derived)
+   *   - [`svelte/require-event-prefix`](https://sveltejs.github.io/eslint-plugin-svelte/rules/require-event-prefix)
+   * - Svelte 5.56+:
+   *   - [`svelte/no-at-const-tags`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-at-const-tags)
+   * - Svelte 5.62+:
+   *   - [`svelte/no-class-directive`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-class-directive)
+   *   - [`svelte/prefer-attachments`](https://sveltejs.github.io/eslint-plugin-svelte/rules/prefer-attachments)
+   * - Below Svelte 5.62:
+   *   - [`svelte/prefer-class-directive`](https://sveltejs.github.io/eslint-plugin-svelte/rules/prefer-class-directive)
    * @default // auto-detected or `5` if cannot be detected
    */
   svelteVersion?: number | string;
@@ -305,7 +334,8 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     optionsResolved.svelteVersion ??
     context.packagesInfo.svelte?.versions.majorAndMinor ??
     LATEST_SVELTE_MAJOR_VERSION;
-  const areClassDirectivesDeprecated = isVersionAtLeast(svelteVersion, '5.62');
+  const isMin5 = isVersionAtLeast(svelteVersion, '5');
+  const isMin5_62 = isVersionAtLeast(svelteVersion, '5.62');
 
   const configBuilder = context.createConfigBuilder(
     {...optionsResolved, files: svelteRulesFiles},
@@ -338,7 +368,7 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     .addRule('no-store-async', ERROR) // 🟢
     .addRule('no-top-level-browser-globals', ERROR) // 🟢
     .addRule('no-unknown-style-directive-property', ERROR) // 🟢
-    .addRule('prefer-svelte-reactivity', ERROR) // 🟢
+    .addRule('prefer-svelte-reactivity', isMin5 ? ERROR : OFF) // 🟢
     .addRule('require-store-callbacks-use-set-param', ERROR)
     .addRule('require-store-reactive-access', ERROR) // 🟢
     .addRule('valid-compile', ERROR)
@@ -350,40 +380,40 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     .markCategory('Best Practices')
     .addRule('block-lang', OFF)
     .addRule('button-has-type', ERROR)
-    .addRule('no-add-event-listener', ERROR)
-    .addRule('no-at-const-tags', ERROR)
+    .addRule('no-add-event-listener', isMin5 ? ERROR : OFF)
+    .addRule('no-at-const-tags', isVersionAtLeast(svelteVersion, '5.56') ? ERROR : OFF)
     .addRule('no-at-debug-tags', ERROR) // 🟢
-    .addRule('no-class-directive', areClassDirectivesDeprecated ? ERROR : OFF)
-    .addRule('no-event-directive', ERROR)
+    .addRule('no-class-directive', isMin5_62 ? ERROR : OFF)
+    .addRule('no-event-directive', isMin5 ? ERROR : OFF)
     .addRule('no-ignored-unsubscribe', ERROR)
     .addRule('no-immutable-reactive-statements', ERROR) // 🟢
     .addRule('no-inline-styles', OFF)
-    .addRule('no-inspect', ERROR) // 🟢
-    .addRule('no-legacy-component-creation', ERROR)
-    .addRule('no-legacy-slots', ERROR)
+    .addRule('no-inspect', isMin5 ? ERROR : OFF) // 🟢
+    .addRule('no-legacy-component-creation', isMin5 ? ERROR : OFF)
+    .addRule('no-legacy-slots', isMin5 ? ERROR : OFF)
     .addRule('no-reactive-functions', ERROR) // 🟢
     .addRule('no-reactive-literals', ERROR) // 🟢
-    .addRule('no-script-context-module', ERROR)
-    .addRule('no-svelte-component', ERROR)
+    .addRule('no-script-context-module', isMin5 ? ERROR : OFF)
+    .addRule('no-svelte-component', isMin5 ? ERROR : OFF)
     .addRule('no-svelte-internal', ERROR) // 🟢
-    .addRule('no-svelte-self', ERROR)
-    .addRule('no-unnecessary-state-wrap', ERROR) // 🟢
+    .addRule('no-svelte-self', isMin5 ? ERROR : OFF)
+    .addRule('no-unnecessary-state-wrap', isMin5 ? ERROR : OFF) // 🟢
     .addRule('no-unused-class-name', OFF)
-    .addRule('no-unused-props', ERROR) // 🟢
+    .addRule('no-unused-props', isMin5 ? ERROR : OFF) // 🟢
     .addRule('no-unused-svelte-ignore', ERROR) // 🟢
-    .addRule('no-useless-children-snippet', ERROR) // 🟢
+    .addRule('no-useless-children-snippet', isMin5 ? ERROR : OFF) // 🟢
     .addRule('no-useless-mustaches', ERROR, [
       {ignoreIncludesComment: true, ignoreStringEscape: true},
     ]) // 🟢
-    .addRule('prefer-attachments', ERROR)
+    .addRule('prefer-attachments', isMin5_62 ? ERROR : OFF)
     // "This rule reports the same as the base ESLint `prefer-const` rule, except that ignores
     // Svelte reactive values such as `$derived` and `$props` as default. If this rule is active,
     // make sure to disable the base `prefer-const` rule, as it will conflict with this rule."
     .addRule('prefer-const', ERROR, [{destructuring: 'all', ignoreReadBeforeAssign: true}])
     .disableAnyRule('', 'prefer-const')
-    .addRule('prefer-derived-over-derived-by', ERROR)
+    .addRule('prefer-derived-over-derived-by', isMin5 ? ERROR : OFF)
     .addRule('prefer-destructured-store-props', OFF)
-    .addRule('prefer-writable-derived', ERROR)
+    .addRule('prefer-writable-derived', isMin5 ? ERROR : OFF)
     .addRule('require-each-key', ERROR) // 🟢
     .addRule('require-event-dispatcher-types', ERROR) // 🟢
     .addRule('require-optimized-style-attribute', ERROR)
@@ -425,10 +455,10 @@ export default defineUnConfig<SvelteEslintConfigOptions, readonly [], SvelteConf
     .addRule('no-spaces-around-equal-signs-in-attribute', ERROR) // 💅
     .addRule('prefer-attribute-interpolation', ERROR) // 💅
     // The opposite of `no-class-directive`
-    .addRule('prefer-class-directive', areClassDirectivesDeprecated ? OFF : ERROR)
+    .addRule('prefer-class-directive', isMin5_62 ? OFF : ERROR)
     // "Style directive were added in Svelte v3.46"
     .addRule('prefer-style-directive', isVersionAtLeast(svelteVersion, '3.46') ? WARNING : OFF)
-    .addRule('require-event-prefix', isVersionAtLeast(svelteVersion, '5') ? ERROR : OFF) // 💅
+    .addRule('require-event-prefix', isMin5 ? ERROR : OFF) // 💅
     .addRule('shorthand-attribute', ERROR) // 💅
     .addRule('shorthand-directive', ERROR) // 💅
     .addRule('sort-attributes', ERROR)

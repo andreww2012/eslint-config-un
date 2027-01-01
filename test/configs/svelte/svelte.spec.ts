@@ -1,3 +1,5 @@
+import type {Rule} from 'eslint';
+import sveltePlugin from 'eslint-plugin-svelte';
 import type {SveltePluginSettings} from '#src/configs/svelte';
 import {GLOB_SVELTE} from '#src/constants';
 
@@ -270,32 +272,130 @@ describe('options', () => {
       expect(configResult.getRuleEntrySeverity('svelte', 'svelte/prefer-style-directive')).toBe(0);
     });
 
-    it('enables `svelte/no-class-directive` rule instead of `svelte/prefer-class-directive` by default when installed `svelte` version is >=5.62', async () => {
-      setInstalledPackages({svelte: '5.62.0'});
+    describe('rules that the plugin only runs for Svelte 5', () => {
+      const RULES_ONLY_FOR_SVELTE_5 = Object.entries(sveltePlugin.rules)
+        .filter(([, {meta = {}}]) => {
+          // The types of ESLint don't have this property of the plugin
+          const {
+            conditions = [],
+          }: Rule.RuleMetaData & {
+            conditions?: readonly {svelteVersions?: readonly string[]}[];
+          } = meta;
 
-      const configResult = await computeEslintConfig('svelte');
+          return (
+            conditions.length > 0 &&
+            conditions.every(
+              ({svelteVersions}) => svelteVersions && !svelteVersions.includes('3/4'),
+            )
+          );
+        })
+        .map(([ruleName]) => `svelte/${ruleName}`);
 
-      expect(configResult.getRuleSeverities('svelte')).toMatchObject({
-        'svelte/no-class-directive': 2,
-        'svelte/prefer-class-directive': 0,
+      const getSeverities = (severity: number) =>
+        Object.fromEntries(RULES_ONLY_FOR_SVELTE_5.map((ruleName) => [ruleName, severity]));
+
+      it('finds such rules', () => {
+        expect(RULES_ONLY_FOR_SVELTE_5).toIncludeAllMembers([
+          'svelte/no-event-directive',
+          'svelte/no-inspect',
+        ]);
+      });
+
+      it('disables them by default when installed `svelte` version is <5', async () => {
+        setInstalledPackages({svelte: '4.2.20'});
+
+        const configResult = await computeEslintConfig('svelte');
+
+        expect(configResult.getRuleSeverities('svelte')).toMatchObject(getSeverities(0));
+      });
+
+      it('disables them when set to <5', async () => {
+        const configResult = await computeEslintConfig({svelte: {svelteVersion: 4}});
+
+        expect(configResult.getRuleSeverities('svelte')).toMatchObject(getSeverities(0));
+      });
+
+      it('enables them when set to a version that supports all of them', async () => {
+        const configResult = await computeEslintConfig({svelte: {svelteVersion: '5.62'}});
+
+        expect(configResult.getRuleSeverities('svelte')).toMatchObject(getSeverities(2));
       });
     });
 
-    it('enables `svelte/prefer-class-directive` rule instead of `svelte/no-class-directive` by default when installed `svelte` version is <5.62', async () => {
+    it('enables `svelte/no-at-const-tags` rule by default when installed `svelte` version is >=5.56', async () => {
+      setInstalledPackages({svelte: '5.56.0'});
+
       const configResult = await computeEslintConfig('svelte');
 
-      expect(configResult.getRuleSeverities('svelte')).toMatchObject({
+      expect(configResult.getRuleEntrySeverity('svelte', 'svelte/no-at-const-tags')).toBe(2);
+    });
+
+    it('disables `svelte/no-at-const-tags` rule by default when installed `svelte` version is <5.56', async () => {
+      setInstalledPackages({svelte: '5.55.10'});
+
+      const configResult = await computeEslintConfig('svelte');
+
+      expect(configResult.getRuleEntrySeverity('svelte', 'svelte/no-at-const-tags')).toBe(0);
+    });
+
+    it('enables `svelte/no-at-const-tags` rule when set to >=5.56', async () => {
+      const configResult = await computeEslintConfig({svelte: {svelteVersion: '5.56'}});
+
+      expect(configResult.getRuleEntrySeverity('svelte', 'svelte/no-at-const-tags')).toBe(2);
+    });
+
+    it('disables `svelte/no-at-const-tags` rule when set to <5.56', async () => {
+      const configResult = await computeEslintConfig({svelte: {svelteVersion: '5.55'}});
+
+      expect(configResult.getRuleEntrySeverity('svelte', 'svelte/no-at-const-tags')).toBe(0);
+    });
+
+    describe('rules for the syntax deprecated in Svelte 5.62', () => {
+      const SEVERITIES_SINCE_DEPRECATION = {
+        'svelte/no-class-directive': 2,
+        'svelte/prefer-attachments': 2,
+        'svelte/prefer-class-directive': 0,
+      } as const;
+      const SEVERITIES_BEFORE_DEPRECATION = {
         'svelte/no-class-directive': 0,
+        'svelte/prefer-attachments': 0,
         'svelte/prefer-class-directive': 2,
+      } as const;
+
+      it('disallows that syntax by default when installed `svelte` version is >=5.62', async () => {
+        setInstalledPackages({svelte: '5.62.0'});
+
+        const configResult = await computeEslintConfig('svelte');
+
+        expect(configResult.getRuleSeverities('svelte')).toMatchObject(
+          SEVERITIES_SINCE_DEPRECATION,
+        );
       });
-    });
 
-    it('enables `svelte/no-class-directive` rule instead of `svelte/prefer-class-directive` when set to >=5.62', async () => {
-      const configResult = await computeEslintConfig({svelte: {svelteVersion: '5.62'}});
+      it('allows that syntax by default when installed `svelte` version is <5.62', async () => {
+        setInstalledPackages({svelte: '5.61.1'});
 
-      expect(configResult.getRuleSeverities('svelte')).toMatchObject({
-        'svelte/no-class-directive': 2,
-        'svelte/prefer-class-directive': 0,
+        const configResult = await computeEslintConfig('svelte');
+
+        expect(configResult.getRuleSeverities('svelte')).toMatchObject(
+          SEVERITIES_BEFORE_DEPRECATION,
+        );
+      });
+
+      it('disallows that syntax when set to >=5.62', async () => {
+        const configResult = await computeEslintConfig({svelte: {svelteVersion: '5.62'}});
+
+        expect(configResult.getRuleSeverities('svelte')).toMatchObject(
+          SEVERITIES_SINCE_DEPRECATION,
+        );
+      });
+
+      it('allows that syntax when set to <5.62', async () => {
+        const configResult = await computeEslintConfig({svelte: {svelteVersion: '5.61'}});
+
+        expect(configResult.getRuleSeverities('svelte')).toMatchObject(
+          SEVERITIES_BEFORE_DEPRECATION,
+        );
       });
     });
 
