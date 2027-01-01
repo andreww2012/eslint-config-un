@@ -106,6 +106,7 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   routeWithWrongPropertyOrder: 'route-wrong-order.ts',
+  thrownRedirectAndNotFound: 'thrown-redirect-and-not-found.ts',
 } as const;
 
 describe('rules', async () => {
@@ -149,6 +150,35 @@ describe('rules', async () => {
       '"Invalid order of properties for `createRoute`."',
     );
   });
+});
+
+describe('rules of other plugins', () => {
+  it.each([
+    {
+      tanstackRouter: false,
+      messages: [
+        'Expected an error object to be thrown.',
+        'Expected an error object to be thrown.',
+        'Expected an error object to be thrown.',
+      ],
+    },
+    {tanstackRouter: true, messages: []},
+  ])(
+    '`ts/only-throw-error` rule and thrown `redirect()` and `notFound()`: `tanstackRouter: $tanstackRouter`',
+    async ({tanstackRouter, messages}) => {
+      const [lintResult] = await testEslintConfig(
+        {tanstackRouter, ts: true},
+        FIXTURES.thrownRedirectAndNotFound,
+        import.meta.dirname,
+      );
+
+      expect(
+        lintResult?.messages
+          .filter(({fatal, ruleId}) => fatal || ruleId === 'ts/only-throw-error')
+          .map(({message}) => message),
+      ).toStrictEqual(messages);
+    },
+  );
 });
 
 describe('un options', () => {
