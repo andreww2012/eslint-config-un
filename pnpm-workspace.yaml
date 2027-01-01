@@ -26,6 +26,11 @@ minimumReleaseAgeExclude: # []
   - '@tsrs/win32-arm64@7.1.1'
   - '@tsrs/win32-x64@7.1.1'
   - tsrs@7.1.1
+  - '@angular-eslint/bundled-angular-compiler@22.9.1'
+  - '@angular-eslint/eslint-plugin-template@22.9.1'
+  - '@angular-eslint/eslint-plugin@22.9.1'
+  - '@angular-eslint/template-parser@22.9.1'
+  - '@angular-eslint/utils@22.9.1'
 minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
