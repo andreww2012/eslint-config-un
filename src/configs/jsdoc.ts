@@ -1,5 +1,5 @@
 import {ERROR, GLOB_TS_X, OFF, WARNING} from '../constants';
-import {getKeysOfTruthyValues, isArray, objectFromKeys} from '../utils';
+import {getKeysOfTruthyValues, isArray, mergeArrayOrBooleanRecords, objectFromKeys} from '../utils';
 import {
   type ArrayOrBooleanRecord,
   type ExtraPluginsType,
@@ -275,6 +275,17 @@ export interface JsdocEslintConfigOptions<
   /**
    * Recognize the specified tags as valid JSDoc tags.
    *
+   * The tags read by JSX compilers (`@jsx`, `@jsxFrag`, `@jsxImportSource` and `@jsxRuntime`) are
+   * always recognized.
+   * The tags of these test runners are recognized too, if the test runner is installed:
+   * - Vitest: `@vitest-environment`, `@vitest-environment-options`, `@jest-environment`,
+   *   `@jest-environment-options`, `@module-tag`
+   * - Jest: `@jest-environment`, `@jest-environment-options`, `@jest-config-loader`,
+   *   `@jest-config-loader-options`
+   *
+   * Using the object notation, you can exclude any tag of the test runners by setting it to
+   * `false`.
+   *
    * Affected rule:
    * - [`jsdoc/check-tag-names`](https://github.com/gajus/eslint-plugin-jsdoc/blob/HEAD/docs/rules/check-tag-names.md)
    */
@@ -348,6 +359,25 @@ export const DEFAULT_MULTILINE_COMMENTS_STARTING_WITH_TO_IGNORE: Readonly<
 // Same as in the presets of the plugin
 const DISALLOWED_ROOT_TYPES = ['string', 'boolean', 'number', 'void', 'undefined', 'null'] as const;
 
+// https://vitest.dev/config/environment
+// https://vitest.dev/guide/test-tags
+const VITEST_PRAGMAS = [
+  'vitest-environment',
+  'vitest-environment-options',
+  // Supported for compatibility with Jest
+  'jest-environment',
+  'jest-environment-options',
+  'module-tag',
+] as const;
+
+// https://jestjs.io/docs/configuration
+const JEST_PRAGMAS = [
+  'jest-environment',
+  'jest-environment-options',
+  'jest-config-loader',
+  'jest-config-loader-options',
+] as const;
+
 export default defineUnConfig<JsdocEslintConfigOptions>(
   'jsdoc',
   true,
@@ -368,7 +398,11 @@ export default defineUnConfig<JsdocEslintConfigOptions>(
 
   const pluginSettings = context.getPluginSettings('jsdoc');
 
-  const customTagsList = getKeysOfTruthyValues(customTags);
+  const definedTags = mergeArrayOrBooleanRecords<string>(
+    context.packagesInfo.vitest && VITEST_PRAGMAS,
+    context.packagesInfo.jest && JEST_PRAGMAS,
+    customTags,
+  );
 
   const multilineCommentsStartingWithToIgnore = getKeysOfTruthyValues({
     ...DEFAULT_MULTILINE_COMMENTS_STARTING_WITH_TO_IGNORE,
@@ -403,11 +437,9 @@ export default defineUnConfig<JsdocEslintConfigOptions>(
     .addRule('check-param-names', ERROR, [{disallowedRootTypes: [...DISALLOWED_ROOT_TYPES]}]) // 🟢2️⃣
     .addRule('check-property-names', ERROR, [{disallowedRootTypes: [...DISALLOWED_ROOT_TYPES]}]) // 🟢2️⃣
     .addRule('check-syntax', ERROR) // 2️⃣
-    .addRule(
-      'check-tag-names',
-      ERROR,
-      customTagsList.length > 0 ? [{definedTags: customTagsList}] : [],
-    ) // 🟢2️⃣
+    .addRule('check-tag-names', ERROR, [
+      {jsxTags: true, ...(definedTags.length > 0 && {definedTags})},
+    ]) // 🟢2️⃣
     .addRule('check-template-names', ERROR) // 2️⃣
     .addRule('check-types', ERROR) // 🟢2️⃣
     .addRule('check-values', ERROR) // 🟢2️⃣
