@@ -26,7 +26,7 @@ const ENV_VAR_NAME = 'ESLINT_CONFIG_UN_ENVIRONMENT';
 // and between them their settings tell all three environments apart
 const EXPECTED_SETTINGS_PER_ENVIRONMENT: Readonly<Record<Environment, unknown>> = {
   default: {progress: {hide: false}, importIntegrity: IMPORT_INTEGRITY_SETTINGS},
-  ci: {progress: {hide: true}, importIntegrity: {...IMPORT_INTEGRITY_SETTINGS, mode: 'one-shot'}},
+  ci: {progress: {hide: true}, importIntegrity: {...IMPORT_INTEGRITY_SETTINGS, mode: 'fix'}},
   editor: {progress: {hide: true}, importIntegrity: {...IMPORT_INTEGRITY_SETTINGS, mode: 'editor'}},
 };
 

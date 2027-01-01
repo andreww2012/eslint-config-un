@@ -177,7 +177,7 @@ describe('options', () => {
 
     it.each([
       {environment: 'editor', mode: 'editor'},
-      {environment: 'ci', mode: 'one-shot'},
+      {environment: 'ci', mode: 'fix'},
     ] as const)(
       'sets `mode` to `$mode` when the resolved environment is `$environment`',
       async ({environment, mode}) => {
