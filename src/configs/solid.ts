@@ -1,4 +1,5 @@
 import {ERROR, OFF, WARNING} from '../constants';
+import {getJsxA11ySettingsForNativeLabels} from './shared';
 import {
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
@@ -116,7 +117,7 @@ export default defineUnConfig<SolidEslintConfigOptions, readonly ['js']>('solid'
   // 🟣 - in v2-strict (extends v2)
   // 🟪 - in v2-strict (warns)
 
-  configBuilder
+  const config = configBuilder
     ?.addConfig([
       'solid',
       {
@@ -127,6 +128,7 @@ export default defineUnConfig<SolidEslintConfigOptions, readonly ['js']>('solid'
               moduleSources: pluginSettings.moduleSources,
             }),
           },
+          'jsx-a11y-x': getJsxA11ySettingsForNativeLabels(context),
         },
       },
     ])
@@ -194,6 +196,13 @@ export default defineUnConfig<SolidEslintConfigOptions, readonly ['js']>('solid'
     .addRule('style-prop', WARNING) // 🟡
     .addRule('valid-use-server', ERROR) // 🔵
     .addRule('validate-jsx-nesting', ERROR) // 🟢
-    .enableConfigTesterForPlugin('solid')
-    .addOverrides();
+    .enableConfigTesterForPlugin('solid');
+
+  const cssInJsOptions = context.rootOptions.configs?.cssInJs;
+  if (typeof cssInJsOptions !== 'object' || cssInJsOptions.propertyCasing == null) {
+    // Solid only supports `kebab-case` style properties, and `solid/style-prop` requires them
+    config?.disableAnyRule('css-in-js', 'property-casing');
+  }
+
+  config?.addOverrides();
 });

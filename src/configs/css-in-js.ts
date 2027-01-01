@@ -82,6 +82,9 @@ export interface CssInJsEslintConfigOptions<
   /**
    * Enforce `backgroundColor` or `background-color`.
    *
+   * If not set, this is not enforced in the files of the `solid` config, because Solid only supports
+   * the latter in the `style` prop.
+   *
    * Affected rule:
    * - [`css-in-js/property-casing`](https://ota-meshi.github.io/eslint-plugin-css/rules/property-casing.html)
    * @default 'camelCase'
