@@ -3,7 +3,7 @@ import type {
   parseForESLint,
 } from '@typescript-eslint/parser';
 import type * as ts from 'typescript';
-import {mapValues, objectEntriesUnsafe, omit, styleRuleName} from '../utils';
+import {isObject, mapValues, objectEntriesUnsafe, omit, styleRuleName} from '../utils';
 import type {EslintFlatConfigEntry} from './eslint-types';
 import {type EslintPluginRule, mapPluginRules} from './eslint-utils';
 
@@ -11,8 +11,19 @@ export type TypescriptNativeBackendName = 'tsgo' | 'tsrs';
 
 type RuleContext = Parameters<EslintPluginRule['create']>[0];
 type RuleReport = Parameters<RuleContext['report']>[0];
+type ReportLocation = Extract<RuleReport, {loc: unknown}>['loc'];
+// Rules may also call `report(node, message)` or `report(node, location, message)`
+type ReportArguments = [
+  reportOrNode: RuleReport,
+  legacyLocationOrMessage?: ReportLocation | string,
+  ...otherLegacyArguments: unknown[],
+];
 
-const getReportLine = ({sourceCode}: RuleContext, report: RuleReport) => {
+const getReportLine = (
+  {sourceCode}: RuleContext,
+  [reportOrNode, legacyLocationOrMessage]: ReportArguments,
+) => {
+  const report = isObject(legacyLocationOrMessage) ? {loc: legacyLocationOrMessage} : reportOrNode;
   if ('loc' in report) {
     return 'start' in report.loc ? report.loc.start.line : report.loc.line;
   }
@@ -373,19 +384,21 @@ export const createTypescriptNativeBackend = ({
           );
         };
 
+      const reportToEslint: (...reportArguments: ReportArguments) => void =
+        ruleContext.report.bind(ruleContext);
       const watchedContext = Object.create(ruleContext, {
         report: {
           enumerable: true,
-          value: (report: RuleReport): void => {
+          value: (...reportArguments: ReportArguments): void => {
             // A report under a disabling comment is not shown anyway, but without it the comment
             // would be reported as unused
             if (
               ruleRun.failureReason == null ||
               (isLineDisabledByComments ||= getLinesDisabledByComments(ruleContext))(
-                getReportLine(ruleContext, report),
+                getReportLine(ruleContext, reportArguments),
               )
             ) {
-              ruleContext.report(report);
+              reportToEslint(...reportArguments);
             }
           },
         },

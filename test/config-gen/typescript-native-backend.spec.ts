@@ -454,6 +454,38 @@ describe('`typeInfoRules.experimental`', () => {
         },
       );
 
+      it('supports the reports made with separate arguments instead of an object', () => {
+        const NODE = {loc: createLocation(1)};
+        const {wrappedRule, nativeServices} = createWrappedRule(backend, {
+          create: (context) => {
+            const report = context.report.bind(context);
+            const reportNodeAndLine2 = (when: string) => {
+              Reflect.apply(report, null, [NODE, `node ${when}`]);
+              Reflect.apply(report, null, [NODE, createLocation(2), `line 2 ${when}`]);
+            };
+
+            return {
+              Identifier: () => {
+                reportNodeAndLine2('before the failure');
+                getTypeChecker(context).getPromisedTypeOfPromise?.();
+                reportNodeAndLine2('after the failure');
+              },
+            };
+          },
+        });
+        const context = createRuleContext(nativeServices, [
+          {type: 'disable-line', value: '', node: {loc: createLocation(2)}},
+        ]);
+
+        wrappedRule?.create(context)['Identifier']?.();
+
+        expect(vi.mocked(context.report).mock.calls).toStrictEqual([
+          [NODE, 'node before the failure'],
+          [NODE, createLocation(2), 'line 2 before the failure'],
+          [NODE, createLocation(2), 'line 2 after the failure'],
+        ]);
+      });
+
       it('skips a rule that fails for any reason after it uses an API missing from the backend', () => {
         const onLiteral = vi.fn<() => void>();
         const {wrappedRule, nativeServices, warn} = createWrappedRule(backend, {
