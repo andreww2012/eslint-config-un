@@ -1,11 +1,14 @@
-import {ERROR, GLOB_JS_TS, GLOB_JS_TS_EXTENSION, OFF, WARNING} from '../constants';
+import {intersectParentConfigFilesWithProvidedFiles} from '../config-un/shared';
+import {ERROR, GLOB_JS_TS, GLOB_JS_TS_EXTENSION, GLOB_PLAIN_JS, OFF, WARNING} from '../constants';
 import {RULE_CATEGORIES_PER_PLUGIN} from '../eslint-rule-categories.gen';
 import type {Prettify} from '../types';
 import {arrayIncludes} from '../utils';
+import {isOwnCopyInstalled} from '../utils/package-detection';
 import {
   type NoOnlyTestsSubConfigEnabledByDefault,
   generateConfigNoOnlyTests,
   generateDefaultTestFiles,
+  resolveFilesOption,
 } from './shared';
 import {
   type ExtraPluginsType,
@@ -34,6 +37,12 @@ export interface EmberPluginSettings {
 
 /**
  * [Ember](https://emberjs.com) specific rules.
+ *
+ * `.js` files are parsed with
+ * [`@typescript-eslint/parser`](https://npmx.dev/@typescript-eslint/parser) if
+ * [`typescript`](https://npmx.dev/typescript) is installed, because the default parser of ESLint
+ * doesn't support decorators.
+ * Use the `parsing.ts.files` root option to change that.
  *
  * 📁 Default `files`:
  * - <code>**&#47;*.?([cm])[jt]s</code>
@@ -100,6 +109,22 @@ export default defineUnConfig<EmberEslintConfigOptions>('ember', {
       parseWith: 'ember',
     },
   ]);
+
+  // The default parser of ESLint doesn't support decorators, which most classes in apps have.
+  // `ember-eslint-parser` does, but it can't parse JSX, which other apps of a monorepo may have in
+  // these files, and without `typescript` it requires Babel
+  if (configBuilder && isOwnCopyInstalled('typescript')) {
+    const files = resolveFilesOption(optionsResolved.files, []);
+    context.requestParsing('ts', {
+      kind: 'writtenFor',
+      config: {
+        files:
+          files.length > 0
+            ? intersectParentConfigFilesWithProvidedFiles(files, [GLOB_PLAIN_JS])
+            : [GLOB_PLAIN_JS],
+      },
+    });
+  }
 
   const pluginSettings = context.getPluginSettings('ember');
   const {configTestFiles, enforceGettersInComputedProperties, enforceGlimmerComponents} =

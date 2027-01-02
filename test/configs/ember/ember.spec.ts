@@ -87,7 +87,9 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  componentWithJsx: 'component-with-jsx.js',
   thisGetCall: 'this-get-call/test.js',
+  trackedProperty: 'tracked-property/issues.js',
   templateReferencesLetVariable: 'template-references-let-variable/test.gjs',
   templateUsesEqKeyword: 'template-uses-eq-keyword/test.gjs',
   trackedBuiltInsImport: 'tracked-built-ins-import/test.js',
@@ -114,6 +116,15 @@ describe('rules', async () => {
     expect(error?.message).toMatchInlineSnapshot(
       `"Use ES5 getters (\`this.property\`) instead of Ember's \`get\` function"`,
     );
+  });
+
+  it.each([
+    ['decorators', FIXTURES.trackedProperty],
+    ['JSX', FIXTURES.componentWithJsx],
+  ])('parses %s in `.js` files', async (_, fixture) => {
+    const [lintResult] = await testEslintConfig('ember', fixture, import.meta.dirname);
+
+    expect(lintResult?.messages.filter(({fatal}) => fatal)).toStrictEqual([]);
   });
 
   it('`ember/template-no-let-reference` rule fires on a `let` variable referenced inside `{{}}` in a `.gjs` file', async () => {
@@ -154,6 +165,20 @@ describe('un options', () => {
       const configResult = await computeEslintConfig({ember: {files: FILES}});
 
       expect(configResult.getConfigByUnPostfix('ember')?.files).toStrictEqual(FILES);
+    });
+
+    it('only parses the user-provided `.js` files as TypeScript', async () => {
+      const {byDefault, withFiles} = await allKeyed({
+        byDefault: computeEslintConfig('ember'),
+        withFiles: computeEslintConfig({ember: {files: ['apps/ember/**']}}),
+      });
+
+      expect(byDefault.getConfigByUnPostfix('parsing/ts')?.files).toMatchInlineSnapshot(
+        '["**/*.js"]',
+      );
+      expect(withFiles.getConfigByUnPostfix('parsing/ts')?.files).toMatchInlineSnapshot(
+        '[["apps/ember/**", "**/*.js"]]',
+      );
     });
 
     it('disables `ember` eslint config when set to empty array', async () => {
