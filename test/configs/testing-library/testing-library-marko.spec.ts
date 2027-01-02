@@ -38,6 +38,16 @@ describe('testing-library: sub config `marko`', () => {
       });
     });
 
+    it('enables `testing-library/no-dom-import` rule if `@marko/testing-library` is installed', async () => {
+      addInstalledPackages({'@marko/testing-library': '1.0.0'});
+
+      const configResult = await computeEslintConfig({testingLibrary: {configMarko: true}});
+
+      expect(
+        configResult.getRuleEntry('testing-library/marko', 'testing-library/no-dom-import'),
+      ).toStrictEqual([2, 'marko']);
+    });
+
     it('includes `fireEvent` in `testing-library/await-async-events` event module list (async for marko)', () => {
       expect(
         configResult.getRuleEntry('testing-library/marko', 'testing-library/await-async-events'),
@@ -207,7 +217,9 @@ describe('testing-library: sub config `marko`', () => {
     });
 
     describe('option: `preferUserEventOverFireEvent`', () => {
-      it('enables `testing-library/prefer-user-event` rule by default', async () => {
+      it('enables `testing-library/prefer-user-event` rule by default if `@testing-library/user-event` is installed', async () => {
+        addInstalledPackages({'@testing-library/user-event': '14.0.0'});
+
         const configResult = await computeEslintConfig({testingLibrary: {configMarko: true}});
 
         expect(

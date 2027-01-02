@@ -317,7 +317,9 @@ describe('options', () => {
   });
 
   describe('option: `preferUserEventOverFireEvent`', () => {
-    it('enables `testing-library/prefer-user-event` rule by default', async () => {
+    it('enables `testing-library/prefer-user-event` rule by default if `@testing-library/user-event` is installed', async () => {
+      addInstalledPackages({'@testing-library/user-event': '14.0.0'});
+
       const configResult = await computeEslintConfig('testingLibrary');
 
       expect(
@@ -326,6 +328,17 @@ describe('options', () => {
           'testing-library/prefer-user-event',
         ),
       ).toBe(2);
+    });
+
+    it('disables `testing-library/prefer-user-event` rule by default if `@testing-library/user-event` is not installed', async () => {
+      const configResult = await computeEslintConfig('testingLibrary');
+
+      expect(
+        configResult.getRuleEntrySeverity(
+          'testing-library/dom',
+          'testing-library/prefer-user-event',
+        ),
+      ).toBe(0);
     });
 
     it('disables `testing-library/prefer-user-event` rule when set to `false`', async () => {

@@ -107,7 +107,7 @@ interface SharedConfigOptions<ExtraPlugins extends ExtraPluginsType> extends UnF
   /**
    * Affected rule:
    * - [`testing-library/prefer-user-event`](https://github.com/testing-library/eslint-plugin-testing-library/blob/HEAD/docs/rules/prefer-user-event.md)
-   * @default true
+   * @default true // if `@testing-library/user-event` package is installed
    */
   preferUserEventOverFireEvent?: boolean | GetRuleOptions<'testing-library', 'prefer-user-event'>;
 }
@@ -204,6 +204,14 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
   disableRootConfigIfFrameworkConfigIsEnabled?: boolean;
 }
 
+const FRAMEWORK_PACKAGES = {
+  angular: '@testing-library/angular',
+  marko: '@marko/testing-library',
+  react: '@testing-library/react',
+  svelte: '@testing-library/svelte',
+  vue: '@testing-library/vue',
+} as const;
+
 export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary', {
   enabledBy: {package: '@testing-library/dom'},
 })((context, optionsRaw) => {
@@ -240,6 +248,12 @@ export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary
     disableRootConfigIfFrameworkConfigIsEnabled,
   } = optionsResolved;
 
+  const isVitestUsed = context.configsMeta.vitest.enabled || context.packagesInfo.vitest != null;
+  const vitestConfigOptions = context.rootOptions.configs?.vitest;
+  const hasGlobalHooks =
+    !isVitestUsed ||
+    (typeof vitestConfigOptions === 'object' && vitestConfigOptions.useGlobalApis === 'always');
+
   const generateConfigsForModule = (
     module: 'dom' | SupportedModules,
     options: AllPossibleModuleOptions,
@@ -251,10 +265,12 @@ export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary
     const moduleOptionsResolved = assignDefaults(options, {
       configNoOnlyTests: true,
       allowContainerFirstChild: true,
-      preferUserEventOverFireEvent: true,
+      preferUserEventOverFireEvent: context.packagesInfo['@testing-library/user-event'] != null,
     });
 
     const isForFramework = module !== 'dom';
+    const isFrameworkPackageInstalled =
+      isForFramework && context.packagesInfo[FRAMEWORK_PACKAGES[module]] != null;
     const isFireEventAsync = module === 'marko' || module === 'svelte' || module === 'vue';
     const {
       configNoOnlyTests,
@@ -325,11 +341,19 @@ export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary
       .addRule('no-await-sync-queries', ERROR) /** @aka no-await-sync-query */ // 🩷
       .addRule('no-container', isForFramework ? ERROR : OFF) // 💚
       .addRule('no-debugging-utils', isForFramework ? ERROR : OFF) // 💚(warns)
-      .addRule('no-dom-import', isForFramework ? ERROR : OFF, isForFramework ? [module] : []) // 💚
+      .addRule(
+        'no-dom-import',
+        isFrameworkPackageInstalled ? ERROR : OFF,
+        isForFramework ? [module] : [],
+      ) // 💚
       .addRule('no-global-regexp-flag-in-query', ERROR) // 🩷
       .addRule(
         'no-manual-cleanup',
-        module === 'react' || module === 'svelte' || module === 'vue' ? ERROR : OFF,
+        // React and Vue Testing Library only clean up on their own if there is a global `afterEach`,
+        // which Vitest doesn't have by default. The one for Svelte has a Vite plugin for that
+        module === 'svelte' || (hasGlobalHooks && (module === 'react' || module === 'vue'))
+          ? ERROR
+          : OFF,
       ) // 🔵🟠🟢
       .addRule('no-node-access', ERROR, [{allowContainerFirstChild}]) // 🩷
       .addRule('no-promise-in-fire-event', ERROR) // 🩷

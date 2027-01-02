@@ -38,6 +38,16 @@ describe('testing-library: sub config `vue`', () => {
       });
     });
 
+    it('enables `testing-library/no-dom-import` rule if `@testing-library/vue` is installed', async () => {
+      addInstalledPackages({'@testing-library/vue': '1.0.0'});
+
+      const configResult = await computeEslintConfig({testingLibrary: {configVue: true}});
+
+      expect(
+        configResult.getRuleEntry('testing-library/vue', 'testing-library/no-dom-import'),
+      ).toStrictEqual([2, 'vue']);
+    });
+
     it('includes `fireEvent` in `testing-library/await-async-events` event module list (async for vue)', () => {
       expect(
         configResult.getRuleEntry('testing-library/vue', 'testing-library/await-async-events'),
@@ -201,7 +211,9 @@ describe('testing-library: sub config `vue`', () => {
     });
 
     describe('option: `preferUserEventOverFireEvent`', () => {
-      it('enables `testing-library/prefer-user-event` rule by default', async () => {
+      it('enables `testing-library/prefer-user-event` rule by default if `@testing-library/user-event` is installed', async () => {
+        addInstalledPackages({'@testing-library/user-event': '14.0.0'});
+
         const configResult = await computeEslintConfig({testingLibrary: {configVue: true}});
 
         expect(

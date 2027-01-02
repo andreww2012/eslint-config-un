@@ -38,6 +38,30 @@ describe('testing-library: sub config `svelte`', () => {
       });
     });
 
+    it('keeps `testing-library/no-manual-cleanup` rule on if `vitest` config is enabled', async () => {
+      const configResult = await computeEslintConfig({
+        testingLibrary: {configSvelte: true},
+        vitest: true,
+      });
+
+      expect(
+        configResult.getRuleEntrySeverity(
+          'testing-library/svelte',
+          'testing-library/no-manual-cleanup',
+        ),
+      ).toBe(2);
+    });
+
+    it('enables `testing-library/no-dom-import` rule if `@testing-library/svelte` is installed', async () => {
+      addInstalledPackages({'@testing-library/svelte': '1.0.0'});
+
+      const configResult = await computeEslintConfig({testingLibrary: {configSvelte: true}});
+
+      expect(
+        configResult.getRuleEntry('testing-library/svelte', 'testing-library/no-dom-import'),
+      ).toStrictEqual([2, 'svelte']);
+    });
+
     it('includes `fireEvent` in `testing-library/await-async-events` event module list (async for svelte)', () => {
       expect(
         configResult.getRuleEntry('testing-library/svelte', 'testing-library/await-async-events'),
@@ -201,7 +225,9 @@ describe('testing-library: sub config `svelte`', () => {
     });
 
     describe('option: `preferUserEventOverFireEvent`', () => {
-      it('enables `testing-library/prefer-user-event` rule by default', async () => {
+      it('enables `testing-library/prefer-user-event` rule by default if `@testing-library/user-event` is installed', async () => {
+        addInstalledPackages({'@testing-library/user-event': '14.0.0'});
+
         const configResult = await computeEslintConfig({testingLibrary: {configSvelte: true}});
 
         expect(
