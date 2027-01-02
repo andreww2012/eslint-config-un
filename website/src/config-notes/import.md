@@ -4,20 +4,23 @@ The Config uses [`eslint-plugin-import-x`](https://npmx.dev/eslint-plugin-import
 
 ### Allowing default exports in more files
 
-The [`import/allowDefaultExport`](/configs/import#allowdefaultexport) Sub-config allows `export default` in config files, dotfiles and Storybook stories.
-To add your own patterns to that list, and not replace it, use the function form of `files`:
+The [`import/allowDefaultExport`](/configs/import#allowdefaultexport) Sub-config allows `export default` in config files, dotfiles, Storybook stories, and some files of VitePress, React Router and Remix.
+Your own patterns are added to that list.
+For example, the entry file of a Cloudflare Worker or an Obsidian plugin must have a default export too, but it can have any name:
 
 ```ts
 export default eslintConfig({
   configs: {
     import: {
       configAllowDefaultExport: {
-        files: ({filesDefault}) => [...filesDefault, 'src/pages/**'],
+        files: ['src/worker.ts'],
       },
     },
   },
 });
 ```
+
+To replace the list, use the function form of `files`.
 
 ### Checking the declared dependencies in a monorepo
 

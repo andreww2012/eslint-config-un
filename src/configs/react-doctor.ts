@@ -1,15 +1,7 @@
 // cspell:ignore clickjacking glsl pressable raycaster readback renderitem scrollview supabase treegrid useselector webgpu
 import * as findUp from 'empathic/find';
 import type {UnConfigContext} from '../config-un/shared';
-import {
-  ERROR,
-  GLOB_JS_TS_X,
-  OFF,
-  type PACKAGES_TO_GET_INFO_FOR,
-  REACT_ROUTER_PACKAGES,
-  REMIX_PACKAGES,
-  WARNING,
-} from '../constants';
+import {ERROR, GLOB_JS_TS_X, OFF, type PACKAGES_TO_GET_INFO_FOR, WARNING} from '../constants';
 import {
   arrayWithoutFalsy,
   isVersionAtLeast,
@@ -21,6 +13,7 @@ import {
   JSX_FILE_EXTENSIONS,
   NEXT_EXPORTS,
   REMIX_AND_REACT_ROUTER_EXPORTS,
+  isRemixOrReactRouterInstalled,
   noRestrictedHtmlElementsDefault,
   resolveFilesOption,
   resolveIgnoresOption,
@@ -898,17 +891,13 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
     ? packagesInfo['@shopify/flash-list']?.versions.major
     : null;
 
-  const isRemixOrReactRouterInstalled = [...REMIX_PACKAGES, ...REACT_ROUTER_PACKAGES].some(
-    (packageName) => packagesInfo[packageName] != null,
-  );
-
   const settings = {
     'react-doctor': {
       ...PORTED_RULES_SETTINGS,
       // The same as the `react` config sets for the original rule
       onlyExportComponents: {
         allowExportNames: [
-          ...(isRemixOrReactRouterInstalled ? REMIX_AND_REACT_ROUTER_EXPORTS : []),
+          ...(isRemixOrReactRouterInstalled(context) ? REMIX_AND_REACT_ROUTER_EXPORTS : []),
           ...(packagesInfo.next ? NEXT_EXPORTS : []),
         ],
         allowConstantExport: packagesInfo.vite != null,

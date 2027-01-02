@@ -1,3 +1,5 @@
+import {allKeyed} from '#src/utils';
+
 const FIXTURES = {
   defaultExportInConfigFile: 'default-export.config.js',
 } as const;
@@ -11,7 +13,7 @@ describe('import: sub config `allowDefaultExport`', () => {
 
       expect(config).toBeDefined();
       expect(config?.files).toMatchInlineSnapshot(
-        '["**/*.config.?([cm])[jt]s?(x)", "**/.*rc.?([cm])[jt]s?(x)", "**/.*.?([cm])[jt]s?(x)", "**/*.stories.?([cm])[jt]s?(x)", ".storybook/**/*"]',
+        '["**/*.config.?([cm])[jt]s?(x)", "**/.*rc.?([cm])[jt]s?(x)", "**/.*.?([cm])[jt]s?(x)", "**/*.stories.?([cm])[jt]s?(x)", ".storybook/**/*", "**/.vitepress/{config,config/index,theme/index}.?([cm])[jt]s?(x)"]',
       );
       expect(config?.ignores?.length).toBeGreaterThan(0);
     });
@@ -63,6 +65,40 @@ describe('import: sub config `allowDefaultExport`', () => {
         ),
       ).toBeDefined();
     });
+
+    it.each([
+      'docs/.vitepress/config.ts',
+      '.vitepress/config/index.mts',
+      '.vitepress/theme/index.js',
+    ])('disables `import/no-default-export` rule in `%s`', async (filePath) => {
+      const severities = await configResult.getRuleSeveritiesForFile(filePath);
+
+      expect(severities['import/no-default-export']).toBe(0);
+    });
+
+    it.each([
+      {filePath: 'app/routes.js', packageName: '@react-router/dev', severity: 0},
+      {filePath: 'app/routes.js', packageName: '@remix-run/dev', severity: 0},
+      // Without the framework mode, the file has no special meaning
+      {filePath: 'app/routes.js', packageName: 'react-router', severity: 2},
+      {filePath: 'docs/posts.data.js', packageName: 'vitepress', severity: 0},
+      {filePath: 'docs/packages/[name].paths.js', packageName: 'vitepress', severity: 0},
+    ])(
+      'sets severity of `import/no-default-export` rule to $severity in `$filePath` when `$packageName` is installed',
+      async ({filePath, packageName, severity}) => {
+        addInstalledPackages({[packageName]: '1.0.0'});
+
+        const configResultWithPackage = await computeEslintConfig('import');
+
+        const {severities, severitiesWithPackage} = await allKeyed({
+          severities: configResult.getRuleSeveritiesForFile(filePath),
+          severitiesWithPackage: configResultWithPackage.getRuleSeveritiesForFile(filePath),
+        });
+
+        expect(severities['import/no-default-export']).toBe(2);
+        expect(severitiesWithPackage['import/no-default-export']).toBe(severity);
+      },
+    );
   });
 
   describe('un options', () => {
