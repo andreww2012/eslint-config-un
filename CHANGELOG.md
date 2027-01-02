@@ -1,3 +1,119 @@
+## 1.1.0
+
+### Minor Changes
+
+- [`c24067d`](https://github.com/andreww2012/eslint-config-un/commit/c24067d233be8c5947d1d53800f0ac49d55489d9) - valibot: updated [`eslint-plugin-valibot` from v1.7.2 to v1.9.0](https://github.com/nimaebra/eslint-plugin-valibot/compare/v1.7.2...v1.9.0):
+  
+  - 🟢 enabled the following new rules:
+    - [`valibot/no-duplicate-schema-options`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/no-duplicate-schema-options.md)
+    - [`valibot/no-empty-custom-schema`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/no-empty-custom-schema.md)
+    - [`valibot/no-invalid-variant-option`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/no-invalid-variant-option.md)
+    - [`valibot/no-piped-entries-spread`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/no-piped-entries-spread.md)
+    - [`valibot/no-raw-check-without-add-issue`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/no-raw-check-without-add-issue.md)
+    - [`valibot/no-stateful-regex`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/no-stateful-regex.md)
+    - [`valibot/no-uncalled-valibot-api`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/no-uncalled-valibot-api.md)
+    - [`valibot/no-unreachable-union-member`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/no-unreachable-union-member.md)
+    - [`valibot/prefer-strict-tuple-over-array-length`](https://github.com/nimaebra/eslint-plugin-valibot/blob/HEAD/docs/rules/prefer-strict-tuple-over-array-length.md)
+
+- [`1b6f04e`](https://github.com/andreww2012/eslint-config-un/commit/1b6f04e7558792d548a6ebd63dd43c267c15b821) - jsdoc: updated [`eslint-plugin-jsdoc` from v65.10.0 to v65.12.1](https://github.com/gajus/eslint-plugin-jsdoc/compare/v65.10.0...v65.12.1):
+  
+  - [`jsdoc/check-param-names`](https://github.com/gajus/eslint-plugin-jsdoc/blob/HEAD/docs/rules/check-param-names.md) and [`jsdoc/check-property-names`](https://github.com/gajus/eslint-plugin-jsdoc/blob/HEAD/docs/rules/check-property-names.md) rules now report parameters and properties of a primitive type, like `string`, if their own properties are documented too
+
+- [`64cf640`](https://github.com/andreww2012/eslint-config-un/commit/64cf640c55a0cb9b873b2a753273babe31cfbd1e) - svelte: updated [`eslint-plugin-svelte` from v3.24.1 to v3.26.0](https://github.com/sveltejs/eslint-plugin-svelte/compare/eslint-plugin-svelte@3.24.1...eslint-plugin-svelte@3.26.0):
+  
+  - ❓ enabled the following new rules for Svelte 5+:
+    - [`svelte/no-event-directive`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-event-directive)
+    - [`svelte/no-legacy-component-creation`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-legacy-component-creation)
+    - [`svelte/no-legacy-slots`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-legacy-slots)
+    - [`svelte/no-script-context-module`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-script-context-module)
+    - [`svelte/no-svelte-component`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-svelte-component)
+    - [`svelte/no-svelte-self`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-svelte-self)
+  - ❓ for Svelte 5.62+, where actions and `class:` directives are deprecated:
+    - enabled the new rules [`svelte/no-class-directive`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-class-directive) and [`svelte/prefer-attachments`](https://sveltejs.github.io/eslint-plugin-svelte/rules/prefer-attachments)
+    - disabled [`svelte/prefer-class-directive`](https://sveltejs.github.io/eslint-plugin-svelte/rules/prefer-class-directive), the opposite of [`svelte/no-class-directive`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-class-directive)
+
+- [`12e2d8e`](https://github.com/andreww2012/eslint-config-un/commit/12e2d8e923a030e225863aa53c7e474ba8465fc1) - ts: updated [`typescript-eslint` from v8.77.0 to v8.79.0](https://github.com/typescript-eslint/typescript-eslint/compare/v8.77.0...v8.79.0):
+  
+  - 🟢 enabled [`ts/no-misleading-return-type`](https://typescript-eslint.io/rules/no-misleading-return-type) rule
+  - 🟢 enabled [`ts/no-unnecessary-type-annotations`](https://typescript-eslint.io/rules/no-unnecessary-type-annotations) rule
+  - 🟢 enabled [`ts/no-unsafe-never`](https://typescript-eslint.io/rules/no-unsafe-never) rule
+  - 🟢 enabled [`ts/restrict-comparison-operands`](https://typescript-eslint.io/rules/restrict-comparison-operands) rule
+  - 🔴 not enabled [`ts/prefer-at`](https://typescript-eslint.io/rules/prefer-at) rule, as [`unicorn/prefer-at`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-at.md) covers it
+  - 🔴 not enabled [`ts/require-types-exports`](https://typescript-eslint.io/rules/require-types-exports) rule, as it is still experimental
+
+- [`bdae913`](https://github.com/andreww2012/eslint-config-un/commit/bdae91387a903ef22b3a99d87b435b02941ceeca) - tanstackQuery: updated [`@tanstack/eslint-plugin-query` from v5.108.9 to v5.109.0](https://github.com/TanStack/query/compare/@tanstack/eslint-plugin-query@5.108.9...@tanstack/eslint-plugin-query@5.109.0):
+  
+  - 🟢 enabled [`tanstack-query/no-unfiltered-cache-subscribe`](https://tanstack.com/query/latest/docs/eslint/no-unfiltered-cache-subscribe) rule
+
+### Patch Changes
+
+- [`ebbe312`](https://github.com/andreww2012/eslint-config-un/commit/ebbe31278ddf98b89e9658d6dbf94040f3272fea) - angular: updated [`@angular-eslint/{eslint-plugin,eslint-plugin-template,template-parser}` from v22.9.0 to v22.9.1](https://github.com/angular-eslint/angular-eslint/compare/v22.9.0...v22.9.1)
+
+- [`977cde3`](https://github.com/andreww2012/eslint-config-un/commit/977cde3de0b7a35cbb7fc557fd884eb807e82e73) - mobx: updated [`eslint-plugin-mobx` from v1.0.0 to v1.0.2](https://github.com/mobxjs/mobx/compare/eslint-plugin-mobx@1.0.0...eslint-plugin-mobx@1.0.2)
+
+- [`4a9e61b`](https://github.com/andreww2012/eslint-config-un/commit/4a9e61b34eca443d4fe71a8c87943e579f8879f4) - postgresql: updated [`eslint-plugin-postgresql` from v0.31.0 to v0.32.1](https://github.com/baseballyama/eslint-plugin-postgresql/compare/v0.31.0...v0.32.1)
+
+- [`cdc581c`](https://github.com/andreww2012/eslint-config-un/commit/cdc581cca0cb0e4f16ac9a86e75accebce92256d) - packageJson: updated [`eslint-plugin-package-json` from v1.15.1 to v1.15.3](https://github.com/michaelfaith/eslint-plugin-package-json/compare/v1.15.1...v1.15.3)
+
+- [`00255bc`](https://github.com/andreww2012/eslint-config-un/commit/00255bcdad814be22646c9866bf44b5a8895ccad) - expectType: updated [`eslint-plugin-expect-type` from v0.7.3 to v0.8.0](https://github.com/JoshuaKGoldberg/eslint-plugin-expect-type/compare/v0.7.3...v0.8.0)
+
+- [`ab68758`](https://github.com/andreww2012/eslint-config-un/commit/ab68758ebb66ab736d3a1a2d41e7104fbe2382d0) - mdx: updated [`eslint-mdx` from v3.10.2 to v3.10.3](https://github.com/mdx-js/eslint-mdx/compare/eslint-mdx@3.10.2...eslint-mdx@3.10.3) and [`eslint-plugin-mdx` from v3.10.2 to v3.10.3](https://github.com/mdx-js/eslint-mdx/compare/eslint-plugin-mdx@3.10.2...eslint-plugin-mdx@3.10.3)
+
+- [`76c51a4`](https://github.com/andreww2012/eslint-config-un/commit/76c51a47ee0c5e976dfc60ff3245e3c5c99ccc64) - vitest: updated [`@vitest/eslint-plugin` from v1.6.28 to v1.6.30](https://github.com/vitest-dev/eslint-plugin-vitest/compare/v1.6.28...v1.6.30)
+
+- [`183b69c`](https://github.com/andreww2012/eslint-config-un/commit/183b69c51b048200df74d34c9bed16ee732fcfc0) - import: updated [`eslint-plugin-import-x` from v4.20.4 to v4.20.5](https://github.com/un-ts/eslint-plugin-import-x/compare/v4.20.4...v4.20.5)
+
+- [`c3496f6`](https://github.com/andreww2012/eslint-config-un/commit/c3496f642e295dc65e44db4e8814bd2e542ae4fe) - storybook: updated [`eslint-plugin-storybook` from v11.1.0 to v11.1.2](https://github.com/storybookjs/storybook/compare/v11.1.0...v11.1.2)
+
+- [`33d2388`](https://github.com/andreww2012/eslint-config-un/commit/33d2388fb8213cb91e8967492ee62a8b3811da64) - jest: updated [`eslint-plugin-jest` from v29.18.3 to v29.19.0](https://github.com/jest-community/eslint-plugin-jest/compare/v29.18.3...v29.19.0)
+
+- [`f8dab13`](https://github.com/andreww2012/eslint-config-un/commit/f8dab13d86947624e2554d59e91fa4b5ca22e9e5) - erasableSyntaxOnly: updated [`eslint-plugin-erasable-syntax-only` from v0.7.3 to v0.8.0](https://github.com/JoshuaKGoldberg/eslint-plugin-erasable-syntax-only/compare/0.7.3...0.8.0)
+
+- [`98a8cfc`](https://github.com/andreww2012/eslint-config-un/commit/98a8cfc0d46f715ed5d5590b2d02ab215b4471a3) - mermaid: updated [`@mmd-toolkit/eslint-plugin` from v0.5.1 to v0.5.2](https://github.com/mmd-toolkit/mmd-toolkit/compare/@mmd-toolkit/eslint-plugin@0.5.1...@mmd-toolkit/eslint-plugin@0.5.2)
+
+- [`6180e67`](https://github.com/andreww2012/eslint-config-un/commit/6180e6729d1d3b41c8ebf1e3d6f82d4c7f04141b) - testingLibrary: updated [`eslint-plugin-testing-library` from v7.16.3 to v7.16.4](https://github.com/testing-library/eslint-plugin-testing-library/compare/v7.16.3...v7.16.4)
+
+- [`070b143`](https://github.com/andreww2012/eslint-config-un/commit/070b1439a84e2ec04596459168d1e4f1682d7fbc) - remotion: updated [`@remotion/eslint-plugin` from v4.0.551 to v4.0.553](https://github.com/remotion-dev/remotion/compare/v4.0.551...v4.0.553)
+
+- [`1b49656`](https://github.com/andreww2012/eslint-config-un/commit/1b496566a4b55c16b9ee9f071a9c2c47c0f8794b) - zod:
+  
+  - updated [`eslint-plugin-zod` from v5.6.2 to v5.6.4](https://github.com/marcalexiei/eslint-zod/compare/eslint-plugin-zod@5.6.2...eslint-plugin-zod@5.6.4)
+  - updated [`eslint-plugin-zod-mini` from v2.5.2 to v2.5.4](https://github.com/marcalexiei/eslint-zod/compare/eslint-plugin-zod-mini@2.5.2...eslint-plugin-zod-mini@2.5.4)
+  - updated [`eslint-plugin-zod-core` from v2.3.2 to v2.3.4](https://github.com/marcalexiei/eslint-zod/compare/eslint-plugin-zod-core@2.3.2...eslint-plugin-zod-core@2.3.4)
+
+- [#135](https://github.com/andreww2012/eslint-config-un/pull/135) [`8dd6d58`](https://github.com/andreww2012/eslint-config-un/commit/8dd6d589278eeba5b15be4af97343818a1948ce8) - lockfile:
+  
+  - `yarn.lock` is now parsed as plain text, so:
+    - Yarn 1 lockfiles no longer fail with a parsing error;
+    - comments in Yarn 2+ lockfiles are no longer reported by [`stylistic/spaced-comment`](https://eslint.style/rules/spaced-comment);
+    - `eslint-disable` comments no longer work inside it
+  - `bun.lockb` no longer causes a parsing error when ignored with [`parsing.plain.ignores`](https://eslint-config-un.dev/reference/root-options#parsing)
+  - updated [`eslint-parser-plain` from v0.1.1 to v0.1.2](https://github.com/so1ve/eslint-parser-plain/compare/v0.1.1...v0.1.2)
+
+- [`59563a6`](https://github.com/andreww2012/eslint-config-un/commit/59563a6990dde04293845dcac8e14d5d1f02df7f) - svelte: the rules that only target Svelte 5, like [`svelte/no-inspect`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-inspect), are now off if the detected or specified `svelteVersion` is older. [`svelte/no-at-const-tags`](https://sveltejs.github.io/eslint-plugin-svelte/rules/no-at-const-tags) is now only on for Svelte 5.56+, where `{@const}` is legacy syntax
+
+- [`50f452d`](https://github.com/andreww2012/eslint-config-un/commit/50f452db7bb49ff8e457b49741fc92efb01ac15d) - lockfile: `vlt` is now detected as the package manager in use, so [`lockfile/tracked`](https://github.com/ljharb/lockfile-tools/blob/HEAD/packages/eslint-plugin/docs/rules/tracked.md) rule is enabled for the projects using it
+
+- [`2e3c14a`](https://github.com/andreww2012/eslint-config-un/commit/2e3c14adf1db6ad250584a2109759e371a5ebf31) - jestDom: updated [`eslint-plugin-jest-dom` from v5.12.5 to v5.12.8](https://github.com/testing-library/eslint-plugin-jest-dom/compare/v5.12.5...v5.12.8)
+
+- [`2f408b6`](https://github.com/andreww2012/eslint-config-un/commit/2f408b6ebec867bde8632bc25a6f3f34196d6cc1) - turbo: updated [`eslint-plugin-turbo` from v2.11.17 to v2.11.19](https://github.com/vercel/turborepo/compare/v2.11.17...v2.11.19)
+
+- [`b7683a1`](https://github.com/andreww2012/eslint-config-un/commit/b7683a118eec9cd18b3005ef8d115079117b24df) - formatJs: updated [`eslint-plugin-formatjs` from v8.6.1 to v8.6.2](https://github.com/formatjs/formatjs/compare/eslint-plugin-formatjs@8.6.1...eslint-plugin-formatjs@8.6.2)
+
+- [`d4d1eff`](https://github.com/andreww2012/eslint-config-un/commit/d4d1effc83ecf056ec0b1e7a57e40ca9a8bd3ffb) - The types of the options of some rules are now more precise. For example, [`jest/no-hooks`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/no-hooks.md) only accepts the names of the existing hooks, `imports` of [`ember/no-deprecated-imports`](https://github.com/ember-cli/eslint-plugin-ember/blob/HEAD/docs/rules/no-deprecated-imports.md) only accepts the modules the rule knows, and `maxProps` of [`vue/max-props`](https://eslint.vuejs.org/rules/max-props.html) is required
+
+- [`24446cd`](https://github.com/andreww2012/eslint-config-un/commit/24446cd44ff8ea0396cf91e6af8acb6d7d01772f) - safeql: updated [`@ts-safeql/eslint-plugin` from v6.1.0 to v6.2.3](https://github.com/ts-safeql/safeql/compare/@ts-safeql/eslint-plugin@6.1.0...@ts-safeql/eslint-plugin@6.2.3)
+
+- [`388dae3`](https://github.com/andreww2012/eslint-config-un/commit/388dae393dd3133631511845bdd085527bba6ae8) - tsrx: updated [`@tsrx/eslint-{plugin,parser}` from v0.7.29 to v0.7.34](https://github.com/tsrx-org/tsrx/compare/@tsrx/eslint-plugin@0.7.29...@tsrx/eslint-plugin@0.7.34)
+
+- [`2520ea6`](https://github.com/andreww2012/eslint-config-un/commit/2520ea68eebdd320ba0e31800ebb19cdce903fc2) - stylistic: updated [`@stylistic/eslint-plugin` from v6.1.1 to v6.1.2](https://github.com/eslint-stylistic/eslint-stylistic/compare/v6.1.1...v6.1.2)
+
+- [`a8a779c`](https://github.com/andreww2012/eslint-config-un/commit/a8a779c85c38985cf99fc952b630ff5197b72896) - perfectionist: updated [`eslint-plugin-perfectionist` from v5.14.0 to v5.15.0](https://github.com/azat-io/eslint-plugin-perfectionist/compare/v5.14.0...v5.15.0)
+
+- [`17a797e`](https://github.com/andreww2012/eslint-config-un/commit/17a797ed363f149b7a38adff26982cea3764581b) - markdown: updated [`shiki` from v4.8.2 to v4.8.3](https://github.com/shikijs/shiki/compare/v4.8.2...v4.8.3)
+
+- [`5d756b6`](https://github.com/andreww2012/eslint-config-un/commit/5d756b67bd38c5a38dee6d789db0c3b5266e1d6d) - Improved the detection of editors, which [`environment`](https://eslint-config-un.dev/reference/root-options#environment) option and [`isInEditor()`](https://eslint-config-un.dev/reference/main-entrypoint#isineditor) use: Zed, TextMate and some others are now detected, and the built-in terminals of JetBrains IDEs, Zed, Vim and Emacs no longer count as an editor
+
 ## 1.0.0
 
 The first stable release.
