@@ -172,6 +172,11 @@ export interface ImportEslintConfigOptions<
    *   `^bun(:|$)`
    * - SvelteKit (`@sveltejs/kit` is installed): `^\$(app|env)/`, `^\$service-worker$`
    *
+   * If Vite is installed, the paths starting with `/` (`^/`) are never reported either, because it
+   * resolves them from the project root and the `public` folder.
+   * [`import/no-absolute-path`](https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/no-absolute-path.md)
+   * is off in this case, whatever this option is set to.
+   *
    * Using the object notation, you can exclude any of these patterns by setting it to `false`,
    * spelling the pattern exactly as above.
    *
@@ -252,10 +257,13 @@ export default defineUnConfig<ImportEslintConfigOptions>(
 
   const pluginSettings = context.getPluginSettings('import');
 
+  const isViteInstalled = context.packagesInfo.vite != null;
+
   const noUnresolvedIgnores = mergeArrayOrBooleanRecords<string>(
     ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).map(
       ([provider, isUsed]) => isUsed && VIRTUAL_MODULE_PATTERNS[provider],
     ),
+    isViteInstalled && '^/',
     optionsResolved.importPatternsToIgnoreWhenTryingToResolve,
   );
 
@@ -371,7 +379,8 @@ export default defineUnConfig<ImportEslintConfigOptions>(
     // TypeScript checks it better, while the rule is slow
     .addRule('namespace', isTypescriptEnabled ? OFF : ERROR) // 🟢
     .addRule('newline-after-import', ERROR)
-    .addRule('no-absolute-path', ERROR)
+    // Vite resolves such paths from the project root and the `public` folder
+    .addRule('no-absolute-path', isViteInstalled ? OFF : ERROR)
     .addRule('no-amd', OFF)
     .addRule('no-anonymous-default-export', OFF)
     .addRule('no-commonjs', OFF)

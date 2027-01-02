@@ -575,6 +575,7 @@ export interface EslintConfigUnOptions<
    * - `e18e/prefer-timer-args`
    * - [`github-actions/action-name-casing`](https://eslint-plugin-github-action.ntnyq.com/rules/action-name-casing.html)
    * - [`html/head-order`](https://html-eslint.org/docs/rules/head-order)
+   * - [`import/no-absolute-path`](https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/no-absolute-path.md)
    * - [`jest/prefer-lowercase-title`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/prefer-lowercase-title.md)
    * - [`jest/prefer-mock-promise-shorthand`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/prefer-mock-promise-shorthand.md)
    * - [`jest/prefer-mock-return-shorthand`](https://github.com/jest-community/eslint-plugin-jest/blob/HEAD/docs/rules/prefer-mock-return-shorthand.md)

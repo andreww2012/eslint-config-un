@@ -34,6 +34,10 @@ export default definePluginMetadata('import', {
     namespace: {disableInCodeBlocks: 'imports'},
     'newline-after-import': {stylistic: true},
     'no-absolute-path': {
+      autofixDisabled: [
+        true,
+        'turns paths from the web root, like `/logo.svg`, into paths to the root of the file system',
+      ],
       disableInCodeBlocks: [
         false,
         'only reads the path text, and an absolute path breaks for whoever copies the snippet',
