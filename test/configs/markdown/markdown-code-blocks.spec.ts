@@ -1,4 +1,6 @@
 const FIXTURES = {
+  codeBlocksWithComponentAndOverloads: 'code-blocks-with-component-and-overloads.md',
+  mdxCodeBlocksWithComponentAndOverloads: 'code-blocks-with-component-and-overloads.mdx',
   codeBlockWithConsoleCall: 'code-block-with-console-call.md',
   codeBlocksWithDisableDirectives: 'code-blocks-with-disable-directives.md',
   nestedMarkdownCodeBlock: 'nested-markdown-code-block.md',
@@ -105,6 +107,29 @@ describe('markdown: sub config `codeBlocks`', () => {
 
       expect(error?.message).toMatchInlineSnapshot('"Unexpected console statement."');
     });
+
+    it.each(['markdown', 'mdx'])(
+      'does not report `html/lowercase`, `html/require-closing-tags`, `ts/adjacent-overload-signatures` and `ts/unified-signatures` in code blocks when `%s` config is enabled',
+      async (configName) => {
+        const results = await testEslintConfig(
+          {html: true, [configName]: {configCodeBlocks: true}, ts: true},
+          configName === 'mdx'
+            ? FIXTURES.mdxCodeBlocksWithComponentAndOverloads
+            : FIXTURES.codeBlocksWithComponentAndOverloads,
+          import.meta.dirname,
+        );
+
+        const ruleIds = results[0]?.messages.map(({ruleId}) => ruleId);
+
+        expect(ruleIds).not.toIncludeAnyMembers([
+          null,
+          'html/lowercase',
+          'html/require-closing-tags',
+          'ts/adjacent-overload-signatures',
+          'ts/unified-signatures',
+        ]);
+      },
+    );
 
     it('lints a nested Markdown code block without the rules misjudging a fragment of a document, like `markdown/heading-increment`', async () => {
       const results = await testEslintConfig(

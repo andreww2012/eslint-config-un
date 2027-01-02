@@ -19,7 +19,7 @@ export default definePluginMetadata('ts', {
   ],
   oxlintNativePlugin: 'typescript',
   rules: {
-    'adjacent-overload-signatures': {stylistic: true},
+    'adjacent-overload-signatures': {stylistic: true, disableInCodeBlocks: 'alternatives'},
     'array-type': {stylistic: true},
     'ban-ts-comment': {stylistic: true, disableInCodeBlocks: 'runtimeOnly'},
     'class-literal-property-style': {stylistic: true},
@@ -133,7 +133,7 @@ export default definePluginMetadata('ts', {
     'return-await': {stylistic: true},
     'triple-slash-reference': {stylistic: true},
     typedef: {disableInCodeBlocks: 'typeStrictness'},
-    'unified-signatures': {stylistic: true},
+    'unified-signatures': {stylistic: true, disableInCodeBlocks: 'alternatives'},
     'use-unknown-in-catch-callback-variable': {stylistic: true},
   },
 });

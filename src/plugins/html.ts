@@ -30,7 +30,13 @@ export default definePluginMetadata('html', {
       ],
     },
     indent: {stylistic: true, prettierIncompatible: true},
-    lowercase: {stylistic: true},
+    lowercase: {
+      stylistic: true,
+      disableInCodeBlocks: [
+        'tooStrict',
+        'snippets of templates have components like `<VueEditor>`',
+      ],
+    },
     'no-accesskey-attrs': {disableInCodeBlocks: 'runtimeOnly'},
     'no-aria-hidden-on-focusable': {disableInCodeBlocks: 'runtimeOnly'},
     'no-empty-headings': {disableInCodeBlocks: 'runtimeOnly'},
@@ -57,7 +63,13 @@ export default definePluginMetadata('html', {
     quotes: {stylistic: true, prettierIncompatible: true},
     'require-attrs': {disableInCodeBlocks: 'tooStrict'},
     'require-button-type': {disableInCodeBlocks: 'runtimeOnly'},
-    'require-closing-tags': {prettierIncompatible: true},
+    'require-closing-tags': {
+      prettierIncompatible: true,
+      disableInCodeBlocks: [
+        'tooStrict',
+        'snippets of templates have self-closing components like `<VueEditor />`',
+      ],
+    },
     'require-content': {disableInCodeBlocks: 'emptiness'},
     'require-doctype': {disableInCodeBlocks: 'tooStrict'},
     'require-explicit-size': {disableInCodeBlocks: 'tooStrict'},
