@@ -44,13 +44,13 @@ describe('testing-library: sub config `marko`', () => {
       ).toMatchInlineSnapshot('[2, {"eventModule": ["userEvent", "fireEvent"]}]');
     });
 
-    it('does not include options in `testing-library/no-await-sync-events` rule (fireEvent is async for marko)', () => {
+    it('disables `testing-library/no-await-sync-events` rule (fireEvent is async for marko)', () => {
       expect(
-        configResult.getRuleEntryOptions(
+        configResult.getRuleEntrySeverity(
           'testing-library/marko',
           'testing-library/no-await-sync-events',
         ),
-      ).toStrictEqual([]);
+      ).toBe(0);
     });
   });
 

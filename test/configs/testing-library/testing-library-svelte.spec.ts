@@ -1,3 +1,7 @@
+const FIXTURES = {
+  awaitedFireEvent: 'awaited-fire-event/test.spec.js',
+} as const;
+
 describe('testing-library: sub config `svelte`', () => {
   describe('basic tests', () => {
     it('creates `testing-library/svelte` eslint config when enabled', async () => {
@@ -44,13 +48,28 @@ describe('testing-library: sub config `svelte`', () => {
       ).toMatchInlineSnapshot('[2, {"eventModule": ["userEvent", "fireEvent"]}]');
     });
 
-    it('does not include options in `testing-library/no-await-sync-events` rule (fireEvent is async for svelte)', () => {
+    it('disables `testing-library/no-await-sync-events` rule (fireEvent is async for svelte)', () => {
       expect(
-        configResult.getRuleEntryOptions(
+        configResult.getRuleEntrySeverity(
           'testing-library/svelte',
           'testing-library/no-await-sync-events',
         ),
-      ).toStrictEqual([]);
+      ).toBe(0);
+    });
+
+    it('does not report an awaited `fireEvent` method', async () => {
+      const [lintResult] = await testEslintConfig(
+        {testingLibrary: {configSvelte: true}},
+        FIXTURES.awaitedFireEvent,
+        import.meta.dirname,
+      );
+
+      expect(lintResult?.messages.map(({ruleId}) => ruleId)).not.toIncludeAnyMembers([
+        // `null` is for parsing errors
+        null,
+        'testing-library/await-async-events',
+        'testing-library/no-await-sync-events',
+      ]);
     });
   });
 

@@ -317,11 +317,9 @@ export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary
           ? [moduleOptionsResolved.consistentDataTestId]
           : [],
       )
-      .addRule(
-        'no-await-sync-events',
-        ERROR,
-        isFireEventAsync ? [] : [{eventModules: ['fire-event']}],
-      ) // 🟣🔴🔵
+      .addRule('no-await-sync-events', isFireEventAsync ? OFF : ERROR, [
+        {eventModules: ['fire-event']},
+      ]) // 🟣🔴🔵
       .addRule('no-await-sync-queries', ERROR) /** @aka no-await-sync-query */ // 🩷
       .addRule('no-container', isForFramework ? ERROR : OFF) // 💚
       .addRule('no-debugging-utils', isForFramework ? ERROR : OFF) // 💚(warns)

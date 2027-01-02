@@ -44,13 +44,13 @@ describe('testing-library: sub config `vue`', () => {
       ).toMatchInlineSnapshot('[2, {"eventModule": ["userEvent", "fireEvent"]}]');
     });
 
-    it('does not include options in `testing-library/no-await-sync-events` rule (fireEvent is async for vue)', () => {
+    it('disables `testing-library/no-await-sync-events` rule (fireEvent is async for vue)', () => {
       expect(
-        configResult.getRuleEntryOptions(
+        configResult.getRuleEntrySeverity(
           'testing-library/vue',
           'testing-library/no-await-sync-events',
         ),
-      ).toStrictEqual([]);
+      ).toBe(0);
     });
   });
 
