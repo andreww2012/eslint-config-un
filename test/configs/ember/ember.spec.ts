@@ -87,6 +87,10 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  appRouter: 'app/router.js',
+  appWithRouter: 'demo-app/app.gts',
+  greetingComponent: 'app/components/greeting.gjs',
+  typedComponent: 'app/components/typed-greeting.gts',
   thisGetCall: 'this-get-call/test.js',
   templateReferencesLetVariable: 'template-references-let-variable/test.gjs',
   templateUsesEqKeyword: 'template-uses-eq-keyword/test.gjs',
@@ -143,6 +147,66 @@ describe('rules', async () => {
     expect(
       configResultWithTypeInfoSplit.getRuleSeverities('ember/@type-information'),
     ).toMatchObject({'ember/template-no-deprecated': 2});
+  });
+
+  describe('rules of other plugins', () => {
+    it.each([
+      FIXTURES.appRouter,
+      FIXTURES.appWithRouter,
+      FIXTURES.greetingComponent,
+      FIXTURES.typedComponent,
+    ])('do not report what Ember needs in `%s`', async (fixture) => {
+      const results = await testEslintConfig(
+        {ember: true, import: true, js: true},
+        fixture,
+        import.meta.dirname,
+      );
+
+      const ruleIds = results[0]?.messages.map(({ruleId}) => ruleId);
+
+      expect(ruleIds).not.toIncludeAnyMembers([
+        null,
+        'array-callback-return',
+        'import/no-default-export',
+        'import/no-unresolved',
+        'no-undef',
+      ]);
+    });
+
+    it.each([
+      ['app/routes/index.js', 0],
+      ['tests/dummy/app/services/session.ts', 0],
+      ['src/initializers/model-locale.ts', 0],
+      ['tests/models/user.ts', 0],
+      ['lib/utils.js', 2],
+    ])(
+      'sets the severity of `import/no-default-export` in `%s` to %i',
+      async (filePath, severity) => {
+        const {getRuleSeveritiesForFile} = await computeEslintConfig({ember: true, import: true});
+
+        const severities = await getRuleSeveritiesForFile(filePath);
+
+        expect(severities['import/no-default-export']).toBe(severity);
+      },
+    );
+
+    it.each([
+      ['files', {files: ['apps/ember/**']}],
+      ['ignores', {ignores: ['packages/api/**']}],
+    ])('keep reporting the files excluded by `%s`', async (_, ember) => {
+      const {getRuleSeveritiesForFile} = await computeEslintConfig({ember, import: true, js: true});
+
+      const {severities, severitiesOutside} = await allKeyed({
+        severities: getRuleSeveritiesForFile('apps/ember/app/router.js'),
+        severitiesOutside: getRuleSeveritiesForFile('packages/api/app/router.js'),
+      });
+
+      expect(severities).toMatchObject({'array-callback-return': 0, 'import/no-default-export': 0});
+      expect(severitiesOutside).toMatchObject({
+        'array-callback-return': 2,
+        'import/no-default-export': 2,
+      });
+    });
   });
 });
 

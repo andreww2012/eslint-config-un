@@ -172,6 +172,9 @@ export interface ImportEslintConfigOptions<
    *   `^bun(:|$)`
    * - SvelteKit (`@sveltejs/kit` is installed): `^\$(app|env)/`, `^\$service-worker$`
    *
+   * If `ember-source` is installed, the modules provided by the build of Ember are never reported
+   * either: `^@ember/`, `^@embroider/virtual/`.
+   *
    * Using the object notation, you can exclude any of these patterns by setting it to `false`,
    * spelling the pattern exactly as above.
    *
@@ -211,6 +214,20 @@ const VIRTUAL_MODULE_PATTERNS = {
   bun: ['^bun(:|$)'],
   svelteKit: [String.raw`^\$(app|env)/`, String.raw`^\$service-worker$`],
 } as const satisfies Record<keyof ReturnType<typeof detectVirtualModuleProviders>, string[]>;
+
+const EMBER_BUILD_MODULE_PATTERNS = ['^@ember/', '^@embroider/virtual/'] as const;
+
+// The default ones and the ones of components and other files written in TypeScript
+const EMBER_NODE_RESOLVER_EXTENSIONS = [
+  '.mjs',
+  '.cjs',
+  '.js',
+  '.json',
+  '.node',
+  '.gjs',
+  '.gts',
+  '.ts',
+] as const;
 
 export default defineUnConfig<ImportEslintConfigOptions>(
   'import',
@@ -252,10 +269,13 @@ export default defineUnConfig<ImportEslintConfigOptions>(
 
   const pluginSettings = context.getPluginSettings('import');
 
+  const isEmberInstalled = context.packagesInfo['ember-source'] != null;
+
   const noUnresolvedIgnores = mergeArrayOrBooleanRecords<string>(
     ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).map(
       ([provider, isUsed]) => isUsed && VIRTUAL_MODULE_PATTERNS[provider],
     ),
+    isEmberInstalled && EMBER_BUILD_MODULE_PATTERNS,
     optionsResolved.importPatternsToIgnoreWhenTryingToResolve,
   );
 
@@ -275,6 +295,8 @@ export default defineUnConfig<ImportEslintConfigOptions>(
           ...optionsResolved.tsResolverOptions,
         }
       : optionsResolved.tsResolverOptions;
+
+  const nodeResolverExtensions = isEmberInstalled ? EMBER_NODE_RESOLVER_EXTENSIONS : null;
 
   const devDependenciesCheck = extraneousDependenciesCheckObject?.checkDevDependencies;
   const packageDirectories = arrayify(extraneousDependenciesCheckObject?.packageDir);
@@ -303,6 +325,7 @@ export default defineUnConfig<ImportEslintConfigOptions>(
                   fn(
                     this: {
                       isTypescriptEnabled: typeof isTypescriptEnabled;
+                      nodeResolverExtensions: typeof nodeResolverExtensions;
                       tsResolverOptions: typeof tsResolverOptions;
                     },
                     {importResolverTypescript, eslintPluginImportX},
@@ -314,10 +337,14 @@ export default defineUnConfig<ImportEslintConfigOptions>(
                         importResolverTypescript.createTypeScriptImportResolver(
                           this.tsResolverOptions,
                         ),
-                      eslintPluginImportX.createNodeResolver(),
+                      eslintPluginImportX.createNodeResolver(
+                        this.nodeResolverExtensions
+                          ? {extensions: [...this.nodeResolverExtensions]}
+                          : undefined,
+                      ),
                     ].filter((value) => typeof value === 'object');
                   },
-                  scope: {isTypescriptEnabled, tsResolverOptions},
+                  scope: {isTypescriptEnabled, nodeResolverExtensions, tsResolverOptions},
                 },
               },
             ),
