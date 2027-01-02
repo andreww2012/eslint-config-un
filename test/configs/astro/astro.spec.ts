@@ -5,6 +5,7 @@ const FIXTURES = {
     'astro-code-block-with-conflicting-set-directives.md',
   componentWithClientScript: 'component-with-client-script.astro',
   divWithSetHtml: 'div-with-set-html.astro',
+  frontmatterWithEarlyReturn: 'frontmatter-with-early-return.astro',
   frontmatterWithTopLevelAwait: 'published-package/frontmatter-with-top-level-await.astro',
 } as const;
 
@@ -120,6 +121,28 @@ describe('rules', async () => {
       ),
     ).toBeUndefined();
   });
+
+  it.each([
+    {ts: {configTypeAware: true}, name: 'is type-aware'},
+    {ts: {configTypeAware: false}, name: 'is not type-aware'},
+    {ts: false, name: 'is disabled'},
+  ])(
+    'does not report an early `return` in the frontmatter with `consistent-return` and `ts/consistent-return` rules when `ts` config $name',
+    async ({ts}) => {
+      const [lintResult] = await testEslintConfig(
+        {astro: true, js: true, ts},
+        FIXTURES.frontmatterWithEarlyReturn,
+        import.meta.dirname,
+      );
+
+      expect(lintResult?.messages.map(({ruleId}) => ruleId)).not.toIncludeAnyMembers([
+        // `null` is for parsing errors
+        null,
+        'consistent-return',
+        'ts/consistent-return',
+      ]);
+    },
+  );
 
   it('lints client-side scripts as browser code without type information when `ts` config is enabled', async () => {
     const results = await testEslintConfig(

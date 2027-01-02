@@ -80,6 +80,9 @@ export default defineUnConfig<AstroEslintConfigOptions, readonly [], AstroConfig
       globals: eslintPluginAstro?.environments.astro.globals,
       parserOptions: {
         ...(isTsConfigEnabled && generatePackageToLoadProperty('parser', 'typescriptEslintParser')),
+        // The frontmatter may `return` a response, and the default parser fails on it:
+        // https://github.com/ota-meshi/eslint-plugin-astro/issues/459
+        ecmaFeatures: {globalReturn: true},
       },
       sourceType: 'module',
     },
@@ -134,6 +137,9 @@ export default defineUnConfig<AstroEslintConfigOptions, readonly [], AstroConfig
     .markCategory('Extension Rules')
     .addRule('semi', OFF)
     .disableAnyRule('node', 'no-top-level-await') // False positives in the frontmatter, which is compiled into a function
+    // The frontmatter may `return` a response in some cases and render the page in the other ones
+    .disableAnyRule('', 'consistent-return')
+    .disableAnyRule('ts', 'consistent-return')
     .enableConfigTesterForPlugin('astro', {
       /* v8 ignore next Only called in the test mode */
       rulesToSkipInConfig: (ruleName) => ruleName.startsWith('jsx-a11y/'),
