@@ -83,6 +83,8 @@ const FIXTURES = {
   packageLockJson: 'npm/package-lock.json',
   packageLockNonRegistrySpecifier: 'npm-non-registry/package-lock.json',
   yarnLock: 'yarn/yarn.lock',
+  yarnClassicLock: 'yarn-classic/yarn.lock',
+  yarnBerryLock: 'yarn-berry/yarn.lock',
   pnpmLockYaml: 'pnpm/pnpm-lock.yaml',
   bunLock: 'bun/bun.lock',
   bunLockb: 'bun-binary/bun.lockb',
@@ -171,7 +173,7 @@ describe('un options', () => {
       ).toStrictEqual(['json']);
     });
 
-    it('only enables `yaml` parser config when `files` only match yarn.lock', async () => {
+    it('only enables `plain` parser config when `files` only match `yarn.lock`', async () => {
       const configResult = await computeEslintConfig({lockfile: {files: ['**/yarn.lock']}});
 
       const allParserConfigs = configResult.getConfigsByUnPostfix((name) =>
@@ -180,7 +182,7 @@ describe('un options', () => {
 
       expect(
         allParserConfigs.map(({name}) => substringAfter(name, PARSER_CONFIG_PREFIX)).sort(),
-      ).toStrictEqual(['yaml']);
+      ).toStrictEqual(['plain']);
     });
 
     it('only enables `yaml` parser config when `files` only match `pnpm-lock.yaml`', async () => {
@@ -255,6 +257,19 @@ describe('un options', () => {
       expect(ignores).toIncludeAllMembers(IGNORES);
       expect(ignores?.length).toBeGreaterThan(IGNORES.length);
     });
+
+    it.each(['jsonc', 'plain', 'yaml'] as const)(
+      'adds `ignores` of the `%s` language from the `parsing` option to `lockfile` eslint config',
+      async (language) => {
+        const IGNORES = ['**/fixtures/**'] as const;
+
+        const configResult = await computeEslintConfig('lockfile', {
+          un: {parsing: {[language]: {ignores: [...IGNORES]}}},
+        });
+
+        expect(configResult.getConfigByUnPostfix('lockfile')?.ignores).toIncludeAllMembers(IGNORES);
+      },
+    );
   });
 
   it('respects `overrides` and `overridesAny` in `lockfile` eslint config', async () => {
@@ -417,6 +432,39 @@ describe('linting lockfiles', () => {
     expect(results[0]?.fatalErrorCount).toBe(0);
   });
 
+  it('reports `lockfile/non-registry-specifiers` violations in `yarn.lock` of Yarn 1', async () => {
+    const results = await testEslintConfig(
+      'lockfile',
+      FIXTURES.yarnClassicLock,
+      import.meta.dirname,
+    );
+
+    expect(
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.yarnClassicLock,
+        'lockfile/non-registry-specifiers',
+      )?.message,
+      // Don't include a fake link in the checked text, as it would get reported
+    ).toStartWith('Package "some-pkg@github" in lockfile "yarn.lock" uses GitHub codeload URL: ');
+  });
+
+  it.each([FIXTURES.yarnClassicLock, FIXTURES.yarnBerryLock])(
+    'does not report the comments of `%s` with `stylistic/spaced-comment`',
+    async (fixture) => {
+      const results = await testEslintConfig(
+        {lockfile: true, stylistic: true},
+        fixture,
+        import.meta.dirname,
+      );
+
+      expect(results[0]?.fatalErrorCount).toBe(0);
+      expect(
+        findLintMessageFromLintResults(results, fixture, 'stylistic/spaced-comment'),
+      ).toBeUndefined();
+    },
+  );
+
   it('does not crash when linting `pnpm-lock.yaml`', async () => {
     const results = await testEslintConfig('lockfile', FIXTURES.pnpmLockYaml, import.meta.dirname);
 
@@ -471,5 +519,21 @@ describe('linting lockfiles', () => {
         '"Lockfile `pnpm-lock.yaml` is not allowed. Allowed lockfiles: `package-lock.json`"',
       );
     });
+
+    it.each([FIXTURES.yarnClassicLock, FIXTURES.yarnBerryLock, FIXTURES.bunLockb])(
+      'reports a violation at the start of `%s`',
+      async (fixture) => {
+        const results = await testEslintConfig(
+          {lockfile: {enforcePackageManager: 'npm'}},
+          fixture,
+          import.meta.dirname,
+        );
+
+        expect(findLintMessageFromLintResults(results, fixture, 'lockfile/flavor')).toMatchObject({
+          line: 1,
+          column: 1,
+        });
+      },
+    );
   });
 });
