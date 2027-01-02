@@ -395,6 +395,11 @@ export default defineUnConfig<ImportEslintConfigOptions>(
                   ? resolveArrayOrBooleanRecord(
                       devDependenciesCheck.ignorePatterns,
                       extraneousDependenciesDefaultIgnorePatterns,
+                    ).map((pattern) =>
+                      // The rule matches absolute paths, so `**/test/**` would match all files of a
+                      // project located in a `test` directory. The patterns starting with `./` are
+                      // resolved against the working directory
+                      pattern.startsWith('**/') ? `./${pattern}` : pattern,
                     )
                   : !devDependenciesCheck,
               ...(isNonEmptyArray(packageDirectories) && {packageDir: packageDirectories}),

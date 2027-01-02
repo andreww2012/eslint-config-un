@@ -8,6 +8,7 @@ import {
   GLOB_JSONC,
   GLOB_JS_TS_X_EXTENSION,
   GLOB_TOML,
+  GLOB_TS_X_EXTENSION,
   GLOB_YML_YAML,
   OFF,
   WARNING,
@@ -109,14 +110,19 @@ export const generateDefaultTestFiles = (
   ...(includeStorybookStories ? [`**/*.{stories,story}.${extensions}`] : []), // 115k, 2.2k
 ];
 
-export const TESTS_CONFIG_DEFAULT_FILES: readonly string[] = generateDefaultTestFiles(
-  GLOB_JS_TS_X_EXTENSION,
-  {
+export const TESTS_CONFIG_DEFAULT_FILES: readonly string[] = [
+  ...generateDefaultTestFiles(GLOB_JS_TS_X_EXTENSION, {
     includeCypressTests: true,
     includeStorybookStories: true,
+    includeTestDirectories: true,
     includeVitestBenchmarkFiles: true,
-  },
-);
+  }),
+  // Libraries often have a single test file
+  `**/test.${GLOB_JS_TS_X_EXTENSION}`,
+  // Type tests of Vitest and `tsd`
+  `**/*.{test,spec}-d.${GLOB_TS_X_EXTENSION}`,
+  `**/test-d/**/*.${GLOB_TS_X_EXTENSION}`,
+];
 
 type ConfigNoOnlyTests<ExtraPlugins extends ExtraPluginsType = never> =
   | boolean

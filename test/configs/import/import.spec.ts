@@ -1,5 +1,6 @@
 import {createRequire} from 'node:module';
 import path from 'node:path';
+import {ESLint} from 'eslint';
 import {createTypeScriptImportResolver} from 'eslint-import-resolver-typescript';
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
 import {TESTS_CONFIG_DEFAULT_FILES} from '#src/configs/shared';
@@ -213,6 +214,8 @@ describe('un options', () => {
   });
 });
 
+const relativeToCwd = (patterns: readonly string[]) => patterns.map((pattern) => `./${pattern}`);
+
 describe('options', () => {
   describe('option: `extraneousDependenciesCheck`', () => {
     it('enables `import/no-extraneous-dependencies` rule and allows dev dependencies by default', async () => {
@@ -229,8 +232,60 @@ describe('options', () => {
       expect(
         configResult.getRuleEntry('import', 'import/no-extraneous-dependencies'),
       ).toMatchInlineSnapshot(
-        '[2, {"devDependencies": ["**/*[._-]spec.?([cm])[jt]s?(x)", "**/*.test.?([cm])[jt]s?(x)", "**/__test?(s)__/**/*.?([cm])[jt]s?(x)", "**/*.{bench,benchmark}.?([cm])[jt]s?(x)", "**/*.cy.?([cm])[jt]s?(x)", "**/*.{stories,story}.?([cm])[jt]s?(x)", "**/*.config.?([cm])[jt]s?(x)", "**/.*rc.?([cm])[jt]s?(x)"]}]',
+        '[2, {"devDependencies": ["./**/*[._-]spec.?([cm])[jt]s?(x)", "./**/*.test.?([cm])[jt]s?(x)", "./**/__test?(s)__/**/*.?([cm])[jt]s?(x)", "./**/test?(s)/**/*.?([cm])[jt]s?(x)", "./**/*.{bench,benchmark}.?([cm])[jt]s?(x)", "./**/*.cy.?([cm])[jt]s?(x)", "./**/*.{stories,story}.?([cm])[jt]s?(x)", "./**/test.?([cm])[jt]s?(x)", "./**/*.{test,spec}-d.?([cm])ts?(x)", "./**/test-d/**/*.?([cm])ts?(x)", "./**/*.config.?([cm])[jt]s?(x)", "./**/.*rc.?([cm])[jt]s?(x)"]}]',
       );
+    });
+
+    it.each([
+      ['test/index.js', false],
+      ['tests/helpers/server.js', false],
+      ['test.js', false],
+      ['index.test-d.ts', false],
+      ['test-d/index.ts', false],
+      ['src/index.js', true],
+    ])(
+      'checks the imports of dev dependencies in `%s` when `mode` is `lib`: %s',
+      async (filePath, isReported) => {
+        const {config} = await computeEslintConfig('import', {un: {mode: 'lib'}});
+
+        const [result] = await new ESLint({
+          overrideConfigFile: true,
+          overrideConfig: config,
+        }).lintText("import {describe} from 'vitest';\n\nexport const suites = [describe];\n", {
+          filePath,
+        });
+
+        expect(
+          result?.messages.some(({ruleId}) => ruleId === 'import/no-extraneous-dependencies'),
+        ).toBe(isReported);
+      },
+    );
+
+    it('checks the imports of dev dependencies if the project itself is in a `test` directory', async () => {
+      const {config} = await computeEslintConfig('import', {un: {mode: 'lib'}});
+
+      const projectDirectory = path.join(import.meta.dirname, 'fixtures');
+      const cwdSpy = vi.spyOn(process, 'cwd').mockReturnValue(projectDirectory);
+      onTestFinished(() => {
+        cwdSpy.mockRestore();
+      });
+
+      const eslint = new ESLint({
+        cwd: projectDirectory,
+        overrideConfigFile: true,
+        overrideConfig: config,
+      });
+      const ruleIds = await Promise.all(
+        ['src/index.js', 'test/index.js'].map(async (filePath) => {
+          const [result] = await eslint.lintText(
+            "import {describe} from 'vitest';\n\nexport const suites = [describe];\n",
+            {filePath},
+          );
+          return result?.messages.map(({ruleId}) => ruleId);
+        }),
+      );
+
+      expect(ruleIds).toStrictEqual([['import/no-extraneous-dependencies'], []]);
     });
 
     const IGNORE_PATTERNS = ['**/test/**', '**/spec/**'] as const;
@@ -243,7 +298,9 @@ describe('options', () => {
 
       expect(
         configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
-      ).toStrictEqual([{devDependencies: [...IGNORE_PATTERNS, ...GLOB_CONFIG_FILES]}]);
+      ).toStrictEqual([
+        {devDependencies: relativeToCwd([...IGNORE_PATTERNS, ...GLOB_CONFIG_FILES])},
+      ]);
     });
 
     it('respects the `files` of `tests` config set to a string in the default ignore patterns when `mode` is `lib`', async () => {
@@ -256,7 +313,7 @@ describe('options', () => {
 
       expect(
         configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
-      ).toStrictEqual([{devDependencies: [FILE, ...GLOB_CONFIG_FILES]}]);
+      ).toStrictEqual([{devDependencies: [FILE, ...relativeToCwd(GLOB_CONFIG_FILES)]}]);
     });
 
     it('uses the default value when option is `true`', async () => {
@@ -267,7 +324,9 @@ describe('options', () => {
 
       expect(
         configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
-      ).toStrictEqual([{devDependencies: [...TESTS_CONFIG_DEFAULT_FILES, ...GLOB_CONFIG_FILES]}]);
+      ).toStrictEqual([
+        {devDependencies: relativeToCwd([...TESTS_CONFIG_DEFAULT_FILES, ...GLOB_CONFIG_FILES])},
+      ]);
     });
 
     it('disables `import/no-extraneous-dependencies` rule when option is `false`', async () => {
@@ -321,7 +380,7 @@ describe('options', () => {
 
       expect(
         configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
-      ).toStrictEqual([{devDependencies: IGNORE_PATTERNS}]);
+      ).toStrictEqual([{devDependencies: relativeToCwd(IGNORE_PATTERNS)}]);
     });
 
     it.each([undefined, 'lib'] as const)(
@@ -345,7 +404,13 @@ describe('options', () => {
         expect(
           configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
         ).toStrictEqual([
-          {devDependencies: [...restDefaultPatterns, ...GLOB_CONFIG_FILES, IGNORE_PATTERNS[0]]},
+          {
+            devDependencies: relativeToCwd([
+              ...restDefaultPatterns,
+              ...GLOB_CONFIG_FILES,
+              IGNORE_PATTERNS[0],
+            ]),
+          },
         ]);
       },
     );
@@ -364,7 +429,7 @@ describe('options', () => {
 
       expect(
         configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
-      ).toStrictEqual([{devDependencies: IGNORE_PATTERNS}]);
+      ).toStrictEqual([{devDependencies: relativeToCwd(IGNORE_PATTERNS)}]);
     });
 
     it('allows dev dependencies when `checkDevDependencies` is `false` and `mode` is `lib`', async () => {
@@ -432,7 +497,7 @@ describe('options', () => {
         configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
       ).toStrictEqual([
         {
-          devDependencies: [...TESTS_CONFIG_DEFAULT_FILES, ...GLOB_CONFIG_FILES],
+          devDependencies: relativeToCwd([...TESTS_CONFIG_DEFAULT_FILES, ...GLOB_CONFIG_FILES]),
           whitelist: WHITELIST,
         },
       ]);
@@ -482,7 +547,7 @@ describe('options', () => {
         configResult.getRuleEntryOptions('import', 'import/no-extraneous-dependencies'),
       ).toStrictEqual([
         {
-          devDependencies: [...TESTS_CONFIG_DEFAULT_FILES, ...GLOB_CONFIG_FILES],
+          devDependencies: relativeToCwd([...TESTS_CONFIG_DEFAULT_FILES, ...GLOB_CONFIG_FILES]),
           whitelist: WHITELIST,
         },
       ]);
