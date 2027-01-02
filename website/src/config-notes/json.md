@@ -10,5 +10,6 @@ Two Configs lint JSON files, with different plugins:
 Both support JSON, JSONC and JSON5.
 
 However, `.json` files are parsed differently.
-With `json`, they are parsed as strict JSON, so comments and trailing commas in files like `tsconfig.json` are parsing errors.
-With `jsonc`, both are allowed.
+With `json`, they are parsed as strict JSON, so comments and trailing commas are parsing errors.
+The exceptions are `tsconfig.json`, `jsconfig.json` and the files of VS Code and dev containers.
+With `jsonc`, both are allowed in all `.json` files.
