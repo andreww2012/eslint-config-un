@@ -28,6 +28,8 @@ export interface StylisticEslintConfigOptions<
    * Enforces a space after the start of comments and before the end of block comments.
    * Block comments starting with `!` (license comments) and with bundler annotations, such as
    * `#__PURE__`, are allowed to have no space after the start.
+   * The same goes for line comments starting with `!`, `/` (like `/// keep-sorted`), `#` (like
+   * `//# sourceMappingURL=...`), `#region` and `#endregion`.
    *
    * 📁 Default `files` and `ignores`: inherited from the parent config
    *
@@ -278,11 +280,31 @@ export default defineUnConfig<StylisticEslintConfigOptions>(
             balanced: true,
             // License comments, which minification keeps, and bundler annotations
             markers: [
-              '!',
-              '#__PURE__',
-              '@__PURE__',
-              '#__NO_SIDE_EFFECTS__',
-              '@__NO_SIDE_EFFECTS__',
+              '!', // `/*! MIT License */`
+              '#__PURE__', // `/*#__PURE__*/ createFoo()`
+              '@__PURE__', // `/*@__PURE__*/ createFoo()`
+              '#__NO_SIDE_EFFECTS__', // `/*#__NO_SIDE_EFFECTS__*/ function createFoo() {}`
+              '@__NO_SIDE_EFFECTS__', // `/*@__NO_SIDE_EFFECTS__*/ function createFoo() {}`
+            ],
+          },
+          line: {
+            markers: [
+              '!', // `//! MIT License`
+
+              // TODO reconsider this item and the `#` marker once this is fixed:
+              // https://github.com/eslint-stylistic/eslint-stylistic/issues/1453
+              // Workaround for the autofix: an empty string works as "no marker". The position
+              // matters, it must stay above all the markers below.
+              // The autofix adds a missing space after the first item that the comment starts with.
+              // Every comment starts with an empty string, so the autofix stops here and adds the
+              // space right after `//`. Otherwise, it would turn `//#__PURE__` into `//# __PURE__`,
+              // which bundlers don't recognize
+              '',
+
+              '/', // `/// keep-sorted` (a command of `eslint-plugin-command`)
+              '#', // `//# sourceMappingURL=index.js.map`
+              '#region', // `//#region Helpers`
+              '#endregion', // `//#endregion`
             ],
           },
         },
