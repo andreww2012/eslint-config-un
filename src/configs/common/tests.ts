@@ -32,6 +32,8 @@ import {TESTS_CONFIG_DEFAULT_FILES} from '../shared';
  * - `ts/no-extraneous-class`
  * - `ts/no-empty-function`
  * - `unicorn/template-indent`
+ * - `no-unused-expressions` and `ts/no-unused-expressions` if `chai` or `cypress` package is
+ *   installed, because Chai has assertions like `expect(value).to.be.true`
  */
 export interface TestsEslintConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
@@ -42,6 +44,9 @@ export default defineUnConfig<TestsEslintConfigOptions>('tests', {phase: 'extra'
   optionsRaw,
 ) => {
   const optionsResolved = assignDefaults(optionsRaw, {});
+
+  // Cypress bundles Chai
+  const isChaiUsed = context.packagesInfo.chai != null || context.packagesInfo.cypress != null;
 
   const configBuilder = context.createConfigBuilder(optionsResolved, null);
 
@@ -56,5 +61,6 @@ export default defineUnConfig<TestsEslintConfigOptions>('tests', {phase: 'extra'
       {},
     )
     .disableBulkRules(context.ruleTraits.disableInTestFiles)
+    .disableBulkRules(isChaiUsed && ['no-unused-expressions', 'ts/no-unused-expressions'])
     .addOverrides();
 });
