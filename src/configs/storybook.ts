@@ -69,6 +69,7 @@ export default defineUnConfig<StorybookEslintConfigOptions>('storybook', {
     .disableAnyRule('import', 'no-default-export')
     .disableAnyRule('import', 'no-anonymous-default-export') // 🟢(off)
     .disableAnyRule('react-hooks', 'rules-of-hooks') // 🟢(off)
+    .disableAnyRule('eslint-react', 'rules-of-hooks')
     .enableConfigTesterForPlugin('storybook')
     .addOverrides();
 
@@ -82,4 +83,14 @@ export default defineUnConfig<StorybookEslintConfigOptions>('storybook', {
       packageJsonPath ? [{packageJsonLocation: packageJsonPath}] : [],
     ) // 🟢
     .addOverrides();
+
+  configBuilder
+    ?.addConfig(['storybook/preview', {applyUserFilesAndIgnores: false}], {
+      files: [`**/.storybook/preview.${GLOB_JS_TS_X_EXTENSION}`],
+    })
+    // Storybook lets decorators use hooks, although they are neither components nor hooks
+    .disableAnyRule('react-hooks', 'rules-of-hooks')
+    .disableAnyRule('eslint-react', 'rules-of-hooks')
+    // `overrides` are for the rules about stories, and this file has none
+    .addOverrides({onlyAny: true});
 });

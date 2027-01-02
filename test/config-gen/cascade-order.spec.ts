@@ -218,6 +218,7 @@ describe('cascade order', () => {
       eslint-config-un/sql
       eslint-config-un/storybook
       eslint-config-un/storybook/main
+      eslint-config-un/storybook/preview
       eslint-config-un/stylistic
       eslint-config-un/stylistic/spaced-comment
       eslint-config-un/tailwind

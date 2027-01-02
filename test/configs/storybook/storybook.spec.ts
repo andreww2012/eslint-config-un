@@ -3,7 +3,7 @@ beforeEach(() => {
 });
 
 describe('basic tests', () => {
-  it('creates `storybook` and `storybook/main` eslint configs and loads `storybook` plugin if set to `true`', async () => {
+  it('creates `storybook`, `storybook/main` and `storybook/preview` eslint configs and loads `storybook` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('storybook');
 
     const config = configResult.getConfigByUnPostfix('storybook');
@@ -16,15 +16,19 @@ describe('basic tests', () => {
       '[".storybook/main.?([cm])[jt]s"]',
     );
     expect(configResult.getConfigByUnPostfix('storybook/main')?.ignores?.length).toBeGreaterThan(0);
+    expect(configResult.getConfigByUnPostfix('storybook/preview')?.files).toMatchInlineSnapshot(
+      '["**/.storybook/preview.?([cm])[jt]s?(x)"]',
+    );
 
     expect(configResult.getLoadedPlugin('storybook')).toBeDefined();
   });
 
-  it('does not create `storybook` and `storybook/main` eslint configs and does not load `storybook` plugin if set to `false`', async () => {
+  it('does not create `storybook`, `storybook/main` and `storybook/preview` eslint configs and does not load `storybook` plugin if set to `false`', async () => {
     const configResult = await computeEslintConfig({storybook: false});
 
     expect(configResult.getConfigByUnPostfix('storybook')).toBeUndefined();
     expect(configResult.getConfigByUnPostfix('storybook/main')).toBeUndefined();
+    expect(configResult.getConfigByUnPostfix('storybook/preview')).toBeUndefined();
     expect(configResult.getLoadedPlugin('storybook')).toBeUndefined();
   });
 
@@ -86,8 +90,27 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  hookInDecorator: 'preview.jsx',
+  hookInRenderFunction: 'hook-in-render-function.stories.jsx',
   nonPascalCaseName: 'non-pascal-case.stories.ts',
 } as const;
+
+const getReportedHookRules = async (
+  fixture: string,
+  directory: string,
+  isStorybookConfigEnabled: boolean,
+) => {
+  const [lintResult] = await testEslintConfig(
+    {react: true, storybook: isStorybookConfigEnabled},
+    fixture,
+    {searchFixturesRelativeToPath: import.meta.dirname, lintAsIfInDirectory: directory},
+  );
+
+  return lintResult?.messages
+    .filter(({fatal, ruleId}) => fatal || ruleId?.endsWith('/rules-of-hooks'))
+    .map(({ruleId, message}) => ruleId || message)
+    .sort();
+};
 
 describe('rules', async () => {
   const configResult = await computeEslintConfig('storybook');
@@ -122,6 +145,24 @@ describe('rules', async () => {
     expect(error?.message).toMatchInlineSnapshot(
       '"The story should use PascalCase notation: myButton"',
     );
+  });
+
+  describe('`rules-of-hooks` rules', () => {
+    it.each([
+      {fixture: FIXTURES.hookInRenderFunction, directory: 'src', place: 'the `render` function'},
+      {fixture: FIXTURES.hookInDecorator, directory: '.storybook', place: 'a decorator'},
+      {
+        fixture: FIXTURES.hookInDecorator,
+        directory: 'packages/ui/.storybook',
+        place: 'a decorator in a monorepo',
+      },
+    ])('do not report a hook in $place', async ({fixture, directory}) => {
+      await expect(getReportedHookRules(fixture, directory, false)).resolves.toStrictEqual([
+        'eslint-react/rules-of-hooks',
+        'react-hooks/rules-of-hooks',
+      ]);
+      await expect(getReportedHookRules(fixture, directory, true)).resolves.toStrictEqual([]);
+    });
   });
 
   describe('typescript dependent rules', () => {
@@ -173,11 +214,12 @@ describe('un options', () => {
       expect(configResult.getConfigByUnPostfix('storybook')?.files).toStrictEqual(FILES);
     });
 
-    it('disables `storybook` and `storybook/main` eslint configs when set to empty array', async () => {
+    it('disables `storybook`, `storybook/main` and `storybook/preview` eslint configs when set to empty array', async () => {
       const configResult = await computeEslintConfig({storybook: {files: []}});
 
       expect(configResult.getConfigByUnPostfix('storybook')).toBeUndefined();
       expect(configResult.getConfigByUnPostfix('storybook/main')).toBeUndefined();
+      expect(configResult.getConfigByUnPostfix('storybook/preview')).toBeUndefined();
     });
   });
 
@@ -218,5 +260,22 @@ describe('un options', () => {
       configResult.getRuleEntrySeverity('storybook/main', 'storybook/no-uninstalled-addons'),
     ).toBe(0);
     expect(configResult.getRuleEntrySeverity('storybook/main', 'no-console')).toBe(0);
+  });
+
+  it('respects `overridesAny` and ignores `overrides` in `storybook/preview` eslint config', async () => {
+    const configResult = await computeEslintConfig({
+      storybook: {
+        overrides: {'storybook/default-exports': 1},
+        overridesAny: {'react-hooks/rules-of-hooks': 2},
+      },
+    });
+
+    expect(configResult.getRuleSeverities('storybook/preview')).toMatchObject({
+      'eslint-react/rules-of-hooks': 0,
+      'react-hooks/rules-of-hooks': 2,
+    });
+    expect(
+      configResult.getRuleEntry('storybook/preview', 'storybook/default-exports'),
+    ).toBeUndefined();
   });
 });
