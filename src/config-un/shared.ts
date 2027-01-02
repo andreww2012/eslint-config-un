@@ -726,7 +726,7 @@ export interface EslintConfigUnOptions<
    * The string value (or the `mode` property) chooses the strategy:
    * - `standalone`: the split happens and the `typescript-eslint` parser, including
    *   `projectService`, is configured in the generated config.
-   *   This is the default when the `ts` config is **disabled**.
+   *   This is the default when the `ts` config is **disabled**, but `typescript` is installed.
    * - `splitOnly`: the split happens, but no parser is configured: the project service is expected
    *   to come from the type-aware parsing entry the `ts` config requests.
    *   This is the default when that config is **enabled**, and is the most commonly used mode.
@@ -735,6 +735,7 @@ export interface EslintConfigUnOptions<
    * - `disabled`: no split happens, and every rule that *throws* without type information is turned
    *   off everywhere.
    *   Rules that merely degrade without type information are left enabled.
+   *   This is the default when the `ts` config is **disabled** and `typescript` is not installed.
    *
    * ⚠️ The following configs are never split, so for them every mode except `disabled` behaves like
    * `asIs`:
@@ -768,8 +769,7 @@ export interface EslintConfigUnOptions<
    *
    * In the config `oxlintConfig` generates, `mode` and `ignores` apply to the type-aware rules of
    * oxlint the same way, while `allowDefaultProject` and `parserOptions` have no effect
-   * @default 'splitOnly'
-   * @default 'standalone' // if the `ts` config is disabled and `typescript` is installed
+   * @default // `splitOnly` if the `ts` config is enabled, otherwise `standalone` if `typescript` is installed and `disabled` if it is not
    */
   typeInfoRules?:
     | TypeInfoMode

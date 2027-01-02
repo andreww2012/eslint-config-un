@@ -582,9 +582,13 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
   await loadManifestConfig('ts');
 
   if (getTypeInfoRulesUserMode(optionsResolved.typeInfoRules) == null) {
-    context.typeInfoRulesResolved.mode =
-      // The parser that `standalone` mode sets up can't load without TypeScript
-      configResults.ts || context.packagesInfo.typescript == null ? 'splitOnly' : 'standalone';
+    if (configResults.ts) {
+      context.typeInfoRulesResolved.mode = 'splitOnly';
+    } else if (context.packagesInfo.typescript == null) {
+      // The parser that `standalone` mode sets up can't load without TypeScript, and nothing else
+      // gives type information
+      context.typeInfoRulesResolved.mode = 'disabled';
+    }
   }
 
   context.typeInfoRulesResolved.typeAwareParsing = configResults.ts?.typeAwareParsing;

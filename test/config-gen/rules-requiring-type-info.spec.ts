@@ -6,6 +6,7 @@ beforeEach(() => {
 
 const FIXTURES = {
   nestedArrayMethods: 'nested-array-methods.js',
+  nullishCoalescing: 'nullish-coalescing.ts',
 } as const;
 
 const FUNCTIONAL_OPTIONS = {
@@ -276,13 +277,23 @@ describe('rules requiring type information', () => {
   });
 
   describe('`typescript` is not installed', () => {
+    it('turns off the rules throwing without type information, and leaves the other ones on', async () => {
+      const configResult = await computeEslintConfig(
+        {functional: FUNCTIONAL_OPTIONS},
+        {internalOptions: {}},
+      );
+
+      expect(configResult.getRuleSeverities('functional')).toMatchObject({
+        'functional/immutable-data': 0,
+        'functional/functional-parameters': 1,
+      });
+      expect(configResult.getConfigByUnPostfix('functional/@type-information')).toBeUndefined();
+    });
+
     // Otherwise projects without TypeScript would crash on loading the parser
-    it('creates a separate config with "typed" rules, but sets up no parser', async () => {
+    it('sets up no parser', async () => {
       const configResult = await computeEslintConfig('eslintPlugin', {internalOptions: {}});
 
-      expect(
-        configResult.getConfigByUnPostfix('eslint-plugin/@type-information')?.rules,
-      ).toStrictEqual({'eslint-plugin/no-property-in-node': 2});
       expect(
         configResult.config.map(({languageOptions}) => languageOptions?.['parser']),
       ).not.toContainEqual(
@@ -290,6 +301,26 @@ describe('rules requiring type information', () => {
           meta: expect.objectContaining({name: 'typescript-eslint/parser'}) as unknown,
         }) as unknown,
       );
+    });
+
+    it('lints a TypeScript file without type annotations', async () => {
+      const lintResults = await testEslintConfig({js: true, un: true}, FIXTURES.nullishCoalescing, {
+        searchFixturesRelativeToPath: import.meta.dirname,
+        internalOptions: {},
+      });
+
+      expect(lintResults.flatMap(({messages}) => messages)).toStrictEqual([]);
+    });
+
+    it('still moves these rules if `typeInfoRules` is set to `splitOnly`', async () => {
+      const configResult = await computeEslintConfig('eslintPlugin', {
+        un: {typeInfoRules: 'splitOnly'},
+        internalOptions: {},
+      });
+
+      expect(
+        configResult.getConfigByUnPostfix('eslint-plugin/@type-information')?.rules,
+      ).toStrictEqual({'eslint-plugin/no-property-in-node': 2});
     });
   });
 

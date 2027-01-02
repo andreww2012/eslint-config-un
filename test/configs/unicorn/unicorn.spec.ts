@@ -203,6 +203,7 @@ describe('rules', async () => {
 
   it('enables `unicorn/no-non-function-verb-prefix` rule only in files with type information', async () => {
     const configResultWithTypeInfoSplit = await computeEslintConfig('unicorn', {
+      un: {typeInfoRules: 'splitOnly'},
       internalOptions: {},
     });
 

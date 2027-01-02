@@ -116,6 +116,7 @@ describe('rules', async () => {
 
   it('enables `sonar/no-ignored-return` and `sonar/strings-comparison` rules only in files with type information', async () => {
     const configResultWithTypeInfoSplit = await computeEslintConfig('sonar', {
+      un: {typeInfoRules: 'splitOnly'},
       internalOptions: {},
     });
 

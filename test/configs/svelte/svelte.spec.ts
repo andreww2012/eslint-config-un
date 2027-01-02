@@ -168,6 +168,7 @@ describe('rules', async () => {
 
   it('enables `svelte/no-unused-props` and `svelte/require-event-prefix` rules only in files with type information', async () => {
     const configResultWithTypeInfoSplit = await computeEslintConfig('svelte', {
+      un: {typeInfoRules: 'splitOnly'},
       internalOptions: {},
     });
 

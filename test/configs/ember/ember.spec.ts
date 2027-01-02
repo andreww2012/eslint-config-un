@@ -134,6 +134,7 @@ describe('rules', async () => {
 
   it('enables `ember/template-no-deprecated` rule only in files with type information', async () => {
     const configResultWithTypeInfoSplit = await computeEslintConfig('ember', {
+      un: {typeInfoRules: 'splitOnly'},
       internalOptions: {},
     });
 

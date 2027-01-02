@@ -51,12 +51,12 @@ This way a rule never crashes on a file without type information, and you don't 
 
 The value of `typeInfoRules`, or its `mode` property, chooses the strategy:
 
-| Mode         | What happens                                                                                                                                                                                                                        |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `splitOnly`  | The rules are moved, but no parser is configured: the project service comes from the [`ts`] Config. **The default when the [`ts`] Config is enabled**, which is the most common case                                                |
-| `standalone` | The rules are moved, and the parser, including the project service, is configured in the generated config. That config only covers TypeScript files. The default when the [`ts`] Config is disabled but [`typescript`] is installed |
-| `asIs`       | Nothing is moved, and the rules stay in their original Configs. Making type information available to them is up to you                                                                                                              |
-| `disabled`   | Nothing is moved, and every rule that throws without type information is turned off everywhere. Rules that only work partially without it stay enabled                                                                              |
+| Mode         | What happens                                                                                                                                                                                                                               |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `splitOnly`  | The rules are moved, but no parser is configured: the project service comes from the [`ts`] Config. **The default when the [`ts`] Config is enabled**, which is the most common case                                                       |
+| `standalone` | The rules are moved, and the parser, including the project service, is configured in the generated config. That config only covers TypeScript files. The default when the [`ts`] Config is disabled but [`typescript`] is installed        |
+| `asIs`       | Nothing is moved, and the rules stay in their original Configs. Making type information available to them is up to you                                                                                                                     |
+| `disabled`   | Nothing is moved, and every rule that throws without type information is turned off everywhere. Rules that only work partially without it stay enabled. The default when the [`ts`] Config is disabled and [`typescript`] is not installed |
 
 :::note
 The following configs are never split, so for them every mode except `disabled` behaves like `asIs`:
