@@ -109,7 +109,7 @@ describe('rules', async () => {
     const results = await testEslintConfig(
       {astro: true, node: true},
       FIXTURES.frontmatterWithTopLevelAwait,
-      import.meta.dirname,
+      {searchFixturesRelativeToPath: import.meta.dirname, un: {mode: 'lib'}},
     );
 
     expect(

@@ -419,6 +419,10 @@ export interface EslintConfigUnOptions<
    * Depending on the value, will affect the following rules:
    * - [`import/no-extraneous-dependencies`](https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/no-extraneous-dependencies.md):
    *   importing from `devDependencies` will be forbidden in `lib` mode
+   * - [`node/no-top-level-await`](https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/no-top-level-await.md)
+   *   and
+   *   [`node/no-unpublished-require`](https://github.com/eslint-community/eslint-plugin-n/blob/HEAD/docs/rules/no-unpublished-require.md):
+   *   only enabled in `lib` mode
    * @default 'app'
    */
   mode?: 'app' | 'lib';

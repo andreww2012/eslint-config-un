@@ -594,6 +594,7 @@ export const resolveFlatConfigEntries = async <const ExtraPlugins extends ExtraP
     ?.addConfig(['config-files', {applyUserFilesAndIgnores: false}], {
       files: [...GLOB_CONFIG_FILES],
     })
+    .disableAnyRule('node', 'no-top-level-await')
     .disableAnyRule('node', 'no-unpublished-require')
     // Tools load config files only to run them, so global mutations there are intended
     .disableAnyRule('unicorn', 'no-top-level-side-effects');

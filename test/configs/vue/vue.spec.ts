@@ -131,7 +131,7 @@ describe('rules', () => {
     const results = await testEslintConfig(
       {vue: true, node: true},
       FIXTURES.scriptSetupWithTopLevelAwait,
-      import.meta.dirname,
+      {searchFixturesRelativeToPath: import.meta.dirname, un: {mode: 'lib'}},
     );
 
     expect(
