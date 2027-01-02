@@ -1,3 +1,12 @@
+import path from 'node:path';
+import {up as findUpPackageJson} from 'empathic/package';
+import {allKeyed} from '#src/utils';
+
+vi.mock(import('empathic/package'), async (importOriginal) => {
+  const original = await importOriginal();
+  return {...original, up: vi.fn<typeof original.up>(original.up)};
+});
+
 describe('basic tests', () => {
   it('creates `cli` eslint config and loads `unicorn` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('cli');
@@ -60,6 +69,7 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  commonjsPackageJson: 'commonjs-package/package.json',
   iifeAsync: 'bin/iife-async.js',
 } as const;
 
@@ -107,6 +117,49 @@ describe('rules', async () => {
     );
 
     expect(error?.message).toMatchInlineSnapshot('"Prefer top-level await over an async IIFE."');
+  });
+
+  describe('in CommonJS packages', () => {
+    beforeEach(() => {
+      vi.mocked(findUpPackageJson).mockReturnValue(
+        path.join(import.meta.dirname, 'fixtures', FIXTURES.commonjsPackageJson),
+      );
+    });
+
+    afterEach(() => {
+      vi.mocked(findUpPackageJson).mockReset();
+    });
+
+    it.each([
+      {filePath: 'bin/file.js', severity: 0},
+      {filePath: 'bin/file.ts', severity: 0},
+      {filePath: 'bin/file.mjs', severity: 2},
+      {filePath: 'bin/file.mts', severity: 2},
+      {filePath: 'src/file.js', severity: undefined},
+    ])(
+      'sets severity of `unicorn/prefer-top-level-await` rule to $severity in `$filePath`',
+      async ({filePath, severity}) => {
+        const commonjsPackageConfigResult = await computeEslintConfig('cli');
+
+        const severities = await commonjsPackageConfigResult.getRuleSeveritiesForFile(filePath);
+
+        expect(severities['unicorn/prefer-top-level-await']).toBe(severity);
+      },
+    );
+
+    it('respects `overrides` and `ignores` in `cli/commonjs` eslint config', async () => {
+      const commonjsPackageConfigResult = await computeEslintConfig({
+        cli: {ignores: ['bin/ignored.js'], overrides: {'unicorn/prefer-top-level-await': 1}},
+      });
+
+      const {severities, severitiesInIgnored} = await allKeyed({
+        severities: commonjsPackageConfigResult.getRuleSeveritiesForFile('bin/file.js'),
+        severitiesInIgnored: commonjsPackageConfigResult.getRuleSeveritiesForFile('bin/ignored.js'),
+      });
+
+      expect(severities['unicorn/prefer-top-level-await']).toBe(1);
+      expect(severitiesInIgnored['unicorn/prefer-top-level-await']).toBeUndefined();
+    });
   });
 });
 

@@ -96,7 +96,7 @@ oxlint can't run everything ESLint runs, so the following is left out of the gen
 
 - **Settings apply to every file**, as oxlint only has settings for the whole config, so the settings of all the flat config entries are merged.
 - **Whether a file is a module or a script depends on its extension and its code.**
-  oxlint parses `.cjs` and `.cts` files as scripts, and so it does `.js` and `.ts` files without `import` or `export`, while ESLint parses every file as a module.
+  oxlint parses `.cjs` and `.cts` files as scripts, and so it does `.js` and `.ts` files without `import` or `export`, while ESLint parses every file except `.cjs` ones as a module.
   The top-level declarations of a script are globals, so [`no-redeclare`](https://eslint.org/docs/latest/rules/no-redeclare) and [`ts/no-redeclare`](https://typescript-eslint.io/rules/no-redeclare) get `builtinGlobals: false`.
   Without it, they would report every `const crypto = require('node:crypto')`.
 - **In component files, the problems with the whole file are reported at the start of the script part**, not at the start of the file.
