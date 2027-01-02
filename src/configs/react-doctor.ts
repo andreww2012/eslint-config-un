@@ -1,4 +1,6 @@
 // cspell:ignore clickjacking glsl pressable raycaster readback renderitem scrollview supabase treegrid useselector webgpu
+import fs from 'node:fs';
+import path from 'node:path';
 import * as findUp from 'empathic/find';
 import type {UnConfigContext} from '../config-un/shared';
 import {
@@ -193,6 +195,20 @@ export interface ReactDoctorPluginSettings {
    * framework with a sub-config only counts if the sub-config is enabled
    */
   framework?: ReactDoctorFramework;
+
+  /**
+   * The absolute path of the root directory of the app.
+   * Some rules need it to look into other files, like `react-doctor/anchor-target-exists`, which
+   * looks for the target of a link.
+   *
+   * In a monorepo with a single ESLint config, it can be set for every app separately in
+   * `extraConfigs`.
+   * It isn't set by default if `configNextJs` is enabled and there is no `app` or `pages` directory
+   * (also in `src`) in the default directory: some rules about Next.js would report nothing with a
+   * wrong one
+   * @default // `dirname` root option, or the current working directory
+   */
+  rootDirectory?: string;
 
   /**
    * The major version of [FlashList](https://shopify.github.io/flash-list) checked by the rules
@@ -862,6 +878,8 @@ const PORTED_RULES_SETTINGS = {
 
 const DEFAULT_FILES = [GLOB_JS_TS_X] as const;
 
+const NEXT_ROUTER_DIRECTORIES = ['app', 'pages', 'src/app', 'src/pages'] as const;
+
 export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
   enabledBy: false,
   requires: {pluginLoadable: 'react-doctor'},
@@ -902,6 +920,13 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
     (packageName) => packagesInfo[packageName] != null,
   );
 
+  // With this setting, the rules only look for the App Router right in the directory
+  const isProjectDirectoryAppRoot =
+    !configNextJs ||
+    NEXT_ROUTER_DIRECTORIES.some((directory) =>
+      fs.existsSync(path.join(context.projectDirectory, directory)),
+    );
+
   const settings = {
     'react-doctor': {
       ...PORTED_RULES_SETTINGS,
@@ -914,6 +939,7 @@ export default defineUnConfig<ReactDoctorEslintConfigOptions>('reactDoctor', {
         allowConstantExport: packagesInfo.vite != null,
       },
       framework,
+      ...(isProjectDirectoryAppRoot && {rootDirectory: context.projectDirectory}),
       ...(shopifyFlashListMajorVersion != null && {shopifyFlashListMajorVersion}),
       ...userPluginSettings,
       capabilities: resolveArrayOrBooleanRecord(

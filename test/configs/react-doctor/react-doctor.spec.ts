@@ -1,3 +1,4 @@
+import path from 'node:path';
 import {file as findUpFile} from 'empathic/find';
 
 const SHADCN_CONFIG_FILE_NAME = vi.hoisted(() => 'components.json');
@@ -90,7 +91,9 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  linksToIds: 'anchor-app/src/header.jsx',
   listWithIndexKeys: 'list-with-index-keys.jsx',
+  nextErrorPageInMonorepo: 'nextjs-monorepo/apps/web/app/error.jsx',
   reactRouterDomImport: 'react-router-dom-import.jsx',
 } as const;
 
@@ -338,12 +341,55 @@ describe('plugin settings', () => {
     });
   });
 
+  it('passes the root directory, so that `react-doctor/anchor-target-exists` rule finds the ids in other files', async () => {
+    const results = await testEslintConfig('reactDoctor', FIXTURES.linksToIds, {
+      searchFixturesRelativeToPath: import.meta.dirname,
+      un: {dirname: path.join(import.meta.dirname, 'fixtures/anchor-app')},
+    });
+
+    expect(
+      findLintMessageFromLintResults(
+        results,
+        FIXTURES.linksToIds,
+        'react-doctor/anchor-target-exists',
+        {all: true},
+      ).map(({line}) => line),
+    ).toStrictEqual([
+      // The link to the id that no file has
+      4,
+    ]);
+  });
+
+  it.each([
+    ['is not in the root directory of the project', 'fixtures/nextjs-monorepo'],
+    ['is the root directory of the project', 'fixtures/nextjs-monorepo/apps/web'],
+  ])(
+    '`react-doctor/nextjs-error-boundary-missing-use-client` rule fires when the Next.js app %s',
+    async (_, directory) => {
+      addInstalledPackages({next: '16.0.0'});
+
+      const results = await testEslintConfig('reactDoctor', FIXTURES.nextErrorPageInMonorepo, {
+        searchFixturesRelativeToPath: import.meta.dirname,
+        un: {dirname: path.join(import.meta.dirname, directory)},
+      });
+
+      expect(
+        findLintMessageFromLintResults(
+          results,
+          FIXTURES.nextErrorPageInMonorepo,
+          'react-doctor/nextjs-error-boundary-missing-use-client',
+        ),
+      ).toBeDefined();
+    },
+  );
+
   it('uses user-provided settings over the default ones', async () => {
     const SETTINGS = {
       capabilities: ['react', 'react:19'],
       framework: 'vite',
       jsxBooleanValue: {mode: 'always'},
       portedRuleMode: 'curated',
+      rootDirectory: '/project',
     } as const;
 
     await expect(
