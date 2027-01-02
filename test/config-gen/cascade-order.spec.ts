@@ -288,6 +288,7 @@ describe('cascade order', () => {
       eslint-config-un/unused-imports/no-unused-imports
       eslint-config-un/unused-imports/no-unused-vars
       eslint-config-un/vitest
+      eslint-config-un/vitest/js
       eslint-config-un/vitest/ts
       eslint-config-un/vitest/no-only-tests
       eslint-config-un/vue

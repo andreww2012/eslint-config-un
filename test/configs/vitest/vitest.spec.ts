@@ -1,3 +1,5 @@
+import {allKeyed} from '#src/utils';
+
 beforeEach(() => {
   addInstalledPackages({vitest: '2.0.0'});
 });
@@ -113,6 +115,26 @@ describe('rules', async () => {
     );
 
     expect(error?.message).toMatchInlineSnapshot('"Use `toBe` instead"');
+  });
+
+  it('keeps `vitest/require-mock-type-parameters` rule off in JavaScript files with `forceSeverity`', async () => {
+    const {getRuleSeveritiesForFile} = await computeEslintConfig({
+      vitest: {forceSeverity: 'error'},
+    });
+
+    const severities = await getRuleSeveritiesForFile('a.test.js');
+
+    expect(severities['vitest/require-mock-type-parameters']).toBe(0);
+  });
+
+  it('only enables `vitest/require-mock-type-parameters` rule in TypeScript files', async () => {
+    const {jsSeverities, tsSeverities} = await allKeyed({
+      jsSeverities: configResult.getRuleSeveritiesForFile('a.test.js'),
+      tsSeverities: configResult.getRuleSeveritiesForFile('a.test.ts'),
+    });
+
+    expect(jsSeverities['vitest/require-mock-type-parameters']).toBe(0);
+    expect(tsSeverities['vitest/require-mock-type-parameters']).toBe(1);
   });
 });
 
