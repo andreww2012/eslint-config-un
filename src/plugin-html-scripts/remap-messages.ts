@@ -54,6 +54,21 @@ const isInsideScriptLine = (html: string, index: number, scriptEnd: number) =>
   !LINE_BREAK_CHARACTER_REGEX.test(html[index - 1] || '') &&
   !LINE_BREAK_CHARACTER_REGEX.test(html[index] || '');
 
+const SCRIPT_CLOSING_TAG_START = '</script';
+
+/**
+ * Whether the browser would end the script in the middle of the fixed code
+ */
+const doesFixEndScript = ({range: [start, end], text}: Fix, virtualText: string) => {
+  // The fix may only add or remove a part of the tag
+  const partLength = SCRIPT_CLOSING_TAG_START.length - 1;
+  const fixedCode =
+    virtualText.slice(Math.max(start - partLength, 0), start) +
+    text +
+    virtualText.slice(end, end + partLength);
+  return fixedCode.toLowerCase().includes(SCRIPT_CLOSING_TAG_START);
+};
+
 const remapFix = (fix: Fix, context: RemapContext): Fix | undefined => {
   const {html, script} = context;
   const {code, indent} = script;
@@ -89,7 +104,7 @@ const remapFix = (fix: Fix, context: RemapContext): Fix | undefined => {
 const remapMessage = (
   message: Eslint.Linter.LintMessage,
   context: RemapContext,
-): Eslint.Linter.LintMessage => {
+): Eslint.Linter.LintMessage | undefined => {
   // Messages without a line or a column apply to the whole file
   if (!message.line || !message.column) {
     return message;
@@ -97,6 +112,14 @@ const remapMessage = (
 
   const {code} = context.script;
   const {fix, suggestions, endLine, endColumn, ...messageRest} = message;
+
+  // The problem is reported for the code that avoids the closing tag, so it can't be solved
+  const virtualText = code.toString();
+  const fixes = [fix, ...(suggestions || []).map((suggestion) => suggestion.fix)];
+  if (fixes.some((fixOrNothing) => fixOrNothing && doesFixEndScript(fixOrNothing, virtualText))) {
+    return undefined;
+  }
+
   const remappedFix = fix && remapFix(fix, context);
   const endLocation =
     endLine && endColumn
@@ -120,4 +143,4 @@ const remapMessage = (
 export const remapMessages = (
   messages: readonly Eslint.Linter.LintMessage[],
   context: RemapContext,
-) => messages.map((message) => remapMessage(message, context));
+) => messages.flatMap((message) => remapMessage(message, context) || []);

@@ -9,7 +9,9 @@ import {
   GLOB_MARKDOWN,
   GLOB_MDX,
   GLOB_SOML,
+  GLOB_SVELTE,
   GLOB_TOML,
+  GLOB_VUE,
   GLOB_YML_YAML,
   OFF,
   WARNING,
@@ -1460,6 +1462,23 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
       /* v8 ignore stop */
     })
     .addOverrides();
+
+  // In components, `</script>` ends the script even inside of a string, and the fixes of these rules
+  // would undo the usual ways to avoid that, like `'</scr' + 'ipt>'` and `'\x3C/script>'`
+  const componentFiles = [
+    ...(configsMeta.svelte.enabled ? [GLOB_SVELTE] : []),
+    ...(configsMeta.vue.enabled ? [GLOB_VUE] : []),
+  ];
+  const configBuilderComponents = context.createConfigBuilder(componentFiles.length > 0, 'unicorn');
+  configBuilderComponents
+    ?.addConfig([
+      'unicorn/components',
+      {
+        filesDefault: componentFiles,
+      },
+    ])
+    .addRule('no-useless-concat', OFF)
+    .addRule('prefer-literal-ascii', OFF);
 
   // Each `<script>` tag is linted as a file of its own, so an empty one would be reported
   const configBuilderHtmlScripts = context.createConfigBuilder(
