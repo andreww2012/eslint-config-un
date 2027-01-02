@@ -73,6 +73,8 @@ const FIXTURES = {
   importBuiltinNodeModuleWithoutNodeProtocol: 'import-builtin-node-module-without-node-protocol.js',
   packageJsonWithEnginesNodeFrom14: 'package-json-engines-node-from-14',
   packageJsonWithEnginesNodeFrom20_11: 'package-json-engines-node-from-20-11',
+  packageJsonWithEnginesNodeFrom22_15: 'package-json-engines-node-from-22-15',
+  packageJsonWithEnginesNodeFrom22_16: 'package-json-engines-node-from-22-16',
   packageJsonWithEnginesNodeFrom24: 'package-json-engines-node-from-24',
   packageJsonWithoutEnginesNode: 'package-json-without-engines-node',
 } as const;
@@ -115,8 +117,8 @@ describe('rules', () => {
       vi.doUnmock(import('empathic/package'));
     });
 
-    it('leaves the rule untouched if it supports `import.meta`', async () => {
-      mockUserPackageJsonPath(FIXTURES.packageJsonWithEnginesNodeFrom20_11);
+    it('leaves the rule untouched if the properties are stable', async () => {
+      mockUserPackageJsonPath(FIXTURES.packageJsonWithEnginesNodeFrom22_16);
 
       const configResult = await computeEslintConfig('node');
 
@@ -125,15 +127,20 @@ describe('rules', () => {
       ).toBeUndefined();
     });
 
-    it('disables the rule if it does not support `import.meta`', async () => {
-      mockUserPackageJsonPath(FIXTURES.packageJsonWithEnginesNodeFrom14);
+    it.each([
+      FIXTURES.packageJsonWithEnginesNodeFrom14,
+      FIXTURES.packageJsonWithEnginesNodeFrom20_11,
+      FIXTURES.packageJsonWithEnginesNodeFrom22_15,
+    ])(
+      'disables the rule if the properties are missing or experimental in `%s`',
+      async (fixture) => {
+        mockUserPackageJsonPath(fixture);
 
-      const configResult = await computeEslintConfig('node');
+        const configResult = await computeEslintConfig('node');
 
-      expect(
-        configResult.getRuleEntrySeverity('node', 'unicorn/prefer-import-meta-properties'),
-      ).toBe(0);
-    });
+        expect(configResult.getRuleEntry('node', 'unicorn/prefer-import-meta-properties')).toBe(0);
+      },
+    );
 
     it('disables the rule if `engines.node` is not set in package.json', async () => {
       mockUserPackageJsonPath(FIXTURES.packageJsonWithoutEnginesNode);

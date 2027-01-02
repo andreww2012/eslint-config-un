@@ -14,7 +14,7 @@ See [Built-in replacements](/guides/replacing-rules#built-in-replacements) for t
 
 ### Rules that depend on the Node.js version
 
-Some rules only make sense from a certain Node.js version: [`unicorn/prefer-import-meta-properties`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-import-meta-properties.md) needs `>=20.11`, and [`unicorn/prefer-dispose`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-dispose.md), if you turn it on, needs `>=24`.
+Some rules only make sense from a certain Node.js version: [`unicorn/prefer-import-meta-properties`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-import-meta-properties.md) needs `^22.16 || >=24`, and [`unicorn/prefer-dispose`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/HEAD/docs/rules/prefer-dispose.md), if you turn it on, needs `>=24`.
 
 Whether they are turned off is decided by the `engines.node` field of your `package.json`.
 See [Specifying the supported Node.js version](/configs/node#specifying-the-supported-nodejs-version).
