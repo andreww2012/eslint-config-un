@@ -96,6 +96,22 @@ export default eslintConfig({
 
 The [`svelte`](/configs/svelte) Config warns you about it.
 
+## `package.json` and oxfmt
+
+Unlike Prettier, oxfmt sorts the properties of `package.json`, in its own order.
+That is why the [`package-json/order-properties`](https://github.com/michaelfaith/eslint-plugin-package-json/blob/HEAD/docs/rules/order-properties.md) rule is off by default if oxfmt is installed.
+If you turned off its `sortPackageJson` option, set `order` of the [`packageJson`](/configs/package-json) Config to turn the rule back on:
+
+```ts
+export default eslintConfig({
+  configs: {
+    packageJson: {
+      order: 'sort-package-json',
+    },
+  },
+});
+```
+
 ## Vue templates and whitespace
 
 Prettier and oxfmt add whitespace at the edges of template elements, unless `htmlWhitespaceSensitivity` is `strict`.

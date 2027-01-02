@@ -69,11 +69,14 @@ interface RequireFieldsOption {
 export interface PackageJsonEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends UnFlatConfigEntryBase<ExtraPlugins, 'package-json'>, RequireFieldsOption {
   /**
-   * The sorting order of package properties
+   * The sorting order of package properties.
+   *
+   * If [`oxfmt`](https://npmx.dev/oxfmt) is installed, the order is only enforced when you set this
+   * option, because by default oxfmt sorts `package.json` too, but in its own order.
    *
    * Affected rule:
    * - [`package-json/order-properties`](https://github.com/michaelfaith/eslint-plugin-package-json/blob/HEAD/docs/rules/order-properties.md)
-   * @default 'sort-package-json'
+   * @default 'sort-package-json' // if `oxfmt` package is not installed
    */
   order?: GetRuleOptions<'package-json', 'order-properties'>['order'];
 
@@ -283,7 +286,6 @@ export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
   supportsMultipleConfigs: true,
 })((context, optionsRaw) => {
   const optionsResolved = assignDefaults(optionsRaw, {
-    order: 'sort-package-json',
     repositoryShorthand: 'object',
     publishable: false,
     allowedDistTags: true,
@@ -362,7 +364,9 @@ export default defineUnConfig<PackageJsonEslintConfigOptions>('packageJson', {
     .addRule('no-nonportable-scripts', ERROR)
     .addRule('no-redundant-files', ERROR) // 🟢
     .addRule('no-redundant-publishConfig', ERROR) // 🟢
-    .addRule('order-properties', ERROR, [{order}]) // 🎨
+    .addRule('order-properties', order == null && context.packagesInfo.oxfmt ? OFF : ERROR, [
+      {order: order || 'sort-package-json'},
+    ]) // 🎨
     .addRule('prefer-rolling-workspace-spec', OFF)
     .addRule('prefer-scoped-name', OFF)
     .addRule('repository-shorthand', ERROR, [

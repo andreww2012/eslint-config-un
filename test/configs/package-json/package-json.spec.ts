@@ -1,5 +1,6 @@
 import {detect as detectPackageManager} from 'package-manager-detector/detect';
 import type {GetRuleOptions} from '#src/eslint/eslint-types';
+import {allKeyed} from '#src/utils';
 import {expectSameReportsWithJsonConfig} from '../../helpers/json-config';
 
 const DETECTED_PACKAGE_MANAGER = {name: 'pnpm', agent: 'pnpm', version: '11.0.0'} as const;
@@ -195,6 +196,22 @@ describe('options', () => {
       expect(
         configResult.getRuleEntryOptions('package-json', 'package-json/order-properties'),
       ).toStrictEqual([{order: ORDER}]);
+    });
+
+    it('disables `package-json/order-properties` rule if `oxfmt` is installed and option is not set', async () => {
+      addInstalledPackages({oxfmt: '0.60.0'});
+
+      const {byDefault, withOrder} = await allKeyed({
+        byDefault: computeEslintConfig('packageJson'),
+        withOrder: computeEslintConfig({packageJson: {order: 'sort-package-json'}}),
+      });
+
+      expect(byDefault.getRuleEntrySeverity('package-json', 'package-json/order-properties')).toBe(
+        0,
+      );
+      expect(withOrder.getRuleEntrySeverity('package-json', 'package-json/order-properties')).toBe(
+        2,
+      );
     });
   });
 
