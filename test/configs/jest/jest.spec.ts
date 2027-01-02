@@ -3,7 +3,7 @@ beforeEach(() => {
 });
 
 describe('basic tests', () => {
-  it('creates `jest` eslint config and loads `jest` plugin if set to `true`', async () => {
+  it('creates `jest` and `jest/globals` eslint configs and loads `jest` plugin if set to `true`', async () => {
     const configResult = await computeEslintConfig('jest');
 
     const config = configResult.getConfigByUnPostfix('jest');
@@ -21,13 +21,18 @@ describe('basic tests', () => {
     );
     expect(config?.ignores?.length).toBeGreaterThan(0);
 
+    expect(configResult.getConfigByUnPostfix('jest/globals')?.files).toMatchInlineSnapshot(
+      '["**/__mocks__/**/*.?([cm])[jt]s?(x)", "**/{jest[.-]setup,setup[.-]jest,setupTests}.?([cm])[jt]s?(x)"]',
+    );
+
     expect(configResult.getLoadedPlugin('jest')).toBeDefined();
   });
 
-  it('does not create `jest` eslint config and does not load `jest` plugin if set to `false`', async () => {
+  it('does not create `jest` and `jest/globals` eslint configs and does not load `jest` plugin if set to `false`', async () => {
     const configResult = await computeEslintConfig({jest: false});
 
     expect(configResult.getConfigByUnPostfix('jest')).toBeUndefined();
+    expect(configResult.getConfigByUnPostfix('jest/globals')).toBeUndefined();
     expect(configResult.getLoadedPlugin('jest')).toBeUndefined();
   });
 
@@ -89,6 +94,9 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  mockModule: '__mocks__/api.js',
+  setupFile: 'jest.setup.js',
+  setupFileOfCreateReactApp: 'setupTests.js',
   testWithOnlyModifier: 'only-modifier/test.spec.js',
 } as const;
 
@@ -102,6 +110,15 @@ describe('rules', async () => {
       'jest/no-hooks': 0,
     });
   });
+
+  it.each([FIXTURES.mockModule, FIXTURES.setupFile, FIXTURES.setupFileOfCreateReactApp])(
+    'defines the globals of Jest in `%s`',
+    async (fixture) => {
+      const results = await testEslintConfig({jest: true, js: true}, fixture, import.meta.dirname);
+
+      expect(findLintMessageFromLintResults(results, fixture, 'no-undef')).toBeUndefined();
+    },
+  );
 
   it('`jest/no-focused-tests` rule fires on a test with `.only` modifier', async () => {
     const results = await testEslintConfig('jest', FIXTURES.testWithOnlyModifier, {

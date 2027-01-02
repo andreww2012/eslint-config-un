@@ -93,6 +93,10 @@ interface JestExtendedSubConfigOptions<
  * 📁 Default `files`:
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *
+ * The globals of Jest are also defined in the mocks and setup files:
+ * - <code>**&#47;_\_mocks_\_/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ * - <code>**&#47;{jest[.-]setup,setup[.-]jest,setupTests}.?([cm])[jt]s?(x)</code>
  */
 export interface JestEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
@@ -432,6 +436,14 @@ export default defineUnConfig<JestEslintConfigOptions>('jest', {
 
   generateConfigNoOnlyTests(context, 'jest', configNoOnlyTests, optionsResolved, {
     filesDefault: defaultJestFiles,
+  });
+
+  configBuilder?.addConfig(['jest/globals', {applyUserFilesAndIgnores: false}], {
+    ...defaultJestEslintConfig,
+    files: [
+      `**/__mocks__/**/*.${GLOB_JS_TS_X_EXTENSION}`,
+      `**/{jest[.-]setup,setup[.-]jest,setupTests}.${GLOB_JS_TS_X_EXTENSION}`,
+    ],
   });
 
   const defaultJestTypescriptFiles = generateDefaultTestFiles(GLOB_TS_X_EXTENSION);

@@ -18,6 +18,9 @@ import {
  * 📁 Default `files`:
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *
+ * The globals of Cypress are also defined in the `cypress` directory
+ * (<code>**&#47;cypress&#47;**&#47;*.?([cm])[jt]s?(x)</code>), where the support files are.
  */
 export interface CypressEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
@@ -70,6 +73,11 @@ export default defineUnConfig<CypressEslintConfigOptions>('cypress', {
     .addRule('unsafe-to-chain-command', ERROR) // 🟢
     .enableConfigTesterForPlugin('cypress')
     .addOverrides();
+
+  configBuilder?.addConfig(['cypress/globals', {applyUserFilesAndIgnores: false}], {
+    files: [`**/cypress/**/*.${GLOB_JS_TS_X_EXTENSION}`],
+    languageOptions: eslintPluginCypress?.configs.globals.languageOptions,
+  });
 
   const {configNoOnlyTests} = optionsResolved;
   generateConfigNoOnlyTests(context, 'cypress', configNoOnlyTests, optionsResolved, {
