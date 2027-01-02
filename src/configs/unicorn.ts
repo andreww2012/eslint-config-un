@@ -917,9 +917,9 @@ export default defineUnConfig<UnicornEslintConfigOptions>(
     .addRule('no-useless-spread', ERROR)
     .addRule('no-useless-switch-case', ERROR)
     .addRule('no-useless-template-literals', ERROR)
-    .addRule('no-useless-undefined', ERROR, [
-      {checkArguments: false, checkArrowFunctionBody: false},
-    ])
+    // Removes the `return undefined` that `consistent-return` and `array-callback-return` require.
+    // `no-undef-init` still reports `let a = undefined`
+    .addRule('no-useless-undefined', OFF)
     .addRule('no-using-resource-escape', ERROR)
     .addRule('no-xor-as-exponentiation', ERROR)
     .addRule('no-zero-fractions', ERROR)
