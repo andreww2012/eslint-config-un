@@ -1,5 +1,7 @@
-import {ERROR, GLOB_JS_TS_X, WARNING} from '../constants';
+import {intersectParentConfigFilesWithProvidedFiles} from '../config-un/shared';
+import {ERROR, GLOB_JS_TS_X, GLOB_JS_TS_X_EXTENSION, WARNING} from '../constants';
 import type {MaybeReadonlyArray} from '../utils';
+import {resolveFilesOption, resolveIgnoresOption} from './shared';
 import {
   type ExtraPluginsType,
   type UnFlatConfigEntryBase,
@@ -25,11 +27,27 @@ export interface NextJsPluginSettings {
 /**
  * [Next.js](https://nextjs.org) specific rules.
  *
+ * Also allows default exports
+ * ([`import/no-default-export`](https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/no-default-export.md)
+ * rule) in the files of the App Router that must have them (like `page`, `layout` or `robots`) in any
+ * `app` directory, and in all files in any `pages` directory.
+ *
  * 📁 Default `files`: <code>**&#47;*.?([cm])[jt]s?(x)</code>
  */
 export interface NextJsEslintConfigOptions<
   ExtraPlugins extends ExtraPluginsType = never,
 > extends UnFlatConfigEntryBase<ExtraPlugins, 'nextjs'> {}
+
+const FILES_WITH_DEFAULT_EXPORT = [
+  // https://nextjs.org/docs/app/api-reference/file-conventions
+  `**/app/**/{default,error,forbidden,global-error,global-not-found,layout,loading,not-found,page,template,unauthorized}.${GLOB_JS_TS_X_EXTENSION}`,
+  // https://nextjs.org/docs/app/api-reference/file-conventions/metadata
+  `**/app/**/{manifest,robots,sitemap}.${GLOB_JS_TS_X_EXTENSION}`,
+  // cspell:disable-next-line
+  `**/app/**/{apple-icon,icon,opengraph-image,twitter-image}?([0-9]).${GLOB_JS_TS_X_EXTENSION}`,
+  // https://nextjs.org/docs/pages/building-your-application/routing/pages-and-layouts
+  `**/pages/**/*.${GLOB_JS_TS_X_EXTENSION}`,
+] as const;
 
 export default defineUnConfig<NextJsEslintConfigOptions>(
   // eslint-disable-next-line case-police/string-check -- Preserve the public option name
@@ -85,4 +103,23 @@ export default defineUnConfig<NextJsEslintConfigOptions>(
     ) // 🟡
     .enableConfigTesterForPlugin('nextjs')
     .addOverrides();
+
+  const files = resolveFilesOption(optionsResolved.files, [GLOB_JS_TS_X]);
+  if (files.length > 0) {
+    configBuilder
+      ?.addConfig(
+        [
+          'nextjs/allow-default-export',
+          {
+            applyUserFilesAndIgnores: false,
+            ignoresDefault: resolveIgnoresOption(optionsResolved.ignores, []),
+          },
+        ],
+        {
+          files: intersectParentConfigFilesWithProvidedFiles(files, [...FILES_WITH_DEFAULT_EXPORT]),
+        },
+      )
+      .disableAnyRule('import', 'no-default-export')
+      .addOverrides({onlyAny: true});
+  }
 });
