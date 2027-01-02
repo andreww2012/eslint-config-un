@@ -109,6 +109,63 @@ export const generateDefaultTestFiles = (
   ...(includeStorybookStories ? [`**/*.{stories,story}.${extensions}`] : []), // 115k, 2.2k
 ];
 
+const UNIT_TEST_RUNNERS = ['ava', 'jest', 'mocha', 'qunit', 'vitest'] as const;
+
+const CYPRESS_COMPONENT_TEST_FILES = `**/*.cy.${GLOB_JS_TS_X_EXTENSION}`;
+
+const IGNORES_OF_UNIT_TEST_RUNNERS = [
+  `**/{cypress,e2e,playwright}/**/*.${GLOB_JS_TS_X_EXTENSION}`,
+  // It may be a package about the runner with unit tests, like `packages/playwright/src`
+  `!**/{cypress,playwright}/**/src/**/*.${GLOB_JS_TS_X_EXTENSION}`,
+  CYPRESS_COMPONENT_TEST_FILES,
+] as const;
+
+const IGNORES_OF_BROWSER_TEST_RUNNERS = [
+  `**/__test?(s)__/**/*.${GLOB_JS_TS_X_EXTENSION}`,
+  `**/src/**/*[._-]{spec,test}.${GLOB_JS_TS_X_EXTENSION}`,
+  // Also directories and files named like `apps/web-e2e/src` and `src/home.e2e.spec.ts`
+  `!**/*{cypress,e2e,playwright}*/**/*.${GLOB_JS_TS_X_EXTENSION}`,
+  `!**/*e2e*.${GLOB_JS_TS_X_EXTENSION}`,
+  `!${CYPRESS_COMPONENT_TEST_FILES}`,
+] as const;
+
+const FILES_OF_BROWSER_TEST_RUNNERS = {
+  cypress: [`**/cypress/**/*.${GLOB_JS_TS_X_EXTENSION}`, CYPRESS_COMPONENT_TEST_FILES],
+  playwright: [`**/playwright/**/*.${GLOB_JS_TS_X_EXTENSION}`],
+} as const;
+
+/**
+ * The default `ignores` that keep the rules of a test runner away from the files that clearly belong
+ * to another enabled one.
+ * Files like `tests/home.spec.js` can belong to any of them, so they are not ignored.
+ * Nothing is ignored if the user sets `files` in any of the given options
+ */
+export const generateIgnoresOfOtherTestRunners = (
+  {configsMeta}: Pick<UnConfigContext, 'configsMeta'>,
+  testRunner: 'unit' | keyof typeof FILES_OF_BROWSER_TEST_RUNNERS,
+  ...options: readonly (boolean | UnFlatConfigEntryFilesAndIgnores | undefined)[]
+): readonly string[] => {
+  if (options.some((option) => typeof option === 'object' && option.files != null)) {
+    return [];
+  }
+
+  if (testRunner === 'unit') {
+    return configsMeta.cypress.enabled || configsMeta.playwright.enabled
+      ? IGNORES_OF_UNIT_TEST_RUNNERS
+      : [];
+  }
+
+  const otherBrowserTestRunner = testRunner === 'cypress' ? 'playwright' : 'cypress';
+  return [
+    ...(UNIT_TEST_RUNNERS.some((configName) => configsMeta[configName].enabled)
+      ? IGNORES_OF_BROWSER_TEST_RUNNERS
+      : []),
+    ...(configsMeta[otherBrowserTestRunner].enabled
+      ? FILES_OF_BROWSER_TEST_RUNNERS[otherBrowserTestRunner]
+      : []),
+  ];
+};
+
 export const TESTS_CONFIG_DEFAULT_FILES: readonly string[] = generateDefaultTestFiles(
   GLOB_JS_TS_X_EXTENSION,
   {
@@ -159,8 +216,10 @@ export const generateConfigNoOnlyTests = (
   parentConfig: boolean | UnFlatConfigEntryBase,
   {
     filesDefault,
+    ignoresDefault,
   }: {
     filesDefault?: readonly string[];
+    ignoresDefault?: readonly string[];
   } = {},
 ) => {
   // TODO inlining this fails the type tests with "Type instantiation is excessively deep"
@@ -180,6 +239,8 @@ export const generateConfigNoOnlyTests = (
       `${prefix}/no-only-tests`,
       {
         filesDefault,
+        ignoresDefault,
+        ignoresDefaultMergedWithUserIgnores: true,
       },
     ])
     .addRule('no-only-tests', ERROR)

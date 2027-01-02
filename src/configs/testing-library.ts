@@ -11,6 +11,7 @@ import {
   type NoOnlyTestsSubConfigEnabledByDefault,
   generateConfigNoOnlyTests,
   generateDefaultTestFiles,
+  generateIgnoresOfOtherTestRunners,
 } from './shared';
 import {
   type ExtraPluginsType,
@@ -132,6 +133,11 @@ interface ReactSubConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
  * 📁 Default `files`:
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *
+ * ❌ Default `ignores`: only if `cypress` or `playwright` config is enabled and `files` are not set
+ * - <code>**&#47;{cypress,e2e,playwright}&#47;**&#47;*.?([cm])[jt]s?(x)</code>, except in the `src`
+ *   directories inside of `cypress` and `playwright`
+ * - <code>**&#47;*.cy.?([cm])[jt]s?(x)</code>
  */
 export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
@@ -141,7 +147,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
    * Rules for
    * [Angular Testing Library](https://testing-library.com/docs/angular-testing-library/intro).
    *
-   * 📁 Default `files`: same as the parent config's default `files`
+   * 📁 Default `files` and `ignores`: same as the default ones of the parent config
    * @default true // if `angular` config is enabled
    */
   configAngular?:
@@ -154,7 +160,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
    * Rules for
    * [Marko Testing Library](https://testing-library.com/docs/marko-testing-library/intro).
    *
-   * 📁 Default `files`: same as the parent config's default `files`
+   * 📁 Default `files` and `ignores`: same as the default ones of the parent config
    * @default true // if `marko` package is installed
    */
   configMarko?:
@@ -167,7 +173,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
    * Rules for
    * [React Testing Library](https://testing-library.com/docs/react-testing-library/intro).
    *
-   * 📁 Default `files`: same as the parent config's default `files`
+   * 📁 Default `files` and `ignores`: same as the default ones of the parent config
    * @default true // if `react` config is enabled
    */
   configReact?: boolean | ReactSubConfigOptions<ExtraPlugins>;
@@ -176,7 +182,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
    * Rules for
    * [Svelte Testing Library](https://testing-library.com/docs/svelte-testing-library/intro).
    *
-   * 📁 Default `files`: same as the parent config's default `files`
+   * 📁 Default `files` and `ignores`: same as the default ones of the parent config
    * @default true // if `svelte` config is enabled
    */
   configSvelte?:
@@ -188,7 +194,7 @@ export interface TestingLibraryEslintConfigOptions<ExtraPlugins extends ExtraPlu
   /**
    * Rules for [Vue Testing Library](https://testing-library.com/docs/vue-testing-library/intro).
    *
-   * 📁 Default `files`: same as the parent config's default `files`
+   * 📁 Default `files` and `ignores`: same as the default ones of the parent config
    * @default true // if `vue` config is enabled
    */
   configVue?:
@@ -291,6 +297,8 @@ export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary
         `testing-library/${module}`,
         {
           filesDefault: configFilesFallback,
+          ignoresDefault: generateIgnoresOfOtherTestRunners(context, 'unit', optionsRaw, options),
+          ignoresDefaultMergedWithUserIgnores: true,
           settings: {
             '': mapKeys(
               pluginSettings || {},
@@ -375,7 +383,16 @@ export default defineUnConfig<TestingLibraryEslintConfigOptions>('testingLibrary
       `testing-library/${module}`,
       configNoOnlyTests,
       moduleOptionsResolved,
-      {filesDefault: configFilesFallback},
+      {
+        filesDefault: configFilesFallback,
+        ignoresDefault: generateIgnoresOfOtherTestRunners(
+          context,
+          'unit',
+          optionsRaw,
+          options,
+          configNoOnlyTests,
+        ),
+      },
     );
   };
 

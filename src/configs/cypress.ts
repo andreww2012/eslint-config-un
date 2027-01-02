@@ -4,6 +4,7 @@ import {
   type NoOnlyTestsSubConfigEnabledByDefault,
   generateConfigNoOnlyTests,
   generateDefaultTestFiles,
+  generateIgnoresOfOtherTestRunners,
 } from './shared';
 import {
   type ExtraPluginsType,
@@ -18,6 +19,15 @@ import {
  * 📁 Default `files`:
  * - <code>**&#47;*{[._-]spec,.test}.?([cm])[jt]s?(x)</code>
  * - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *
+ * ❌ Default `ignores`: only if `files` are not set
+ * - If `ava`, `jest`, `mocha`, `qunit` or `vitest` config is enabled, the files below, except `*.cy.*`
+ *   files, files with `e2e` in the name, and directories with `cypress`, `e2e` or `playwright` in the
+ *   name:
+ *   - <code>\*\*&#47;_\_test?(s)__/*\*&#47;\*.?([cm])[jt]s?(x)</code>
+ *   - <code>**&#47;src&#47;**&#47;*[._-]{spec,test}.?([cm])[jt]s?(x)</code>
+ * - If `playwright` config is enabled:
+ *   - <code>**&#47;playwright&#47;**&#47;*.?([cm])[jt]s?(x)</code>
  */
 export interface CypressEslintConfigOptions<ExtraPlugins extends ExtraPluginsType = never>
   extends
@@ -48,6 +58,8 @@ export default defineUnConfig<CypressEslintConfigOptions>('cypress', {
         'cypress',
         {
           filesDefault: configFilesFallback,
+          ignoresDefault: generateIgnoresOfOtherTestRunners(context, 'cypress', optionsRaw),
+          ignoresDefaultMergedWithUserIgnores: true,
         },
       ],
       {
@@ -74,5 +86,11 @@ export default defineUnConfig<CypressEslintConfigOptions>('cypress', {
   const {configNoOnlyTests} = optionsResolved;
   generateConfigNoOnlyTests(context, 'cypress', configNoOnlyTests, optionsResolved, {
     filesDefault: configFilesFallback,
+    ignoresDefault: generateIgnoresOfOtherTestRunners(
+      context,
+      'cypress',
+      optionsRaw,
+      configNoOnlyTests,
+    ),
   });
 });
