@@ -212,6 +212,16 @@ const VIRTUAL_MODULE_PATTERNS = {
   svelteKit: [String.raw`^\$(app|env)/`, String.raw`^\$service-worker$`],
 } as const satisfies Record<keyof ReturnType<typeof detectVirtualModuleProviders>, string[]>;
 
+const REACT_NATIVE_EXTENSIONS: readonly string[] = [
+  '.jsx',
+  '.ts',
+  '.tsx',
+  // https://reactnative.dev/docs/platform-specific-code#platform-specific-extensions
+  ...['ios', 'android', 'native'].flatMap((platform) =>
+    ['js', 'jsx', 'ts', 'tsx'].map((extension) => `.${platform}.${extension}`),
+  ),
+];
+
 export default defineUnConfig<ImportEslintConfigOptions>(
   'import',
   true,
@@ -251,6 +261,9 @@ export default defineUnConfig<ImportEslintConfigOptions>(
       : undefined;
 
   const pluginSettings = context.getPluginSettings('import');
+
+  const isReactNativeInstalled = context.packagesInfo['react-native'] != null;
+  const extraExtensions = isReactNativeInstalled ? REACT_NATIVE_EXTENSIONS : [];
 
   const noUnresolvedIgnores = mergeArrayOrBooleanRecords<string>(
     ...objectEntriesUnsafe(detectVirtualModuleProviders(context)).map(
@@ -303,6 +316,7 @@ export default defineUnConfig<ImportEslintConfigOptions>(
                   fn(
                     this: {
                       isTypescriptEnabled: typeof isTypescriptEnabled;
+                      extraExtensions: typeof extraExtensions;
                       tsResolverOptions: typeof tsResolverOptions;
                     },
                     {importResolverTypescript, eslintPluginImportX},
@@ -312,12 +326,34 @@ export default defineUnConfig<ImportEslintConfigOptions>(
                       // TODO should report?
                       this.isTypescriptEnabled &&
                         importResolverTypescript.createTypeScriptImportResolver(
-                          this.tsResolverOptions,
+                          this.extraExtensions.length > 0
+                            ? {
+                                extensions: [
+                                  ...importResolverTypescript.defaultExtensions,
+                                  ...this.extraExtensions,
+                                ],
+                                ...this.tsResolverOptions,
+                              }
+                            : this.tsResolverOptions,
                         ),
-                      eslintPluginImportX.createNodeResolver(),
+                      eslintPluginImportX.createNodeResolver(
+                        this.extraExtensions.length > 0
+                          ? {
+                              extensions: [
+                                // The default ones
+                                '.mjs',
+                                '.cjs',
+                                '.js',
+                                '.json',
+                                '.node',
+                                ...this.extraExtensions,
+                              ],
+                            }
+                          : undefined,
+                      ),
                     ].filter((value) => typeof value === 'object');
                   },
-                  scope: {isTypescriptEnabled, tsResolverOptions},
+                  scope: {isTypescriptEnabled, extraExtensions, tsResolverOptions},
                 },
               },
             ),
@@ -335,6 +371,13 @@ export default defineUnConfig<ImportEslintConfigOptions>(
                 settingValue,
               ]),
             ),
+            // The entry file of the package is written in Flow, which the plugin can't parse
+            ...(isReactNativeInstalled && {
+              'import-x/ignore': [
+                String.raw`node_modules[\\/]react-native[\\/]index\.js$`,
+                ...(pluginSettings?.ignore || []),
+              ],
+            }),
           } satisfies ImportPluginSettingsWithPrefixes,
         },
       },
