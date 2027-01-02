@@ -62,6 +62,26 @@ The dependencies of all the listed `package.json` files are merged into a single
 To avoid that, set the rule per package with [`extraConfigs`](/guides/custom-flat-configs) instead.
 Scope each entry by `files`, and list only the root and that package in `packageDir`.
 
+## Path aliases
+
+[`import/no-unresolved`](https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/no-unresolved.md) only knows the path aliases (the `paths` option) of the root `tsconfig.json` and the projects in its `references`.
+If other packages have their own aliases, list their `tsconfig.json` files too, or `jsconfig.json` ones in JavaScript projects:
+
+```ts
+import {eslintConfig} from 'eslint-config-un';
+
+export default eslintConfig({
+  configs: {
+    import: {
+      tsResolverOptions: {
+        project: ['tsconfig.json', 'packages/*/tsconfig.json'],
+        noWarnOnMultipleProjects: true,
+      },
+    },
+  },
+});
+```
+
 ## The supported Node.js version
 
 Some rules depend on the Node.js versions your code supports.

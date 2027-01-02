@@ -88,6 +88,8 @@ describe('basic tests', () => {
 });
 
 const FIXTURES = {
+  jsconfigAlias: 'jsconfig/src/alias-import.js',
+  jsconfigWithMissingBase: 'jsconfig-with-missing-base/generated-module-import.js',
   defaultExport: 'default-export.js',
   relativeImportWithExtension: 'relative-import-with-extension.js',
   tsImportValid: 'ts-import-valid.ts',
@@ -779,6 +781,75 @@ describe('options', () => {
         );
       },
     );
+
+    it.each([
+      [undefined, ['@/missing.js', '@/value.js']],
+      [path.join(import.meta.dirname, 'fixtures/jsconfig'), ['@/missing.js']],
+    ])(
+      'resolves the path aliases of `jsconfig.json` from the project directory (%s) when the `ts` config is disabled',
+      async (dirname, unresolvedPaths) => {
+        const results = await testEslintConfig('import', FIXTURES.jsconfigAlias, {
+          searchFixturesRelativeToPath: import.meta.dirname,
+          un: {dirname},
+        });
+
+        expect(
+          findLintMessageFromLintResults(results, FIXTURES.jsconfigAlias, 'import/no-unresolved', {
+            all: true,
+          }).map(({message}) => message),
+        ).toStrictEqual(
+          unresolvedPaths.map((importPath) => `Unable to resolve path to module '${importPath}'.`),
+        );
+      },
+    );
+
+    it('resolves the path aliases of the files in `project` when the `ts` config is disabled', async () => {
+      const results = await testEslintConfig(
+        {
+          import: {
+            tsResolverOptions: {
+              project: path.join(import.meta.dirname, 'fixtures/jsconfig/jsconfig.json'),
+            },
+          },
+        },
+        FIXTURES.jsconfigAlias,
+        import.meta.dirname,
+      );
+
+      expect(
+        findLintMessageFromLintResults(results, FIXTURES.jsconfigAlias, 'import/no-unresolved', {
+          all: true,
+        }).map(({message}) => message),
+      ).toStrictEqual(["Unable to resolve path to module '@/missing.js'."]);
+    });
+
+    it('uses `jsconfig.json` from the project directory if there is no `tsconfig.json` when the `ts` config is enabled', async () => {
+      const results = await testEslintConfig(
+        {import: true, ts: {configTypeAware: false}},
+        FIXTURES.jsconfigAlias,
+        {
+          searchFixturesRelativeToPath: import.meta.dirname,
+          un: {dirname: path.join(import.meta.dirname, 'fixtures/jsconfig')},
+        },
+      );
+
+      expect(
+        findLintMessageFromLintResults(results, FIXTURES.jsconfigAlias, 'import/no-unresolved', {
+          all: true,
+        }).map(({message}) => message),
+      ).toStrictEqual(["Unable to resolve path to module '@/missing.js'."]);
+    });
+
+    it('only reports the unresolved import when `extends` of `jsconfig.json` points to a missing file', async () => {
+      const [lintResult] = await testEslintConfig('import', FIXTURES.jsconfigWithMissingBase, {
+        searchFixturesRelativeToPath: import.meta.dirname,
+        un: {dirname: path.join(import.meta.dirname, 'fixtures/jsconfig-with-missing-base')},
+      });
+
+      expect(lintResult?.messages.map(({ruleId}) => ruleId)).toStrictEqual([
+        'import/no-unresolved',
+      ]);
+    });
 
     it('does not build the typescript resolver when the `ts` config is disabled', async () => {
       await computeEslintConfig({import: true, ts: false});
