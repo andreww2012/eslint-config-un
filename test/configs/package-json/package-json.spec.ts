@@ -255,12 +255,12 @@ describe('options', () => {
   });
 
   describe('option: `propertiesAllowedToBeEmpty`', () => {
-    it('ignores `browserslist` property in `package-json/no-empty-fields` rule by default', async () => {
+    it('ignores `browserslist` and `files` properties in `package-json/no-empty-fields` rule by default', async () => {
       const configResult = await computeEslintConfig('packageJson');
 
       expect(
         configResult.getRuleEntry('package-json', 'package-json/no-empty-fields'),
-      ).toMatchInlineSnapshot('[2, {"ignoreProperties": ["browserslist"]}]');
+      ).toMatchInlineSnapshot('[2, {"ignoreProperties": ["browserslist", "files"]}]');
     });
 
     it('uses user-provided properties in `package-json/no-empty-fields` rule', async () => {
@@ -290,7 +290,7 @@ describe('options', () => {
 
       expect(
         configResult.getRuleEntry('package-json', 'package-json/no-empty-fields'),
-      ).toMatchInlineSnapshot('[2, {"ignoreProperties": ["browserslist", "config"]}]');
+      ).toMatchInlineSnapshot('[2, {"ignoreProperties": ["browserslist", "files", "config"]}]');
     });
 
     it('disables a default property via the record form in `package-json/no-empty-fields` rule', async () => {
@@ -300,12 +300,12 @@ describe('options', () => {
 
       expect(
         configResult.getRuleEntry('package-json', 'package-json/no-empty-fields'),
-      ).toMatchInlineSnapshot('[2, {"ignoreProperties": ["config"]}]');
+      ).toMatchInlineSnapshot('[2, {"ignoreProperties": ["files", "config"]}]');
     });
 
-    it('does not allow any empty properties in `package-json/no-empty-fields` rule when the default is disabled via the record form', async () => {
+    it('does not allow any empty properties in `package-json/no-empty-fields` rule when the defaults are disabled via the record form', async () => {
       const configResult = await computeEslintConfig({
-        packageJson: {propertiesAllowedToBeEmpty: {browserslist: false}},
+        packageJson: {propertiesAllowedToBeEmpty: {browserslist: false, files: false}},
       });
 
       expect(
