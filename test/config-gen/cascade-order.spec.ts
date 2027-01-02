@@ -110,9 +110,9 @@ describe('cascade order', () => {
       eslint-config-un/lit-a11y
       eslint-config-un/lockfile
       eslint-config-un/lockfile/parser/json
+      eslint-config-un/lockfile/parser/plain
       eslint-config-un/lockfile/parser/yaml
       eslint-config-un/lockfile/parser/jsonc
-      eslint-config-un/lockfile/parser/plain
       eslint-config-un/lockfile/package.json
       eslint-config-un/markdown-links
       eslint-config-un/markdown-preferences

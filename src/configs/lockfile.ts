@@ -138,7 +138,9 @@ const LOCKFILES_INFO_MAP: Readonly<
     'npm-shrinkwrap.json': 'json',
   },
   yarn: {
-    'yarn.lock': 'yaml',
+    // We cannot parse this lockfile with the YAML parser, because both Yarn 1 and Yarn 2+ lockfiles
+    // have this exact name, but their internal format became a proper YAML only since Yarn 2
+    'yarn.lock': 'plain',
   },
   pnpm: {
     'pnpm-lock.yaml': 'yaml',
@@ -187,7 +189,7 @@ export default defineUnConfig<LockfileEslintConfigOptions>('lockfile', {
       'lockfile',
       {
         filesDefault: LOCKFILE_LANGUAGE_BY_NAME.map(([lockfile]) => `**/${lockfile}`),
-        parsingIgnoresInheritedFrom: ['jsonc', 'yaml'],
+        parsingIgnoresInheritedFrom: ['jsonc', 'yaml', 'plain'],
       },
     ])
     .addRule('binary-conflicts', ERROR) // 🟢
