@@ -89,6 +89,7 @@ describe('basic tests', () => {
 
 const FIXTURES = {
   defaultExport: 'default-export.js',
+  importsWithQueryStrings: 'imports-with-query-strings.js',
   relativeImportWithExtension: 'relative-import-with-extension.js',
   tsImportValid: 'ts-import-valid.ts',
   virtualModuleImports: 'virtual-module-imports.js',
@@ -132,6 +133,22 @@ describe('rules', async () => {
       );
 
       expect(error).toBeUndefined();
+    });
+
+    it('does not report `import/no-duplicates` for imports of the same file with different query strings when typescript is enabled', async () => {
+      const results = await testEslintConfig(
+        {import: true, ts: true},
+        FIXTURES.importsWithQueryStrings,
+        import.meta.dirname,
+      );
+
+      expect(
+        findLintMessageFromLintResults(
+          results,
+          FIXTURES.importsWithQueryStrings,
+          'import/no-duplicates',
+        ),
+      ).toBeUndefined();
     });
 
     it('includes `eslint-import-resolver-typescript` in `resolver-next` settings when typescript is enabled', async () => {
@@ -717,12 +734,12 @@ describe('options', () => {
       const configResult = await computeEslintConfig('import');
 
       expect(configResult.getRuleEntry('import', 'import/no-duplicates')).toMatchInlineSnapshot(
-        '[2, {"prefer-inline": true}]',
+        '[2, {"considerQueryString": true, "prefer-inline": true}]',
       );
     });
 
     it('merges provided options into `import/no-duplicates` rule', async () => {
-      const OPTIONS = {considerQueryString: true} as const;
+      const OPTIONS = {considerQueryString: false} as const;
 
       const configResult = await computeEslintConfig({
         import: {noDuplicatesOptions: OPTIONS},

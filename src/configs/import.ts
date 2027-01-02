@@ -195,11 +195,12 @@ export interface ImportEslintConfigOptions<
   /**
    * Will be merged with the default value.
    * By default, type-only imports (`import type ...` from 'module') will be merged with the regular
-   * imports from the same module (`import ... from 'module'`)
+   * imports from the same module (`import ... from 'module'`), and the imports of the same file
+   * with different query strings, like `./a.svg?raw` and `./a.svg?url`, are not duplicates
    *
    * Affected rule:
    * - [`import/no-duplicates`](https://github.com/un-ts/eslint-plugin-import-x/blob/HEAD/docs/rules/no-duplicates.md)
-   * @default {'prefer-inline': true}
+   * @default {'prefer-inline': true, considerQueryString: true}
    */
   noDuplicatesOptions?: GetRuleOptions<'import', 'no-duplicates'>;
 }
@@ -380,7 +381,14 @@ export default defineUnConfig<ImportEslintConfigOptions>(
     // Disabled when `typescript` config is enabled because it has a similar rule which works better
     // (for example, is not triggered on `rxjs` operators)
     .addRule('no-deprecated', isTypescriptEnabled ? OFF : WARNING)
-    .addRule('no-duplicates', ERROR, [{'prefer-inline': true, ...noDuplicatesOptions}]) // 🟡
+    .addRule('no-duplicates', ERROR, [
+      {
+        'prefer-inline': true,
+        // Bundlers treat `./a.svg?raw` and `./a.svg?url` as different modules
+        considerQueryString: true,
+        ...noDuplicatesOptions,
+      },
+    ]) // 🟡
     .addRule('no-dynamic-require', OFF)
     .addRule('no-empty-named-blocks', ERROR)
     .addRule(
