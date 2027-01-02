@@ -1,10 +1,10 @@
-import {ESLint} from 'eslint';
 import {GLOB_HTM_HTML, GLOB_YML_YAML} from '#src/constants';
 
 const FIXTURES = {
   licenseAndBundlerAnnotationComments: 'license-and-bundler-annotation-comments.js',
   commentWithoutSpace: 'comment-without-space.js',
   lineCommentsWithMarkers: 'line-comments-with-markers.js',
+  lineCommentsWithoutSpace: 'line-comments-without-space.js',
 } as const;
 
 describe('stylistic: sub config `spacedComment`', () => {
@@ -124,23 +124,20 @@ describe('stylistic: sub config `spacedComment`', () => {
       ).toBeUndefined();
     });
 
-    it.each([
-      ['//text', '// text'],
-      ['//#__PURE__', '// #__PURE__'],
-      ['//#count = 0;', '// #count = 0;'],
-      ['//// text', '// // text'],
-      ['//!text', '//! text'],
-    ])('`stylistic/spaced-comment` rule fixes `%s` to `%s`', async (comment, fixedComment) => {
-      const {config} = await computeEslintConfig('stylistic');
-      const eslint = new ESLint({
-        overrideConfigFile: true,
-        overrideConfig: config,
-        fix: ({ruleId}) => ruleId === 'stylistic/spaced-comment',
+    it('`stylistic/spaced-comment` rule adds the missing space to line comments', async () => {
+      const results = await testEslintConfig('stylistic', FIXTURES.lineCommentsWithoutSpace, {
+        searchFixturesRelativeToPath: import.meta.dirname,
+        fix: true,
       });
 
-      const [result] = await eslint.lintText(`${comment}\n`, {filePath: 'file.js'});
-
-      expect(result?.output).toBe(`${fixedComment}\n`);
+      expect(results[0]?.output).toMatchInlineSnapshot(`
+        "// text
+        // #__PURE__
+        // #count = 0;
+        // // text
+        //! text
+        "
+      `);
     });
   });
 

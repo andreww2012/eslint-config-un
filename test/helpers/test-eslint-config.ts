@@ -199,6 +199,13 @@ export const testEslintConfig = async <const FixturePaths extends string | NonEm
          * they were in
          */
         lintAsIfInDirectory?: string;
+
+        /**
+         * Apply autofixes, so that the results have the fixed code in `output` and only the
+         * messages that are left after that
+         * @default false
+         */
+        fix?: boolean;
         un?: UnOption;
         internalOptions?: OmitStrict<EslintConfigUnInternalOptions, 'testMode'>;
       },
@@ -235,6 +242,9 @@ export const testEslintConfig = async <const FixturePaths extends string | NonEm
   const eslint = new ESLint({
     overrideConfigFile: true,
     overrideConfig: config,
+    fix:
+      typeof optionsOrFixtureSearchRelativeToPath === 'object' &&
+      optionsOrFixtureSearchRelativeToPath.fix,
   });
 
   const fixturesRootPath =

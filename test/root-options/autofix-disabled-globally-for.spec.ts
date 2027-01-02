@@ -1,5 +1,8 @@
-import {ESLint} from 'eslint';
 import type {ReturnTypeAwaited} from '#src/types';
+
+const FIXTURES = {
+  letVariableNeverReassigned: 'let-variable-never-reassigned.js',
+} as const;
 
 // A rule is left autofixable <=> its `meta.fixable` survives in the registered plugin
 const isAutofixable = (
@@ -87,19 +90,17 @@ describe('option: `autofixDisabledGloballyFor`', () => {
     const RULE_COPY = `disable-autofix/${RULE}`;
 
     it('replaces a rule set to `true` in `rules` with its copy without the autofix', async () => {
-      const configResult = await computeEslintConfig('js', {
+      const results = await testEslintConfig('js', FIXTURES.letVariableNeverReassigned, {
+        searchFixturesRelativeToPath: import.meta.dirname,
+        fix: true,
         un: {autofixDisabledGloballyFor: {rules: {[RULE]: true}}},
       });
-      const eslint = new ESLint({
-        overrideConfigFile: true,
-        overrideConfig: configResult.config,
-        ruleFilter: ({ruleId}) => ruleId.endsWith(RULE),
-        fix: true,
-      });
-      const [lintResult] = await eslint.lintText('let value = 1;\nexport {value};\n');
 
-      expect(lintResult?.messages.map(({ruleId}) => ruleId)).toStrictEqual([RULE_COPY]);
-      expect(lintResult?.output).toBeUndefined();
+      expect(
+        findLintMessageFromLintResults(results, FIXTURES.letVariableNeverReassigned, RULE_COPY)
+          ?.ruleId,
+      ).toBe(RULE_COPY);
+      expect(results[0]?.output).toBeUndefined();
     });
 
     it('keeps the severity and the options of the rule', async () => {
