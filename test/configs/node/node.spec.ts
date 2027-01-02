@@ -74,6 +74,8 @@ const FIXTURES = {
   packageJsonWithEnginesNodeFrom14: 'package-json-engines-node-from-14',
   packageJsonWithEnginesNodeFrom20_11: 'package-json-engines-node-from-20-11',
   packageJsonWithEnginesNodeFrom24: 'package-json-engines-node-from-24',
+  packageJsonWithEnginesNodeLtsAlias: 'package-json-engines-node-lts-alias',
+  packageJsonWithEnginesNodeNumber: 'package-json-engines-node-number',
   packageJsonWithoutEnginesNode: 'package-json-without-engines-node',
 } as const;
 
@@ -174,6 +176,22 @@ describe('rules', () => {
 
       expect(configResult.getRuleEntrySeverity('node', 'unicorn/prefer-dispose')).toBe(0);
     });
+
+    it.each([
+      [FIXTURES.packageJsonWithEnginesNodeLtsAlias, '"lts/*"'],
+      [FIXTURES.packageJsonWithEnginesNodeNumber, '24'],
+    ])(
+      'disables the rule and warns if `engines.node` in package.json is not a valid range: %s',
+      async (fixture, value) => {
+        mockUserPackageJsonPath(fixture);
+        const {getStderrOutput} = spyOnProcessOutput();
+
+        const configResult = await computeEslintConfig('node');
+
+        expect(configResult.getRuleEntrySeverity('node', 'unicorn/prefer-dispose')).toBe(0);
+        expect(getStderrOutput()).toContain(`because ${value} is not a valid version range`);
+      },
+    );
   });
 });
 
