@@ -106,6 +106,7 @@ describe('basic tests', () => {
 const FIXTURES = {
   functionDeclarationEventHandler: 'function-declaration-event-handler.jsx',
   multipleComponents: 'multiple-components.jsx',
+  classicJsxWithReactImport: 'classic-jsx-with-react-import.tsx',
 } as const;
 
 describe('rules', async () => {
@@ -149,6 +150,18 @@ describe('rules', async () => {
         'react/jsx-no-bind',
       ),
     ).toBeUndefined();
+  });
+
+  it('keeps the React import used for TypeScript files with the classic JSX transform', async () => {
+    const results = await testEslintConfig(
+      {react: true, ts: true},
+      FIXTURES.classicJsxWithReactImport,
+      import.meta.dirname,
+    );
+
+    expect(results[0]?.messages).not.toContainEqual(
+      expect.objectContaining({ruleId: 'ts/no-unused-vars'}),
+    );
   });
 });
 

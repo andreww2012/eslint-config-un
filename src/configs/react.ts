@@ -8,7 +8,6 @@ import {
   type RuleSeverity,
   WARNING,
 } from '../constants';
-import type {EslintFlatConfigEntry} from '../eslint/eslint-types';
 import type {OmitStrict, Prettify} from '../types';
 import {
   type MaybeReadonlyArray,
@@ -730,18 +729,6 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
   const {newJsxTransform} = optionsResolved;
   const isMinVersion19 = isVersionAtLeast(reactVersion, '19');
 
-  const extraFlatConfigForReactOriginal: EslintFlatConfigEntry = {
-    // Copied from https://github.com/jsx-eslint/eslint-plugin-react/blob/e6b5b41191690ee166d0cca1e9db27092b910f03/index.js#L86
-    ...(isReactEnabled &&
-      newJsxTransform && {
-        languageOptions: {
-          parserOptions: {
-            jsxPragma: null, // for `@typescript/eslint-parser`
-          },
-        },
-      }),
-  };
-
   const configBuilderReactOriginal = context.createConfigBuilder(optionsResolved, 'react');
 
   const noUnsafeClassComponentMethodsSeverity = isMinVersion17 ? WARNING : OFF;
@@ -751,19 +738,16 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
   // Check rule usage: https://github.com/search?q=path%3A%2F.*eslint%5B%5E%5C%2F%5D*%24%2F+%22react%2Fboolean-prop-naming%22&type=code
 
   configBuilderReactOriginal
-    ?.addConfig(
-      [
-        'react/plugin-original',
-        {
-          filesDefault: DEFAULT_FILES,
-          settings: {
-            '': reactOriginalRootSettings,
-            react: reactOriginalSettings,
-          },
+    ?.addConfig([
+      'react/plugin-original',
+      {
+        filesDefault: DEFAULT_FILES,
+        settings: {
+          '': reactOriginalRootSettings,
+          react: reactOriginalSettings,
         },
-      ],
-      extraFlatConfigForReactOriginal,
-    )
+      },
+    ])
     .addRule('boolean-prop-naming', OFF)
     .addRule('default-props-match-prop-types', ERROR)
     .addRule('destructuring-assignment', OFF)
@@ -1250,21 +1234,18 @@ export default defineUnConfig<ReactEslintConfigOptions, readonly ['ts']>('react'
 
   const configBuilderDom = context.createConfigBuilder(configDom, 'eslint-react');
   configBuilderDom
-    ?.addConfig(
-      [
-        'react/dom',
-        {
-          filesDefault: parentConfigFiles,
-          ignoresDefault: parentConfigIgnores,
-          settings: {
-            '': reactOriginalRootSettings,
-            react: reactOriginalSettings,
-            'react-x': reactXSettings,
-          },
+    ?.addConfig([
+      'react/dom',
+      {
+        filesDefault: parentConfigFiles,
+        ignoresDefault: parentConfigIgnores,
+        settings: {
+          '': reactOriginalRootSettings,
+          react: reactOriginalSettings,
+          'react-x': reactXSettings,
         },
-      ],
-      extraFlatConfigForReactOriginal,
-    )
+      },
+    ])
     .addAnyRule(
       ...getDoubleRuleName('dom-no-dangerously-set-innerhtml', 'no-danger'),
       getDoubleRuleSeverity(ERROR),
