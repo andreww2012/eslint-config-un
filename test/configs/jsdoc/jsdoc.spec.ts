@@ -71,6 +71,7 @@ const FIXTURES = {
   primitivesWithDocumentedProperties: 'primitives-with-documented-properties.js',
   wrongParamNames: 'wrong-param-names.js',
   wrongParamNamesInsideHtml: 'wrong-param-names-inside-html.html',
+  licenseBanner: 'license-banner.js',
 } as const;
 
 describe('rules', async () => {
@@ -253,8 +254,16 @@ describe('options', () => {
       const rule = configResult.getRuleEntry('jsdoc', 'jsdoc/no-bad-blocks');
 
       expect(rule).toMatchInlineSnapshot(
-        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh"]}]',
+        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "license", "copyright", "preserve", "license-end", "licstart", "licend", "source", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh"]}]',
       );
+    });
+
+    it('does not report license comments with `jsdoc/no-bad-blocks` rule by default', async () => {
+      const results = await testEslintConfig('jsdoc', FIXTURES.licenseBanner, import.meta.dirname);
+
+      expect(
+        findLintMessageFromLintResults(results, FIXTURES.licenseBanner, 'jsdoc/no-bad-blocks'),
+      ).toBeUndefined();
     });
 
     it('merges user-provided values with default ignore list for `jsdoc/no-bad-blocks` rule', async () => {
@@ -264,7 +273,7 @@ describe('options', () => {
       const rule = configResult.getRuleEntry('jsdoc', 'jsdoc/no-bad-blocks');
 
       expect(rule).toMatchInlineSnapshot(
-        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh", "eslint-disable", "webpack-magic"]}]',
+        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "license", "copyright", "preserve", "license-end", "licstart", "licend", "source", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh", "eslint-disable", "webpack-magic"]}]',
       );
     });
 
@@ -275,7 +284,7 @@ describe('options', () => {
       const rule = configResult.getRuleEntry('jsdoc', 'jsdoc/no-bad-blocks');
 
       expect(rule).toMatchInlineSnapshot(
-        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh", "eslint-disable"]}]',
+        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "ts-nocheck", "license", "copyright", "preserve", "license-end", "licstart", "licend", "source", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh", "eslint-disable"]}]',
       );
     });
 
@@ -286,11 +295,11 @@ describe('options', () => {
       const rule = configResult.getRuleEntry('jsdoc', 'jsdoc/no-bad-blocks');
 
       expect(rule).toMatchInlineSnapshot(
-        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh"]}]',
+        '[2, {"ignore": ["ts-check", "ts-expect-error", "ts-ignore", "license", "copyright", "preserve", "license-end", "licstart", "licend", "source", "__PURE__", "__NO_SIDE_EFFECTS__", "vite-ignore", "once", "refresh"]}]',
       );
     });
 
-    it('passes no options to `jsdoc/no-bad-blocks` rule when every default entry is disabled', async () => {
+    it('passes an empty ignore list to `jsdoc/no-bad-blocks` rule when every default entry is disabled', async () => {
       const configResult = await computeEslintConfig({
         jsdoc: {
           extraMultilineCommentsStartingWithToIgnore: objectFromKeys(
@@ -300,7 +309,9 @@ describe('options', () => {
         },
       });
 
-      expect(configResult.getRuleEntryOptions('jsdoc', 'jsdoc/no-bad-blocks')).toStrictEqual([]);
+      expect(configResult.getRuleEntryOptions('jsdoc', 'jsdoc/no-bad-blocks')).toStrictEqual([
+        {ignore: []},
+      ]);
     });
   });
 
